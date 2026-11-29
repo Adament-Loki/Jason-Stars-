@@ -18,9 +18,9 @@ import { createRng } from "./rng.js";
  * the maximum cluster radius (15 ly) so a planet stays inside the
  * square. Each center then tries a few seeded steps of up to 18 ly.
  * A step is kept only when the center stays inside the inset and at
- * least 50 ly from every other center. Planets are placed uniformly
- * by area inside a disk of radius 10–15 ly. Clusters are not part of
- * the universe document.
+ * least 50 ly from every other center. Planets in a cluster sit on a
+ * 4 ly hex lattice inside a disk of radius 10–15 ly, so no two planets
+ * are closer than 4 ly. Clusters are not part of the universe document.
  */
 const SMALL_EDGE = 1000;
 const SMALL_CLUSTER_MIN = 150;
@@ -28,6 +28,7 @@ const SMALL_CLUSTER_MAX = 300;
 
 const MIN_CLUSTER_RADIUS = 10;
 const MAX_CLUSTER_RADIUS = 15;
+const MIN_PLANET_SEPARATION = 4;
 const MIN_CENTER_SEPARATION = 50;
 const BORDER = MAX_CLUSTER_RADIUS;
 
@@ -109,13 +110,16 @@ export function createUniverse(input: { size: SizeName; seed: number }): Generat
     if (!center) throw new Error("missing cluster center");
     const radius = MIN_CLUSTER_RADIUS + rng() * (MAX_CLUSTER_RADIUS - MIN_CLUSTER_RADIUS);
     const planetCount = 1 + Math.floor(rng() * 8);
+    const slots = shuffle(planetSlots(center.x, center.y, radius), rng).slice(0, planetCount);
+    if (slots.length !== planetCount) {
+      throw new Error(`placed ${slots.length} planets, needed ${planetCount}`);
+    }
     const planetIds: string[] = [];
 
-    for (let n = 0; n < planetCount; n += 1) {
+    for (const slot of slots) {
       const id = `planet-${planetNumber}`;
       planetNumber += 1;
-      const placed = placeInDisk(rng, center.x, center.y, radius, edge);
-      planets.push({ id, x: placed.x, y: placed.y });
+      planets.push({ id, x: slot.x, y: slot.y });
       planetIds.push(id);
     }
 
@@ -196,22 +200,27 @@ function relaxCenters(centers: Center[], edge: number, rng: () => number): Cente
   return centers;
 }
 
-function placeInDisk(
-  rng: () => number,
-  centerX: number,
-  centerY: number,
-  radius: number,
-  edge: number,
-): { x: number; y: number } {
-  const angle = rng() * Math.PI * 2;
-  const distance = Math.sqrt(rng()) * radius;
-  let x = centerX + Math.cos(angle) * distance;
-  let y = centerY + Math.sin(angle) * distance;
-  if (x < 0) x = 0;
-  if (y < 0) y = 0;
-  if (x > edge) x = edge;
-  if (y > edge) y = edge;
-  return { x, y };
+function planetSlots(centerX: number, centerY: number, radius: number): Center[] {
+  // A step a millionth of a ly over 4 keeps subtraction from landing
+  // a neighbor under 4 in floating point.
+  const spacing = MIN_PLANET_SEPARATION + 1e-6;
+  const rowHeight = (spacing * Math.sqrt(3)) / 2;
+  const rowLimit = Math.ceil(radius / rowHeight);
+  const colLimit = Math.ceil(radius / spacing);
+  const slots: Center[] = [];
+
+  for (let row = -rowLimit; row <= rowLimit; row += 1) {
+    const y = centerY + row * rowHeight;
+    const xOffset = (Math.abs(row) % 2) * (spacing / 2);
+    for (let col = -colLimit; col <= colLimit; col += 1) {
+      const x = centerX + xOffset + col * spacing;
+      const dx = x - centerX;
+      const dy = y - centerY;
+      if (dx * dx + dy * dy <= radius * radius) slots.push({ x, y });
+    }
+  }
+
+  return slots;
 }
 
 class CenterIndex {

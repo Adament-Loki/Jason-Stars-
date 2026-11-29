@@ -128,6 +128,7 @@ function assertRules(generated: GeneratedUniverse): void {
   }
 
   assertSeparated(clusters);
+  assertPlanetsSeparated(universe.planets);
 
   const owned = new Set<string>();
   for (const cluster of clusters) {
@@ -174,6 +175,30 @@ function assertSeparated(clusters: GeneratedUniverse["clusters"]): void {
     const list = buckets.get(key);
     if (list) list.push(cluster);
     else buckets.set(key, [cluster]);
+  }
+}
+
+function assertPlanetsSeparated(planets: GeneratedUniverse["universe"]["planets"]): void {
+  const cell = 4;
+  const buckets = new Map<string, GeneratedUniverse["universe"]["planets"]>();
+
+  for (const planet of planets) {
+    const gx = Math.floor(planet.x / cell);
+    const gy = Math.floor(planet.y / cell);
+    for (let j = gy - 2; j <= gy + 2; j += 1) {
+      for (let i = gx - 2; i <= gx + 2; i += 1) {
+        const nearby = buckets.get(`${i},${j}`);
+        if (!nearby) continue;
+        for (const other of nearby) {
+          const distance = Math.hypot(other.x - planet.x, other.y - planet.y);
+          assert.ok(distance >= 4 - 1e-6, `${other.id} and ${planet.id} are ${distance} ly apart`);
+        }
+      }
+    }
+    const key = `${gx},${gy}`;
+    const list = buckets.get(key);
+    if (list) list.push(planet);
+    else buckets.set(key, [planet]);
   }
 }
 
