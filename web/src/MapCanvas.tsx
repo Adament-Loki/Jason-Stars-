@@ -198,14 +198,11 @@ function paint(
     Math.abs(origin.sy - far.sy),
   );
 
-  const radius = Math.max(1.2, Math.min(7, view.scale * 2));
-  for (const planet of universe.planets) {
-    const { sx, sy } = toScreen(planet.x, planet.y);
-    context.beginPath();
-    context.fillStyle = "rgba(186, 214, 255, 0.28)";
-    context.arc(sx, sy, radius * 2.1, 0, Math.PI * 2);
-    context.fill();
-  }
+  // One dot per planet. Planets are at least 4 ly apart. Keep the
+  // dot under a third of that gap so neighbors stay separate, and
+  // do not shrink it below a visible point.
+  const gapPx = 4 * view.scale;
+  const radius = Math.min(2.5, Math.max(0.8, gapPx * 0.28));
   context.fillStyle = "#f5f8ff";
   for (const planet of universe.planets) {
     const { sx, sy } = toScreen(planet.x, planet.y);
