@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Adament-Loki/Jason-Stars-/contracts/schema/universe.schema.json",
+  "title": "Universe slice documents",
+  "description": "Wire documents for generating and reading one universe. Additional properties are rejected.",
+  "oneOf": [
+    { "$ref": "#/$defs/universeRequest" },
+    { "$ref": "#/$defs/universe" },
+    { "$ref": "#/$defs/universeCatalog" },
+    { "$ref": "#/$defs/error" }
+  ],
+  "$defs": {
+    "sizeName": {
+      "type": "string",
+      "enum": ["small", "medium", "large", "huge"]
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "x", "y"],
+      "properties": {
+        "name": { "$ref": "#/$defs/sizeName" },
+        "x": { "type": "number", "minimum": 0 },
+        "y": { "type": "number", "minimum": 0 }
+      }
+    },
+    "located": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "x", "y"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "universeRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "schemaVersion", "size", "seed"],
+      "properties": {
+        "schema": { "const": "universeRequest" },
+        "schemaVersion": { "const": 1 },
+        "size": { "$ref": "#/$defs/sizeName" },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      }
+    },
+    "universe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "schemaVersion",
+        "size",
+        "seed",
+        "planets",
+        "wormholes",
+        "fleets",
+        "mysteryTraderFleets",
+        "mineFields"
+      ],
+      "properties": {
+        "schema": { "const": "universe" },
+        "schemaVersion": { "const": 1 },
+        "size": { "$ref": "#/$defs/size" },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "planets": { "type": "array", "items": { "$ref": "#/$defs/located" } },
+        "wormholes": { "type": "array", "items": { "$ref": "#/$defs/located" } },
+        "fleets": { "type": "array", "items": { "$ref": "#/$defs/located" } },
+        "mysteryTraderFleets": { "type": "array", "items": { "$ref": "#/$defs/located" } },
+        "mineFields": { "type": "array", "items": { "$ref": "#/$defs/located" } }
+      }
+    },
+    "universeCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "schemaVersion", "sizes"],
+      "properties": {
+        "schema": { "const": "universeCatalog" },
+        "schemaVersion": { "const": 1 },
+        "sizes": { "type": "array", "items": { "$ref": "#/$defs/size" } }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "schemaVersion", "code", "reason"],
+      "properties": {
+        "schema": { "const": "error" },
+        "schemaVersion": { "const": 1 },
+        "code": { "enum": ["invalidMessage", "noUniverse"] },
+        "reason": {
+          "enum": [
+            "bodyInvalid",
+            "sizeUnknown",
+            "seedInvalid",
+            "notGenerated",
+            "notFound",
+            "generationFailed"
+          ]
+        }
+      }
+    }
+  }
+}
