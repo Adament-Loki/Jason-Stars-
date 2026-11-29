@@ -206,10 +206,10 @@ canvas:active {
   }
 
   form,
-  label,
-  input,
-  select,
-  button {
+  form label,
+  form input,
+  form select,
+  form button {
     width: 100%;
   }
 
@@ -217,8 +217,24 @@ canvas:active {
     font-size: 24px;
   }
 
+  .map-stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  canvas {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+
   .zoom {
-    left: 12px;
-    right: 12px;
+    position: static;
+    padding: 8px 12px 0;
+  }
+
+  .zoom button {
+    flex: 1;
+    width: auto;
   }
 }

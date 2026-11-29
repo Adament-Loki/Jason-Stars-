@@ -10,12 +10,11 @@ describe("universe api", () => {
   it("starts with no committed universe", async () => {
     await withServer(async (base) => {
       const response = await fetch(`${base}/api/universe`);
-      assert.equal(response.status, 404);
+      assert.equal(response.status, 200);
       assert.deepEqual(await response.json(), {
-        schema: "error",
+        schema: "universeSnapshot",
         schemaVersion: 1,
-        code: "noUniverse",
-        reason: "notGenerated",
+        universe: null,
       });
     });
   });
@@ -32,7 +31,11 @@ describe("universe api", () => {
       const current = await fetch(`${base}/api/universe`);
       assert.equal(current.status, 200);
       assert.equal(current.headers.get("cache-control"), "no-store");
-      assert.deepEqual(await current.json(), expected);
+      assert.deepEqual(await current.json(), {
+        schema: "universeSnapshot",
+        schemaVersion: 1,
+        universe: expected,
+      });
     });
   });
 
@@ -45,12 +48,12 @@ describe("universe api", () => {
       assert.equal(rejected.status, 400);
       assert.equal((await rejected.json()).reason, "seedInvalid");
       assert.deepEqual(store.get(), first);
-      assert.deepEqual(await (await fetch(`${base}/api/universe`)).json(), first);
+      assert.deepEqual((await (await fetch(`${base}/api/universe`)).json()).universe, first);
 
       const next = createUniverse({ size: "large", seed: 9 }).universe;
       assert.equal((await post(base, { size: "large", seed: 9 })).status, 200);
       assert.deepEqual(store.get(), next);
-      assert.deepEqual(await (await fetch(`${base}/api/universe`)).json(), next);
+      assert.deepEqual((await (await fetch(`${base}/api/universe`)).json()).universe, next);
     });
   });
 

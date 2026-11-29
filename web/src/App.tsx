@@ -16,6 +16,7 @@ export function App() {
   const [seedText, setSeedText] = useState("");
   const [universe, setUniverse] = useState<Universe | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
 
@@ -31,7 +32,9 @@ export function App() {
         setSeedText(String(current.seed));
       })
       .catch((reason: unknown) => {
-        if (!cancelled) setError(errorMessage(reason));
+        if (cancelled) return;
+        setLoadFailed(true);
+        setError(errorMessage(reason));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -132,8 +135,8 @@ export function App() {
           <MapCanvas universe={universe} />
         ) : (
           <div className="map-empty">
-            <h2>{emptyTitle(loading, error)}</h2>
-            <p>{emptyCopy(loading, error)}</p>
+            <h2>{emptyTitle(loading, loadFailed)}</h2>
+            <p>{emptyCopy(loading, loadFailed)}</p>
           </div>
         )}
         <p className="status">
@@ -151,15 +154,15 @@ function labelFor(name: string): string {
   return name;
 }
 
-function emptyTitle(loading: boolean, error: string | null): string {
+function emptyTitle(loading: boolean, loadFailed: boolean): string {
   if (loading) return "Loading the universe…";
-  if (error) return "Universe unavailable";
+  if (loadFailed) return "Universe unavailable";
   return "No universe generated";
 }
 
-function emptyCopy(loading: boolean, error: string | null): string {
+function emptyCopy(loading: boolean, loadFailed: boolean): string {
   if (loading) return "Checking the server for a committed universe.";
-  if (error) return "The map stays empty until the server returns a universe.";
+  if (loadFailed) return "The map stays empty until the server returns a universe.";
   return "Choose a size and a seed, then generate. The map shows planets only. Clusters are not drawn.";
 }
 

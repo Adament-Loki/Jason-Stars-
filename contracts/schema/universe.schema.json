@@ -7,6 +7,7 @@
     { "$ref": "#/$defs/universeRequest" },
     { "$ref": "#/$defs/universe" },
     { "$ref": "#/$defs/universeCatalog" },
+    { "$ref": "#/$defs/universeSnapshot" },
     { "$ref": "#/$defs/error" }
   ],
   "$defs": {
@@ -81,6 +82,18 @@
         "sizes": { "type": "array", "items": { "$ref": "#/$defs/size" } }
       }
     },
+    "universeSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "schemaVersion", "universe"],
+      "properties": {
+        "schema": { "const": "universeSnapshot" },
+        "schemaVersion": { "const": 1 },
+        "universe": {
+          "anyOf": [{ "$ref": "#/$defs/universe" }, { "type": "null" }]
+        }
+      }
+    },
     "error": {
       "type": "object",
       "additionalProperties": false,
@@ -88,16 +101,9 @@
       "properties": {
         "schema": { "const": "error" },
         "schemaVersion": { "const": 1 },
-        "code": { "enum": ["invalidMessage", "noUniverse"] },
+        "code": { "const": "invalidMessage" },
         "reason": {
-          "enum": [
-            "bodyInvalid",
-            "sizeUnknown",
-            "seedInvalid",
-            "notGenerated",
-            "notFound",
-            "generationFailed"
-          ]
+          "enum": ["bodyInvalid", "sizeUnknown", "seedInvalid", "notFound", "generationFailed"]
         }
       }
     }

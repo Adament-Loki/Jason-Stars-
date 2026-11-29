@@ -5,6 +5,7 @@ import {
   type Universe,
   type UniverseCatalog,
   type UniverseRequest,
+  type UniverseSnapshot,
 } from "@jason-stars/contracts";
 
 export class ApiError extends Error {
@@ -22,13 +23,11 @@ export async function fetchCatalog(): Promise<UniverseCatalog> {
 }
 
 export async function fetchUniverse(): Promise<Universe | null> {
-  const response = await fetch("/api/universe");
-  if (response.status === 404) {
-    const document = (await response.json()) as ErrorDocument;
-    if (document.reason === "notGenerated") return null;
-    throw new ApiError(messageFor(document.reason, response.status), document.reason);
+  const snapshot = await readOk<UniverseSnapshot>(await fetch("/api/universe"));
+  if (snapshot.schema !== "universeSnapshot" || !("universe" in snapshot)) {
+    throw new ApiError("The server returned an unexpected document.");
   }
-  return readOk(response);
+  return snapshot.universe;
 }
 
 export async function generateUniverse(size: SizeName, seed: number): Promise<Universe> {
@@ -76,8 +75,6 @@ function messageFor(reason: string | undefined, status: number): string {
       return "Choose a small, medium, large, or huge universe.";
     case "seedInvalid":
       return "The seed must be a whole number from 0 to 4294967295.";
-    case "notGenerated":
-      return "No universe has been generated yet.";
     case "generationFailed":
       return "The server failed while generating the universe.";
     default:

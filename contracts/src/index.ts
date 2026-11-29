@@ -69,15 +69,21 @@ export type UniverseCatalog = {
   sizes: Size[];
 };
 
+/** The committed universe, or null when nothing has been generated. */
+export type UniverseSnapshot = {
+  schema: "universeSnapshot";
+  schemaVersion: typeof SCHEMA_VERSION;
+  universe: Universe | null;
+};
+
 export type ErrorReason =
   | "bodyInvalid"
   | "sizeUnknown"
   | "seedInvalid"
-  | "notGenerated"
   | "notFound"
   | "generationFailed";
 
-export type ErrorCode = "invalidMessage" | "noUniverse";
+export type ErrorCode = "invalidMessage";
 
 export type ErrorDocument = {
   schema: "error";

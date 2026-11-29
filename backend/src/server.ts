@@ -7,6 +7,7 @@ import {
   parseUniverseRequest,
   type ErrorDocument,
   type UniverseCatalog,
+  type UniverseSnapshot,
 } from "@jason-stars/contracts";
 import { UniverseInputError, createUniverse, listUniverseSizes } from "@jason-stars/engine";
 import { UniverseStore } from "./store.js";
@@ -66,12 +67,12 @@ async function handle(
   }
 
   if (path === "/api/universe" && request.method === "GET") {
-    const current = store.get();
-    if (!current) {
-      sendJson(response, 404, errorDocument("noUniverse", "notGenerated"));
-      return;
-    }
-    sendJson(response, 200, current);
+    const snapshot: UniverseSnapshot = {
+      schema: "universeSnapshot",
+      schemaVersion: SCHEMA_VERSION,
+      universe: store.get() ?? null,
+    };
+    sendJson(response, 200, snapshot);
     return;
   }
 
@@ -140,7 +141,11 @@ async function readBody(request: IncomingMessage): Promise<string> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
-function sendJson(response: ServerResponse, status: number, body: ErrorDocument | UniverseCatalog | unknown): void {
+function sendJson(
+  response: ServerResponse,
+  status: number,
+  body: ErrorDocument | UniverseCatalog | UniverseSnapshot | unknown,
+): void {
   const payload = JSON.stringify(body);
   response.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
