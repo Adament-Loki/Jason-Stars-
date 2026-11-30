@@ -16,6 +16,14 @@ const EDGES: Record<SizeName, number> = {
   huge: 2500,
 };
 
+/** Most players, and therefore most homeworlds, on each map size. */
+const HOMEWORLD_CAPS: Record<SizeName, number> = {
+  small: 10,
+  medium: 16,
+  large: 24,
+  huge: 30,
+};
+
 /**
  * Edge length in light years for a named size.
  * Both axes use this length. The map is a square.
@@ -39,6 +47,17 @@ export function clusterRange(size: SizeName): { min: number; max: number } {
     min: Math.round(SMALL_CLUSTER_MIN * scale),
     max: Math.round(SMALL_CLUSTER_MAX * scale),
   };
+}
+
+/**
+ * Homeworlds seeded for one size.
+ * A game seats at most this many players, and each player starts with one homeworld,
+ * so the map designates this many starting worlds.
+ */
+export function homeworldCap(size: SizeName): number {
+  const cap = HOMEWORLD_CAPS[size];
+  if (cap === undefined) throw new Error(`unknown size ${size}`);
+  return cap;
 }
 
 /**

@@ -73,7 +73,7 @@ export class Universe {
     return this.#seed;
   }
 
-  /** Planets on the map, each with its position, name, environment, and minerals. */
+  /** Planets on the map, each with its position, name, environment, minerals, and homeworld flag. */
   get planets(): readonly Planet[] {
     return this.#planets;
   }

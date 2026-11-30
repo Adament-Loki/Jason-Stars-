@@ -47,12 +47,13 @@
     "planet": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Environment bases are integers from -200 through 200. Mineral surface kilotons follow concentration: 5% is 0 kt and 100% is 1500 kt.",
+      "description": "Environment bases are integers from -200 through 200. Mineral surface kilotons follow concentration: 5% is 0 kt and 100% is 1500 kt. homeworld marks a starting world.",
       "required": [
         "id",
         "name",
         "x",
         "y",
+        "homeworld",
         "baseRadiation",
         "baseGravity",
         "baseTemperature",
@@ -65,6 +66,7 @@
         "name": { "type": "string", "minLength": 1 },
         "x": { "type": "number" },
         "y": { "type": "number" },
+        "homeworld": { "type": "boolean" },
         "baseRadiation": { "type": "integer", "minimum": -200, "maximum": 200 },
         "baseGravity": { "type": "integer", "minimum": -200, "maximum": 200 },
         "baseTemperature": { "type": "integer", "minimum": -200, "maximum": 200 },

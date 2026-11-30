@@ -286,9 +286,22 @@ function paint(
   context.fillStyle = "#f5f8ff";
   for (const planet of universe.planets) {
     const point = project(planet.x, planet.y);
-    context.beginPath();
-    context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
-    context.fill();
+    if (planet.homeworld) {
+      context.beginPath();
+      context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
+      context.strokeStyle = "#e6b34a";
+      context.lineWidth = 1.5;
+      context.stroke();
+      context.fillStyle = "#e6b34a";
+      context.beginPath();
+      context.arc(point.sx, point.sy, Math.max(radius, 2.2), 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#f5f8ff";
+    } else {
+      context.beginPath();
+      context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+      context.fill();
+    }
     if (planet.id === selectedId) selected = point;
   }
 

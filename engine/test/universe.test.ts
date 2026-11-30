@@ -6,6 +6,8 @@ import {
   UniverseInputError,
   clusterRange,
   createUniverse,
+  homeworldCap,
+  homeworldSeparation,
   listUniverseSizes,
   type Cluster,
 } from "../src/index.js";
@@ -130,6 +132,7 @@ function assertRules(universe: Universe): void {
       "baseTemperature",
       "boron",
       "germanium",
+      "homeworld",
       "id",
       "iron",
       "name",
@@ -147,6 +150,7 @@ function assertRules(universe: Universe): void {
 
   assertSeparated(clusters);
   assertPlanetsSeparated(document.planets);
+  assertHomeworlds(document.planets, edge, homeworldCap(document.size.name));
 
   const owned = new Set<string>();
   for (const cluster of clusters) {
@@ -247,6 +251,34 @@ function assertSeparated(clusters: readonly Cluster[]): void {
     if (list) list.push(cluster);
     else buckets.set(key, [cluster]);
   }
+}
+
+function assertHomeworlds(planets: readonly Planet[], edge: number, count: number): void {
+  const homes = planets.filter((planet) => planet.homeworld);
+  assert.equal(homes.length, count);
+  const floor = homeworldSeparation(edge, count);
+  let minX = edge;
+  let maxX = 0;
+  let minY = edge;
+  let maxY = 0;
+
+  for (let i = 0; i < homes.length; i += 1) {
+    const home = homes[i];
+    if (!home) continue;
+    minX = Math.min(minX, home.x);
+    maxX = Math.max(maxX, home.x);
+    minY = Math.min(minY, home.y);
+    maxY = Math.max(maxY, home.y);
+    for (let j = i + 1; j < homes.length; j += 1) {
+      const other = homes[j];
+      if (!other) continue;
+      const distance = Math.hypot(home.x - other.x, home.y - other.y);
+      assert.ok(distance >= floor - 1e-6, `${home.id} and ${other.id} are ${distance} ly apart`);
+    }
+  }
+
+  assert.ok(maxX - minX >= edge * 0.85, `homeworlds span ${maxX - minX} ly across`);
+  assert.ok(maxY - minY >= edge * 0.85, `homeworlds span ${maxY - minY} ly down`);
 }
 
 function assertPlanetsSeparated(planets: readonly Planet[]): void {

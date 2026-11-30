@@ -2,10 +2,11 @@ import { isSeed, isSizeName, type Planet, type SizeName } from "@jason-stars/con
 import { placeClusterCenters } from "./cluster-layout.js";
 import { Cluster } from "./cluster.js";
 import { MAX_CLUSTER_RADIUS, MIN_CLUSTER_RADIUS } from "./layout-rules.js";
+import { designateHomeworlds } from "./homeworlds.js";
 import { describePlanet } from "./planet-details.js";
 import { placeClusterPlanets, type ClusterShape } from "./planet-layout.js";
 import { createRng } from "./rng.js";
-import { clusterRange, edgeFor } from "./sizes.js";
+import { clusterRange, edgeFor, homeworldCap } from "./sizes.js";
 import { Universe } from "./universe.js";
 import { UniverseInputError } from "./universe-input-error.js";
 
@@ -14,7 +15,8 @@ import { UniverseInputError } from "./universe-input-error.js";
  * The same pair always produces the same planets and clusters.
  * Positions are drawn first. Each cluster is a hexagon or a five-point star.
  * Names, base environment, and minerals are drawn afterward, so those rolls
- * do not move a planet.
+ * do not move a planet. Homeworlds are chosen last, one per player at the
+ * size's player cap, spread across the map.
  * A size or seed outside the contract throws {@link UniverseInputError}
  * before any placement runs.
  */
@@ -52,7 +54,8 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
   }
 
   const taken = new Set<string>();
-  const planets = placed.map((planet) => ({ ...planet, ...describePlanet(rng, taken) }));
+  const detailed = placed.map((planet) => ({ ...planet, ...describePlanet(rng, taken) }));
+  const planets = designateHomeworlds(detailed, homeworldCap(input.size), rng);
 
   return new Universe({ size: input.size, seed: input.seed, planets, clusters });
 }
