@@ -312,6 +312,12 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# TypeScript and Vite
+dist/
+*.tsbuildinfo
+.vite/
+coverage/
+
 # Visual Studio 6 build log
 *.plg
 

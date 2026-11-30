@@ -1,0 +1,156 @@
+export const SCHEMA_VERSION = 1 as const;
+
+/** Inclusive uint32 range. The generator feeds the seed to mulberry32. */
+export const SEED_MIN = 0;
+export const SEED_MAX = 0xffffffff;
+
+export const SIZE_NAMES = ["small", "medium", "large", "huge"] as const;
+
+export type SizeName = (typeof SIZE_NAMES)[number];
+
+export type Size = {
+  name: SizeName;
+  x: number;
+  y: number;
+};
+
+export type Planet = {
+  id: string;
+  x: number;
+  y: number;
+};
+
+export type Wormhole = {
+  id: string;
+  x: number;
+  y: number;
+};
+
+export type Fleet = {
+  id: string;
+  x: number;
+  y: number;
+};
+
+export type MysteryTraderFleet = {
+  id: string;
+  x: number;
+  y: number;
+};
+
+export type MineField = {
+  id: string;
+  x: number;
+  y: number;
+};
+
+export type Universe = {
+  schema: "universe";
+  schemaVersion: typeof SCHEMA_VERSION;
+  size: Size;
+  seed: number;
+  planets: Planet[];
+  wormholes: Wormhole[];
+  fleets: Fleet[];
+  mysteryTraderFleets: MysteryTraderFleet[];
+  mineFields: MineField[];
+};
+
+export type UniverseRequest = {
+  schema: "universeRequest";
+  schemaVersion: typeof SCHEMA_VERSION;
+  size: SizeName;
+  seed: number;
+};
+
+export type UniverseCatalog = {
+  schema: "universeCatalog";
+  schemaVersion: typeof SCHEMA_VERSION;
+  sizes: Size[];
+};
+
+/** The committed universe, or null when nothing has been generated. */
+export type UniverseSnapshot = {
+  schema: "universeSnapshot";
+  schemaVersion: typeof SCHEMA_VERSION;
+  universe: Universe | null;
+};
+
+export type ErrorReason =
+  | "bodyInvalid"
+  | "sizeUnknown"
+  | "seedInvalid"
+  | "notFound"
+  | "generationFailed";
+
+export type ErrorCode = "invalidMessage";
+
+export type ErrorDocument = {
+  schema: "error";
+  schemaVersion: typeof SCHEMA_VERSION;
+  code: ErrorCode;
+  reason: ErrorReason;
+};
+
+export type RequestRejection = "bodyInvalid" | "sizeUnknown" | "seedInvalid";
+
+export function isSizeName(value: string): value is SizeName {
+  return (SIZE_NAMES as readonly string[]).includes(value);
+}
+
+export function errorDocument(code: ErrorCode, reason: ErrorReason): ErrorDocument {
+  return {
+    schema: "error",
+    schemaVersion: SCHEMA_VERSION,
+    code,
+    reason,
+  };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Strict parse of one universe generation request.
+ * Unknown properties and the wrong schema are rejected.
+ */
+export function parseUniverseRequest(
+  input: unknown,
+): { ok: true; value: UniverseRequest } | { ok: false; reason: RequestRejection } {
+  if (!isRecord(input)) return { ok: false, reason: "bodyInvalid" };
+
+  const allowed = new Set(["schema", "schemaVersion", "size", "seed"]);
+  for (const key of Object.keys(input)) {
+    if (!allowed.has(key)) return { ok: false, reason: "bodyInvalid" };
+  }
+
+  if (input.schema !== "universeRequest" || input.schemaVersion !== SCHEMA_VERSION) {
+    return { ok: false, reason: "bodyInvalid" };
+  }
+
+  if (typeof input.size !== "string" || !isSizeName(input.size)) {
+    return { ok: false, reason: "sizeUnknown" };
+  }
+
+  if (!isSeed(input.seed)) return { ok: false, reason: "seedInvalid" };
+
+  return {
+    ok: true,
+    value: {
+      schema: "universeRequest",
+      schemaVersion: SCHEMA_VERSION,
+      size: input.size,
+      seed: input.seed,
+    },
+  };
+}
+
+export function isSeed(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= SEED_MIN &&
+    value <= SEED_MAX
+  );
+}

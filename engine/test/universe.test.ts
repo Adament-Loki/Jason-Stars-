@@ -1,0 +1,217 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { SEED_MAX, type SizeName } from "@jason-stars/contracts";
+import {
+  UniverseInputError,
+  clusterRange,
+  createUniverse,
+  listUniverseSizes,
+  type GeneratedUniverse,
+} from "../src/index.js";
+import { createRng } from "../src/rng.js";
+
+const SIZES = ["small", "medium", "large", "huge"] as const satisfies readonly SizeName[];
+
+const EDGES: Record<SizeName, number> = {
+  small: 1000,
+  medium: 1500,
+  large: 2000,
+  huge: 2500,
+};
+
+const RANGES: Record<SizeName, { min: number; max: number }> = {
+  small: { min: 150, max: 300 },
+  medium: { min: 338, max: 675 },
+  large: { min: 600, max: 1200 },
+  huge: { min: 938, max: 1875 },
+};
+
+const SEEDS = [0, 1, 2, 42, 99991];
+
+describe("cluster range", () => {
+  for (const size of SIZES) {
+    it(`${size} uses the area-scaled count`, () => {
+      assert.deepEqual(clusterRange(size), RANGES[size]);
+    });
+  }
+});
+
+describe("generated universes", () => {
+  for (const size of SIZES) {
+    for (const seed of SEEDS) {
+      it(`${size} seed ${seed} follows the cluster rules`, () => {
+        assertRules(createUniverse({ size, seed }));
+      });
+    }
+
+    it(`${size} places the minimum and maximum cluster counts`, () => {
+      const sparse = createUniverse({ size, seed: seedWithFirstDrawBelow(0.001) });
+      const dense = createUniverse({ size, seed: seedWithFirstDrawAtLeast(0.999) });
+      assert.equal(sparse.clusters.length, RANGES[size].min);
+      assert.equal(dense.clusters.length, RANGES[size].max);
+      assertRules(sparse);
+      assertRules(dense);
+    });
+  }
+});
+
+describe("seed stability", () => {
+  for (const size of SIZES) {
+    it(`${size} repeats for the same seed and changes for another`, () => {
+      const first = createUniverse({ size, seed: 1 });
+      const second = createUniverse({ size, seed: 1 });
+      const other = createUniverse({ size, seed: 2 });
+      assert.deepEqual(first, second);
+      assert.notDeepEqual(first.universe.planets, other.universe.planets);
+      assert.notDeepEqual(
+        first.clusters.map((cluster) => [cluster.centerX, cluster.centerY]),
+        other.clusters.map((cluster) => [cluster.centerX, cluster.centerY]),
+      );
+    });
+  }
+
+  it("same seed and different size do not share an edge", () => {
+    const small = createUniverse({ size: "small", seed: 7 });
+    const huge = createUniverse({ size: "huge", seed: 7 });
+    assert.equal(small.universe.size.x, 1000);
+    assert.equal(huge.universe.size.x, 2500);
+    assert.notDeepEqual(small.universe.planets, huge.universe.planets);
+  });
+});
+
+describe("createUniverse input", () => {
+  it("rejects a size or seed the contract does not allow", () => {
+    assert.throws(
+      () => createUniverse({ size: "tiny" as SizeName, seed: 1 }),
+      (error: unknown) => error instanceof UniverseInputError && error.reason === "sizeUnknown",
+    );
+    for (const seed of [-1, 1.5, SEED_MAX + 1]) {
+      assert.throws(
+        () => createUniverse({ size: "small", seed }),
+        (error: unknown) => error instanceof UniverseInputError && error.reason === "seedInvalid",
+      );
+    }
+  });
+
+  it("lists square edges for every size", () => {
+    assert.deepEqual(
+      listUniverseSizes(),
+      SIZES.map((name) => ({ name, x: EDGES[name], y: EDGES[name] })),
+    );
+  });
+});
+
+function assertRules(generated: GeneratedUniverse): void {
+  const { universe, clusters } = generated;
+  const range = RANGES[universe.size.name];
+  const edge = EDGES[universe.size.name];
+
+  assert.equal(universe.schema, "universe");
+  assert.equal(universe.schemaVersion, 1);
+  assert.deepEqual(universe.size, { name: universe.size.name, x: edge, y: edge });
+  assert.deepEqual(universe.wormholes, []);
+  assert.deepEqual(universe.fleets, []);
+  assert.deepEqual(universe.mysteryTraderFleets, []);
+  assert.deepEqual(universe.mineFields, []);
+  assert.ok(clusters.length >= range.min && clusters.length <= range.max);
+
+  const planetsById = new Map(universe.planets.map((planet) => [planet.id, planet]));
+  const seen = new Set<string>();
+
+  for (const planet of universe.planets) {
+    assert.deepEqual(Object.keys(planet).sort(), ["id", "x", "y"]);
+    assert.match(planet.id, /^planet-[1-9]\d*$/);
+    assert.ok(planet.x >= 0 && planet.x <= edge, `${planet.id} x ${planet.x}`);
+    assert.ok(planet.y >= 0 && planet.y <= edge, `${planet.id} y ${planet.y}`);
+    assert.equal(seen.has(planet.id), false);
+    seen.add(planet.id);
+  }
+
+  assertSeparated(clusters);
+  assertPlanetsSeparated(universe.planets);
+
+  const owned = new Set<string>();
+  for (const cluster of clusters) {
+    assert.ok(cluster.radius >= 10 && cluster.radius <= 15, `radius ${cluster.radius}`);
+    assert.ok(cluster.planetIds.length >= 1 && cluster.planetIds.length <= 8);
+    for (const id of cluster.planetIds) {
+      const planet = planetsById.get(id);
+      assert.ok(planet, id);
+      assert.equal(owned.has(id), false);
+      owned.add(id);
+      const distance = Math.hypot(planet.x - cluster.centerX, planet.y - cluster.centerY);
+      assert.ok(
+        distance <= cluster.radius + 1e-6,
+        `${id} is ${distance} ly from ${cluster.id}, radius ${cluster.radius}`,
+      );
+    }
+  }
+
+  assert.equal(owned.size, universe.planets.length);
+  assert.deepEqual(
+    universe.planets.map((planet) => planet.id),
+    Array.from({ length: universe.planets.length }, (_, index) => `planet-${index + 1}`),
+  );
+}
+
+function assertSeparated(clusters: GeneratedUniverse["clusters"]): void {
+  const cell = 50;
+  const buckets = new Map<string, GeneratedUniverse["clusters"]>();
+
+  for (const cluster of clusters) {
+    const gx = Math.floor(cluster.centerX / cell);
+    const gy = Math.floor(cluster.centerY / cell);
+    for (let j = gy - 2; j <= gy + 2; j += 1) {
+      for (let i = gx - 2; i <= gx + 2; i += 1) {
+        const nearby = buckets.get(`${i},${j}`);
+        if (!nearby) continue;
+        for (const other of nearby) {
+          const distance = Math.hypot(other.centerX - cluster.centerX, other.centerY - cluster.centerY);
+          assert.ok(distance >= 50 - 1e-6, `${other.id} and ${cluster.id} are ${distance} ly apart`);
+        }
+      }
+    }
+    const key = `${gx},${gy}`;
+    const list = buckets.get(key);
+    if (list) list.push(cluster);
+    else buckets.set(key, [cluster]);
+  }
+}
+
+function assertPlanetsSeparated(planets: GeneratedUniverse["universe"]["planets"]): void {
+  const cell = 4;
+  const buckets = new Map<string, GeneratedUniverse["universe"]["planets"]>();
+
+  for (const planet of planets) {
+    const gx = Math.floor(planet.x / cell);
+    const gy = Math.floor(planet.y / cell);
+    for (let j = gy - 2; j <= gy + 2; j += 1) {
+      for (let i = gx - 2; i <= gx + 2; i += 1) {
+        const nearby = buckets.get(`${i},${j}`);
+        if (!nearby) continue;
+        for (const other of nearby) {
+          const distance = Math.hypot(other.x - planet.x, other.y - planet.y);
+          assert.ok(distance >= 4 - 1e-6, `${other.id} and ${planet.id} are ${distance} ly apart`);
+        }
+      }
+    }
+    const key = `${gx},${gy}`;
+    const list = buckets.get(key);
+    if (list) list.push(planet);
+    else buckets.set(key, [planet]);
+  }
+}
+
+function seedWithFirstDrawBelow(limit: number): number {
+  for (let seed = 0; seed < 200_000; seed += 1) {
+    if (createRng(seed)() < limit) return seed;
+  }
+  throw new Error("no sparse seed");
+}
+
+function seedWithFirstDrawAtLeast(limit: number): number {
+  for (let seed = 0; seed < 200_000; seed += 1) {
+    if (createRng(seed)() >= limit) return seed;
+  }
+  throw new Error("no dense seed");
+}
