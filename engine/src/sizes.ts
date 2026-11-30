@@ -1,4 +1,4 @@
-import type { SizeName } from "@jason-stars/contracts";
+import type { Size, SizeName } from "@jason-stars/contracts";
 
 /** Edge of the small map, in light years. Density for other sizes is measured against this. */
 const SMALL_EDGE = 1000;
@@ -26,7 +26,7 @@ const HOMEWORLD_CAPS: Record<SizeName, number> = {
 
 /**
  * Edge length in light years for a named size.
- * Both axes use this length. The map is a square.
+ * Both axes use this length. The map is a square whose left and right edges meet.
  */
 export function edgeFor(size: SizeName): number {
   const edge = EDGES[size];
@@ -63,9 +63,9 @@ export function homeworldCap(size: SizeName): number {
 /**
  * Every playable map size, as a square edge in light years.
  */
-export function listUniverseSizes(): Array<{ name: SizeName; x: number; y: number }> {
+export function listUniverseSizes(): Size[] {
   return (Object.keys(EDGES) as SizeName[]).map((name) => {
     const edge = edgeFor(name);
-    return { name, x: edge, y: edge };
+    return { name, x: edge, y: edge, wrapX: true };
   });
 }

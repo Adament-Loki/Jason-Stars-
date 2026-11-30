@@ -24,18 +24,34 @@ describe("homeworld caps", () => {
 });
 
 describe("map edge", () => {
-  it("blocks the last cluster before each edge and leaves the interior open", () => {
+  it("blocks the last cluster before the top or bottom and leaves the side seam open", () => {
     const clusters = [];
     for (const y of [100, 200, 300]) {
       for (const x of [100, 200, 300]) {
         clusters.push({ centerX: x, centerY: y, planetIds: [`${x},${y}`] });
       }
     }
-    const blocked = edgeClusterPlanetIds(clusters);
-    assert.equal(blocked.has("200,200"), false);
-    for (const id of ["100,100", "100,200", "300,300", "200,100"]) {
+    const blocked = edgeClusterPlanetIds(clusters, 1000);
+    for (const id of ["100,200", "200,200", "300,200"]) {
+      assert.equal(blocked.has(id), false, id);
+    }
+    for (const id of ["100,100", "200,100", "300,100", "100,300", "200,300", "300,300"]) {
       assert.equal(blocked.has(id), true, id);
     }
+  });
+
+  it("counts a neighbor across the side seam in the same vertical corridor", () => {
+    const blocked = edgeClusterPlanetIds(
+      [
+        { centerX: 10, centerY: 100, planetIds: ["bottom-left"] },
+        { centerX: 980, centerY: 40, planetIds: ["lower-right"] },
+        { centerX: 10, centerY: 200, planetIds: ["upper-left"] },
+      ],
+      1000,
+    );
+    assert.equal(blocked.has("bottom-left"), false);
+    assert.equal(blocked.has("lower-right"), true);
+    assert.equal(blocked.has("upper-left"), true);
   });
 });
 

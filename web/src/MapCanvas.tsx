@@ -108,7 +108,7 @@ export function MapCanvas({
     <div className="map-stage">
       <canvas
         ref={canvasRef}
-        aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets`}
+        aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets, left and right connected`}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           dragRef.current = {
@@ -187,15 +187,18 @@ function planetAt(
   const reach2 = reach * reach;
   let best: Planet | null = null;
   let bestDistance = reach2;
+  const copies = copyRange(view, canvas.clientWidth, universe.size.x, universe.size.wrapX);
 
   for (const planet of universe.planets) {
-    const { sx, sy } = toScreen(planet.x, planet.y, universe.size.y, view);
-    const dx = sx - x;
-    const dy = sy - y;
-    const distance = dx * dx + dy * dy;
-    if (distance <= bestDistance) {
-      bestDistance = distance;
-      best = planet;
+    for (let copy = copies.min; copy <= copies.max; copy += 1) {
+      const { sx, sy } = toScreen(planet.x + copy * universe.size.x, planet.y, universe.size.y, view);
+      const dx = sx - x;
+      const dy = sy - y;
+      const distance = dx * dx + dy * dy;
+      if (distance <= bestDistance) {
+        bestDistance = distance;
+        best = planet;
+      }
     }
   }
 
@@ -204,6 +207,16 @@ function planetAt(
 
 function planetRadius(view: View): number {
   return Math.min(2.5, Math.max(0.8, 5 * view.scale * 0.28));
+}
+
+function copyRange(view: View, width: number, extentX: number, wrapX: boolean): { min: number; max: number } {
+  if (!wrapX) return { min: 0, max: 0 };
+  const left = (0 - view.offsetX) / view.scale;
+  const right = (width - view.offsetX) / view.scale;
+  return {
+    min: Math.floor(left / extentX),
+    max: Math.floor((right - 1e-9) / extentX),
+  };
 }
 
 function toScreen(x: number, y: number, extentY: number, view: View): { sx: number; sy: number } {
@@ -245,7 +258,11 @@ function paint(
 ): void {
   const extentX = universe.size.x;
   const extentY = universe.size.y;
+  const wrapX = universe.size.wrapX;
   const project = (x: number, y: number) => toScreen(x, y, extentY, view);
+  const worldLeft = (0 - view.offsetX) / view.scale;
+  const worldRight = (width - view.offsetX) / view.scale;
+  const copies = copyRange(view, width, extentX, wrapX);
 
   context.fillStyle = "#070b14";
   context.fillRect(0, 0, width, height);
@@ -253,15 +270,18 @@ function paint(
   context.beginPath();
   context.strokeStyle = "rgba(186, 204, 230, 0.14)";
   context.lineWidth = 1;
-  for (let ly = 0; ly <= extentX; ly += 100) {
+  const firstLine = Math.floor(worldLeft / 100) * 100;
+  for (let ly = firstLine; ly <= worldRight; ly += 100) {
     const from = project(ly, 0);
     const to = project(ly, extentY);
     context.moveTo(from.sx, from.sy);
     context.lineTo(to.sx, to.sy);
   }
+  const gridLeft = wrapX ? worldLeft : 0;
+  const gridRight = wrapX ? worldRight : extentX;
   for (let ly = 0; ly <= extentY; ly += 100) {
-    const from = project(0, ly);
-    const to = project(extentX, ly);
+    const from = project(gridLeft, ly);
+    const to = project(gridRight, ly);
     context.moveTo(from.sx, from.sy);
     context.lineTo(to.sx, to.sy);
   }
@@ -271,45 +291,61 @@ function paint(
   const far = project(extentX, extentY);
   context.strokeStyle = "rgba(232, 238, 248, 0.72)";
   context.lineWidth = 1.5;
-  context.strokeRect(
-    Math.min(origin.sx, far.sx),
-    Math.min(origin.sy, far.sy),
-    Math.abs(origin.sx - far.sx),
-    Math.abs(origin.sy - far.sy),
-  );
+  if (wrapX) {
+    const topFrom = project(worldLeft, extentY);
+    const topTo = project(worldRight, extentY);
+    const bottomFrom = project(worldLeft, 0);
+    const bottomTo = project(worldRight, 0);
+    context.beginPath();
+    context.moveTo(topFrom.sx, topFrom.sy);
+    context.lineTo(topTo.sx, topTo.sy);
+    context.moveTo(bottomFrom.sx, bottomFrom.sy);
+    context.lineTo(bottomTo.sx, bottomTo.sy);
+    context.stroke();
+  } else {
+    context.strokeRect(
+      Math.min(origin.sx, far.sx),
+      Math.min(origin.sy, far.sy),
+      Math.abs(origin.sx - far.sx),
+      Math.abs(origin.sy - far.sy),
+    );
+  }
 
   // One dot per planet. The closest pair in a cluster is about 5 ly apart.
   // Keep the dot under a third of that gap so neighbors stay separate,
-  // and do not shrink it below a visible point.
+  // and do not shrink it below a visible point. Copies repeat across the
+  // side seam so the board continues instead of stopping.
   const radius = planetRadius(view);
-  let selected: { sx: number; sy: number } | null = null;
+  const selected: Array<{ sx: number; sy: number }> = [];
   context.fillStyle = "#f5f8ff";
   for (const planet of universe.planets) {
-    const point = project(planet.x, planet.y);
-    if (planet.homeworld) {
-      context.beginPath();
-      context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
-      context.strokeStyle = "#e6b34a";
-      context.lineWidth = 1.5;
-      context.stroke();
-      context.fillStyle = "#e6b34a";
-      context.beginPath();
-      context.arc(point.sx, point.sy, Math.max(radius, 2.2), 0, Math.PI * 2);
-      context.fill();
-      context.fillStyle = "#f5f8ff";
-    } else {
-      context.beginPath();
-      context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
-      context.fill();
+    for (let copy = copies.min; copy <= copies.max; copy += 1) {
+      const point = project(planet.x + copy * extentX, planet.y);
+      if (planet.homeworld) {
+        context.beginPath();
+        context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
+        context.strokeStyle = "#e6b34a";
+        context.lineWidth = 1.5;
+        context.stroke();
+        context.fillStyle = "#e6b34a";
+        context.beginPath();
+        context.arc(point.sx, point.sy, Math.max(radius, 2.2), 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = "#f5f8ff";
+      } else {
+        context.beginPath();
+        context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+        context.fill();
+      }
+      if (planet.id === selectedId) selected.push(point);
     }
-    if (planet.id === selectedId) selected = point;
   }
 
-  if (selected) {
+  context.strokeStyle = "#8eb6ff";
+  context.lineWidth = 1.5;
+  for (const point of selected) {
     context.beginPath();
-    context.arc(selected.sx, selected.sy, radius + 4, 0, Math.PI * 2);
-    context.strokeStyle = "#8eb6ff";
-    context.lineWidth = 1.5;
+    context.arc(point.sx, point.sy, radius + 4, 0, Math.PI * 2);
     context.stroke();
   }
 

@@ -12,6 +12,8 @@ export type Size = {
   name: SizeName;
   x: number;
   y: number;
+  /** Left and right are the same edge. Travel uses the shorter way around. */
+  wrapX: boolean;
 };
 
 /** Inclusive environment scale. Base radiation, gravity, and temperature use it. */

@@ -152,7 +152,7 @@ export function App() {
         )}
         <p className="status">
           {universe
-            ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · ${universe.planets.length.toLocaleString("en-US")} planets · ${universe.planets.filter((planet) => planet.homeworld).length} homeworlds · seed ${universe.seed}.`
+            ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · left and right connect · ${universe.planets.length.toLocaleString("en-US")} planets · ${universe.planets.filter((planet) => planet.homeworld).length} homeworlds · seed ${universe.seed}.`
             : "No planets yet. Clusters are not drawn."}
         </p>
       </section>
