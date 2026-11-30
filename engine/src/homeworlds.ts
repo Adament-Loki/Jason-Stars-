@@ -1,3 +1,4 @@
+import { MIN_CENTER_SEPARATION } from "./layout-rules.js";
 import { shuffle } from "./shuffle.js";
 
 /**
@@ -19,20 +20,67 @@ export function homeworldSeparation(edge: number, count: number): number {
 
 type World = { id: string; x: number; y: number };
 
+type ClusterSpot = {
+  centerX: number;
+  centerY: number;
+  planetIds: readonly string[];
+};
+
+/**
+ * Planets that sit in the last cluster before a map edge.
+ * A cluster is that last one when no other center lies further toward
+ * that edge inside a corridor one center-gap wide.
+ */
+export function edgeClusterPlanetIds(clusters: readonly ClusterSpot[]): Set<string> {
+  const blocked = new Set<string>();
+  for (const cluster of clusters) {
+    if (!isLastBeforeEdge(cluster, clusters)) continue;
+    for (const id of cluster.planetIds) blocked.add(id);
+  }
+  return blocked;
+}
+
+/**
+ * Reports whether this center is the outermost cluster toward any map edge.
+ */
+function isLastBeforeEdge(cluster: ClusterSpot, clusters: readonly ClusterSpot[]): boolean {
+  const x = cluster.centerX;
+  const y = cluster.centerY;
+  const beyond = [
+    clusters.some(
+      (other) => other !== cluster && other.centerX < x - 1e-6 && Math.abs(other.centerY - y) <= MIN_CENTER_SEPARATION,
+    ),
+    clusters.some(
+      (other) => other !== cluster && other.centerX > x + 1e-6 && Math.abs(other.centerY - y) <= MIN_CENTER_SEPARATION,
+    ),
+    clusters.some(
+      (other) => other !== cluster && other.centerY < y - 1e-6 && Math.abs(other.centerX - x) <= MIN_CENTER_SEPARATION,
+    ),
+    clusters.some(
+      (other) => other !== cluster && other.centerY > y + 1e-6 && Math.abs(other.centerX - x) <= MIN_CENTER_SEPARATION,
+    ),
+  ];
+  return beyond.some((hasClusterBeyond) => !hasClusterBeyond);
+}
+
 /**
  * Marks `count` planets as homeworlds.
- * One planet is drawn from `rng`. Each planet after that is the one farthest
- * from the homeworlds already chosen, so the set spreads across the map.
- * A tie follows the shuffled order. Positions are copied through unchanged.
+ * Planets in `blocked` are the outer clusters and are never chosen.
+ * One eligible planet is drawn from `rng`. Each planet after that is the
+ * one farthest from the homeworlds already chosen, so the set spreads
+ * across the map. A tie follows the shuffled order.
+ * Positions are copied through unchanged.
  */
 export function designateHomeworlds<T extends World>(
   planets: readonly T[],
   count: number,
   rng: () => number,
+  blocked: ReadonlySet<string>,
 ): Array<T & { homeworld: boolean }> {
-  if (count > planets.length) throw new Error(`needed ${count} homeworlds, map has ${planets.length}`);
+  const eligible = planets.filter((planet) => !blocked.has(planet.id));
+  if (count > eligible.length) throw new Error(`needed ${count} homeworlds, map has ${eligible.length}`);
 
-  const order = shuffle([...planets], rng);
+  const order = shuffle([...eligible], rng);
   const first = order[0];
   if (!first) throw new Error("no planet for a homeworld");
 
@@ -41,7 +89,7 @@ export function designateHomeworlds<T extends World>(
   const rank = new Map(order.map((planet, index) => [planet.id, index]));
 
   while (chosen.length < count) {
-    const next = farthestPlanet(planets, chosen, chosenIds, rank);
+    const next = farthestPlanet(eligible, chosen, chosenIds, rank);
     chosen.push(next);
     chosenIds.add(next.id);
   }

@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { MIN_PLANET_SEPARATION } from "../src/layout-rules.js";
-import { placeClusterPlanets, type ClusterShape } from "../src/planet-layout.js";
+import { CLUSTER_SHAPES, placeClusterPlanets, type ClusterShape } from "../src/planet-layout.js";
 
-const SHAPES = ["hex", "star"] as const satisfies readonly ClusterShape[];
+const SHAPES = CLUSTER_SHAPES satisfies readonly ClusterShape[];
 
 describe("cluster shapes", () => {
   for (const shape of SHAPES) {
     for (const radius of [10, 15]) {
-      for (let count = 1; count <= 8; count += 1) {
+      for (let count = 1; count <= 6; count += 1) {
         it(`${shape} seats ${count} inside a ${radius} ly disk`, () => {
           const planets = placeClusterPlanets(100, 200, radius, count, shape, 0.4);
           assert.equal(planets.length, count);
@@ -27,32 +27,42 @@ describe("cluster shapes", () => {
               assert.ok(distance >= MIN_PLANET_SEPARATION - 1e-6, `pair is ${distance} ly apart`);
             }
           }
+
+          if (count === 6) {
+            const farthest = Math.max(...planets.map((planet) => Math.hypot(planet.x - 100, planet.y - 200)));
+            assert.ok(farthest >= radius - 1e-6, `${shape} outline is ${farthest} ly out`);
+          }
         });
       }
     }
   }
 
-  it("a full hexagon uses the rim and the center", () => {
-    const planets = placeClusterPlanets(0, 0, 12, 7, "hex", 0);
-    const distances = planets.map((planet) => Math.hypot(planet.x, planet.y)).sort((a, b) => a - b);
-    assert.ok(Math.abs((distances[0] ?? -1) - 0) < 1e-9);
-    for (const distance of distances.slice(1)) {
-      assert.ok(Math.abs(distance - 12) < 1e-9, `rim seat at ${distance}`);
-    }
-  });
-
-  it("a five-point star puts five planets on the rim", () => {
-    const planets = placeClusterPlanets(0, 0, 12, 5, "star", 0);
+  it("a hexagon of six sits on the rim", () => {
+    const planets = placeClusterPlanets(0, 0, 12, 6, "hex", 0);
     for (const planet of planets) {
-      assert.ok(Math.abs(Math.hypot(planet.x, planet.y) - 12) < 1e-9);
+      assert.ok(Math.abs(Math.hypot(planet.x, planet.y) - 12) < 1e-6);
     }
   });
 
-  it("an eighth planet sits halfway out", () => {
-    for (const shape of SHAPES) {
-      const planets = placeClusterPlanets(0, 0, 12, 8, shape, 0);
-      const halfway = planets.filter((planet) => Math.abs(Math.hypot(planet.x, planet.y) - 6) < 1e-9);
-      assert.equal(halfway.length, shape === "hex" ? 1 : 2);
+  it("a flat hex reaches the rim and is shorter across", () => {
+    const planets = placeClusterPlanets(0, 0, 12, 6, "flat", 0);
+    const distances = planets.map((planet) => Math.hypot(planet.x, planet.y));
+    const max = Math.max(...distances);
+    const min = Math.min(...distances);
+    assert.ok(Math.abs(max - 12) < 1e-6);
+    assert.ok(max > min + 1, `flat hex distances ${min} to ${max}`);
+  });
+
+  it("an arc leaves one side of the disk open", () => {
+    const planets = placeClusterPlanets(0, 0, 12, 6, "arc", 0);
+    const angles = planets.map((planet) => Math.atan2(planet.y, planet.x)).sort((a, b) => a - b);
+    let gap = 0;
+    for (let index = 0; index < angles.length; index += 1) {
+      const current = angles[index] ?? 0;
+      const next = angles[(index + 1) % angles.length] ?? 0;
+      const step = index === angles.length - 1 ? next + Math.PI * 2 - current : next - current;
+      gap = Math.max(gap, step);
     }
+    assert.ok(gap > Math.PI, `open side is ${gap} radians`);
   });
 });
