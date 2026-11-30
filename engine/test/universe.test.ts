@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { SEED_MAX, type SizeName } from "@jason-stars/contracts";
+import { SEED_MAX, type Planet, type SizeName } from "@jason-stars/contracts";
 import {
+  Universe,
   UniverseInputError,
   clusterRange,
   createUniverse,
   listUniverseSizes,
-  type GeneratedUniverse,
+  type Cluster,
 } from "../src/index.js";
 import { createRng } from "../src/rng.js";
 
@@ -61,8 +62,9 @@ describe("seed stability", () => {
       const first = createUniverse({ size, seed: 1 });
       const second = createUniverse({ size, seed: 1 });
       const other = createUniverse({ size, seed: 2 });
-      assert.deepEqual(first, second);
-      assert.notDeepEqual(first.universe.planets, other.universe.planets);
+      assert.deepEqual(first.toDocument(), second.toDocument());
+      assert.deepEqual(first.clusters.map(clusterRecord), second.clusters.map(clusterRecord));
+      assert.notDeepEqual(first.planets, other.planets);
       assert.notDeepEqual(
         first.clusters.map((cluster) => [cluster.centerX, cluster.centerY]),
         other.clusters.map((cluster) => [cluster.centerX, cluster.centerY]),
@@ -73,9 +75,9 @@ describe("seed stability", () => {
   it("same seed and different size do not share an edge", () => {
     const small = createUniverse({ size: "small", seed: 7 });
     const huge = createUniverse({ size: "huge", seed: 7 });
-    assert.equal(small.universe.size.x, 1000);
-    assert.equal(huge.universe.size.x, 2500);
-    assert.notDeepEqual(small.universe.planets, huge.universe.planets);
+    assert.equal(small.size.x, 1000);
+    assert.equal(huge.size.x, 2500);
+    assert.notDeepEqual(small.planets, huge.planets);
   });
 });
 
@@ -101,24 +103,27 @@ describe("createUniverse input", () => {
   });
 });
 
-function assertRules(generated: GeneratedUniverse): void {
-  const { universe, clusters } = generated;
-  const range = RANGES[universe.size.name];
-  const edge = EDGES[universe.size.name];
+function assertRules(universe: Universe): void {
+  const document = universe.toDocument();
+  const { clusters } = universe;
+  const range = RANGES[document.size.name];
+  const edge = EDGES[document.size.name];
+  assert.equal(Object.hasOwn(document, "clusters"), false);
 
-  assert.equal(universe.schema, "universe");
-  assert.equal(universe.schemaVersion, 1);
-  assert.deepEqual(universe.size, { name: universe.size.name, x: edge, y: edge });
+  assert.equal(document.schema, "universe");
+  assert.equal(document.schemaVersion, 1);
+  assert.deepEqual(document.size, { name: document.size.name, x: edge, y: edge });
+  assert.deepEqual(document, universe.toDocument());
   assert.deepEqual(universe.wormholes, []);
   assert.deepEqual(universe.fleets, []);
   assert.deepEqual(universe.mysteryTraderFleets, []);
   assert.deepEqual(universe.mineFields, []);
   assert.ok(clusters.length >= range.min && clusters.length <= range.max);
 
-  const planetsById = new Map(universe.planets.map((planet) => [planet.id, planet]));
+  const planetsById = new Map(document.planets.map((planet) => [planet.id, planet]));
   const seen = new Set<string>();
 
-  for (const planet of universe.planets) {
+  for (const planet of document.planets) {
     assert.deepEqual(Object.keys(planet).sort(), ["id", "x", "y"]);
     assert.match(planet.id, /^planet-[1-9]\d*$/);
     assert.ok(planet.x >= 0 && planet.x <= edge, `${planet.id} x ${planet.x}`);
@@ -128,7 +133,7 @@ function assertRules(generated: GeneratedUniverse): void {
   }
 
   assertSeparated(clusters);
-  assertPlanetsSeparated(universe.planets);
+  assertPlanetsSeparated(document.planets);
 
   const owned = new Set<string>();
   for (const cluster of clusters) {
@@ -147,16 +152,32 @@ function assertRules(generated: GeneratedUniverse): void {
     }
   }
 
-  assert.equal(owned.size, universe.planets.length);
+  assert.equal(owned.size, document.planets.length);
   assert.deepEqual(
-    universe.planets.map((planet) => planet.id),
-    Array.from({ length: universe.planets.length }, (_, index) => `planet-${index + 1}`),
+    document.planets.map((planet) => planet.id),
+    Array.from({ length: document.planets.length }, (_, index) => `planet-${index + 1}`),
   );
 }
 
-function assertSeparated(clusters: GeneratedUniverse["clusters"]): void {
+function clusterRecord(cluster: Cluster): {
+  id: string;
+  centerX: number;
+  centerY: number;
+  radius: number;
+  planetIds: readonly string[];
+} {
+  return {
+    id: cluster.id,
+    centerX: cluster.centerX,
+    centerY: cluster.centerY,
+    radius: cluster.radius,
+    planetIds: cluster.planetIds,
+  };
+}
+
+function assertSeparated(clusters: readonly Cluster[]): void {
   const cell = 50;
-  const buckets = new Map<string, GeneratedUniverse["clusters"]>();
+  const buckets = new Map<string, Cluster[]>();
 
   for (const cluster of clusters) {
     const gx = Math.floor(cluster.centerX / cell);
@@ -178,9 +199,9 @@ function assertSeparated(clusters: GeneratedUniverse["clusters"]): void {
   }
 }
 
-function assertPlanetsSeparated(planets: GeneratedUniverse["universe"]["planets"]): void {
+function assertPlanetsSeparated(planets: readonly Planet[]): void {
   const cell = 4;
-  const buckets = new Map<string, GeneratedUniverse["universe"]["planets"]>();
+  const buckets = new Map<string, Planet[]>();
 
   for (const planet of planets) {
     const gx = Math.floor(planet.x / cell);

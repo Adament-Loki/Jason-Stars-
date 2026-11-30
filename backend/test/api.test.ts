@@ -21,7 +21,7 @@ describe("universe api", () => {
 
   it("commits the engine universe and reads that same document back", async () => {
     await withServer(async (base) => {
-      const expected = createUniverse({ size: "small", seed: 1 }).universe;
+      const expected = createUniverse({ size: "small", seed: 1 }).toDocument();
       const created = await post(base, { size: "small", seed: 1 });
       assert.equal(created.status, 200);
       const body = await created.json();
@@ -41,7 +41,7 @@ describe("universe api", () => {
 
   it("replaces the committed universe only when generation succeeds", async () => {
     await withServer(async (base, store) => {
-      const first = createUniverse({ size: "medium", seed: 4 }).universe;
+      const first = createUniverse({ size: "medium", seed: 4 }).toDocument();
       assert.equal((await post(base, { size: "medium", seed: 4 })).status, 200);
 
       const rejected = await post(base, { size: "medium", seed: -3 });
@@ -50,7 +50,7 @@ describe("universe api", () => {
       assert.deepEqual(store.get(), first);
       assert.deepEqual((await (await fetch(`${base}/api/universe`)).json()).universe, first);
 
-      const next = createUniverse({ size: "large", seed: 9 }).universe;
+      const next = createUniverse({ size: "large", seed: 9 }).toDocument();
       assert.equal((await post(base, { size: "large", seed: 9 })).status, 200);
       assert.deepEqual(store.get(), next);
       assert.deepEqual((await (await fetch(`${base}/api/universe`)).json()).universe, next);

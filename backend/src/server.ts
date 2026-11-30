@@ -117,9 +117,9 @@ async function postUniverse(
   }
 
   try {
-    const generated = createUniverse(parsed.value);
-    store.commit(generated.universe);
-    sendJson(response, 200, generated.universe);
+    const document = createUniverse(parsed.value).toDocument();
+    store.commit(document);
+    sendJson(response, 200, document);
   } catch (error) {
     if (error instanceof UniverseInputError) {
       sendJson(response, 400, errorDocument("invalidMessage", error.reason));
