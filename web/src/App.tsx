@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { SEED_MAX, type Size, type SizeName, type Universe } from "@jason-stars/contracts";
+import { SEED_MAX, type Planet, type Size, type SizeName, type Universe } from "@jason-stars/contracts";
 import { ApiError, fetchCatalog, fetchUniverse, generateUniverse, parseSeed } from "./api";
 import { MapCanvas } from "./MapCanvas";
+import { PlanetSummary } from "./PlanetSummary";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -19,6 +20,7 @@ export function App() {
   const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -50,6 +52,7 @@ export function App() {
     try {
       const next = await generateUniverse(nextSize, nextSeed);
       setUniverse(next);
+      setSelectedId(null);
       setSize(next.size.name);
       setSeedText(String(next.seed));
     } catch (reason) {
@@ -77,6 +80,7 @@ export function App() {
     void generate(size, seed);
   }
 
+  const selected = universe?.planets.find((planet) => planet.id === selectedId) ?? null;
   const seedError = error?.toLowerCase().includes("seed") ?? false;
 
   return (
@@ -132,7 +136,14 @@ export function App() {
 
       <section className="map-panel" aria-label="Universe map">
         {universe ? (
-          <MapCanvas universe={universe} />
+          <div className="map-body">
+            <MapCanvas
+              universe={universe}
+              selectedId={selected?.id ?? null}
+              onSelect={(planet: Planet | null) => setSelectedId(planet?.id ?? null)}
+            />
+            <PlanetSummary planet={selected} onClose={() => setSelectedId(null)} />
+          </div>
         ) : (
           <div className="map-empty">
             <h2>{emptyTitle(loading, loadFailed)}</h2>
@@ -141,7 +152,7 @@ export function App() {
         )}
         <p className="status">
           {universe
-            ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · ${universe.planets.length.toLocaleString("en-US")} planets · seed ${universe.seed}. Each point is a planet.`
+            ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · ${universe.planets.length.toLocaleString("en-US")} planets · seed ${universe.seed}. Click a planet for its environment and minerals.`
             : "No planets yet. Clusters are not drawn."}
         </p>
       </section>

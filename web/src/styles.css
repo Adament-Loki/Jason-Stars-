@@ -139,6 +139,126 @@ select:focus-visible {
   flex-direction: column;
 }
 
+.map-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+}
+
+.planet-summary {
+  width: 340px;
+  flex: none;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px 18px;
+  border-left: 1px solid var(--line);
+  background: #0c121d;
+}
+
+.planet-summary h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.planet-summary h3 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.planet-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.planet-heading .secondary {
+  width: auto;
+}
+
+.planet-meta,
+.planet-empty,
+.planet-scale {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.planet-block {
+  margin-top: 16px;
+}
+
+.meter-row,
+.mineral-row {
+  display: grid;
+  grid-template-columns: 108px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.meter-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.meter-track {
+  position: relative;
+  height: 14px;
+  background: #05070c;
+  border: 1px solid #2c3a52;
+}
+
+.meter-zero {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(232, 238, 248, 0.35);
+}
+
+.mineral-fill {
+  display: block;
+  height: 100%;
+}
+
+.meter-diamond {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: #0c121d;
+  border: 2px solid;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mineral-swatch {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.meter-readout {
+  min-width: 72px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.mineral-kt {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .map-stage {
   position: relative;
   flex: 1;
@@ -160,7 +280,7 @@ canvas:active {
 .zoom {
   position: absolute;
   right: 12px;
-  bottom: 12px;
+  top: 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -236,5 +356,16 @@ canvas:active {
   .zoom button {
     flex: 1;
     width: auto;
+  }
+
+  .map-body {
+    flex-direction: column;
+  }
+
+  .planet-summary {
+    width: auto;
+    max-height: 46%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
