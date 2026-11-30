@@ -1,0 +1,53 @@
+import { isSeed, isSizeName, type Planet, type SizeName } from "@jason-stars/contracts";
+import { placeClusterCenters } from "./cluster-layout.js";
+import { Cluster } from "./cluster.js";
+import { MAX_CLUSTER_RADIUS, MIN_CLUSTER_RADIUS } from "./layout-rules.js";
+import { planetSlots } from "./planet-layout.js";
+import { createRng } from "./rng.js";
+import { shuffle } from "./shuffle.js";
+import { clusterRange, edgeFor } from "./sizes.js";
+import { Universe } from "./universe.js";
+import { UniverseInputError } from "./universe-input-error.js";
+
+/**
+ * Builds one universe from a size and a seed.
+ * The same pair always produces the same planets and clusters.
+ * A size or seed outside the contract throws {@link UniverseInputError}
+ * before any placement runs.
+ */
+export function createUniverse(input: { size: SizeName; seed: number }): Universe {
+  if (!isSizeName(input.size)) throw new UniverseInputError("sizeUnknown");
+  if (!isSeed(input.seed)) throw new UniverseInputError("seedInvalid");
+
+  const edge = edgeFor(input.size);
+  const range = clusterRange(input.size);
+  const rng = createRng(input.seed);
+  const clusterCount = range.min + Math.floor(rng() * (range.max - range.min + 1));
+  const centers = placeClusterCenters(edge, clusterCount, rng);
+  const clusters: Cluster[] = [];
+  const planets: Planet[] = [];
+  let planetNumber = 1;
+
+  for (let index = 0; index < centers.length; index += 1) {
+    const center = centers[index];
+    if (!center) throw new Error("missing cluster center");
+    const radius = MIN_CLUSTER_RADIUS + rng() * (MAX_CLUSTER_RADIUS - MIN_CLUSTER_RADIUS);
+    const planetCount = 1 + Math.floor(rng() * 8);
+    const slots = shuffle(planetSlots(center.x, center.y, radius), rng).slice(0, planetCount);
+    if (slots.length !== planetCount) {
+      throw new Error(`placed ${slots.length} planets, needed ${planetCount}`);
+    }
+
+    const planetIds: string[] = [];
+    for (const slot of slots) {
+      const id = `planet-${planetNumber}`;
+      planetNumber += 1;
+      planets.push({ id, x: slot.x, y: slot.y });
+      planetIds.push(id);
+    }
+
+    clusters.push(new Cluster(`cluster-${index + 1}`, center.x, center.y, radius, planetIds));
+  }
+
+  return new Universe({ size: input.size, seed: input.seed, planets, clusters });
+}
