@@ -83,7 +83,8 @@ function MineralRow({
       </span>
       <div className="meter-track">
         <span className="mineral-fill" style={{ width: `${surface}%`, background: color }} />
-        <span className="meter-diamond" style={{ left: `${concentration}%`, borderColor: color }} />
+        {/* Low concentration sits at the left of the track, high at the right. */}
+        <span className="mineral-mark" style={{ left: `${concentration}%` }} />
       </div>
       <span className="meter-tip" role="tooltip">
         {readout}

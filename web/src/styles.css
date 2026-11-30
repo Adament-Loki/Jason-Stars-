@@ -232,6 +232,15 @@ select:focus-visible {
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
+.mineral-mark {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 20px;
+  background: #f5f8ff;
+  transform: translateX(-50%);
+}
+
 .mineral-swatch {
   width: 8px;
   height: 8px;
