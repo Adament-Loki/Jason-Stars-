@@ -1,6 +1,8 @@
 import {
   ATTRIBUTE_MAX,
   ATTRIBUTE_MIN,
+  CONCENTRATION_MAX,
+  CONCENTRATION_MIN,
   SURFACE_MAX_KT,
   type MineralDeposit,
   type Planet,
@@ -18,73 +20,44 @@ const MINERALS = [
   { label: "Germanium", key: "germanium", color: "#e6d34a" },
 ] as const;
 
-export function PlanetSummary({
-  planet,
-  onClose,
-}: {
-  planet: Planet | null;
-  onClose: () => void;
-}) {
-  if (!planet) {
-    return (
-      <aside className="planet-summary" aria-label="Planet summary">
-        <h2>Planet</h2>
-        <p className="planet-empty">Click a planet. Its environment and minerals show up here.</p>
-      </aside>
-    );
-  }
-
+export function PlanetSummary({ planet }: { planet: Planet }) {
   return (
     <aside className="planet-summary" aria-label={`${planet.name} summary`}>
-      <header className="planet-heading">
-        <h2>{planet.name}</h2>
-        <button type="button" className="secondary" onClick={onClose}>
-          Close
-        </button>
-      </header>
-      <p className="planet-meta">
-        {planet.id} · {formatLy(planet.x)} ly, {formatLy(planet.y)} ly
-      </p>
-
-      <section className="planet-block" aria-label="Base environment">
-        <h3>Environment</h3>
-        <p className="planet-scale">Base value, {ATTRIBUTE_MIN} to +{ATTRIBUTE_MAX}</p>
-        {ATTRIBUTES.map((attribute) => (
-          <AttributeRow
-            key={attribute.key}
-            label={attribute.label}
-            value={planet[attribute.key]}
-            color={attribute.color}
-          />
-        ))}
-      </section>
-
-      <section className="planet-block" aria-label="Minerals">
-        <h3>Minerals</h3>
-        <p className="planet-scale">Surface, 0 to {SURFACE_MAX_KT.toLocaleString("en-US")} kt</p>
-        {MINERALS.map((mineral) => (
-          <MineralRow
-            key={mineral.key}
-            label={mineral.label}
-            deposit={planet[mineral.key]}
-            color={mineral.color}
-          />
-        ))}
-      </section>
+      <h2>{planet.name}</h2>
+      <div className="planet-groups">
+        <div className="planet-group">
+          {ATTRIBUTES.map((attribute) => (
+            <AttributeRow
+              key={attribute.key}
+              label={attribute.label}
+              value={planet[attribute.key]}
+              color={attribute.color}
+            />
+          ))}
+        </div>
+        <div className="planet-group">
+          {MINERALS.map((mineral) => (
+            <MineralRow key={mineral.key} label={mineral.label} deposit={planet[mineral.key]} color={mineral.color} />
+          ))}
+        </div>
+      </div>
     </aside>
   );
 }
 
 function AttributeRow({ label, value, color }: { label: string; value: number; color: string }) {
   const percent = ((value - ATTRIBUTE_MIN) / (ATTRIBUTE_MAX - ATTRIBUTE_MIN)) * 100;
+  const readout = formatSigned(value);
   return (
-    <div className="meter-row">
+    <div className="meter-row" tabIndex={0} aria-label={`${label} ${readout}`}>
       <span className="meter-label">{label}</span>
-      <div className="meter-track" aria-hidden="true">
+      <div className="meter-track">
         <span className="meter-zero" />
         <span className="meter-diamond" style={{ left: `${percent}%`, borderColor: color }} />
       </div>
-      <span className="meter-readout">{formatSigned(value)}</span>
+      <span className="meter-tip" role="tooltip">
+        {readout}
+      </span>
     </div>
   );
 }
@@ -98,19 +71,22 @@ function MineralRow({
   deposit: MineralDeposit;
   color: string;
 }) {
-  const percent = (deposit.surfaceKt / SURFACE_MAX_KT) * 100;
+  const surface = (deposit.surfaceKt / SURFACE_MAX_KT) * 100;
+  const concentration =
+    ((deposit.concentration - CONCENTRATION_MIN) / (CONCENTRATION_MAX - CONCENTRATION_MIN)) * 100;
+  const readout = `${formatKt(deposit.surfaceKt)} · ${deposit.concentration}%`;
   return (
-    <div className="mineral-row">
+    <div className="meter-row" tabIndex={0} aria-label={`${label} ${readout}`}>
       <span className="meter-label">
         <span className="mineral-swatch" style={{ background: color }} />
         {label}
       </span>
-      <div className="meter-track" aria-hidden="true">
-        <span className="mineral-fill" style={{ width: `${percent}%`, background: color }} />
+      <div className="meter-track">
+        <span className="mineral-fill" style={{ width: `${surface}%`, background: color }} />
+        <span className="meter-diamond" style={{ left: `${concentration}%`, borderColor: color }} />
       </div>
-      <span className="meter-readout">
-        {deposit.concentration}%
-        <span className="mineral-kt">{formatKt(deposit.surfaceKt)}</span>
+      <span className="meter-tip" role="tooltip">
+        {readout}
       </span>
     </div>
   );
@@ -119,10 +95,6 @@ function MineralRow({
 function formatSigned(value: number): string {
   if (value > 0) return `+${value}`;
   return String(value);
-}
-
-function formatLy(value: number): string {
-  return value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 }
 
 function formatKt(value: number): string {

@@ -17,7 +17,7 @@ export function MapCanvas({
 }: {
   universe: Universe;
   selectedId: string | null;
-  onSelect: (planet: Planet | null) => void;
+  onSelect: (planet: Planet) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewRef = useRef<View>({ scale: 1, offsetX: 0, offsetY: 0 });
@@ -142,7 +142,8 @@ export function MapCanvas({
           if (drag.moved) return;
           const canvas = canvasRef.current;
           if (!canvas) return;
-          onSelect(planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY));
+          const planet = planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
+          if (planet) onSelect(planet);
         }}
         onPointerCancel={(event) => {
           if (dragRef.current?.id === event.pointerId) dragRef.current = null;

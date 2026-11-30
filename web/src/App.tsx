@@ -140,9 +140,9 @@ export function App() {
             <MapCanvas
               universe={universe}
               selectedId={selected?.id ?? null}
-              onSelect={(planet: Planet | null) => setSelectedId(planet?.id ?? null)}
+              onSelect={(planet: Planet) => setSelectedId(planet.id)}
             />
-            <PlanetSummary planet={selected} onClose={() => setSelectedId(null)} />
+            {selected ? <PlanetSummary planet={selected} /> : null}
           </div>
         ) : (
           <div className="map-empty">
@@ -152,7 +152,7 @@ export function App() {
         )}
         <p className="status">
           {universe
-            ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · ${universe.planets.length.toLocaleString("en-US")} planets · seed ${universe.seed}. Click a planet for its environment and minerals.`
+            ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · ${universe.planets.length.toLocaleString("en-US")} planets · seed ${universe.seed}.`
             : "No planets yet. Clusters are not drawn."}
         </p>
       </section>
