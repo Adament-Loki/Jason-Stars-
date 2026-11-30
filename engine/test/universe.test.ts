@@ -250,7 +250,7 @@ function assertPlanetsSeparated(planets: readonly Planet[]): void {
         if (!nearby) continue;
         for (const other of nearby) {
           const distance = Math.hypot(other.x - planet.x, other.y - planet.y);
-          assert.ok(distance >= 4 - 1e-6, `${other.id} and ${planet.id} are ${distance} ly apart`);
+          assert.ok(distance >= 4.6 - 1e-6, `${other.id} and ${planet.id} are ${distance} ly apart`);
         }
       }
     }
