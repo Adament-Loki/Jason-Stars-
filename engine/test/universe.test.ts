@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { SEED_MAX, type Planet, type SizeName } from "@jason-stars/contracts";
+import { SEED_MAX, type MineralDeposit, type Planet, type SizeName } from "@jason-stars/contracts";
 import {
   Universe,
   UniverseInputError,
@@ -124,8 +124,21 @@ function assertRules(universe: Universe): void {
   const seen = new Set<string>();
 
   for (const planet of document.planets) {
-    assert.deepEqual(Object.keys(planet).sort(), ["id", "x", "y"]);
+    assert.deepEqual(Object.keys(planet).sort(), [
+      "baseGravity",
+      "baseRadiation",
+      "baseTemperature",
+      "boron",
+      "germanium",
+      "id",
+      "iron",
+      "name",
+      "x",
+      "y",
+    ]);
     assert.match(planet.id, /^planet-[1-9]\d*$/);
+    assert.match(planet.name, /^[A-Z][a-z]+(?: \d+)?$/);
+    assertPlanetEnvironment(planet);
     assert.ok(planet.x >= 0 && planet.x <= edge, `${planet.id} x ${planet.x}`);
     assert.ok(planet.y >= 0 && planet.y <= edge, `${planet.id} y ${planet.y}`);
     assert.equal(seen.has(planet.id), false);
@@ -153,9 +166,34 @@ function assertRules(universe: Universe): void {
   }
 
   assert.equal(owned.size, document.planets.length);
+  assert.equal(new Set(document.planets.map((planet) => planet.name)).size, document.planets.length);
   assert.deepEqual(
     document.planets.map((planet) => planet.id),
     Array.from({ length: document.planets.length }, (_, index) => `planet-${index + 1}`),
+  );
+}
+
+function assertPlanetEnvironment(planet: Planet): void {
+  for (const value of [planet.baseRadiation, planet.baseGravity, planet.baseTemperature]) {
+    assert.equal(Number.isInteger(value), true);
+    assert.ok(value >= -200 && value <= 200, `${planet.id} environment ${value}`);
+  }
+  for (const deposit of [planet.iron, planet.boron, planet.germanium]) {
+    assertMineral(planet.id, deposit);
+  }
+}
+
+function assertMineral(id: string, deposit: MineralDeposit): void {
+  assert.deepEqual(Object.keys(deposit).sort(), ["concentration", "surfaceKt"]);
+  assert.equal(Number.isInteger(deposit.concentration), true);
+  assert.ok(
+    deposit.concentration >= 5 && deposit.concentration <= 100,
+    `${id} concentration ${deposit.concentration}`,
+  );
+  const expected = ((deposit.concentration - 5) / 95) * 1500;
+  assert.ok(
+    Math.abs(deposit.surfaceKt - expected) < 1e-9,
+    `${id} surface ${deposit.surfaceKt} for ${deposit.concentration}%`,
   );
 }
 
@@ -212,7 +250,7 @@ function assertPlanetsSeparated(planets: readonly Planet[]): void {
         if (!nearby) continue;
         for (const other of nearby) {
           const distance = Math.hypot(other.x - planet.x, other.y - planet.y);
-          assert.ok(distance >= 4 - 1e-6, `${other.id} and ${planet.id} are ${distance} ly apart`);
+          assert.ok(distance >= 4.6 - 1e-6, `${other.id} and ${planet.id} are ${distance} ly apart`);
         }
       }
     }

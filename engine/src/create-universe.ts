@@ -2,6 +2,7 @@ import { isSeed, isSizeName, type Planet, type SizeName } from "@jason-stars/con
 import { placeClusterCenters } from "./cluster-layout.js";
 import { Cluster } from "./cluster.js";
 import { MAX_CLUSTER_RADIUS, MIN_CLUSTER_RADIUS } from "./layout-rules.js";
+import { describePlanet } from "./planet-details.js";
 import { planetSlots } from "./planet-layout.js";
 import { createRng } from "./rng.js";
 import { shuffle } from "./shuffle.js";
@@ -12,6 +13,8 @@ import { UniverseInputError } from "./universe-input-error.js";
 /**
  * Builds one universe from a size and a seed.
  * The same pair always produces the same planets and clusters.
+ * Positions are drawn first. Names, base environment, and minerals are
+ * drawn afterward, so those rolls do not move a planet.
  * A size or seed outside the contract throws {@link UniverseInputError}
  * before any placement runs.
  */
@@ -25,7 +28,7 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
   const clusterCount = range.min + Math.floor(rng() * (range.max - range.min + 1));
   const centers = placeClusterCenters(edge, clusterCount, rng);
   const clusters: Cluster[] = [];
-  const planets: Planet[] = [];
+  const placed: Array<Pick<Planet, "id" | "x" | "y">> = [];
   let planetNumber = 1;
 
   for (let index = 0; index < centers.length; index += 1) {
@@ -42,12 +45,15 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
     for (const slot of slots) {
       const id = `planet-${planetNumber}`;
       planetNumber += 1;
-      planets.push({ id, x: slot.x, y: slot.y });
+      placed.push({ id, x: slot.x, y: slot.y });
       planetIds.push(id);
     }
 
     clusters.push(new Cluster(`cluster-${index + 1}`, center.x, center.y, radius, planetIds));
   }
+
+  const taken = new Set<string>();
+  const planets = placed.map((planet) => ({ ...planet, ...describePlanet(rng, taken) }));
 
   return new Universe({ size: input.size, seed: input.seed, planets, clusters });
 }

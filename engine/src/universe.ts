@@ -45,7 +45,8 @@ export class Universe {
   /**
    * Assembles a universe from a finished layout.
    * Rejects a size or seed the contract does not allow.
-   * Planet positions are copied, so the caller cannot move them later.
+   * Planet records are copied, including each mineral deposit, so the
+   * caller cannot move a planet or change its environment later.
    */
   constructor(parts: UniverseParts) {
     if (!isSizeName(parts.size)) throw new UniverseInputError("sizeUnknown");
@@ -54,7 +55,7 @@ export class Universe {
     const edge = edgeFor(parts.size);
     this.#size = Object.freeze({ name: parts.size, x: edge, y: edge });
     this.#seed = parts.seed;
-    this.#planets = Object.freeze(parts.planets.map((planet) => Object.freeze({ ...planet })));
+    this.#planets = Object.freeze(parts.planets.map((planet) => copyPlanet(planet)));
     this.#clusters = Object.freeze([...parts.clusters]);
     this.#wormholes = Object.freeze([]);
     this.#fleets = Object.freeze([]);
@@ -72,7 +73,7 @@ export class Universe {
     return this.#seed;
   }
 
-  /** Planets on the map. Each entry is an id and a position. */
+  /** Planets on the map, each with its position, name, environment, and minerals. */
   get planets(): readonly Planet[] {
     return this.#planets;
   }
@@ -112,11 +113,23 @@ export class Universe {
       schemaVersion: SCHEMA_VERSION,
       size: { ...this.#size },
       seed: this.#seed,
-      planets: this.#planets.map((planet) => ({ ...planet })),
+      planets: this.#planets.map((planet) => copyPlanet(planet)),
       wormholes: [...this.#wormholes],
       fleets: [...this.#fleets],
       mysteryTraderFleets: [...this.#mysteryTraderFleets],
       mineFields: [...this.#mineFields],
     };
   }
+}
+
+/**
+ * Copies one planet and its mineral deposits.
+ */
+function copyPlanet(planet: Planet): Planet {
+  return Object.freeze({
+    ...planet,
+    iron: Object.freeze({ ...planet.iron }),
+    boron: Object.freeze({ ...planet.boron }),
+    germanium: Object.freeze({ ...planet.germanium }),
+  });
 }

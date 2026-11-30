@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { Universe } from "@jason-stars/contracts";
+import type { Planet, Universe } from "@jason-stars/contracts";
 
 type View = {
   scale: number;
@@ -8,14 +8,23 @@ type View = {
 };
 
 const PAD = 36;
+const CLICK_SLOP = 4;
 
-export function MapCanvas({ universe }: { universe: Universe }) {
+export function MapCanvas({
+  universe,
+  selectedId,
+  onSelect,
+}: {
+  universe: Universe;
+  selectedId: string | null;
+  onSelect: (planet: Planet) => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewRef = useRef<View>({ scale: 1, offsetX: 0, offsetY: 0 });
   const fitScaleRef = useRef(1);
   const drawRef = useRef<() => void>(() => {});
   const fitRef = useRef<() => void>(() => {});
-  const dragRef = useRef<{ id: number; x: number; y: number } | null>(null);
+  const dragRef = useRef<Drag | null>(null);
 
   drawRef.current = () => {
     const canvas = canvasRef.current;
@@ -35,7 +44,7 @@ export function MapCanvas({ universe }: { universe: Universe }) {
     }
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(context, width, height, universe, viewRef.current);
+    paint(context, width, height, universe, viewRef.current, selectedId);
   };
 
   useEffect(() => {
@@ -78,6 +87,10 @@ export function MapCanvas({ universe }: { universe: Universe }) {
     return () => canvas.removeEventListener("wheel", onWheel);
   }, []);
 
+  useEffect(() => {
+    drawRef.current();
+  }, [selectedId]);
+
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -98,11 +111,24 @@ export function MapCanvas({ universe }: { universe: Universe }) {
         aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets`}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
-          dragRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          dragRef.current = {
+            id: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            originX: event.clientX,
+            originY: event.clientY,
+            moved: false,
+          };
         }}
         onPointerMove={(event) => {
           const drag = dragRef.current;
           if (!drag || drag.id !== event.pointerId) return;
+          if (!drag.moved) {
+            const dx = event.clientX - drag.originX;
+            const dy = event.clientY - drag.originY;
+            if (dx * dx + dy * dy < CLICK_SLOP * CLICK_SLOP) return;
+            drag.moved = true;
+          }
           viewRef.current.offsetX += event.clientX - drag.x;
           viewRef.current.offsetY += event.clientY - drag.y;
           drag.x = event.clientX;
@@ -110,7 +136,14 @@ export function MapCanvas({ universe }: { universe: Universe }) {
           drawRef.current();
         }}
         onPointerUp={(event) => {
-          if (dragRef.current?.id === event.pointerId) dragRef.current = null;
+          const drag = dragRef.current;
+          if (!drag || drag.id !== event.pointerId) return;
+          dragRef.current = null;
+          if (drag.moved) return;
+          const canvas = canvasRef.current;
+          if (!canvas) return;
+          const planet = planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
+          if (planet) onSelect(planet);
         }}
         onPointerCancel={(event) => {
           if (dragRef.current?.id === event.pointerId) dragRef.current = null;
@@ -129,6 +162,55 @@ export function MapCanvas({ universe }: { universe: Universe }) {
       </div>
     </div>
   );
+}
+
+type Drag = {
+  id: number;
+  x: number;
+  y: number;
+  originX: number;
+  originY: number;
+  moved: boolean;
+};
+
+function planetAt(
+  canvas: HTMLCanvasElement,
+  universe: Universe,
+  view: View,
+  clientX: number,
+  clientY: number,
+): Planet | null {
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const reach = Math.max(10, planetRadius(view) + 6);
+  const reach2 = reach * reach;
+  let best: Planet | null = null;
+  let bestDistance = reach2;
+
+  for (const planet of universe.planets) {
+    const { sx, sy } = toScreen(planet.x, planet.y, universe.size.y, view);
+    const dx = sx - x;
+    const dy = sy - y;
+    const distance = dx * dx + dy * dy;
+    if (distance <= bestDistance) {
+      bestDistance = distance;
+      best = planet;
+    }
+  }
+
+  return best;
+}
+
+function planetRadius(view: View): number {
+  return Math.min(2.5, Math.max(0.8, 4.6 * view.scale * 0.28));
+}
+
+function toScreen(x: number, y: number, extentY: number, view: View): { sx: number; sy: number } {
+  return {
+    sx: view.offsetX + x * view.scale,
+    sy: view.offsetY + (extentY - y) * view.scale,
+  };
 }
 
 function fitView(width: number, height: number, extentX: number, extentY: number): View | null {
@@ -159,13 +241,11 @@ function paint(
   height: number,
   universe: Universe,
   view: View,
+  selectedId: string | null,
 ): void {
   const extentX = universe.size.x;
   const extentY = universe.size.y;
-  const toScreen = (x: number, y: number) => ({
-    sx: view.offsetX + x * view.scale,
-    sy: view.offsetY + (extentY - y) * view.scale,
-  });
+  const project = (x: number, y: number) => toScreen(x, y, extentY, view);
 
   context.fillStyle = "#070b14";
   context.fillRect(0, 0, width, height);
@@ -174,21 +254,21 @@ function paint(
   context.strokeStyle = "rgba(186, 204, 230, 0.14)";
   context.lineWidth = 1;
   for (let ly = 0; ly <= extentX; ly += 100) {
-    const from = toScreen(ly, 0);
-    const to = toScreen(ly, extentY);
+    const from = project(ly, 0);
+    const to = project(ly, extentY);
     context.moveTo(from.sx, from.sy);
     context.lineTo(to.sx, to.sy);
   }
   for (let ly = 0; ly <= extentY; ly += 100) {
-    const from = toScreen(0, ly);
-    const to = toScreen(extentX, ly);
+    const from = project(0, ly);
+    const to = project(extentX, ly);
     context.moveTo(from.sx, from.sy);
     context.lineTo(to.sx, to.sy);
   }
   context.stroke();
 
-  const origin = toScreen(0, 0);
-  const far = toScreen(extentX, extentY);
+  const origin = project(0, 0);
+  const far = project(extentX, extentY);
   context.strokeStyle = "rgba(232, 238, 248, 0.72)";
   context.lineWidth = 1.5;
   context.strokeRect(
@@ -198,17 +278,26 @@ function paint(
     Math.abs(origin.sy - far.sy),
   );
 
-  // One dot per planet. Planets are at least 4 ly apart. Keep the
-  // dot under a third of that gap so neighbors stay separate, and
-  // do not shrink it below a visible point.
-  const gapPx = 4 * view.scale;
-  const radius = Math.min(2.5, Math.max(0.8, gapPx * 0.28));
+  // One dot per planet. Planets in a cluster are at least 4.6 ly apart.
+  // Keep the dot under a third of that gap so neighbors stay separate,
+  // and do not shrink it below a visible point.
+  const radius = planetRadius(view);
+  let selected: { sx: number; sy: number } | null = null;
   context.fillStyle = "#f5f8ff";
   for (const planet of universe.planets) {
-    const { sx, sy } = toScreen(planet.x, planet.y);
+    const point = project(planet.x, planet.y);
     context.beginPath();
-    context.arc(sx, sy, radius, 0, Math.PI * 2);
+    context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
     context.fill();
+    if (planet.id === selectedId) selected = point;
+  }
+
+  if (selected) {
+    context.beginPath();
+    context.arc(selected.sx, selected.sy, radius + 4, 0, Math.PI * 2);
+    context.strokeStyle = "#8eb6ff";
+    context.lineWidth = 1.5;
+    context.stroke();
   }
 
   context.fillStyle = "#b7c4d6";

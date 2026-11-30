@@ -35,6 +35,44 @@
         "y": { "type": "number" }
       }
     },
+    "mineralDeposit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surfaceKt", "concentration"],
+      "properties": {
+        "surfaceKt": { "type": "number", "minimum": 0, "maximum": 1500 },
+        "concentration": { "type": "integer", "minimum": 5, "maximum": 100 }
+      }
+    },
+    "planet": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Environment bases are integers from -200 through 200. Mineral surface kilotons follow concentration: 5% is 0 kt and 100% is 1500 kt.",
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "baseRadiation",
+        "baseGravity",
+        "baseTemperature",
+        "iron",
+        "boron",
+        "germanium"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "baseRadiation": { "type": "integer", "minimum": -200, "maximum": 200 },
+        "baseGravity": { "type": "integer", "minimum": -200, "maximum": 200 },
+        "baseTemperature": { "type": "integer", "minimum": -200, "maximum": 200 },
+        "iron": { "$ref": "#/$defs/mineralDeposit" },
+        "boron": { "$ref": "#/$defs/mineralDeposit" },
+        "germanium": { "$ref": "#/$defs/mineralDeposit" }
+      }
+    },
     "universeRequest": {
       "type": "object",
       "additionalProperties": false,
@@ -65,7 +103,7 @@
         "schemaVersion": { "const": 1 },
         "size": { "$ref": "#/$defs/size" },
         "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
-        "planets": { "type": "array", "items": { "$ref": "#/$defs/located" } },
+        "planets": { "type": "array", "items": { "$ref": "#/$defs/planet" } },
         "wormholes": { "type": "array", "items": { "$ref": "#/$defs/located" } },
         "fleets": { "type": "array", "items": { "$ref": "#/$defs/located" } },
         "mysteryTraderFleets": { "type": "array", "items": { "$ref": "#/$defs/located" } },

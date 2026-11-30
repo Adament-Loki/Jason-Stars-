@@ -3,8 +3,8 @@ import type { Point } from "./point.js";
 
 /**
  * Legal planet positions inside one cluster disk.
- * Slots sit on a hex lattice a millionth of a light year over 4, so
- * floating-point subtraction cannot land a neighbor under 4 ly.
+ * Slots sit on a hex lattice a millionth of a light year over 4.6, so
+ * floating-point subtraction cannot land a neighbor under that gap.
  * The caller picks 1–8 of these slots.
  */
 export function planetSlots(centerX: number, centerY: number, radius: number): Point[] {
