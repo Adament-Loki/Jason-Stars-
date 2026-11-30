@@ -73,7 +73,7 @@ function MineralRow({
 }) {
   const surface = (deposit.surfaceKt / SURFACE_MAX_KT) * 100;
   const concentration =
-    ((deposit.concentration - CONCENTRATION_MIN) / (CONCENTRATION_MAX - CONCENTRATION_MIN)) * 100;
+    ((CONCENTRATION_MAX - deposit.concentration) / (CONCENTRATION_MAX - CONCENTRATION_MIN)) * 100;
   const readout = `${formatKt(deposit.surfaceKt)} · ${deposit.concentration}%`;
   return (
     <div className="meter-row" tabIndex={0} aria-label={`${label} ${readout}`}>
@@ -83,8 +83,8 @@ function MineralRow({
       </span>
       <div className="meter-track">
         <span className="mineral-fill" style={{ width: `${surface}%`, background: color }} />
-        {/* Low concentration sits at the left of the track, high at the right. */}
-        <span className="mineral-mark" style={{ left: `${concentration}%` }} />
+        {/* 100% concentration is the left edge. Lower concentration moves right. */}
+        <span className="mineral-mark" style={{ left: `${concentration}%`, background: color }} />
       </div>
       <span className="meter-tip" role="tooltip">
         {readout}
