@@ -23,7 +23,10 @@ const MINERALS = [
 export function PlanetSummary({ planet }: { planet: Planet }) {
   return (
     <aside className="planet-summary" aria-label={`${planet.name} summary`}>
-      <h2>{planet.name}</h2>
+      <h2>
+        {planet.name}
+        {planet.homeworld ? <span className="homeworld-tag">Homeworld</span> : null}
+      </h2>
       <div className="planet-groups">
         <div className="planet-group">
           {ATTRIBUTES.map((attribute) => (
