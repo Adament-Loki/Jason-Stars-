@@ -6,8 +6,8 @@ export const MAX_CLUSTER_RADIUS = 15;
 
 /**
  * Closest two planets may be, in light years.
- * This is 15% farther than the 4 ly floor. A hexagon or star uses the disk
- * radius for its outline, so most neighbors sit farther apart than this floor.
+ * This is 15% farther than the 4 ly floor. Cluster outlines use the disk
+ * radius, so most neighbors sit farther apart than this floor.
  */
 export const MIN_PLANET_SEPARATION = 4.6;
 

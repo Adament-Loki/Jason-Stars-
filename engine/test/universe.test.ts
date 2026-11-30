@@ -6,6 +6,7 @@ import {
   UniverseInputError,
   clusterRange,
   createUniverse,
+  edgeClusterPlanetIds,
   homeworldCap,
   homeworldSeparation,
   listUniverseSizes,
@@ -150,12 +151,12 @@ function assertRules(universe: Universe): void {
 
   assertSeparated(clusters);
   assertPlanetsSeparated(document.planets);
-  assertHomeworlds(document.planets, edge, homeworldCap(document.size.name));
+  assertHomeworlds(document.planets, clusters, edge, homeworldCap(document.size.name));
 
   const owned = new Set<string>();
   for (const cluster of clusters) {
     assert.ok(cluster.radius >= 10 && cluster.radius <= 15, `radius ${cluster.radius}`);
-    assert.ok(cluster.planetIds.length >= 1 && cluster.planetIds.length <= 8);
+    assert.ok(cluster.planetIds.length >= 1 && cluster.planetIds.length <= 6);
     for (const id of cluster.planetIds) {
       const planet = planetsById.get(id);
       assert.ok(planet, id);
@@ -253,9 +254,18 @@ function assertSeparated(clusters: readonly Cluster[]): void {
   }
 }
 
-function assertHomeworlds(planets: readonly Planet[], edge: number, count: number): void {
+function assertHomeworlds(
+  planets: readonly Planet[],
+  clusters: readonly Cluster[],
+  edge: number,
+  count: number,
+): void {
   const homes = planets.filter((planet) => planet.homeworld);
   assert.equal(homes.length, count);
+  const outer = edgeClusterPlanetIds(clusters);
+  for (const home of homes) {
+    assert.equal(outer.has(home.id), false, `${home.id} is in the last cluster before the map edge`);
+  }
   const floor = homeworldSeparation(edge, count);
   let minX = edge;
   let maxX = 0;
@@ -277,8 +287,8 @@ function assertHomeworlds(planets: readonly Planet[], edge: number, count: numbe
     }
   }
 
-  assert.ok(maxX - minX >= edge * 0.85, `homeworlds span ${maxX - minX} ly across`);
-  assert.ok(maxY - minY >= edge * 0.85, `homeworlds span ${maxY - minY} ly down`);
+  assert.ok(maxX - minX >= edge * 0.7, `homeworlds span ${maxX - minX} ly across`);
+  assert.ok(maxY - minY >= edge * 0.7, `homeworlds span ${maxY - minY} ly down`);
 }
 
 function assertPlanetsSeparated(planets: readonly Planet[]): void {

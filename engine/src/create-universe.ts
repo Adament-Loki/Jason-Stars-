@@ -2,9 +2,9 @@ import { isSeed, isSizeName, type Planet, type SizeName } from "@jason-stars/con
 import { placeClusterCenters } from "./cluster-layout.js";
 import { Cluster } from "./cluster.js";
 import { MAX_CLUSTER_RADIUS, MIN_CLUSTER_RADIUS } from "./layout-rules.js";
-import { designateHomeworlds } from "./homeworlds.js";
+import { designateHomeworlds, edgeClusterPlanetIds } from "./homeworlds.js";
 import { describePlanet } from "./planet-details.js";
-import { placeClusterPlanets, type ClusterShape } from "./planet-layout.js";
+import { CLUSTER_SHAPES, placeClusterPlanets } from "./planet-layout.js";
 import { createRng } from "./rng.js";
 import { clusterRange, edgeFor, homeworldCap } from "./sizes.js";
 import { Universe } from "./universe.js";
@@ -13,10 +13,11 @@ import { UniverseInputError } from "./universe-input-error.js";
 /**
  * Builds one universe from a size and a seed.
  * The same pair always produces the same planets and clusters.
- * Positions are drawn first. Each cluster is a hexagon or a five-point star.
- * Names, base environment, and minerals are drawn afterward, so those rolls
- * do not move a planet. Homeworlds are chosen last, one per player at the
- * size's player cap, spread across the map.
+ * Positions are drawn first. Each cluster is one of several outlines and
+ * holds at most six planets. Names, base environment, and minerals are drawn
+ * afterward, so those rolls do not move a planet. Homeworlds are chosen last,
+ * one per player at the size's player cap. They spread across the map and
+ * skip the last cluster before each edge.
  * A size or seed outside the contract throws {@link UniverseInputError}
  * before any placement runs.
  */
@@ -37,8 +38,9 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
     const center = centers[index];
     if (!center) throw new Error("missing cluster center");
     const radius = MIN_CLUSTER_RADIUS + rng() * (MAX_CLUSTER_RADIUS - MIN_CLUSTER_RADIUS);
-    const planetCount = 1 + Math.floor(rng() * 8);
-    const shape: ClusterShape = rng() < 0.5 ? "hex" : "star";
+    const planetCount = 1 + Math.floor(rng() * 6);
+    const shape = CLUSTER_SHAPES[Math.floor(rng() * CLUSTER_SHAPES.length)];
+    if (!shape) throw new Error("missing cluster shape");
     const angle = rng() * Math.PI * 2;
     const slots = placeClusterPlanets(center.x, center.y, radius, planetCount, shape, angle);
 
@@ -55,7 +57,12 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
 
   const taken = new Set<string>();
   const detailed = placed.map((planet) => ({ ...planet, ...describePlanet(rng, taken) }));
-  const planets = designateHomeworlds(detailed, homeworldCap(input.size), rng);
+  const planets = designateHomeworlds(
+    detailed,
+    homeworldCap(input.size),
+    rng,
+    edgeClusterPlanetIds(clusters),
+  );
 
   return new Universe({ size: input.size, seed: input.seed, planets, clusters });
 }
