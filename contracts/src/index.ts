@@ -39,13 +39,14 @@ export type MineralDeposit = {
  * One planet. The three base fields are the environment at creation,
  * each an integer from -200 through 200. Iron, boron, and germanium
  * are the minerals that can be mined there. `name` is generated with
- * the universe seed.
+ * the universe seed. `homeworld` is true for one starting world per player.
  */
 export type Planet = {
   id: string;
   name: string;
   x: number;
   y: number;
+  homeworld: boolean;
   baseRadiation: number;
   baseGravity: number;
   baseTemperature: number;
