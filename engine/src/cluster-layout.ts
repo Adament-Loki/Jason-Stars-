@@ -17,9 +17,9 @@ const BORDER = MAX_CLUSTER_RADIUS;
 
 /**
  * Places `clusterCount` centers inside one square map.
- * Centers start as a seeded subset of a hex lattice 50 ly apart, then
+ * Centers start as a seeded subset of a hex lattice 58 ly apart, then
  * each one tries a few seeded steps of up to 18 ly. A step is kept only
- * when the center stays inside the inset and at least 50 ly from every
+ * when the center stays inside the inset and at least 58 ly from every
  * other center.
  *
  * Call this only after the cluster count has already been drawn from `rng`.
@@ -66,7 +66,7 @@ function hexLattice(edge: number): Point[] {
 }
 
 /**
- * Nudges centers off the lattice without breaking the 50 ly gap or the inset.
+ * Nudges centers off the lattice without breaking the 58 ly gap or the inset.
  * Centers are updated in place.
  */
 function relaxCenters(centers: Point[], edge: number, rng: () => number): Point[] {
@@ -94,7 +94,7 @@ function relaxCenters(centers: Point[], edge: number, rng: () => number): Point[
 /**
  * Spatial hash of cluster centers.
  * A separation check only looks in nearby cells, which is enough because
- * a kept center is never closer than 50 ly to another.
+ * a kept center is never closer than 58 ly to another.
  */
 class CenterIndex {
   readonly #cell: number;
@@ -134,7 +134,7 @@ class CenterIndex {
   }
 
   /**
-   * Reports whether (x, y) is at least 50 ly from every center except `ignore`.
+   * Reports whether (x, y) is at least 58 ly from every center except `ignore`.
    */
   keepsSeparation(x: number, y: number, ignore: Point): boolean {
     const col = Math.floor(x / this.#cell);

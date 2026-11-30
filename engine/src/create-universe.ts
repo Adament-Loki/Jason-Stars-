@@ -3,9 +3,8 @@ import { placeClusterCenters } from "./cluster-layout.js";
 import { Cluster } from "./cluster.js";
 import { MAX_CLUSTER_RADIUS, MIN_CLUSTER_RADIUS } from "./layout-rules.js";
 import { describePlanet } from "./planet-details.js";
-import { planetSlots } from "./planet-layout.js";
+import { placeClusterPlanets, type ClusterShape } from "./planet-layout.js";
 import { createRng } from "./rng.js";
-import { shuffle } from "./shuffle.js";
 import { clusterRange, edgeFor } from "./sizes.js";
 import { Universe } from "./universe.js";
 import { UniverseInputError } from "./universe-input-error.js";
@@ -13,8 +12,9 @@ import { UniverseInputError } from "./universe-input-error.js";
 /**
  * Builds one universe from a size and a seed.
  * The same pair always produces the same planets and clusters.
- * Positions are drawn first. Names, base environment, and minerals are
- * drawn afterward, so those rolls do not move a planet.
+ * Positions are drawn first. Each cluster is a hexagon or a five-point star.
+ * Names, base environment, and minerals are drawn afterward, so those rolls
+ * do not move a planet.
  * A size or seed outside the contract throws {@link UniverseInputError}
  * before any placement runs.
  */
@@ -36,10 +36,9 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
     if (!center) throw new Error("missing cluster center");
     const radius = MIN_CLUSTER_RADIUS + rng() * (MAX_CLUSTER_RADIUS - MIN_CLUSTER_RADIUS);
     const planetCount = 1 + Math.floor(rng() * 8);
-    const slots = shuffle(planetSlots(center.x, center.y, radius), rng).slice(0, planetCount);
-    if (slots.length !== planetCount) {
-      throw new Error(`placed ${slots.length} planets, needed ${planetCount}`);
-    }
+    const shape: ClusterShape = rng() < 0.5 ? "hex" : "star";
+    const angle = rng() * Math.PI * 2;
+    const slots = placeClusterPlanets(center.x, center.y, radius, planetCount, shape, angle);
 
     const planetIds: string[] = [];
     for (const slot of slots) {

@@ -183,7 +183,7 @@ function planetAt(
   const rect = canvas.getBoundingClientRect();
   const x = clientX - rect.left;
   const y = clientY - rect.top;
-  const reach = Math.max(10, planetRadius(view) + 6);
+  const reach = Math.max(6, planetRadius(view) + 2);
   const reach2 = reach * reach;
   let best: Planet | null = null;
   let bestDistance = reach2;
@@ -203,7 +203,7 @@ function planetAt(
 }
 
 function planetRadius(view: View): number {
-  return Math.min(2.5, Math.max(0.8, 4.6 * view.scale * 0.28));
+  return Math.min(2.5, Math.max(0.8, 5 * view.scale * 0.28));
 }
 
 function toScreen(x: number, y: number, extentY: number, view: View): { sx: number; sy: number } {
@@ -278,7 +278,7 @@ function paint(
     Math.abs(origin.sy - far.sy),
   );
 
-  // One dot per planet. Planets in a cluster are at least 4.6 ly apart.
+  // One dot per planet. The closest pair in a cluster is about 5 ly apart.
   // Keep the dot under a third of that gap so neighbors stay separate,
   // and do not shrink it below a visible point.
   const radius = planetRadius(view);
