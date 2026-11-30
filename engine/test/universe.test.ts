@@ -163,6 +163,18 @@ function assertRules(universe: Universe): void {
         `${id} is ${distance} ly from ${cluster.id}, radius ${cluster.radius}`,
       );
     }
+    if (cluster.planetIds.length >= 6) {
+      let farthest = 0;
+      for (const id of cluster.planetIds) {
+        const planet = planetsById.get(id);
+        if (!planet) continue;
+        farthest = Math.max(farthest, Math.hypot(planet.x - cluster.centerX, planet.y - cluster.centerY));
+      }
+      assert.ok(
+        farthest >= cluster.radius - 1e-6,
+        `${cluster.id} outline is ${farthest} ly out of radius ${cluster.radius}`,
+      );
+    }
   }
 
   assert.equal(owned.size, document.planets.length);
@@ -214,7 +226,7 @@ function clusterRecord(cluster: Cluster): {
 }
 
 function assertSeparated(clusters: readonly Cluster[]): void {
-  const cell = 50;
+  const cell = 58;
   const buckets = new Map<string, Cluster[]>();
 
   for (const cluster of clusters) {
@@ -226,7 +238,7 @@ function assertSeparated(clusters: readonly Cluster[]): void {
         if (!nearby) continue;
         for (const other of nearby) {
           const distance = Math.hypot(other.centerX - cluster.centerX, other.centerY - cluster.centerY);
-          assert.ok(distance >= 50 - 1e-6, `${other.id} and ${cluster.id} are ${distance} ly apart`);
+          assert.ok(distance >= 58 - 1e-6, `${other.id} and ${cluster.id} are ${distance} ly apart`);
         }
       }
     }
