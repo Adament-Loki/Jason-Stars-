@@ -14,10 +14,44 @@ export type Size = {
   y: number;
 };
 
+/** Inclusive environment scale. Base radiation, gravity, and temperature use it. */
+export const ATTRIBUTE_MIN = -200;
+export const ATTRIBUTE_MAX = 200;
+
+/** Inclusive mineral concentration, in percent. */
+export const CONCENTRATION_MIN = 5;
+export const CONCENTRATION_MAX = 100;
+
+/** Surface kilotons at {@link CONCENTRATION_MAX}. Concentration 5% has none. */
+export const SURFACE_MAX_KT = 1500;
+
+/**
+ * One mineral on a planet.
+ * `concentration` is an integer percent. `surfaceKt` follows it:
+ * 5% is 0 kt and 100% is 1,500 kt.
+ */
+export type MineralDeposit = {
+  surfaceKt: number;
+  concentration: number;
+};
+
+/**
+ * One planet. The three base fields are the environment at creation,
+ * each an integer from -200 through 200. Iron, boron, and germanium
+ * are the minerals that can be mined there. `name` is generated with
+ * the universe seed.
+ */
 export type Planet = {
   id: string;
+  name: string;
   x: number;
   y: number;
+  baseRadiation: number;
+  baseGravity: number;
+  baseTemperature: number;
+  iron: MineralDeposit;
+  boron: MineralDeposit;
+  germanium: MineralDeposit;
 };
 
 export type Wormhole = {
