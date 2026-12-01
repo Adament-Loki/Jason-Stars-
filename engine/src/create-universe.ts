@@ -3,7 +3,7 @@ import { wrapCoordinate } from "./board.js";
 import { placeClusterCenters } from "./cluster-layout.js";
 import { Cluster } from "./cluster.js";
 import { MAX_CLUSTER_RADIUS, MIN_CLUSTER_RADIUS } from "./layout-rules.js";
-import { designateHomeworlds, edgeClusterPlanetIds } from "./homeworlds.js";
+import { designateHomeworlds } from "./homeworlds.js";
 import { describePlanet } from "./planet-details.js";
 import { CLUSTER_SHAPES, placeClusterPlanets } from "./planet-layout.js";
 import { createRng } from "./rng.js";
@@ -15,12 +15,11 @@ import { UniverseInputError } from "./universe-input-error.js";
  * Builds one universe from a size and a seed.
  * The same pair always produces the same planets and clusters.
  * Positions are drawn first. Each cluster is one of several outlines and
- * holds at most six planets. A planet that crosses the left or right edge
- * continues on the other side. Names, base environment, and minerals are drawn
- * afterward, so those rolls do not move a planet. Homeworlds are chosen last,
- * one per player at the size's player cap. They spread across the map, using
- * the shorter way around the side seam, and skip the last cluster before the
- * top or bottom.
+ * holds at most six planets. A planet that crosses an edge continues on the
+ * opposite side. Names, base environment, and minerals are drawn afterward,
+ * so those rolls do not move a planet. Homeworlds are chosen last, one per
+ * player at the size's player cap. They spread across the map, using the
+ * shorter way around either seam.
  * A size or seed outside the contract throws {@link UniverseInputError}
  * before any placement runs.
  */
@@ -51,7 +50,7 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
     for (const slot of slots) {
       const id = `planet-${planetNumber}`;
       planetNumber += 1;
-      placed.push({ id, x: wrapCoordinate(slot.x, edge), y: slot.y });
+      placed.push({ id, x: wrapCoordinate(slot.x, edge), y: wrapCoordinate(slot.y, edge) });
       planetIds.push(id);
     }
 
@@ -60,13 +59,7 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
 
   const taken = new Set<string>();
   const detailed = placed.map((planet) => ({ ...planet, ...describePlanet(rng, taken) }));
-  const planets = designateHomeworlds(
-    detailed,
-    homeworldCap(input.size),
-    rng,
-    edgeClusterPlanetIds(clusters, edge),
-    edge,
-  );
+  const planets = designateHomeworlds(detailed, homeworldCap(input.size), rng, edge, edge);
 
   return new Universe({ size: input.size, seed: input.seed, planets, clusters });
 }

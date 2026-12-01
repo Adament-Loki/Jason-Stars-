@@ -14,7 +14,8 @@ describe("horizontal wrap", () => {
     assert.equal(wrapDelta(20, 1000), 20);
     assert.equal(wrapDelta(-20, 1000), -20);
     assert.equal(wrapDelta(980, 1000), -20);
-    assert.equal(boardDistance(10, 40, 990, 40, 1000), 20);
-    assert.equal(boardDistance(10, 0, 10, 50, 1000), 50);
+    assert.equal(boardDistance(10, 40, 990, 40, 1000, 1000), 20);
+    assert.equal(boardDistance(10, 10, 10, 990, 1000, 1000), 20);
+    assert.equal(boardDistance(10, 10, 990, 990, 1000, 1000), Math.hypot(20, 20));
   });
 });

@@ -18,7 +18,7 @@
     "size": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "x", "y", "wrapX"],
+      "required": ["name", "x", "y", "wrapX", "wrapY"],
       "properties": {
         "name": { "$ref": "#/$defs/sizeName" },
         "x": { "type": "number", "minimum": 0 },
@@ -26,6 +26,10 @@
         "wrapX": {
           "type": "boolean",
           "description": "When true, the left and right edges are the same place."
+        },
+        "wrapY": {
+          "type": "boolean",
+          "description": "When true, the top and bottom edges are the same place."
         }
       }
     },

@@ -7,7 +7,6 @@ import {
   boardDistance,
   clusterRange,
   createUniverse,
-  edgeClusterPlanetIds,
   homeworldCap,
   homeworldSeparation,
   listUniverseSizes,
@@ -103,7 +102,7 @@ describe("createUniverse input", () => {
   it("lists square edges for every size", () => {
     assert.deepEqual(
       listUniverseSizes(),
-      SIZES.map((name) => ({ name, x: EDGES[name], y: EDGES[name], wrapX: true })),
+      SIZES.map((name) => ({ name, x: EDGES[name], y: EDGES[name], wrapX: true, wrapY: true })),
     );
   });
 });
@@ -117,7 +116,7 @@ function assertRules(universe: Universe): void {
 
   assert.equal(document.schema, "universe");
   assert.equal(document.schemaVersion, 1);
-  assert.deepEqual(document.size, { name: document.size.name, x: edge, y: edge, wrapX: true });
+  assert.deepEqual(document.size, { name: document.size.name, x: edge, y: edge, wrapX: true, wrapY: true });
   assert.deepEqual(document, universe.toDocument());
   assert.deepEqual(universe.wormholes, []);
   assert.deepEqual(universe.fleets, []);
@@ -154,7 +153,7 @@ function assertRules(universe: Universe): void {
   assertSeparated(clusters, edge);
   assertPlanetsSeparated(document.planets, edge);
   assertSeamIsClose(document.planets, edge);
-  assertHomeworlds(document.planets, clusters, edge, homeworldCap(document.size.name));
+  assertHomeworlds(document.planets, edge, homeworldCap(document.size.name));
 
   const owned = new Set<string>();
   for (const cluster of clusters) {
@@ -165,7 +164,7 @@ function assertRules(universe: Universe): void {
       assert.ok(planet, id);
       assert.equal(owned.has(id), false);
       owned.add(id);
-      const distance = boardDistance(planet.x, planet.y, cluster.centerX, cluster.centerY, edge);
+      const distance = boardDistance(planet.x, planet.y, cluster.centerX, cluster.centerY, edge, edge);
       assert.ok(
         distance <= cluster.radius + 1e-6,
         `${id} is ${distance} ly from ${cluster.id}, radius ${cluster.radius}`,
@@ -178,7 +177,7 @@ function assertRules(universe: Universe): void {
         if (!planet) continue;
         farthest = Math.max(
           farthest,
-          boardDistance(planet.x, planet.y, cluster.centerX, cluster.centerY, edge),
+          boardDistance(planet.x, planet.y, cluster.centerX, cluster.centerY, edge, edge),
         );
       }
       assert.ok(
@@ -241,42 +240,37 @@ function assertSeparated(clusters: readonly Cluster[], edge: number): void {
   const buckets = new Map<string, Cluster[]>();
 
   for (const cluster of clusters) {
-    for (const x of [cluster.centerX, cluster.centerX - edge, cluster.centerX + edge]) {
-      const gx = Math.floor(x / cell);
-      const gy = Math.floor(cluster.centerY / cell);
-      for (let j = gy - 2; j <= gy + 2; j += 1) {
-        for (let i = gx - 2; i <= gx + 2; i += 1) {
-          const nearby = buckets.get(`${i},${j}`);
-          if (!nearby) continue;
-          for (const other of nearby) {
-            if (other === cluster) continue;
-            const distance = boardDistance(other.centerX, other.centerY, cluster.centerX, cluster.centerY, edge);
-            assert.ok(distance >= 58 - 1e-6, `${other.id} and ${cluster.id} are ${distance} ly apart`);
+    for (const x of [cluster.centerX - edge, cluster.centerX, cluster.centerX + edge]) {
+      for (const y of [cluster.centerY - edge, cluster.centerY, cluster.centerY + edge]) {
+        const gx = Math.floor(x / cell);
+        const gy = Math.floor(y / cell);
+        for (let j = gy - 2; j <= gy + 2; j += 1) {
+          for (let i = gx - 2; i <= gx + 2; i += 1) {
+            const nearby = buckets.get(`${i},${j}`);
+            if (!nearby) continue;
+            for (const other of nearby) {
+              if (other === cluster) continue;
+              const distance = boardDistance(other.centerX, other.centerY, cluster.centerX, cluster.centerY, edge, edge);
+              assert.ok(distance >= 58 - 1e-6, `${other.id} and ${cluster.id} are ${distance} ly apart`);
+            }
           }
         }
       }
     }
-    for (const x of [cluster.centerX, cluster.centerX - edge, cluster.centerX + edge]) {
-      const key = `${Math.floor(x / cell)},${Math.floor(cluster.centerY / cell)}`;
-      const list = buckets.get(key);
-      if (list) list.push(cluster);
-      else buckets.set(key, [cluster]);
+    for (const x of [cluster.centerX - edge, cluster.centerX, cluster.centerX + edge]) {
+      for (const y of [cluster.centerY - edge, cluster.centerY, cluster.centerY + edge]) {
+        const key = `${Math.floor(x / cell)},${Math.floor(y / cell)}`;
+        const list = buckets.get(key);
+        if (list) list.push(cluster);
+        else buckets.set(key, [cluster]);
+      }
     }
   }
 }
 
-function assertHomeworlds(
-  planets: readonly Planet[],
-  clusters: readonly Cluster[],
-  edge: number,
-  count: number,
-): void {
+function assertHomeworlds(planets: readonly Planet[], edge: number, count: number): void {
   const homes = planets.filter((planet) => planet.homeworld);
   assert.equal(homes.length, count);
-  const outer = edgeClusterPlanetIds(clusters, edge);
-  for (const home of homes) {
-    assert.equal(outer.has(home.id), false, `${home.id} is in the last cluster before the map edge`);
-  }
   const floor = homeworldSeparation(edge, count);
   let minX = edge;
   let maxX = 0;
@@ -293,7 +287,7 @@ function assertHomeworlds(
     for (let j = i + 1; j < homes.length; j += 1) {
       const other = homes[j];
       if (!other) continue;
-      const distance = boardDistance(home.x, home.y, other.x, other.y, edge);
+      const distance = boardDistance(home.x, home.y, other.x, other.y, edge, edge);
       assert.ok(distance >= floor - 1e-6, `${home.id} and ${other.id} are ${distance} ly apart`);
     }
   }
@@ -307,42 +301,50 @@ function assertPlanetsSeparated(planets: readonly Planet[], edge: number): void 
   const buckets = new Map<string, Planet[]>();
 
   for (const planet of planets) {
-    for (const x of [planet.x, planet.x - edge, planet.x + edge]) {
-      const gx = Math.floor(x / cell);
-      const gy = Math.floor(planet.y / cell);
-      for (let j = gy - 2; j <= gy + 2; j += 1) {
-        for (let i = gx - 2; i <= gx + 2; i += 1) {
-          const nearby = buckets.get(`${i},${j}`);
-          if (!nearby) continue;
-          for (const other of nearby) {
-            if (other === planet) continue;
-            const distance = boardDistance(other.x, other.y, planet.x, planet.y, edge);
-            assert.ok(distance >= 4.6 - 1e-6, `${other.id} and ${planet.id} are ${distance} ly apart`);
+    for (const x of [planet.x - edge, planet.x, planet.x + edge]) {
+      for (const y of [planet.y - edge, planet.y, planet.y + edge]) {
+        const gx = Math.floor(x / cell);
+        const gy = Math.floor(y / cell);
+        for (let j = gy - 2; j <= gy + 2; j += 1) {
+          for (let i = gx - 2; i <= gx + 2; i += 1) {
+            const nearby = buckets.get(`${i},${j}`);
+            if (!nearby) continue;
+            for (const other of nearby) {
+              if (other === planet) continue;
+              const distance = boardDistance(other.x, other.y, planet.x, planet.y, edge, edge);
+              assert.ok(distance >= 4.6 - 1e-6, `${other.id} and ${planet.id} are ${distance} ly apart`);
+            }
           }
         }
       }
     }
-    for (const x of [planet.x, planet.x - edge, planet.x + edge]) {
-      const key = `${Math.floor(x / cell)},${Math.floor(planet.y / cell)}`;
-      const list = buckets.get(key);
-      if (list) list.push(planet);
-      else buckets.set(key, [planet]);
+    for (const x of [planet.x - edge, planet.x, planet.x + edge]) {
+      for (const y of [planet.y - edge, planet.y, planet.y + edge]) {
+        const key = `${Math.floor(x / cell)},${Math.floor(y / cell)}`;
+        const list = buckets.get(key);
+        if (list) list.push(planet);
+        else buckets.set(key, [planet]);
+      }
     }
   }
 }
 
 function assertSeamIsClose(planets: readonly Planet[], edge: number): void {
+  assert.ok(seamGap(planets, edge, "x") < 58, "planets across the side seam are too far apart");
+  assert.ok(seamGap(planets, edge, "y") < 58, "planets across the top seam are too far apart");
+}
+
+function seamGap(planets: readonly Planet[], edge: number, axis: "x" | "y"): number {
   let nearest = Number.POSITIVE_INFINITY;
-  for (const left of planets) {
-    if (left.x > 40) continue;
-    for (const right of planets) {
-      if (right.x < edge - 40) continue;
-      const straight = Math.abs(left.x - right.x);
-      if (straight < edge / 2) continue;
-      nearest = Math.min(nearest, Math.abs(wrapDelta(left.x - right.x, edge)));
+  for (const low of planets) {
+    if (low[axis] > 40) continue;
+    for (const high of planets) {
+      if (high[axis] < edge - 40) continue;
+      if (Math.abs(low[axis] - high[axis]) < edge / 2) continue;
+      nearest = Math.min(nearest, Math.abs(wrapDelta(low[axis] - high[axis], edge)));
     }
   }
-  assert.ok(nearest < 58, `planets across the side seam are ${nearest} ly apart`);
+  return nearest;
 }
 
 function seedWithFirstDrawBelow(limit: number): number {

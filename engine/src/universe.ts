@@ -53,7 +53,7 @@ export class Universe {
     if (!isSeed(parts.seed)) throw new UniverseInputError("seedInvalid");
 
     const edge = edgeFor(parts.size);
-    this.#size = Object.freeze({ name: parts.size, x: edge, y: edge, wrapX: true });
+    this.#size = Object.freeze({ name: parts.size, x: edge, y: edge, wrapX: true, wrapY: true });
     this.#seed = parts.seed;
     this.#planets = Object.freeze(parts.planets.map((planet) => copyPlanet(planet)));
     this.#clusters = Object.freeze([...parts.clusters]);
