@@ -137,6 +137,18 @@ export function packageValue(prt: PrtId): number {
   return escalatedLrt(def.baked) + tech;
 }
 
+/** Points charged to raise Expensive fields to the tech-3 (JoAT: tech-4) floor. */
+export function expensiveBaselineRaise(race: Race): number {
+  const imagined: Race = { ...race, exp_tech3: true };
+  const baseline = effectiveBaseline(imagined);
+  const prtBaseline = PRTS_BY_ID[race.prt].baseline;
+  let raise = 0;
+  for (let i = 0; i < 6; i += 1) {
+    raise += Math.trunc(TECH3_FACTOR * techCurve((baseline[i] ?? 0) - (prtBaseline[i] ?? 0)));
+  }
+  return raise;
+}
+
 export function terms(race: Race, knownScore?: number): Term[] {
   const rows: Term[] = [{ label: `Starting pool (${race.prt})`, points: PRTS_BY_ID[race.prt].pool }];
   rows.push({
@@ -152,15 +164,8 @@ export function terms(race: Race, knownScore?: number): Term[] {
   const expensive = race.rates.filter((rate) => rate === 2).length;
   rows.push({ label: "Research rates", points: tri(expensive) - tri(cheap) });
   const baseline = effectiveBaseline(race);
-  const prtBaseline = PRTS_BY_ID[race.prt].baseline;
   if (race.exp_tech3) {
-    let raise = 0;
-    for (let i = 0; i < 6; i += 1) {
-      const next = baseline[i] ?? 0;
-      const prev = prtBaseline[i] ?? 0;
-      raise += Math.trunc(TECH3_FACTOR * techCurve(next - prev));
-    }
-    rows.push({ label: "Expensive fields start at tech 3", points: -raise });
+    rows.push({ label: "Expensive fields start at tech 3", points: -expensiveBaselineRaise(race) });
   }
   let tech = 0;
   for (let i = 0; i < 6; i += 1) {

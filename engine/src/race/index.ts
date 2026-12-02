@@ -70,6 +70,7 @@ export {
   balance,
   economyPoints,
   economyTerms,
+  expensiveBaselineRaise,
   effectiveBaseline,
   escalatedLrt,
   gPrime,

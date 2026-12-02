@@ -30,8 +30,9 @@ export function handicapResult(use: HandicapUse, points: number): string {
   return "";
 }
 
-export function handicap(race: Race): Handicap {
-  const points = Math.max(0, Math.min(HANDICAP_CAP, balance(race)));
+export function handicap(race: Race, knownBalance?: number): Handicap {
+  const bal = knownBalance === undefined ? balance(race) : knownBalance;
+  const points = Math.max(0, Math.min(HANDICAP_CAP, bal));
   let use = race.handicap_use;
   if (race.prt === "AR" && AR_BLOCKED.has(use)) use = "SurfaceMinerals";
   return { points, use, result: handicapResult(use, points) };
@@ -42,7 +43,7 @@ function inRange(value: number, min: number, max: number): boolean {
 }
 
 /** Exact strings from the validation table, plus range checks for economy and rates. */
-export function validate(race: Race): string[] {
+export function validate(race: Race, knownBalance?: number): string[] {
   const errors: string[] = [];
   for (let axis = 0; axis < 3; axis += 1) {
     if (race.imm[axis]) continue;
@@ -97,6 +98,7 @@ export function validate(race: Race): string[] {
     if (typeof race.ge !== "boolean") errors.push("Factories cost less germanium out of range");
   }
 
-  if (balance(race) < 0) errors.push("balance below 0");
+  const bal = knownBalance === undefined ? balance(race) : knownBalance;
+  if (bal < 0) errors.push("balance below 0");
   return errors;
 }
