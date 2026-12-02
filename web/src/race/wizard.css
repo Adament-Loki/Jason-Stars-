@@ -51,6 +51,38 @@ dialog.race-wizard[open] {
   align-items: flex-start;
 }
 
+.wizard-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.race-points {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 7.5rem;
+  padding: 4px 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0c121e;
+  line-height: 1.1;
+}
+
+.race-points span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.race-points strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
 .steps {
   display: flex;
   flex-wrap: wrap;
@@ -335,13 +367,55 @@ dialog.race-wizard[open] {
 .hab-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+.hab-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hab-name {
+  width: 6.4rem;
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.hab-row > button {
+  min-height: 28px;
+  padding: 0 8px;
+  flex: 0 0 auto;
+}
+
+.hab-readout {
+  width: 5.2rem;
+  flex: 0 0 auto;
+  text-align: right;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hab-odds,
+.review-total {
+  margin: 0;
+  color: var(--ink);
 }
 
 .lrt-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 12px;
+}
+
+.race-wizard label.lrt-check {
+  flex-direction: row;
+  align-items: center;
   gap: 8px;
+  color: var(--ink);
+  min-width: 0;
 }
 
 .research-list {
@@ -408,8 +482,9 @@ dialog.race-wizard[open] {
 
 .hab-track {
   position: relative;
-  height: 28px;
-  margin-top: 8px;
+  flex: 1 1 auto;
+  min-width: 80px;
+  height: 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #070b14;
@@ -505,9 +580,54 @@ dialog.race-wizard[open] {
     grid-template-columns: 1fr;
   }
 
+  .wizard-title,
   .wizard-head,
   .wizard-foot {
     flex-wrap: wrap;
+  }
+
+  .steps {
+    width: 100%;
+  }
+
+  .hab-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "name immune readout readout"
+      "narrow track track widen";
+  }
+
+  .hab-name {
+    grid-area: name;
+    width: auto;
+  }
+
+  .hab-row .check {
+    grid-area: immune;
+    justify-self: end;
+  }
+
+  .hab-readout {
+    grid-area: readout;
+    width: auto;
+  }
+
+  .hab-row > button:nth-of-type(1) {
+    grid-area: narrow;
+  }
+
+  .hab-track {
+    grid-area: track;
+    min-width: 0;
+  }
+
+  .hab-row > button:nth-of-type(2) {
+    grid-area: widen;
+  }
+
+  .race-points {
+    min-width: 0;
   }
 
   .wizard-foot,

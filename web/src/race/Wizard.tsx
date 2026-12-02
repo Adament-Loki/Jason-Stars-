@@ -1,11 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
-  AR_RES_DEFAULT,
   AR_RES_MAX,
   AR_RES_MIN,
-  AR_RES_PER,
   ECONOMY,
-  GE_COST,
   HANDICAP_USES,
   LRTS,
   PRTS,
@@ -16,17 +13,12 @@ import {
   TECH_RANGE,
   axisCentre,
   defaultRace,
-  economyPoints,
   effectiveBaseline,
-  expensiveBaselineRaise,
   habitableIn,
   habitability,
   handicap,
   raceToJson,
-  steppedPoints,
-  techCurve,
   terms,
-  tri,
   validate,
   type Axis3,
   type EconKey,
@@ -35,7 +27,6 @@ import {
   type PrtId,
   type Race,
   type Tech6,
-  type Term,
 } from "@jason-stars/engine/race";
 import "./wizard.css";
 
@@ -73,20 +64,12 @@ type Editor = {
   setRace: (race: Race) => void;
   errors: string[];
   score: number;
-  pending: boolean;
   points: number;
-  rows: Term[];
   bought: Handicap;
 };
 
-function signed(points: number): string {
-  return points > 0 ? `+${points}` : String(points);
-}
-
-function balanceTone(points: number): string {
-  if (points < 0) return "balance-low";
-  if (points > 50) return "balance-high";
-  return "balance-ok";
+function pricedRace(race: Race): Race {
+  return race.exp_tech3 ? { ...race, exp_tech3: false } : race;
 }
 
 function habKey(race: Race): string {
@@ -185,10 +168,13 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
   const [page, setPage] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   const { score, pending } = useHabScore(race);
-  const rows = useMemo(() => terms(race, score), [race, score]);
-  const points = useMemo(() => rows.reduce((sum, row) => sum + row.points, 0), [rows]);
-  const errors = useMemo(() => validate(race, points), [race, points]);
-  const bought = useMemo(() => handicap(race, points), [race, points]);
+  const scored = useMemo(() => pricedRace(race), [race]);
+  const points = useMemo(
+    () => terms(scored, score).reduce((sum, row) => sum + row.points, 0),
+    [scored, score],
+  );
+  const errors = useMemo(() => validate(scored, points), [scored, points]);
+  const bought = useMemo(() => handicap(scored, points), [scored, points]);
   const pageTitle = PAGES[page] ?? PAGES[0];
 
   useEffect(() => {
@@ -213,12 +199,13 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
   }
 
   function finish() {
-    const freshErrors = validate(race);
+    const saved = pricedRace(race);
+    const freshErrors = validate(saved);
     if (freshErrors.length > 0) {
       setNotice(freshErrors[0] ?? "This race cannot be saved.");
       return;
     }
-    const body = JSON.stringify(raceToJson(race), null, 2);
+    const body = JSON.stringify(raceToJson(saved), null, 2);
     localStorage.setItem(STORAGE_KEY, body);
     const blob = new Blob([body], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -229,10 +216,10 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    setNotice(`Saved ${race.name}. Balance recomputed at ${points}.`);
+    setNotice(`Saved ${saved.name}.`);
   }
 
-  const editor: Editor = { race, setRace, errors, score, pending, points, rows, bought };
+  const editor: Editor = { race, setRace, errors, score, points, bought };
 
   return (
     <dialog
@@ -252,9 +239,15 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
                 <p className="eyebrow">Custom Race Wizard</p>
                 <h2 id={titleId}>{pageTitle}</h2>
               </div>
-              <button type="button" className="secondary" onClick={onClose}>
-                Close
-              </button>
+              <div className="wizard-tools">
+                <button type="button" className="secondary" onClick={onClose}>
+                  Close
+                </button>
+                <div className="race-points" aria-live="polite" aria-busy={pending}>
+                  <span>Race Points</span>
+                  <strong>{points}</strong>
+                </div>
+              </div>
             </div>
             <ol className="steps">
               {PAGES.map((label, index) => (
@@ -276,7 +269,6 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
                 {notice}
               </p>
             ) : null}
-            <BalancePanel editor={editor} />
             {page === 0 ? <IdentityPage editor={editor} onPrt={applyPrt} /> : null}
             {page === 1 ? <LrtPage editor={editor} /> : null}
             {page === 2 ? <HabPage editor={editor} /> : null}
@@ -303,32 +295,6 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
         </div>
       </div>
     </dialog>
-  );
-}
-
-function BalancePanel({ editor }: { editor: Editor }) {
-  const { points, rows, pending, errors } = editor;
-  const balanceErrors = errorsMatching(errors, "balance below 0");
-  return (
-    <aside className={`balance-panel ${balanceTone(points)}`} aria-live="polite" aria-busy={pending}>
-      <p className="balance-kicker">Balance</p>
-      <p className="balance-value">{points}</p>
-      {pending ? <p className="balance-note">Updating habitability…</p> : null}
-      {points > 50 ? <p className="balance-note">Points above 50 are lost.</p> : null}
-      {balanceErrors.map((error) => (
-        <p key={error} className="field-error" role="alert">
-          {error}
-        </p>
-      ))}
-      <ul className="term-list">
-        {rows.map((row) => (
-          <li key={row.label}>
-            <span>{row.label}</span>
-            <span>{signed(row.points)}</span>
-          </li>
-        ))}
-      </ul>
-    </aside>
   );
 }
 
@@ -388,7 +354,7 @@ function IdentityPage({ editor, onPrt }: { editor: Editor; onPrt: (prt: PrtId) =
       </div>
       <section className="summary" aria-label={`${def.name} summary`}>
         <h3>{def.name}</h3>
-        <p className="hint">Pool {def.pool}. Price 0. Baked traits start checked.</p>
+        <p className="hint">Baked traits start checked.</p>
         <p className="baseline">
           Baseline:{" "}
           {TECH_FIELDS.map((field, index) => (
@@ -400,9 +366,7 @@ function IdentityPage({ editor, onPrt }: { editor: Editor; onPrt: (prt: PrtId) =
         <p>Baked LRTs: {def.baked.length > 0 ? def.baked.join(", ") : "none"}</p>
         <ul>
           {def.abilities.map((ability) => (
-            <li key={ability.name}>
-              {ability.name} ({signed(ability.points)})
-            </li>
+            <li key={ability.name}>{ability.name}</li>
           ))}
         </ul>
       </section>
@@ -427,29 +391,24 @@ function LrtPage({ editor }: { editor: Editor }) {
           const blocked = race.prt === "WM" && lrt.id === "AdvancedMinefields";
           const reasonId = blocked ? "wm-minefields" : undefined;
           return (
-            <label key={lrt.id} className="lrt">
-              <header>
-                <span>
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    disabled={blocked && !checked}
-                    aria-describedby={reasonId}
-                    onChange={(event) => {
-                      const next = event.target.checked
-                        ? [...race.lrts, lrt.id]
-                        : race.lrts.filter((name) => name !== lrt.id);
-                      setRace({ ...race, lrts: next });
-                    }}
-                  />{" "}
-                  {lrt.name}
-                </span>
-              </header>
-              <p>{lrt.effect}</p>
+            <label key={lrt.id} className="lrt-check">
+              <input
+                type="checkbox"
+                checked={checked}
+                disabled={blocked && !checked}
+                aria-describedby={reasonId}
+                onChange={(event) => {
+                  const next = event.target.checked
+                    ? [...race.lrts, lrt.id]
+                    : race.lrts.filter((name) => name !== lrt.id);
+                  setRace({ ...race, lrts: next });
+                }}
+              />
+              {lrt.name}
               {blocked ? (
-                <p id="wm-minefields" className="field-error">
+                <span id="wm-minefields" className="field-error">
                   War Monger cannot take this trait
-                </p>
+                </span>
               ) : null}
               {forbidden
                 .filter((error) => error.includes(lrt.id))
@@ -471,12 +430,6 @@ function HabPage({ editor }: { editor: Editor }) {
   const odds = habitableIn(score);
   return (
     <>
-      <p className="hint">
-        {odds > 0
-          ? `1 in ${odds} planets will be habitable to your race.`
-          : "No planets will be habitable to your race."}
-      </p>
-      <p className="hint">Drag a band to move it. Narrow and widen change the width. Shift steps by 10.</p>
       <div className="hab-list">
         {AXES.map((name, index) => (
           <HabAxis
@@ -503,7 +456,7 @@ function HabPage({ editor }: { editor: Editor }) {
         ))}
       </div>
       <ClampNumber
-        label="Growth rate"
+        label="Maximum colonist growth rate per year"
         value={race.growth}
         min={1}
         max={20}
@@ -511,6 +464,11 @@ function HabPage({ editor }: { editor: Editor }) {
         error={errorsMatching(errors, "growth")[0]}
         onChange={(growthRate) => setRace({ ...race, growth: growthRate })}
       />
+      <p className="hab-odds">
+        {odds > 0
+          ? `1 in ${odds} planets will be habitable to your race.`
+          : "No planets will be habitable to your race."}
+      </p>
     </>
   );
 }
@@ -560,24 +518,20 @@ function HabAxis({
   }
 
   return (
-    <section className="hab-card" aria-labelledby={labelId}>
-      <h3 id={labelId}>{name}</h3>
+    <div className="hab-row">
+      <span id={labelId} className="hab-name">
+        {name}
+      </span>
       <label className="check">
         <input type="checkbox" checked={immune} onChange={(event) => onImmune(event.target.checked)} /> Immune
       </label>
-      {immune ? null : (
+      {immune ? (
+        <span className="hab-readout">Immune</span>
+      ) : (
         <>
-          <p className="hint">
-            {lo}–{hi}, centre {centre}, width {hi - lo}
-          </p>
-          <div className="choice-row">
-            <button type="button" onClick={(event) => step(event, narrowBand)}>
-              Narrow {name}
-            </button>
-            <button type="button" onClick={(event) => step(event, widenBand)}>
-              Widen {name}
-            </button>
-          </div>
+          <button type="button" aria-label={`Narrow ${name}`} onClick={(event) => step(event, narrowBand)}>
+            «
+          </button>
           <div
             ref={trackRef}
             className="hab-track"
@@ -613,6 +567,12 @@ function HabAxis({
             />
             <div className="hab-centre" style={{ left: `${(centre / 200) * 100}%` }} />
           </div>
+          <button type="button" aria-label={`Widen ${name}`} onClick={(event) => step(event, widenBand)}>
+            »
+          </button>
+          <span className="hab-readout">
+            {lo} to {hi}
+          </span>
         </>
       )}
       {errors.map((error) => (
@@ -620,7 +580,7 @@ function HabAxis({
           {error}
         </p>
       ))}
-    </section>
+    </div>
   );
 }
 
@@ -649,7 +609,6 @@ function EconomyFields({
             value={race[spec.key]}
             min={spec.min}
             max={spec.max}
-            points={economyPoints(race, spec.key)}
             error={errors.find((error) => error.startsWith(spec.label))}
             onChange={(value) => setRace({ ...race, [spec.key]: value })}
           />
@@ -669,28 +628,23 @@ function EconomyPage({ editor }: { editor: Editor }) {
         min={AR_RES_MIN}
         max={AR_RES_MAX}
         suffix="×100"
-        points={steppedPoints(AR_RES_PER, race.ar_res - AR_RES_DEFAULT)}
         error={errorsMatching(errors, "AltRealityResources")[0]}
         onChange={(ar_res) => setRace({ ...race, ar_res })}
       />
     );
   }
-  const gePoints = race.ge ? steppedPoints(GE_COST, 1) : 0;
   return (
     <div className="econ-groups">
       <fieldset className="group">
         <legend>Factories</legend>
         <EconomyFields editor={editor} keys={FACTORY_KEYS} />
-        <label className="econ-row">
-          <span>
-            <input
-              type="checkbox"
-              checked={race.ge}
-              onChange={(event) => setRace({ ...race, ge: event.target.checked })}
-            />{" "}
-            Factories cost less germanium
-          </span>
-          <span>{signed(gePoints)}</span>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={race.ge}
+            onChange={(event) => setRace({ ...race, ge: event.target.checked })}
+          />
+          Factories cost less germanium
         </label>
       </fieldset>
       <fieldset className="group">
@@ -708,33 +662,15 @@ function EconomyPage({ editor }: { editor: Editor }) {
 function ResearchPage({ editor }: { editor: Editor }) {
   const { race, setRace, errors } = editor;
   const baseline = effectiveBaseline(race);
-  const raise = expensiveBaselineRaise(race);
-  const cheapCount = race.rates.filter((rate) => rate === 0).length;
-  const expensiveCount = race.rates.filter((rate) => rate === 2).length;
   return (
     <>
       <p className="hint">Cheap is a 50% discount. Expensive is a 75% surcharge.</p>
-      <label className="econ-row">
-        <span>
-          <input
-            type="checkbox"
-            checked={race.exp_tech3}
-            onChange={(event) => setRace(clampTechToBaseline({ ...race, exp_tech3: event.target.checked }))}
-          />{" "}
-          Expensive fields start at tech 3
-        </span>
-        <span>{signed(-raise)}</span>
-      </label>
-      {race.prt === "JoAT" ? (
-        <p className="hint">Jack of All Trades raises an Expensive field to at least tech 4.</p>
-      ) : null}
       <div className="research-list">
         {TECH_FIELDS.map((field, index) => {
           const base = baseline[index] ?? 0;
           const min = Math.max(TECH_MIN, base - TECH_RANGE);
           const max = Math.min(TECH_MAX, base + TECH_RANGE);
           const level = race.tech[index] ?? base;
-          const fieldPoints = -techCurve(level - base);
           const rate = race.rates[index] ?? 1;
           return (
             <section key={field} className="research-card">
@@ -767,7 +703,6 @@ function ResearchPage({ editor }: { editor: Editor }) {
                 value={level}
                 min={min}
                 max={max}
-                points={fieldPoints}
                 error={errors.find((error) => error.startsWith(`${field} tech`))}
                 onChange={(next) => {
                   const tech = copyTech(race.tech);
@@ -779,7 +714,6 @@ function ResearchPage({ editor }: { editor: Editor }) {
           );
         })}
       </div>
-      <p className="hint">Research rates {signed(tri(expensiveCount) - tri(cheapCount))}.</p>
       {errors
         .filter((error) => error.includes("rate out of"))
         .map((error) => (
@@ -792,30 +726,11 @@ function ResearchPage({ editor }: { editor: Editor }) {
 }
 
 function ReviewPage({ editor }: { editor: Editor }) {
-  const { race, setRace, errors, rows, points, bought } = editor;
+  const { race, setRace, errors, points, bought } = editor;
   const blocked = race.prt === "AR" && (race.handicap_use === "Mines" || race.handicap_use === "Factories" || race.handicap_use === "Defenses");
   return (
     <>
-      <table className="breakdown">
-        <thead>
-          <tr>
-            <th>Term</th>
-            <th>Points</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.label}>
-              <td>{row.label}</td>
-              <td>{signed(row.points)}</td>
-            </tr>
-          ))}
-          <tr>
-            <td>Balance</td>
-            <td>{points}</td>
-          </tr>
-        </tbody>
-      </table>
+      <p className="review-total">Race Points {points}</p>
       {errors.length > 0 ? (
         <ul className="error-list">
           {errors.map((error) => (
@@ -825,7 +740,6 @@ function ReviewPage({ editor }: { editor: Editor }) {
       ) : (
         <p className="hint">No validation errors. This race can be saved.</p>
       )}
-      {points > 50 ? <p className="balance-note">Points above 50 are lost. Handicap uses 50.</p> : null}
       <label>
         Handicap use
         <select
@@ -853,7 +767,6 @@ function ClampNumber({
   min,
   max,
   onChange,
-  points,
   error,
   suffix,
   compact,
@@ -863,7 +776,6 @@ function ClampNumber({
   min: number;
   max: number;
   onChange: (value: number) => void;
-  points?: number;
   error: string | undefined;
   suffix?: string;
   compact?: boolean;
@@ -918,7 +830,6 @@ function ClampNumber({
           +
         </button>
         {suffix ? <span>{suffix}</span> : null}
-        {points !== undefined ? <span>{signed(points)}</span> : null}
       </div>
       {error ? (
         <p id={errorId} className="field-error" role="alert">
