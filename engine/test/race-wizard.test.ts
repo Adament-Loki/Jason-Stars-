@@ -310,6 +310,18 @@ describe("16.4 economy, research, and exploits", () => {
         race.col = 8;
       }, -120],
       ["JoAT", (race) => {
+        race.fop = 8;
+      }, -45],
+      ["JoAT", (race) => {
+        race.fop = 12;
+      }, 45],
+      ["JoAT", (race) => {
+        race.mop = 8;
+      }, -30],
+      ["JoAT", (race) => {
+        race.mop = 12;
+      }, 30],
+      ["JoAT", (race) => {
         race.fcost = 12;
         race.mout = 9;
       }, 105],
@@ -710,8 +722,8 @@ describe("16.6 validation, boundaries, and properties", () => {
     small.ge = true;
     small.mout = 12;
     small.fcost = 8;
-    small.fop = 11;
-    small.mop = 11;
+    small.fop = 9;
+    small.mop = 9;
     assert.equal(balance(small), 20);
     assert.equal(handicap(small).points, 20);
     const broke = defaultRace("JoAT");

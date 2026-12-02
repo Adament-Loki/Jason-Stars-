@@ -380,10 +380,10 @@ export const ECONOMY: readonly EconDef[] = [
   { key: "col", label: "Colonists per resource", min: 7, max: 25, def: 10, per: 40 },
   { key: "fout", label: "Resources per factory", min: 5, max: 15, def: 10, per: -40 },
   { key: "fcost", label: "Factory resource cost", min: 5, max: 25, def: 10, per: 20 },
-  { key: "fop", label: "Colonists per factory", min: 5, max: 25, def: 10, per: -15 },
+  { key: "fop", label: "Colonists per factory", min: 5, max: 25, def: 10, per: 15 },
   { key: "mout", label: "Mine rate", min: 5, max: 25, def: 10, per: -45 },
   { key: "mcost", label: "Mine resource cost", min: 2, max: 15, def: 5, per: 20 },
-  { key: "mop", label: "Colonists per mine", min: 5, max: 25, def: 10, per: -10 },
+  { key: "mop", label: "Colonists per mine", min: 5, max: 25, def: 10, per: 10 },
 ];
 
 export const GE_COST = -60;
