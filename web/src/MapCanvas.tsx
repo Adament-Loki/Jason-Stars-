@@ -108,7 +108,7 @@ export function MapCanvas({
     <div className="map-stage">
       <canvas
         ref={canvasRef}
-        aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets`}
+        aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets, opposite edges connected`}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           dragRef.current = {
@@ -187,15 +187,25 @@ function planetAt(
   const reach2 = reach * reach;
   let best: Planet | null = null;
   let bestDistance = reach2;
+  const copies = visibleCopies(view, canvas.clientWidth, canvas.clientHeight, universe.size);
 
   for (const planet of universe.planets) {
-    const { sx, sy } = toScreen(planet.x, planet.y, universe.size.y, view);
-    const dx = sx - x;
-    const dy = sy - y;
-    const distance = dx * dx + dy * dy;
-    if (distance <= bestDistance) {
-      bestDistance = distance;
-      best = planet;
+    for (let copyX = copies.xMin; copyX <= copies.xMax; copyX += 1) {
+      for (let copyY = copies.yMin; copyY <= copies.yMax; copyY += 1) {
+      const { sx, sy } = toScreen(
+        planet.x + copyX * universe.size.x,
+        planet.y + copyY * universe.size.y,
+        universe.size.y,
+        view,
+      );
+      const dx = sx - x;
+      const dy = sy - y;
+      const distance = dx * dx + dy * dy;
+      if (distance <= bestDistance) {
+        bestDistance = distance;
+        best = planet;
+      }
+      }
     }
   }
 
@@ -204,6 +214,29 @@ function planetAt(
 
 function planetRadius(view: View): number {
   return Math.min(2.5, Math.max(0.8, 5 * view.scale * 0.28));
+}
+
+type Copies = { xMin: number; xMax: number; yMin: number; yMax: number };
+
+function visibleCopies(
+  view: View,
+  width: number,
+  height: number,
+  size: { x: number; y: number; wrapX: boolean; wrapY: boolean },
+): Copies {
+  const worldLeft = (0 - view.offsetX) / view.scale;
+  const worldRight = (width - view.offsetX) / view.scale;
+  const yAt = (screenY: number) => size.y - (screenY - view.offsetY) / view.scale;
+  const worldTop = yAt(0);
+  const worldBottom = yAt(height);
+  const lowY = Math.min(worldTop, worldBottom);
+  const highY = Math.max(worldTop, worldBottom);
+  return {
+    xMin: size.wrapX ? Math.floor(worldLeft / size.x) : 0,
+    xMax: size.wrapX ? Math.floor((worldRight - 1e-9) / size.x) : 0,
+    yMin: size.wrapY ? Math.floor(lowY / size.y) : 0,
+    yMax: size.wrapY ? Math.floor(highY / size.y) : 0,
+  };
 }
 
 function toScreen(x: number, y: number, extentY: number, view: View): { sx: number; sy: number } {
@@ -245,7 +278,15 @@ function paint(
 ): void {
   const extentX = universe.size.x;
   const extentY = universe.size.y;
+  const wrapX = universe.size.wrapX;
+  const wrapY = universe.size.wrapY;
   const project = (x: number, y: number) => toScreen(x, y, extentY, view);
+  const worldLeft = wrapX ? (0 - view.offsetX) / view.scale : 0;
+  const worldRight = wrapX ? (width - view.offsetX) / view.scale : extentX;
+  const yAt = (screenY: number) => extentY - (screenY - view.offsetY) / view.scale;
+  const worldTop = wrapY ? yAt(0) : extentY;
+  const worldBottom = wrapY ? yAt(height) : 0;
+  const copies = visibleCopies(view, width, height, universe.size);
 
   context.fillStyle = "#070b14";
   context.fillRect(0, 0, width, height);
@@ -253,15 +294,19 @@ function paint(
   context.beginPath();
   context.strokeStyle = "rgba(186, 204, 230, 0.14)";
   context.lineWidth = 1;
-  for (let ly = 0; ly <= extentX; ly += 100) {
-    const from = project(ly, 0);
-    const to = project(ly, extentY);
+  const firstColumn = Math.floor(Math.min(worldLeft, worldRight) / 100) * 100;
+  const lastColumn = Math.max(worldLeft, worldRight);
+  for (let ly = firstColumn; ly <= lastColumn; ly += 100) {
+    const from = project(ly, worldBottom);
+    const to = project(ly, worldTop);
     context.moveTo(from.sx, from.sy);
     context.lineTo(to.sx, to.sy);
   }
-  for (let ly = 0; ly <= extentY; ly += 100) {
-    const from = project(0, ly);
-    const to = project(extentX, ly);
+  const firstRow = Math.floor(Math.min(worldBottom, worldTop) / 100) * 100;
+  const lastRow = Math.max(worldBottom, worldTop);
+  for (let ly = firstRow; ly <= lastRow; ly += 100) {
+    const from = project(worldLeft, ly);
+    const to = project(worldRight, ly);
     context.moveTo(from.sx, from.sy);
     context.lineTo(to.sx, to.sy);
   }
@@ -271,45 +316,66 @@ function paint(
   const far = project(extentX, extentY);
   context.strokeStyle = "rgba(232, 238, 248, 0.72)";
   context.lineWidth = 1.5;
-  context.strokeRect(
-    Math.min(origin.sx, far.sx),
-    Math.min(origin.sy, far.sy),
-    Math.abs(origin.sx - far.sx),
-    Math.abs(origin.sy - far.sy),
-  );
+  context.beginPath();
+  if (!wrapY) {
+    const topFrom = project(worldLeft, extentY);
+    const topTo = project(worldRight, extentY);
+    const bottomFrom = project(worldLeft, 0);
+    const bottomTo = project(worldRight, 0);
+    context.moveTo(topFrom.sx, topFrom.sy);
+    context.lineTo(topTo.sx, topTo.sy);
+    context.moveTo(bottomFrom.sx, bottomFrom.sy);
+    context.lineTo(bottomTo.sx, bottomTo.sy);
+  }
+  if (!wrapX) {
+    const leftFrom = project(0, worldBottom);
+    const leftTo = project(0, worldTop);
+    const rightFrom = project(extentX, worldBottom);
+    const rightTo = project(extentX, worldTop);
+    context.moveTo(leftFrom.sx, leftFrom.sy);
+    context.lineTo(leftTo.sx, leftTo.sy);
+    context.moveTo(rightFrom.sx, rightFrom.sy);
+    context.lineTo(rightTo.sx, rightTo.sy);
+  }
+  context.stroke();
 
   // One dot per planet. The closest pair in a cluster is about 5 ly apart.
   // Keep the dot under a third of that gap so neighbors stay separate,
-  // and do not shrink it below a visible point.
+  // and do not shrink it below a visible point. Copies repeat across both
+  // seams so the board continues instead of stopping.
   const radius = planetRadius(view);
-  let selected: { sx: number; sy: number } | null = null;
+  const selected: Array<{ sx: number; sy: number }> = [];
   context.fillStyle = "#f5f8ff";
   for (const planet of universe.planets) {
-    const point = project(planet.x, planet.y);
-    if (planet.homeworld) {
-      context.beginPath();
-      context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
-      context.strokeStyle = "#e6b34a";
-      context.lineWidth = 1.5;
-      context.stroke();
-      context.fillStyle = "#e6b34a";
-      context.beginPath();
-      context.arc(point.sx, point.sy, Math.max(radius, 2.2), 0, Math.PI * 2);
-      context.fill();
-      context.fillStyle = "#f5f8ff";
-    } else {
-      context.beginPath();
-      context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
-      context.fill();
+    for (let copyX = copies.xMin; copyX <= copies.xMax; copyX += 1) {
+      for (let copyY = copies.yMin; copyY <= copies.yMax; copyY += 1) {
+      const point = project(planet.x + copyX * extentX, planet.y + copyY * extentY);
+      if (planet.homeworld) {
+        context.beginPath();
+        context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
+        context.strokeStyle = "#e6b34a";
+        context.lineWidth = 1.5;
+        context.stroke();
+        context.fillStyle = "#e6b34a";
+        context.beginPath();
+        context.arc(point.sx, point.sy, Math.max(radius, 2.2), 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = "#f5f8ff";
+      } else {
+        context.beginPath();
+        context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+        context.fill();
+      }
+      if (planet.id === selectedId) selected.push(point);
+      }
     }
-    if (planet.id === selectedId) selected = point;
   }
 
-  if (selected) {
+  context.strokeStyle = "#8eb6ff";
+  context.lineWidth = 1.5;
+  for (const point of selected) {
     context.beginPath();
-    context.arc(selected.sx, selected.sy, radius + 4, 0, Math.PI * 2);
-    context.strokeStyle = "#8eb6ff";
-    context.lineWidth = 1.5;
+    context.arc(point.sx, point.sy, radius + 4, 0, Math.PI * 2);
     context.stroke();
   }
 
