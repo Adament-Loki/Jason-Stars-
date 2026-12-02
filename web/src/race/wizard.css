@@ -23,7 +23,7 @@ dialog.race-wizard[open] {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
 }
 
@@ -37,11 +37,40 @@ dialog.race-wizard[open] {
 
 .wizard-head {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wizard-title {
+  display: flex;
   justify-content: space-between;
   gap: 12px;
   align-items: flex-start;
-  padding: 16px 18px 12px;
-  border-bottom: 1px solid var(--line);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps button {
+  min-height: 28px;
+  padding: 3px 8px;
+  font-size: 12px;
+  background: transparent;
+}
+
+.steps button[aria-current="step"] {
+  background: #1a3358;
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 .wizard-head h2 {
@@ -71,12 +100,13 @@ dialog.race-wizard[open] {
 }
 
 .balance-panel {
-  margin: 12px;
-  padding: 12px;
+  align-self: start;
+  width: min(440px, 100%);
+  margin: 0;
+  padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #0c121e;
-  overflow: auto;
 }
 
 .balance-panel p {
@@ -218,6 +248,17 @@ dialog.race-wizard[open] {
   text-align: center;
 }
 
+.race-wizard .stepper-sm button,
+.race-wizard .stepper-sm input {
+  min-height: 28px;
+  height: 28px;
+  padding: 0 8px;
+}
+
+.race-wizard .stepper-sm input {
+  width: 3.2rem;
+}
+
 .choice-row,
 .icon-row,
 .segment {
@@ -291,12 +332,52 @@ dialog.race-wizard[open] {
   margin: 2px 0;
 }
 
-.lrt-list,
-.hab-list,
-.research-list {
+.hab-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.lrt-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.research-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.econ-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.group {
+  margin: 0;
+  min-width: 0;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.group legend {
+  padding: 0 4px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.race-wizard label.econ-row {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink);
 }
 
 .lrt,
@@ -399,17 +480,25 @@ dialog.race-wizard[open] {
   color: var(--danger-ink);
 }
 
+@media (max-width: 980px) {
+  .lrt-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 720px) {
   .wizard-shell {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
     overflow: hidden;
   }
 
-  .balance-panel {
-    order: -1;
-    max-height: 168px;
-    margin-bottom: 0;
+  .econ-groups,
+  .research-list {
+    grid-template-columns: 1fr;
+  }
+
+  .lrt-list {
+    grid-template-columns: 1fr 1fr;
   }
 
   .wizard-grid {

@@ -1,8 +1,11 @@
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
+  AR_RES_DEFAULT,
   AR_RES_MAX,
   AR_RES_MIN,
+  AR_RES_PER,
   ECONOMY,
+  GE_COST,
   HANDICAP_USES,
   LRTS,
   PRTS,
@@ -15,20 +18,18 @@ import {
   defaultRace,
   economyPoints,
   effectiveBaseline,
-  escalatedLrt,
   expensiveBaselineRaise,
-  gPrime,
-  habGrowthTerm,
+  habitableIn,
   habitability,
   handicap,
-  raceFromJson,
   raceToJson,
+  steppedPoints,
   techCurve,
   terms,
   tri,
   validate,
-  RaceJsonError,
   type Axis3,
+  type EconKey,
   type Handicap,
   type HandicapUse,
   type PrtId,
@@ -48,6 +49,10 @@ const PAGES = [
 ] as const;
 
 const AXES = ["Gravity", "Temperature", "Radiation"] as const;
+const AXIS_COLORS = ["#4c6fff", "#d03030", "#2f9e3a"] as const;
+const FACTORY_KEYS = ["fout", "fcost"] as const satisfies readonly EconKey[];
+const MINE_KEYS = ["mout", "mcost"] as const satisfies readonly EconKey[];
+const COLONIST_KEYS = ["col", "fop", "mop"] as const satisfies readonly EconKey[];
 
 const ICONS = [
   { name: "Star", d: "M12 2.5l2.6 6.4 6.9.6-5.2 4.4 1.6 6.7L12 17.8 6.1 20.6l1.6-6.7L2.5 9.5l6.9-.6z" },
@@ -128,10 +133,6 @@ function narrowBand(lo: number, hi: number, step: number): [number, number] {
   return [nextLo, nextHi];
 }
 
-function isDirty(race: Race): boolean {
-  return JSON.stringify(raceToJson(race)) !== JSON.stringify(raceToJson(defaultRace(race.prt)));
-}
-
 function clampTechToBaseline(race: Race): Race {
   const baseline = effectiveBaseline(race);
   const tech = copyTech(race.tech);
@@ -182,7 +183,6 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
   const titleId = useId();
   const [race, setRace] = useState(() => defaultRace("JoAT"));
   const [page, setPage] = useState(0);
-  const [pendingPrt, setPendingPrt] = useState<PrtId | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const { score, pending } = useHabScore(race);
   const rows = useMemo(() => terms(race, score), [race, score]);
@@ -210,13 +210,6 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
     fresh.plural = race.plural;
     fresh.icon = race.icon;
     setRace(fresh);
-    setPendingPrt(null);
-  }
-
-  function choosePrt(next: PrtId) {
-    if (next === race.prt) return;
-    if (isDirty(race)) setPendingPrt(next);
-    else applyPrt(next);
   }
 
   function finish() {
@@ -239,25 +232,6 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
     setNotice(`Saved ${race.name}. Balance recomputed at ${points}.`);
   }
 
-  function loadText(text: string) {
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      setNotice("That file is not JSON.");
-      return;
-    }
-    try {
-      const loaded = raceFromJson(parsed);
-      const recomputed = terms(loaded).reduce((sum, row) => sum + row.points, 0);
-      setRace(loaded);
-      setPendingPrt(null);
-      setNotice(`Loaded ${loaded.name}. Balance recomputed at ${recomputed}.`);
-    } catch (reason) {
-      setNotice(reason instanceof RaceJsonError ? reason.message : "Could not read that race.");
-    }
-  }
-
   const editor: Editor = { race, setRace, errors, score, pending, points, rows, bought };
 
   return (
@@ -266,11 +240,6 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
       className="race-wizard"
       aria-labelledby={titleId}
       onCancel={(event) => {
-        if (pendingPrt) {
-          event.preventDefault();
-          setPendingPrt(null);
-          return;
-        }
         event.preventDefault();
         onClose();
       }}
@@ -278,13 +247,28 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
       <div className="wizard-shell">
         <div className="wizard-main">
           <header className="wizard-head">
-            <div>
-              <p className="eyebrow">Custom Race Wizard · Step {page + 1} of 6</p>
-              <h2 id={titleId}>{pageTitle}</h2>
+            <div className="wizard-title">
+              <div>
+                <p className="eyebrow">Custom Race Wizard</p>
+                <h2 id={titleId}>{pageTitle}</h2>
+              </div>
+              <button type="button" className="secondary" onClick={onClose}>
+                Close
+              </button>
             </div>
-            <button type="button" className="secondary" onClick={onClose}>
-              Close
-            </button>
+            <ol className="steps">
+              {PAGES.map((label, index) => (
+                <li key={label}>
+                  <button
+                    type="button"
+                    aria-current={index === page ? "step" : undefined}
+                    onClick={() => setPage(index)}
+                  >
+                    {index + 1}. {label}
+                  </button>
+                </li>
+              ))}
+            </ol>
           </header>
           <div className="wizard-page" ref={pageRef}>
             {notice ? (
@@ -292,7 +276,8 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
                 {notice}
               </p>
             ) : null}
-            {page === 0 ? <IdentityPage editor={editor} onPrt={choosePrt} onLoad={loadText} /> : null}
+            <BalancePanel editor={editor} />
+            {page === 0 ? <IdentityPage editor={editor} onPrt={applyPrt} /> : null}
             {page === 1 ? <LrtPage editor={editor} /> : null}
             {page === 2 ? <HabPage editor={editor} /> : null}
             {page === 3 ? <EconomyPage editor={editor} /> : null}
@@ -316,24 +301,7 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
             </div>
           </footer>
         </div>
-        <BalancePanel editor={editor} />
       </div>
-      {pendingPrt ? (
-        <div className="confirm" role="alertdialog" aria-labelledby="prt-confirm-title" aria-modal="true">
-          <div className="confirm-card">
-            <h3 id="prt-confirm-title">Reset to {PRTS_BY_ID[pendingPrt].name}?</h3>
-            <p>This resets habitat, traits, economy, and research to that trait's defaults. The name and icon stay.</p>
-            <div>
-              <button type="button" className="secondary" autoFocus onClick={() => setPendingPrt(null)}>
-                Cancel
-              </button>
-              <button type="button" onClick={() => applyPrt(pendingPrt)}>
-                Reset
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </dialog>
   );
 }
@@ -364,25 +332,26 @@ function BalancePanel({ editor }: { editor: Editor }) {
   );
 }
 
-function IdentityPage({ editor, onPrt, onLoad }: { editor: Editor; onPrt: (prt: PrtId) => void; onLoad: (text: string) => void }) {
+function IdentityPage({ editor, onPrt }: { editor: Editor; onPrt: (prt: PrtId) => void }) {
   const { race, setRace } = editor;
-  const fileRef = useRef<HTMLInputElement>(null);
   const def = PRTS_BY_ID[race.prt];
   return (
     <>
-      <div className="wizard-grid">
-        <label>
-          Name
-          <input value={race.name} onChange={(event) => setRace({ ...race, name: event.target.value })} />
-        </label>
-        <label>
-          Plural name
-          <input value={race.plural} onChange={(event) => setRace({ ...race, plural: event.target.value })} />
-        </label>
-      </div>
-      <div>
-        <p className="hint">Icon</p>
-        <div className="icon-row" role="radiogroup" aria-label="Icon">
+      <fieldset className="group">
+        <legend>Race</legend>
+        <div className="wizard-grid">
+          <label>
+            Name
+            <input value={race.name} onChange={(event) => setRace({ ...race, name: event.target.value })} />
+          </label>
+          <label>
+            Plural name
+            <input value={race.plural} onChange={(event) => setRace({ ...race, plural: event.target.value })} />
+          </label>
+        </div>
+        <div>
+          <p className="hint">Icon</p>
+          <div className="icon-row" role="radiogroup" aria-label="Icon">
           {ICONS.map((icon, index) => (
             <button
               key={icon.name}
@@ -398,11 +367,12 @@ function IdentityPage({ editor, onPrt, onLoad }: { editor: Editor; onPrt: (prt: 
               </svg>
             </button>
           ))}
+          </div>
         </div>
-      </div>
+      </fieldset>
       <div className="choice-row" role="radiogroup" aria-label="Primary racial trait">
         {PRTS.map((id) => (
-          <label key={id} className="choice">
+          <label key={id} className="choice" onClick={() => onPrt(id)}>
             <input
               type="radio"
               name="prt"
@@ -418,7 +388,7 @@ function IdentityPage({ editor, onPrt, onLoad }: { editor: Editor; onPrt: (prt: 
       </div>
       <section className="summary" aria-label={`${def.name} summary`}>
         <h3>{def.name}</h3>
-        <p className="hint">Pool {def.pool}. Price 0. Baseline tech and baked traits are included.</p>
+        <p className="hint">Pool {def.pool}. Price 0. Baked traits start checked.</p>
         <p className="baseline">
           Baseline:{" "}
           {TECH_FIELDS.map((field, index) => (
@@ -436,38 +406,16 @@ function IdentityPage({ editor, onPrt, onLoad }: { editor: Editor; onPrt: (prt: 
           ))}
         </ul>
       </section>
-      <div className="choice-row">
-        <button type="button" className="secondary" onClick={() => fileRef.current?.click()}>
-          Load race JSON
-        </button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            void file.text().then(onLoad);
-            event.target.value = "";
-          }}
-        />
-      </div>
     </>
   );
 }
 
 function LrtPage({ editor }: { editor: Editor }) {
   const { race, setRace, errors } = editor;
-  const baked = new Set(PRTS_BY_ID[race.prt].baked);
-  const net = escalatedLrt(race.lrts) - escalatedLrt(PRTS_BY_ID[race.prt].baked);
   const duplicate = errorsMatching(errors, "unknown or duplicate LRT");
   const forbidden = errors.filter((error) => error.includes("cannot take"));
   return (
     <>
-      <p className="hint">
-        Net LRT cost {signed(net)}. A positive cost spends points. Baked traits start included; untick one to take the refund.
-      </p>
       {duplicate.map((error) => (
         <p key={error} className="field-error" role="alert">
           {error}
@@ -478,8 +426,6 @@ function LrtPage({ editor }: { editor: Editor }) {
           const checked = race.lrts.includes(lrt.id);
           const blocked = race.prt === "WM" && lrt.id === "AdvancedMinefields";
           const reasonId = blocked ? "wm-minefields" : undefined;
-          const withIt = checked ? race.lrts : [...race.lrts, lrt.id];
-          const marginal = escalatedLrt(withIt) - escalatedLrt(withIt.filter((name) => name !== lrt.id));
           return (
             <label key={lrt.id} className="lrt">
               <header>
@@ -497,11 +443,6 @@ function LrtPage({ editor }: { editor: Editor }) {
                     }}
                   />{" "}
                   {lrt.name}
-                  {baked.has(lrt.id) ? <span className="tag"> included</span> : null}
-                </span>
-                <span>
-                  {signed(lrt.price)}
-                  {baked.has(lrt.id) && !checked ? ` · Refund ${marginal}` : checked && lrt.price !== 0 ? ` · ${marginal}` : ""}
                 </span>
               </header>
               <p>{lrt.effect}</p>
@@ -526,18 +467,22 @@ function LrtPage({ editor }: { editor: Editor }) {
 }
 
 function HabPage({ editor }: { editor: Editor }) {
-  const { race, setRace, errors, score, pending } = editor;
-  const growth = gPrime(race.growth);
-  const habitat = habGrowthTerm(race, score);
+  const { race, setRace, errors, score } = editor;
+  const odds = habitableIn(score);
   return (
     <>
-      <p className="hint">Shift steps by 10. Drag a band to move it. Arrow keys move; up widens and down narrows.</p>
+      <p className="hint">
+        {odds > 0
+          ? `1 in ${odds} planets will be habitable to your race.`
+          : "No planets will be habitable to your race."}
+      </p>
+      <p className="hint">Drag a band to move it. Narrow and widen change the width. Shift steps by 10.</p>
       <div className="hab-list">
         {AXES.map((name, index) => (
           <HabAxis
             key={name}
             name={name}
-            index={index}
+            color={AXIS_COLORS[index] ?? AXIS_COLORS[0]}
             lo={race.lo[index] ?? 0}
             hi={race.hi[index] ?? 0}
             immune={race.imm[index] ?? false}
@@ -566,16 +511,13 @@ function HabPage({ editor }: { editor: Editor }) {
         error={errorsMatching(errors, "growth")[0]}
         onChange={(growthRate) => setRace({ ...race, growth: growthRate })}
       />
-      {race.prt === "HE" ? <p className="hint">plays at 2× = {race.growth * 2}%</p> : null}
-      <p className="hint">
-        H {pending ? "…" : score} · g′ {growth.gp} · Habitat and growth {signed(habitat)}
-      </p>
     </>
   );
 }
 
 function HabAxis({
   name,
+  color,
   lo,
   hi,
   immune,
@@ -584,7 +526,7 @@ function HabAxis({
   onImmune,
 }: {
   name: string;
-  index: number;
+  color: string;
   lo: number;
   hi: number;
   immune: boolean;
@@ -629,17 +571,11 @@ function HabAxis({
             {lo}–{hi}, centre {centre}, width {hi - lo}
           </p>
           <div className="choice-row">
-            <button type="button" onClick={(event) => step(event, (a, b, amount) => moveBand(a, b, -amount))}>
-              Move {name} left
-            </button>
             <button type="button" onClick={(event) => step(event, narrowBand)}>
               Narrow {name}
             </button>
             <button type="button" onClick={(event) => step(event, widenBand)}>
               Widen {name}
-            </button>
-            <button type="button" onClick={(event) => step(event, (a, b, amount) => moveBand(a, b, amount))}>
-              Move {name} right
             </button>
           </div>
           <div
@@ -666,7 +602,15 @@ function HabAxis({
               event.preventDefault();
             }}
           >
-            <div className="hab-range" style={{ left: `${(lo / 200) * 100}%`, width: `${((hi - lo) / 200) * 100}%` }} />
+            <div
+              className="hab-range"
+              style={{
+                left: `${(lo / 200) * 100}%`,
+                width: `${((hi - lo) / 200) * 100}%`,
+                background: color,
+                borderColor: color,
+              }}
+            />
             <div className="hab-centre" style={{ left: `${(centre / 200) * 100}%` }} />
           </div>
         </>
@@ -680,46 +624,83 @@ function HabAxis({
   );
 }
 
+function econByKey(key: EconKey) {
+  const spec = ECONOMY.find((row) => row.key === key);
+  if (!spec) throw new Error(`missing economy field ${key}`);
+  return spec;
+}
+
+function EconomyFields({
+  editor,
+  keys,
+}: {
+  editor: Editor;
+  keys: readonly EconKey[];
+}) {
+  const { race, setRace, errors } = editor;
+  return (
+    <>
+      {keys.map((key) => {
+        const spec = econByKey(key);
+        return (
+          <ClampNumber
+            key={spec.key}
+            label={spec.label}
+            value={race[spec.key]}
+            min={spec.min}
+            max={spec.max}
+            points={economyPoints(race, spec.key)}
+            error={errors.find((error) => error.startsWith(spec.label))}
+            onChange={(value) => setRace({ ...race, [spec.key]: value })}
+          />
+        );
+      })}
+    </>
+  );
+}
+
 function EconomyPage({ editor }: { editor: Editor }) {
   const { race, setRace, errors } = editor;
   if (race.prt === "AR") {
     return (
       <ClampNumber
-        label="AltRealityResources"
+        label="Colonists per resource"
         value={race.ar_res}
         min={AR_RES_MIN}
         max={AR_RES_MAX}
-        points={40 * (race.ar_res - 10)}
+        suffix="×100"
+        points={steppedPoints(AR_RES_PER, race.ar_res - AR_RES_DEFAULT)}
         error={errorsMatching(errors, "AltRealityResources")[0]}
         onChange={(ar_res) => setRace({ ...race, ar_res })}
       />
     );
   }
+  const gePoints = race.ge ? steppedPoints(GE_COST, 1) : 0;
   return (
-    <div className="lrt-list">
-      {ECONOMY.map((spec) => (
-        <ClampNumber
-          key={spec.key}
-          label={spec.label}
-          value={race[spec.key]}
-          min={spec.min}
-          max={spec.max}
-          points={economyPoints(race, spec.key)}
-          error={errors.find((error) => error.startsWith(spec.label))}
-          onChange={(value) => setRace({ ...race, [spec.key]: value })}
-        />
-      ))}
-      <label className="econ-row">
-        <span>
-          <input
-            type="checkbox"
-            checked={race.ge}
-            onChange={(event) => setRace({ ...race, ge: event.target.checked })}
-          />{" "}
-          Factories cost less germanium
-        </span>
-        <span>{race.ge ? "-60" : "0"}</span>
-      </label>
+    <div className="econ-groups">
+      <fieldset className="group">
+        <legend>Factories</legend>
+        <EconomyFields editor={editor} keys={FACTORY_KEYS} />
+        <label className="econ-row">
+          <span>
+            <input
+              type="checkbox"
+              checked={race.ge}
+              onChange={(event) => setRace({ ...race, ge: event.target.checked })}
+            />{" "}
+            Factories cost less germanium
+          </span>
+          <span>{signed(gePoints)}</span>
+        </label>
+      </fieldset>
+      <fieldset className="group">
+        <legend>Mines</legend>
+        <EconomyFields editor={editor} keys={MINE_KEYS} />
+      </fieldset>
+      <fieldset className="group">
+        <legend>Colonists</legend>
+        <EconomyFields editor={editor} keys={COLONIST_KEYS} />
+      </fieldset>
     </div>
   );
 }
@@ -728,22 +709,11 @@ function ResearchPage({ editor }: { editor: Editor }) {
   const { race, setRace, errors } = editor;
   const baseline = effectiveBaseline(race);
   const raise = expensiveBaselineRaise(race);
-  let cheapCount = 0;
-  let expensiveCount = 0;
-  const schedule = TECH_FIELDS.map((field, index) => {
-    const rate = race.rates[index] ?? 1;
-    if (rate === 0) {
-      cheapCount += 1;
-      return { field, text: `Cheap #${cheapCount}`, points: -150 * cheapCount };
-    }
-    if (rate === 2) {
-      expensiveCount += 1;
-      return { field, text: `Expensive #${expensiveCount}`, points: 150 * expensiveCount };
-    }
-    return { field, text: "Normal", points: 0 };
-  });
+  const cheapCount = race.rates.filter((rate) => rate === 0).length;
+  const expensiveCount = race.rates.filter((rate) => rate === 2).length;
   return (
     <>
+      <p className="hint">Cheap is a 50% discount. Expensive is a 75% surcharge.</p>
       <label className="econ-row">
         <span>
           <input
@@ -768,10 +738,7 @@ function ResearchPage({ editor }: { editor: Editor }) {
           const rate = race.rates[index] ?? 1;
           return (
             <section key={field} className="research-card">
-              <div className="research-top">
-                <h3>{field}</h3>
-                <span>{signed(fieldPoints)}</span>
-              </div>
+              <h3>{field}</h3>
               <div className="segment" role="radiogroup" aria-label={`${field} research rate`}>
                 {(
                   [
@@ -795,10 +762,12 @@ function ResearchPage({ editor }: { editor: Editor }) {
                 ))}
               </div>
               <ClampNumber
-                label={`${field} starting tech`}
+                compact
+                label="Your race will start the game with Tech Level"
                 value={level}
                 min={min}
                 max={max}
+                points={fieldPoints}
                 error={errors.find((error) => error.startsWith(`${field} tech`))}
                 onChange={(next) => {
                   const tech = copyTech(race.tech);
@@ -806,23 +775,11 @@ function ResearchPage({ editor }: { editor: Editor }) {
                   setRace({ ...race, tech });
                 }}
               />
-              <p className="hint">
-                Baseline {base}. Allowed {min}–{max}.
-              </p>
             </section>
           );
         })}
       </div>
-      <section className="summary" aria-label="Research rate subtotal">
-        <h3>Research rates {signed(tri(expensiveCount) - tri(cheapCount))}</h3>
-        <ul>
-          {schedule.map((row) => (
-            <li key={row.field}>
-              {row.field}: {row.text} {signed(row.points)}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <p className="hint">Research rates {signed(tri(expensiveCount) - tri(cheapCount))}.</p>
       {errors
         .filter((error) => error.includes("rate out of"))
         .map((error) => (
@@ -899,6 +856,7 @@ function ClampNumber({
   points,
   error,
   suffix,
+  compact,
 }: {
   label: string;
   value: number;
@@ -908,14 +866,27 @@ function ClampNumber({
   points?: number;
   error: string | undefined;
   suffix?: string;
+  compact?: boolean;
 }) {
   const [text, setText] = useState(String(value));
+  const shown = useRef(value);
   const errorId = useId();
-  useEffect(() => setText(String(value)), [value]);
+  useEffect(() => {
+    shown.current = value;
+    setText(String(value));
+  }, [value]);
 
   function commit(nextText: string) {
     const parsed = Number(nextText);
     const next = Number.isInteger(parsed) ? Math.min(max, Math.max(min, parsed)) : value;
+    shown.current = next;
+    setText(String(next));
+    onChange(next);
+  }
+
+  function bump(delta: number) {
+    const next = Math.min(max, Math.max(min, shown.current + delta));
+    shown.current = next;
     setText(String(next));
     onChange(next);
   }
@@ -923,8 +894,8 @@ function ClampNumber({
   return (
     <div className="wizard-field">
       <span>{label}</span>
-      <div className="stepper">
-        <button type="button" aria-label={`Decrease ${label}`} onClick={() => onChange(Math.max(min, value - 1))}>
+      <div className={compact ? "stepper stepper-sm" : "stepper"}>
+        <button type="button" aria-label={`Decrease ${label}`} onClick={() => bump(-1)}>
           −
         </button>
         <input
@@ -943,7 +914,7 @@ function ClampNumber({
             if (event.key === "Enter") commit(text);
           }}
         />
-        <button type="button" aria-label={`Increase ${label}`} onClick={() => onChange(Math.min(max, value + 1))}>
+        <button type="button" aria-label={`Increase ${label}`} onClick={() => bump(1)}>
           +
         </button>
         {suffix ? <span>{suffix}</span> : null}
