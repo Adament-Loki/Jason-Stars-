@@ -1,4 +1,6 @@
 import {
+  AR_RES_DEFAULT,
+  AR_RES_PER,
   ECONOMY,
   GE_COST,
   GLOBAL_TECH_DEFAULT,
@@ -115,19 +117,49 @@ export function habGrowthTerm(race: Race, score: number = habitability(race)): n
   return truncDiv(REF_COST - price + refund, 3);
 }
 
+/**
+ * Rising step cost. Step n from the default is n times `per`.
+ * A worse setting refunds; a better setting costs.
+ */
+export function steppedPoints(per: number, delta: number): number {
+  if (delta === 0 || per === 0) return 0;
+  const steps = Math.abs(delta);
+  const magnitude = floorDiv(Math.abs(per) * steps * (steps + 1), 2);
+  return Math.sign(per) * Math.sign(delta) * magnitude;
+}
+
 export function economyPoints(race: Race, key: EconKey): number {
   const spec = ECONOMY.find((row) => row.key === key);
   if (!spec) return 0;
-  return spec.per * (race[key] - spec.def);
+  return steppedPoints(spec.per, race[key] - spec.def);
 }
 
 export function economyTerms(race: Race): Term[] {
   const terms: Term[] = ECONOMY.map((row) => ({
     label: row.label,
-    points: row.per * (race[row.key] - row.def),
+    points: steppedPoints(row.per, race[row.key] - row.def),
   }));
-  terms.push({ label: "Factories cost less germanium", points: race.ge ? GE_COST : 0 });
+  terms.push({ label: "Factories cost less germanium", points: race.ge ? steppedPoints(GE_COST, 1) : 0 });
   return terms;
+}
+
+let everyPlanetScore: number | undefined;
+
+function everyPlanet(): number {
+  if (everyPlanetScore === undefined) {
+    everyPlanetScore = habitability({
+      lo: [40, 40, 40],
+      hi: [160, 160, 160],
+      imm: [true, true, true],
+    });
+  }
+  return everyPlanetScore;
+}
+
+/** Whole-number "1 in X" from H against the all-planet score. */
+export function habitableIn(score: number): number {
+  if (score <= 0) return 0;
+  return roundHalfAway(everyPlanet() / score);
 }
 
 export function packageValue(prt: PrtId): number {
@@ -156,7 +188,10 @@ export function terms(race: Race, knownScore?: number): Term[] {
     points: knownScore === undefined ? habGrowthTerm(race) : habGrowthTerm(race, knownScore),
   });
   if (race.prt === "AR") {
-    rows.push({ label: "AltRealityResources", points: 40 * (race.ar_res - 10) });
+    rows.push({
+      label: "AltRealityResources",
+      points: steppedPoints(AR_RES_PER, race.ar_res - AR_RES_DEFAULT),
+    });
   } else {
     rows.push(...economyTerms(race));
   }

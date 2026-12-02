@@ -24,6 +24,7 @@ import {
   escalatedLrt,
   gPrime,
   habGrowthTerm,
+  habitableIn,
   handicap,
   habitability,
   innate,
@@ -80,6 +81,9 @@ describe("16.1 constants and tables", () => {
     assert.equal(clusterWeight(50), 1.5);
     assert.equal(clusterWeight(100), 2);
     assert.equal(clusterWeight(200), 1);
+    assert.equal(habitableIn(243000), 1);
+    assert.equal(habitableIn(H_DEFAULT), 5);
+    assert.equal(habitableIn(0), 0);
   });
 
   it("matches g', tech curve, LRT prices, pools, baselines, and baked LRTs", () => {
@@ -297,12 +301,24 @@ describe("16.4 economy, research, and exploits", () => {
   it("applies the listed deltas from the default balance", () => {
     const cases: Array<[PrtId, (race: Race) => void, number]> = [
       ["JoAT", (race) => {
+        race.col = 11;
+      }, 40],
+      ["JoAT", (race) => {
+        race.col = 12;
+      }, 120],
+      ["JoAT", (race) => {
+        race.col = 8;
+      }, -120],
+      ["JoAT", (race) => {
         race.fcost = 12;
         race.mout = 9;
-      }, 85],
+      }, 105],
+      ["AR", (race) => {
+        race.ar_res = 8;
+      }, -300],
       ["AR", (race) => {
         race.ar_res = 12;
-      }, 80],
+      }, 300],
       ["AR", (race) => {
         race.fout = 15;
         race.mout = 25;
@@ -375,6 +391,7 @@ describe("16.5 worked races", () => {
     terms: Array<[string, number]>;
     balance: number;
     handicap: [number, string, string];
+    errors?: string[];
   }> = [
     {
       json: {
@@ -433,12 +450,13 @@ describe("16.5 worked races", () => {
       },
       terms: [
         ["Starting pool (AR)", 1200],
-        ["AltRealityResources", -80],
+        ["AltRealityResources", -300],
         ["Starting tech vs PRT baseline", -900],
         ["LRTs vs PRT package", -193],
       ],
-      balance: 27,
-      handicap: [27, "SurfaceMinerals", "270 kT surface minerals"],
+      balance: -193,
+      errors: ["balance below 0"],
+      handicap: [0, "SurfaceMinerals", "0 kT surface minerals"],
     },
     {
       json: {
@@ -540,7 +558,7 @@ describe("16.5 worked races", () => {
   for (const example of examples) {
     it(String((example.json as { name: string }).name), () => {
       const race = raceFromJson(example.json);
-      assert.deepEqual(validate(race), []);
+      assert.deepEqual(validate(race), example.errors ?? []);
       assert.deepEqual(
         terms(race).map((row) => [row.label, row.points]),
         example.terms,
@@ -689,9 +707,11 @@ describe("16.6 validation, boundaries, and properties", () => {
   it("caps handicap at 50, keeps a small balance, and gives nothing when overspent", () => {
     assert.equal(handicap(defaultRace("JoAT")).points, 50);
     const small = defaultRace("JoAT");
-    small.mout = 14;
-    small.fout = 11;
-    small.fcost = 7;
+    small.ge = true;
+    small.mout = 12;
+    small.fcost = 8;
+    small.fop = 11;
+    small.mop = 11;
     assert.equal(balance(small), 20);
     assert.equal(handicap(small).points, 20);
     const broke = defaultRace("JoAT");

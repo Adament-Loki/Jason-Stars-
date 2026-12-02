@@ -372,7 +372,7 @@ export type EconDef = {
   min: number;
   max: number;
   def: number;
-  /** Shown points per +1 above the default. */
+  /** Signed base of the first step from the default. Step n is n times this base. */
   per: number;
 };
 
@@ -389,7 +389,7 @@ export const ECONOMY: readonly EconDef[] = [
 export const GE_COST = -60;
 export const AR_RES_MIN = 7;
 export const AR_RES_MAX = 25;
-export const AR_RES_PER = 40;
+export const AR_RES_PER = 100;
 export const AR_RES_DEFAULT = 10;
 
 export function isPrt(value: unknown): value is PrtId {

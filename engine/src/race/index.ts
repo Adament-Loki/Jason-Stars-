@@ -71,6 +71,8 @@ export {
   economyPoints,
   economyTerms,
   expensiveBaselineRaise,
+  habitableIn,
+  steppedPoints,
   effectiveBaseline,
   escalatedLrt,
   gPrime,
