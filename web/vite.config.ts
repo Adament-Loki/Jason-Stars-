@@ -10,6 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@jason-stars/contracts": path.join(here, "../contracts/src/index.ts"),
+      "@jason-stars/engine/race": path.join(here, "../engine/src/race/index.ts"),
     },
   },
   server: {
