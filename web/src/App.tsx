@@ -3,6 +3,7 @@ import { SEED_MAX, type Planet, type Size, type SizeName, type Universe } from "
 import { ApiError, fetchCatalog, fetchUniverse, generateUniverse, parseSeed } from "./api";
 import { MapCanvas } from "./MapCanvas";
 import { PlanetSummary } from "./PlanetSummary";
+import { RaceWizard } from "./race/Wizard";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -21,6 +22,7 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [wizardOpen, setWizardOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -125,6 +127,9 @@ export function App() {
           <button type="button" className="secondary" disabled={!sizes || generating} onClick={onRandom}>
             Random seed
           </button>
+          <button type="button" className="secondary" onClick={() => setWizardOpen(true)}>
+            Custom race
+          </button>
         </form>
       </header>
 
@@ -156,6 +161,7 @@ export function App() {
             : "No planets yet. Clusters are not drawn."}
         </p>
       </section>
+      {wizardOpen ? <RaceWizard onClose={() => setWizardOpen(false)} /> : null}
     </div>
   );
 }
