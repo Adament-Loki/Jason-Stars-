@@ -1,7 +1,19 @@
 export { CATEGORY_DIR, FIELD_LABEL, FIELDS, emptyLevels, isField } from "./fields.js";
 export type { Field } from "./fields.js";
-export { ORIGINAL_REFERENCE_SUM, parseCostTable } from "./costs.js";
+export { ORIGINAL_REFERENCE_SUM, levelCost, parseCostTable, researchPool, sumLevels } from "./costs.js";
 export type { CostTable } from "./costs.js";
+export {
+  evenAllocation,
+  formatWeight,
+  grRawWeights,
+  largestRemainder,
+  normalizedGrWeights,
+  planResearchSpend,
+  splitEvenly,
+} from "./allocate.js";
+export type { SpendPlan } from "./allocate.js";
+export { applyResearchTurn, effectiveTechLevel, initialResearchState } from "./turn.js";
+export type { ResearchEvent, ResearchState, TurnResult } from "./turn.js";
 export { parseResearchConfig } from "./config.js";
 export type { ResearchConfig } from "./config.js";
 export { buildLibrary, clearSchemaCache } from "./library.js";

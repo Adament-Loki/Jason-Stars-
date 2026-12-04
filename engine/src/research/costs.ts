@@ -1,4 +1,6 @@
-import { asRecord, readNumber } from "./config.js";
+import { roundHalfAway } from "../race/int.js";
+import { asRecord, readNumber, type ResearchConfig } from "./config.js";
+import { FIELDS, type Field } from "./fields.js";
 
 /** Stars! levels 1–26 reference sum. The 42-level table must stay within 0.001 of 1.75 times this. */
 export const ORIGINAL_REFERENCE_SUM = 677_390;
@@ -52,4 +54,28 @@ export function parseCostTable(document: unknown): CostParse {
   }
   if (problems.length > 0) return { ok: false, problems };
   return { ok: true, costs: { maxLevel: maxLevel, baseCost: table, fileFee } };
+}
+
+export function sumLevels(levels: Record<Field, number>): number {
+  return FIELDS.reduce((total, field) => total + levels[field], 0);
+}
+
+/** Cost of the next level. `totalLevels` is the empire total before this level is bought. */
+export function levelCost(options: {
+  costs: CostTable;
+  config: ResearchConfig;
+  nextLevel: number;
+  totalLevels: number;
+  factor: number;
+  slowTech: boolean;
+}): number {
+  const base = options.costs.baseCost[options.nextLevel];
+  if (base === undefined) throw new Error(`no base cost for level ${options.nextLevel}`);
+  const slow = options.slowTech ? options.config.slowTechMultiplier : 1;
+  const raw = (base + options.totalLevels * options.config.techFeeCoefficient) * options.factor * slow;
+  return roundHalfAway(raw);
+}
+
+export function researchPool(resources: number, budgetPct: number): number {
+  return roundHalfAway((resources * budgetPct) / 100);
 }
