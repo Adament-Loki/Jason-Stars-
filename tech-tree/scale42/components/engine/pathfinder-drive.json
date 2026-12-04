@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "pathfinder-drive",
+  "name": "Pathfinder Drive",
+  "description": "Cheap long-range engine for small and medium hulls only. Efficient to warp 6, so scouts and colony ships can still explore.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/pathfinder-drive.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 4,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 6,
+    "ironium": 4,
+    "boranium": 0,
+    "germanium": 1
+  },
+  "mass": 4,
+  "stats": {
+    "idealSpeed": 6,
+    "freeSpeed": 3,
+    "maxSafeSpeed": 8,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      15,
+      40,
+      90,
+      300,
+      600,
+      900,
+      1200
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "design: scale42 engine rework (balance placeholder)"
+  ],
+  "sources": [
+    "scale42-engine-rework",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "maxHullSizeRank": 2,
+  "notes": [
+    "Not a ram scoop. Restricted to hulls with sizeRank <= 2 (small, medium)."
+  ],
+  "mtOnly": false,
+  "origin": "invented",
+  "techSource": "new-engine-rework"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "rhino-scanner",
+  "name": "Rhino Scanner",
+  "description": "Scanner: 50 ly range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/rhino-scanner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 2,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 3,
+    "ironium": 3,
+    "boranium": 0,
+    "germanium": 2
+  },
+  "mass": 5,
+  "stats": {
+    "scanRange": 50
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 1,
+    "bitmapIndex": 48
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

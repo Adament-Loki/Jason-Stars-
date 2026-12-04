@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "dna-scanner",
+  "name": "DNA Scanner",
+  "description": "Scanner: 125 ly range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/dna-scanner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 5,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 8,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 5,
+    "ironium": 1,
+    "boranium": 1,
+    "germanium": 1
+  },
+  "mass": 2,
+  "stats": {
+    "scanRange": 125
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 3,
+    "bitmapIndex": 52
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

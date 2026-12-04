@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "snooper-320x",
+  "name": "Snooper 320X",
+  "description": "Planetary scanner: 320 ly range, 160 ly penetrating.",
+  "category": "PlanetaryScanner",
+  "slotType": "None",
+  "image": "images/components/snooper-320x.png",
+  "techLevel": {
+    "energy": 6,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 19,
+    "biotechnology": 6,
+    "miniaturization": 0,
+    "planetary": 17
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 100,
+    "ironium": 10,
+    "boranium": 10,
+    "germanium": 70
+  },
+  "mass": 0,
+  "stats": {
+    "scanRange": 320,
+    "scanRangePen": 160
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgplanetary",
+    "index": 5,
+    "bitmapIndex": 84
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "Scale50: gained Planetary/Orbital requirement 19 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['AR']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "oracle-scanner",
+  "name": "Oracle Scanner",
+  "description": "Deep-space scanner with excellent penetration.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/oracle-scanner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 34,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 60,
+    "ironium": 0,
+    "boranium": 8,
+    "germanium": 20
+  },
+  "mass": 14,
+  "stats": {
+    "scanRange": 650,
+    "scanRangePen": 325
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

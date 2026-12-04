@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "interspace-10",
+  "name": "Interspace-10",
+  "description": "Warp 10 engine, safe to warp 10; only available to races that chose No Ram Scoop Engines (NRSE).",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/interspace-10.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 14,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "NRSE"
+  ],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 60,
+    "ironium": 18,
+    "boranium": 25,
+    "germanium": 10
+  },
+  "mass": 25,
+  "stats": {
+    "idealSpeed": 10,
+    "freeSpeed": 1,
+    "maxSafeSpeed": 10,
+    "fuelUsage": [
+      0,
+      0,
+      10,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgengine",
+    "index": 7,
+    "bitmapIndex": 12
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

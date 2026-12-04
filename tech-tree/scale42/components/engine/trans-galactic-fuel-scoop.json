@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "trans-galactic-fuel-scoop",
+  "name": "Trans-Galactic Fuel Scoop",
+  "description": "Engine: best at warp 8, free to warp 6, no breakdown risk to warp 9. Ram scoop: makes fuel at speed.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/trans-galactic-fuel-scoop.png",
+  "techLevel": {
+    "energy": 5,
+    "weapons": 0,
+    "propulsion": 12,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NRSE"
+  ],
+  "cost": {
+    "resources": 18,
+    "ironium": 5,
+    "boranium": 4,
+    "germanium": 12
+  },
+  "mass": 19,
+  "stats": {
+    "idealSpeed": 8,
+    "freeSpeed": 6,
+    "maxSafeSpeed": 9,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      88,
+      100,
+      145,
+      174
+    ],
+    "ramScoop": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgengine",
+    "index": 12,
+    "bitmapIndex": 6
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "minHullSizeRank": 3,
+  "notes": [
+    "scale42: ram scoops mount only on Cruiser-size and larger hulls (sizeRank >= 3)."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "battle-screen",
+  "name": "Battle Screen",
+  "description": "Combined Bear Neutrino Barrier, Energy Capacitor and Jammer 30. One Shield slot.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/battle-screen.png",
+  "techLevel": {
+    "energy": 35,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 26,
+    "biotechnology": 0,
+    "miniaturization": 18,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 42,
+    "ironium": 7,
+    "boranium": 0,
+    "germanium": 23
+  },
+  "mass": 3,
+  "stats": {
+    "shield": 100,
+    "beamBonus": 0.1,
+    "torpedoJamming": 0.3
+  },
+  "constituents": [
+    "bear-neutrino-barrier",
+    "energy-capacitor",
+    "jammer-30"
+  ],
+  "combination": {
+    "costPremium": 1.25,
+    "cloakCap": 0.9,
+    "jammerCap": 0.95
+  },
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats (summed from constituents)",
+    "cost (1.25× sum, designed not from Stars!)"
+  ],
+  "notes": [
+    "Sample combined part for the Miniaturization field. Costs 1.25× the sum of its constituents (saves slots, not resources).",
+    "Ship-wide cloak is capped at 90% and jammer at 95% (game rule)."
+  ],
+  "sources": [
+    "scale50-combined-sample",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

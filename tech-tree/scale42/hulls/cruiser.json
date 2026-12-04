@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "cruiser",
+  "name": "Cruiser",
+  "description": "Medium warship hull.",
+  "category": "ShipHull",
+  "hullType": "Fighter",
+  "shipClass": "Warship",
+  "image": "images/hulls/cruiser.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 11,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 85,
+    "ironium": 40,
+    "boranium": 5,
+    "germanium": 8
+  },
+  "mass": 90,
+  "stats": {
+    "armor": 700,
+    "fuelCapacity": 600,
+    "cargoCapacity": 0,
+    "initiative": 5,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 2
+    },
+    {
+      "type": "ShieldElectricalMechanical",
+      "count": 1
+    },
+    {
+      "type": "ShieldElectricalMechanical",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 2
+    },
+    {
+      "type": "Weapon",
+      "count": 2
+    },
+    {
+      "type": "General",
+      "count": 2
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 2
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 7,
+    "bitmapIndex": 28
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "cruiser",
+  "sizeRank": 3,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

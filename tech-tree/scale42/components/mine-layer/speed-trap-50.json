@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "speed-trap-50",
+  "name": "Speed Trap 50",
+  "description": "Speed trap (mines that slow ships, no damage): lays 50 mines per year.",
+  "category": "MineLayer",
+  "slotType": "MineLayer",
+  "image": "images/components/speed-trap-50.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 9,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 16,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 80,
+    "ironium": 40,
+    "boranium": 0,
+    "germanium": 15
+  },
+  "mass": 140,
+  "stats": {
+    "mineLayingRate": 50,
+    "minefieldType": "SpeedBump"
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgmines",
+    "index": 9,
+    "bitmapIndex": 134
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SD']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

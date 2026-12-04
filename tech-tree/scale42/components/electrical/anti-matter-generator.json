@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "anti-matter-generator",
+  "name": "Anti-matter Generator",
+  "description": "200 mg fuel tank that also generates 50 mg of fuel per year.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/anti-matter-generator.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 15,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 11,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 10,
+    "ironium": 8,
+    "boranium": 3,
+    "germanium": 3
+  },
+  "mass": 10,
+  "stats": {
+    "fuelBonus": 200,
+    "fuelGeneration": 50
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "TRG p8 table prints \"IS\" for this part but wiki and the IT trait description say Interstellar Traveler; IT used.",
+    "scale42: PRT gate removed (was requires ['IT']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 16,
+    "bitmapIndex": 126
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

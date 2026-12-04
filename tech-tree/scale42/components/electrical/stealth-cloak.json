@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "stealth-cloak",
+  "name": "Stealth Cloak",
+  "description": "Basic cloak: 35% (70 cloak units).",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/stealth-cloak.png",
+  "techLevel": {
+    "energy": 2,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 8,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 5,
+    "ironium": 2,
+    "boranium": 0,
+    "germanium": 2
+  },
+  "mass": 2,
+  "stats": {
+    "cloakUnits": 70,
+    "cloakPercent": 35
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 1,
+    "bitmapIndex": 99
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "super-driver-9",
+  "name": "Super Driver 9",
+  "description": "Mass driver: flings mineral packets at warp 9.",
+  "category": "Orbital",
+  "slotType": "Orbital",
+  "image": "images/components/super-driver-9.png",
+  "techLevel": {
+    "energy": 24,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 21
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 324,
+    "ironium": 24,
+    "boranium": 20,
+    "germanium": 20
+  },
+  "mass": 0,
+  "stats": {
+    "packetSpeed": 9
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "PP gate: TRG p13 lists Super Driver 9 as PP; decompile rule is off by one",
+    "Starbase-part costs in the decompile tables are stored doubled; values here match TRG p13 and craig-stars.",
+    "Scale50: gained Planetary/Orbital requirement 24 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['PP']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rgspecialSB",
+    "index": 11,
+    "bitmapIndex": 155
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

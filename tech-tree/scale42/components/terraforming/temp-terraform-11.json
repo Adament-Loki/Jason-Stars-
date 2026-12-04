@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "temp-terraform-11",
+  "name": "Temp Terraform ±11",
+  "description": "Terraforming: shifts temperature by up to 11 clicks toward ideal.",
+  "category": "Terraforming",
+  "slotType": "None",
+  "image": "images/components/temp-terraform-11.png",
+  "techLevel": {
+    "energy": 21,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 5,
+    "miniaturization": 0,
+    "planetary": 17
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 100,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 0
+  },
+  "mass": 0,
+  "stats": {
+    "ability": 11,
+    "habType": "Temp"
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgterra",
+    "index": 14,
+    "bitmapIndex": 170
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "Scale50: gained Planetary/Orbital requirement 19 (this item had no such field in Stars!)."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

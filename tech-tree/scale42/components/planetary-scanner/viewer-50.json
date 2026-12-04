@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "viewer-50",
+  "name": "Viewer 50",
+  "description": "Planetary scanner: 50 ly range.",
+  "category": "PlanetaryScanner",
+  "slotType": "None",
+  "image": "images/components/viewer-50.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 100,
+    "ironium": 10,
+    "boranium": 10,
+    "germanium": 70
+  },
+  "mass": 0,
+  "stats": {
+    "scanRange": 50
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgplanetary",
+    "index": 0,
+    "bitmapIndex": 80
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['AR']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

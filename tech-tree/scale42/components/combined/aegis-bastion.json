@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "aegis-bastion",
+  "name": "Aegis Bastion",
+  "description": "Gorilla Delegator shield fused with Neutronium armor in one Shield slot.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/aegis-bastion.png",
+  "techLevel": {
+    "energy": 37,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 16,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 35,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 52,
+    "ironium": 20,
+    "boranium": 3,
+    "germanium": 9
+  },
+  "mass": 46,
+  "stats": {
+    "shield": 175,
+    "armor": 275
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented combined part: stats summed from constituents, cost 1.25x"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "constituents": [
+    "gorilla-delagator",
+    "neutronium"
+  ],
+  "combination": {
+    "costPremium": 1.25,
+    "cloakCap": 0.9,
+    "jammerCap": 0.95
+  },
+  "techSource": "invented"
+}

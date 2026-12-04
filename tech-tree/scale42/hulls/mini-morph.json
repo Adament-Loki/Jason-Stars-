@@ -1,0 +1,93 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "mini-morph",
+  "name": "Mini Morph",
+  "description": "Mystery Trader multi-purpose hull.",
+  "category": "ShipHull",
+  "hullType": "MultiPurposeFreighter",
+  "shipClass": "Utility",
+  "image": "images/hulls/mini-morph.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 10,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 100,
+    "ironium": 30,
+    "boranium": 8,
+    "germanium": 8
+  },
+  "mass": 70,
+  "stats": {
+    "armor": 250,
+    "fuelCapacity": 400,
+    "cargoCapacity": 150,
+    "initiative": 2,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 2
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 2
+    },
+    {
+      "type": "General",
+      "count": 2
+    }
+  ],
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all: Mystery Trader hull documented only in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rghuldef",
+    "index": 30,
+    "bitmapIndex": 120
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "medium",
+  "sizeRank": 2,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "starlance-drive",
+  "name": "Starlance Drive",
+  "description": "Efficient mid-late travel engine. Hyper Expansion races reach it sooner.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/starlance-drive.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 32,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 55,
+    "ironium": 18,
+    "boranium": 12,
+    "germanium": 10
+  },
+  "mass": 22,
+  "stats": {
+    "idealSpeed": 9,
+    "freeSpeed": 4,
+    "maxSafeSpeed": 10,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      25,
+      45,
+      65,
+      80,
+      100,
+      140
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "techByPRT": {
+    "HE": {
+      "propulsion": 27
+    }
+  },
+  "techSource": "invented"
+}

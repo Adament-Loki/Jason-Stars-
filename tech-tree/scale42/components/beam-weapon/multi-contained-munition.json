@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "multi-contained-munition",
+  "name": "Multi Contained Munition",
+  "description": "Mystery Trader weapon: beam (power 140, range 3) that also scans, cloaks and lays mines.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/multi-contained-munition.png",
+  "techLevel": {
+    "energy": 31,
+    "weapons": 28,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 28,
+    "biotechnology": 21,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 40,
+    "ironium": 6,
+    "boranium": 40,
+    "germanium": 6
+  },
+  "mass": 8,
+  "stats": {
+    "power": 140,
+    "range": 3,
+    "initiative": 6,
+    "scanRange": 150,
+    "scanRangePen": 75,
+    "cloakUnits": 20,
+    "killRate": 2,
+    "structureDestroyRate": 5,
+    "torpedoBonus": 0.1,
+    "mineLayingRate": 40,
+    "cloakPercent": 10
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgbeam",
+    "index": 18,
+    "bitmapIndex": 111
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

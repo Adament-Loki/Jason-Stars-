@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "void-lance",
+  "name": "Void Lance",
+  "description": "Apex beam weapon: the largest damage and range of any beam.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/void-lance.png",
+  "techLevel": {
+    "energy": 41,
+    "weapons": 42,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 75,
+    "ironium": 6,
+    "boranium": 34,
+    "germanium": 22
+  },
+  "mass": 40,
+  "stats": {
+    "power": 1100,
+    "range": 3,
+    "initiative": 9
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

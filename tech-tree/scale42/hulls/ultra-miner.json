@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "ultra-miner",
+  "name": "Ultra-Miner",
+  "description": "Largest remote-mining hull. Requires ARM; not for OBRM.",
+  "category": "ShipHull",
+  "hullType": "Miner",
+  "shipClass": "Miner",
+  "image": "images/hulls/ultra-miner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 19,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "ARM"
+  ],
+  "bannedLRT": [
+    "OBRM"
+  ],
+  "cost": {
+    "resources": 130,
+    "ironium": 30,
+    "boranium": 0,
+    "germanium": 6
+  },
+  "mass": 100,
+  "stats": {
+    "armor": 1500,
+    "fuelCapacity": 1300,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 2
+    },
+    {
+      "type": "ScannerArmorElectricalMechanical",
+      "count": 3
+    },
+    {
+      "type": "Mining",
+      "count": 4
+    },
+    {
+      "type": "Mining",
+      "count": 2
+    },
+    {
+      "type": "Mining",
+      "count": 4
+    },
+    {
+      "type": "Mining",
+      "count": 2
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 24,
+    "bitmapIndex": 96
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "cruiser",
+  "sizeRank": 3,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

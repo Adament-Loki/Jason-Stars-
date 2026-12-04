@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "snooper-620x",
+  "name": "Snooper 620X",
+  "description": "Planetary scanner: 620 ly range, 310 ly penetrating.",
+  "category": "PlanetaryScanner",
+  "slotType": "None",
+  "image": "images/components/snooper-620x.png",
+  "techLevel": {
+    "energy": 18,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 40,
+    "biotechnology": 13,
+    "miniaturization": 0,
+    "planetary": 39
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 100,
+    "ironium": 10,
+    "boranium": 10,
+    "germanium": 70
+  },
+  "mass": 0,
+  "stats": {
+    "scanRange": 620,
+    "scanRangePen": 310
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgplanetary",
+    "index": 8,
+    "bitmapIndex": 91
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "Scale50: gained Planetary/Orbital requirement 44 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['AR']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

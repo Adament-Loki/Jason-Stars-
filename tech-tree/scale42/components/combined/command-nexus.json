@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "command-nexus",
+  "name": "Command Nexus",
+  "description": "Battle Nexus, Flux Capacitor and Jammer 50 in one Electrical slot. Inner-minded races miniaturize it sooner.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/command-nexus.png",
+  "techLevel": {
+    "energy": 37,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 37,
+    "biotechnology": 0,
+    "miniaturization": 38,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 3,
+    "boranium": 0,
+    "germanium": 57
+  },
+  "mass": 3,
+  "stats": {
+    "torpedoBonus": 0.5,
+    "initiativeBonus": 3,
+    "beamBonus": 0.2,
+    "torpedoJamming": 0.5
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented combined part: stats summed from constituents, cost 1.25x"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "constituents": [
+    "battle-nexus",
+    "flux-capacitor",
+    "jammer-50"
+  ],
+  "combination": {
+    "costPremium": 1.25,
+    "cloakCap": 0.9,
+    "jammerCap": 0.95
+  },
+  "techByPRT": {
+    "IL": {
+      "miniaturization": 32
+    }
+  },
+  "techSource": "invented"
+}

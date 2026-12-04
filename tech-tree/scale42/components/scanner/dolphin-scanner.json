@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "dolphin-scanner",
+  "name": "Dolphin Scanner",
+  "description": "Penetrating scanner: 220 ly normal range, 100 ly planet-penetrating range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/dolphin-scanner.png",
+  "techLevel": {
+    "energy": 12,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 18,
+    "biotechnology": 6,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 40,
+    "ironium": 5,
+    "boranium": 5,
+    "germanium": 10
+  },
+  "mass": 4,
+  "stats": {
+    "scanRange": 220,
+    "scanRangePen": 100
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 8,
+    "bitmapIndex": 54
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

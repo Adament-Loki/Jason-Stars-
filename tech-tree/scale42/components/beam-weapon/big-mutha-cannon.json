@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "big-mutha-cannon",
+  "name": "Big Mutha Cannon",
+  "description": "Gatling beam (hits all targets in range): power 204, range 2, initiative 13.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/big-mutha-cannon.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 32,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 10,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 23,
+    "ironium": 0,
+    "boranium": 36,
+    "germanium": 0
+  },
+  "mass": 3,
+  "stats": {
+    "power": 204,
+    "range": 2,
+    "initiative": 13,
+    "gatling": true,
+    "hitsAllTargets": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 21,
+    "bitmapIndex": 31
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

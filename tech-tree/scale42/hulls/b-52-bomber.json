@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "b-52-bomber",
+  "name": "B-52 Bomber",
+  "description": "Heavy bomber hull.",
+  "category": "ShipHull",
+  "hullType": "Bomber",
+  "shipClass": "Bomber",
+  "image": "images/hulls/b-52-bomber.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 21,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 280,
+    "ironium": 90,
+    "boranium": 15,
+    "germanium": 10
+  },
+  "mass": 110,
+  "stats": {
+    "armor": 450,
+    "fuelCapacity": 750,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 3
+    },
+    {
+      "type": "Bomb",
+      "count": 4
+    },
+    {
+      "type": "Bomb",
+      "count": 4
+    },
+    {
+      "type": "Bomb",
+      "count": 4
+    },
+    {
+      "type": "Bomb",
+      "count": 4
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "Shield",
+      "count": 2
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 19,
+    "bitmapIndex": 76
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "large",
+  "sizeRank": 4,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

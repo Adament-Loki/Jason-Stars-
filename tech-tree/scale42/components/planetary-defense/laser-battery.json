@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "laser-battery",
+  "name": "Laser Battery",
+  "description": "Planetary defense: each unit adds 2.39 coverage against attackers.",
+  "category": "PlanetaryDefense",
+  "slotType": "None",
+  "image": "images/components/laser-battery.png",
+  "techLevel": {
+    "energy": 20,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 16
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 5,
+    "boranium": 5,
+    "germanium": 5
+  },
+  "mass": 0,
+  "stats": {
+    "defenseCoverage": 2.39
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "bannedPRT WM: TRG p14 \"Planetary Defenses are not available with the Alternate Reality or War Monger traits\" (applies to Laser Battery and up); decompile rule omits WM",
+    "Scale50: gained Planetary/Orbital requirement 18 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['AR', 'WM']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rgplanetary",
+    "index": 11,
+    "bitmapIndex": 74
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

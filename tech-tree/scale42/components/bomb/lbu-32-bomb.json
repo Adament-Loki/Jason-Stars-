@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "lbu-32-bomb",
+  "name": "LBU-32 Bomb",
+  "description": "Installation-buster bomb (LBU): destroys 28 installations per bomb, kills 0.3% of colonists.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/lbu-32-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 12,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 18,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 10,
+    "ironium": 1,
+    "boranium": 24,
+    "germanium": 15
+  },
+  "mass": 35,
+  "stats": {
+    "killRate": 0.3,
+    "structureDestroyRate": 28
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 6,
+    "bitmapIndex": 33
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

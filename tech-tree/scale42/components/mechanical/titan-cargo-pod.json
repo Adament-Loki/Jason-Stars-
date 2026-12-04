@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "titan-cargo-pod",
+  "name": "Titan Cargo Pod",
+  "description": "Huge cargo pod for freighters and hulls with spare General slots.",
+  "category": "Mechanical",
+  "slotType": "Mechanical",
+  "image": "images/components/titan-cargo-pod.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 34,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 30,
+    "ironium": 18,
+    "boranium": 0,
+    "germanium": 6
+  },
+  "mass": 12,
+  "stats": {
+    "cargoBonus": 400
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

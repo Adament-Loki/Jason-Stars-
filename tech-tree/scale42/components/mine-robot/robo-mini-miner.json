@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "robo-mini-miner",
+  "name": "Robo-Mini-Miner",
+  "description": "Remote mining robot: mines 4 kT of each mineral per year from a planet.",
+  "category": "MineRobot",
+  "slotType": "Mining",
+  "image": "images/components/robo-mini-miner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 2,
+    "electronics": 3,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 100,
+    "ironium": 30,
+    "boranium": 0,
+    "germanium": 7
+  },
+  "mass": 240,
+  "stats": {
+    "miningRate": 4
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgmining",
+    "index": 1,
+    "bitmapIndex": 139
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "lady-finger-bomb",
+  "name": "Lady Finger Bomb",
+  "description": "Conventional bomb: kills 0.6% of colonists (min 300) and destroys 2 installations per bomb.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/lady-finger-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 2,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 5,
+    "ironium": 1,
+    "boranium": 20,
+    "germanium": 0
+  },
+  "mass": 40,
+  "stats": {
+    "killRate": 0.6,
+    "structureDestroyRate": 2,
+    "minKillRate": 300
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 0,
+    "bitmapIndex": 35
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

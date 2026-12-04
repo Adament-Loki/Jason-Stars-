@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "upsilon-torpedo",
+  "name": "Upsilon Torpedo",
+  "description": "Torpedo: power 169, range 5, accuracy 75%, initiative 3.",
+  "category": "Torpedo",
+  "slotType": "Torpedo",
+  "image": "images/components/upsilon-torpedo.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 24,
+    "propulsion": 9,
+    "construction": 0,
+    "electronics": 9,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 40,
+    "boranium": 14,
+    "germanium": 9
+  },
+  "mass": 25,
+  "stats": {
+    "power": 169,
+    "range": 5,
+    "initiative": 3,
+    "accuracy": 75
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgtorp",
+    "index": 5,
+    "bitmapIndex": 94
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

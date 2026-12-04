@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "plasma-vector-drive",
+  "name": "Plasma Vector Drive",
+  "description": "Maneuvering engine for capital hulls: +3 battle speed and +2 initiative.",
+  "category": "Engine",
+  "slotType": "ManeuverEngine",
+  "image": "images/components/plasma-vector-drive.png",
+  "techLevel": {
+    "energy": 27,
+    "weapons": 0,
+    "propulsion": 25,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 40,
+    "ironium": 16,
+    "boranium": 6,
+    "germanium": 8
+  },
+  "mass": 20,
+  "stats": {
+    "battleSpeedBonus": 3,
+    "initiativeBonus": 2
+  },
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "design: scale42 engine rework (balance placeholder)"
+  ],
+  "sources": [
+    "scale42-engine-rework",
+    "scale42"
+  ],
+  "engineRole": "maneuver",
+  "mtOnly": false,
+  "origin": "invented",
+  "techSource": "new-engine-rework"
+}

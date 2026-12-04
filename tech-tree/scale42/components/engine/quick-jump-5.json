@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "quick-jump-5",
+  "name": "Quick Jump 5",
+  "description": "Early engine, a big step up from the Cinder Drive: best at warp 5, free to warp 1, no breakdown risk to warp 9.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/quick-jump-5.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 2,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 3,
+    "ironium": 3,
+    "boranium": 0,
+    "germanium": 1
+  },
+  "mass": 4,
+  "stats": {
+    "idealSpeed": 5,
+    "freeSpeed": 1,
+    "maxSafeSpeed": 9,
+    "fuelUsage": [
+      0,
+      0,
+      25,
+      100,
+      100,
+      100,
+      180,
+      500,
+      800,
+      900,
+      1080
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgengine",
+    "index": 1,
+    "bitmapIndex": 0
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "notes": [
+    "scale42: now researched (about level 2) instead of a starting part; Cinder Drive is the starter."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

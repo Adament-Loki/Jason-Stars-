@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "enigma-pulsar",
+  "name": "Enigma Pulsar",
+  "description": "Mystery Trader engine with a built-in 10% cloak (20 cloak units) and +1/2 square of battle movement.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/enigma-pulsar.png",
+  "techLevel": {
+    "energy": 17,
+    "weapons": 0,
+    "propulsion": 16,
+    "construction": 6,
+    "electronics": 16,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 40,
+    "ironium": 12,
+    "boranium": 15,
+    "germanium": 11
+  },
+  "mass": 20,
+  "stats": {
+    "idealSpeed": 10,
+    "freeSpeed": 1,
+    "maxSafeSpeed": 10,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      65,
+      75,
+      85,
+      95,
+      105
+    ],
+    "ramScoop": false,
+    "cloakUnits": 20,
+    "movementBonus": 0.5,
+    "cloakPercent": 10
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgengine",
+    "index": 8,
+    "bitmapIndex": 109
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

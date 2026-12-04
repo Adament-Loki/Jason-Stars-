@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "lbu-74-bomb",
+  "name": "LBU-74 Bomb",
+  "description": "Installation-buster bomb (LBU): destroys 45 installations per bomb, kills 0.4% of colonists.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/lbu-74-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 21,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 21,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 14,
+    "ironium": 1,
+    "boranium": 33,
+    "germanium": 12
+  },
+  "mass": 45,
+  "stats": {
+    "killRate": 0.4,
+    "structureDestroyRate": 45
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 7,
+    "bitmapIndex": 34
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

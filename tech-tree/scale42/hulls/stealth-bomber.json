@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "stealth-bomber",
+  "name": "Stealth Bomber",
+  "description": "Bomber hull with extra cloaking.",
+  "category": "ShipHull",
+  "hullType": "Bomber",
+  "shipClass": "Bomber",
+  "image": "images/hulls/stealth-bomber.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 11,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 175,
+    "ironium": 55,
+    "boranium": 10,
+    "germanium": 15
+  },
+  "mass": 70,
+  "stats": {
+    "armor": 225,
+    "fuelCapacity": 750,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 2
+    },
+    {
+      "type": "Bomb",
+      "count": 4
+    },
+    {
+      "type": "Bomb",
+      "count": 4
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 1
+    },
+    {
+      "type": "Electrical",
+      "count": 3
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 18,
+    "bitmapIndex": 72
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "medium",
+  "sizeRank": 2,
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

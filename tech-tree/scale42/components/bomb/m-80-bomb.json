@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "m-80-bomb",
+  "name": "M-80 Bomb",
+  "description": "Conventional bomb: kills 1.7% of colonists (min 300) and destroys 7 installations per bomb.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/m-80-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 14,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 12,
+    "ironium": 1,
+    "boranium": 25,
+    "germanium": 0
+  },
+  "mass": 55,
+  "stats": {
+    "killRate": 1.7,
+    "structureDestroyRate": 7,
+    "minKillRate": 300
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 3,
+    "bitmapIndex": 38
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

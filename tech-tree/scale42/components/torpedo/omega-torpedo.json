@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "omega-torpedo",
+  "name": "Omega Torpedo",
+  "description": "Torpedo: power 316, range 5, accuracy 80%, initiative 4.",
+  "category": "Torpedo",
+  "slotType": "Torpedo",
+  "image": "images/components/omega-torpedo.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 29,
+    "propulsion": 10,
+    "construction": 0,
+    "electronics": 11,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 18,
+    "ironium": 52,
+    "boranium": 18,
+    "germanium": 12
+  },
+  "mass": 25,
+  "stats": {
+    "power": 316,
+    "range": 5,
+    "initiative": 4,
+    "accuracy": 80
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgtorp",
+    "index": 6,
+    "bitmapIndex": 95
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

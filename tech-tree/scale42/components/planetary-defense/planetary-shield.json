@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "planetary-shield",
+  "name": "Planetary Shield",
+  "description": "Planetary defense: each unit adds 2.99 coverage against attackers.",
+  "category": "PlanetaryDefense",
+  "slotType": "None",
+  "image": "images/components/planetary-shield.png",
+  "techLevel": {
+    "energy": 26,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 26
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 5,
+    "boranium": 5,
+    "germanium": 5
+  },
+  "mass": 0,
+  "stats": {
+    "defenseCoverage": 2.99
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "bannedPRT WM: see Laser Battery",
+    "Scale50: gained Planetary/Orbital requirement 30 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['AR', 'WM']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rgplanetary",
+    "index": 12,
+    "bitmapIndex": 75
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

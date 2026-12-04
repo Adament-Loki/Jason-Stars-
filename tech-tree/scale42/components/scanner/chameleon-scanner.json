@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "chameleon-scanner",
+  "name": "Chameleon Scanner",
+  "description": "Scanner 160/45 ly with a built-in 20% cloak.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/chameleon-scanner.png",
+  "techLevel": {
+    "energy": 4,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 11,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 25,
+    "ironium": 4,
+    "boranium": 6,
+    "germanium": 4
+  },
+  "mass": 6,
+  "stats": {
+    "scanRange": 160,
+    "scanRangePen": 45,
+    "cloakUnits": 40,
+    "cloakPercent": 20
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 6,
+    "bitmapIndex": 63
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

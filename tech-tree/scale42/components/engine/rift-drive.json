@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "rift-drive",
+  "name": "Rift Drive",
+  "description": "Folds space ahead of the ship. Free to warp 7, the best travel engine.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/rift-drive.png",
+  "techLevel": {
+    "energy": 33,
+    "weapons": 0,
+    "propulsion": 42,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 95,
+    "ironium": 20,
+    "boranium": 25,
+    "germanium": 16
+  },
+  "mass": 28,
+  "stats": {
+    "idealSpeed": 10,
+    "freeSpeed": 7,
+    "maxSafeSpeed": 10,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25,
+      40,
+      55
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "techSource": "invented"
+}

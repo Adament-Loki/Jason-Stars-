@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "super-fuel-tank",
+  "name": "Super Fuel Tank",
+  "description": "Adds 500 mg of fuel capacity.",
+  "category": "Mechanical",
+  "slotType": "Mechanical",
+  "image": "images/components/super-fuel-tank.png",
+  "techLevel": {
+    "energy": 14,
+    "weapons": 0,
+    "propulsion": 6,
+    "construction": 19,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 8,
+    "ironium": 8,
+    "boranium": 0,
+    "germanium": 0
+  },
+  "mass": 8,
+  "stats": {
+    "fuelBonus": 500
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialM",
+    "index": 6,
+    "bitmapIndex": 105
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

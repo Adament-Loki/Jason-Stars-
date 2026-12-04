@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "mini-mine-layer",
+  "name": "Mini Mine Layer",
+  "description": "Small mine-laying hull; bonus to mine laying.",
+  "category": "ShipHull",
+  "hullType": "MineLayer",
+  "shipClass": "Utility",
+  "image": "images/hulls/mini-mine-layer.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 8,
+    "boranium": 2,
+    "germanium": 5
+  },
+  "mass": 10,
+  "stats": {
+    "armor": 60,
+    "fuelCapacity": 400,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "mineLayingBonus": 1,
+    "immuneToOwnDetonation": true,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "MineLayer",
+      "count": 2
+    },
+    {
+      "type": "MineLayer",
+      "count": 2
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats.mineLayingBonus",
+    "stats.immuneToOwnDetonation"
+  ],
+  "legacy": {
+    "table": "rghuldef",
+    "index": 27,
+    "bitmapIndex": 108
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "small",
+  "sizeRank": 1,
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SD']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

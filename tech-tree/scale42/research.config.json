@@ -1,0 +1,38 @@
+{
+  "kind": "research-config",
+  "maxLevel": 42,
+  "prts": [
+    "HE",
+    "AR",
+    "JoAT",
+    "IL",
+    "WM"
+  ],
+  "generalizedResearch": {
+    "grPrimaryPct": 50,
+    "grOtherPct": 10,
+    "grNormalizeTo100": true,
+    "note": "50 + 7*10 = 120. With grNormalizeTo100 the shares are scaled to 100: primary 41.67%, others 8.33%. Set grNormalizeTo100=false to reject configs that do not already sum to 100."
+  },
+  "researchBudget": {
+    "defaultPct": 15,
+    "minPct": 0,
+    "maxPct": 100,
+    "note": "Share of empire resources spent on research; split across fields by the per-field percentages."
+  },
+  "mysteryTraderOnly": false,
+  "propulsion": {
+    "startingEngineId": "cinder-drive",
+    "heFreePropulsion": 0
+  },
+  "techFeeCoefficient": 10,
+  "costFactors": {
+    "cheap": 0.5,
+    "normal": 1.0,
+    "expensive": 1.75
+  },
+  "slowTechMultiplier": 2,
+  "featureFlags": {
+    "FEATURE_TECH_EDITOR": false
+  }
+}

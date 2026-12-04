@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "total-terraform-40",
+  "name": "Total Terraform +/-40",
+  "description": "Terraforms all three environment variables by up to 40 steps each.",
+  "category": "Terraforming",
+  "slotType": "None",
+  "image": "images/components/total-terraform-40.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 40,
+    "miniaturization": 0,
+    "planetary": 36
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "TT"
+  ],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 100,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 0
+  },
+  "mass": 0,
+  "stats": {
+    "ability": 40,
+    "habType": "All"
+  },
+  "acquisition": "research",
+  "verified": false,
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "invented",
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "techSource": "invented"
+}

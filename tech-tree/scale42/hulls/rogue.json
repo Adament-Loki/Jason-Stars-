@@ -1,0 +1,98 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "rogue",
+  "name": "Rogue",
+  "description": "Armed freighter with a hidden-cargo bay.",
+  "category": "ShipHull",
+  "hullType": "MultiPurposeFreighter",
+  "shipClass": "Utility",
+  "image": "images/hulls/rogue.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 10,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 60,
+    "ironium": 80,
+    "boranium": 5,
+    "germanium": 5
+  },
+  "mass": 75,
+  "stats": {
+    "armor": 450,
+    "fuelCapacity": 2250,
+    "cargoCapacity": 500,
+    "initiative": 4,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 2
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 3
+    },
+    {
+      "type": "MineLayerElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "Scanner",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 2
+    },
+    {
+      "type": "General",
+      "count": 2
+    },
+    {
+      "type": "MineLayerElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "Electrical",
+      "count": 1
+    },
+    {
+      "type": "Electrical",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 12,
+    "bitmapIndex": 48
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "cruiser",
+  "sizeRank": 3,
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

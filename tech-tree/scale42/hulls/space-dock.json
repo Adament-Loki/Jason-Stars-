@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "space-dock",
+  "name": "Space Dock",
+  "description": "Starbase that can build ships up to 200 kT.",
+  "category": "StarbaseHull",
+  "hullType": "Starbase",
+  "image": "images/hulls/space-dock.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 5,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 5
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "ISB"
+  ],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 100,
+    "ironium": 20,
+    "boranium": 5,
+    "germanium": 25
+  },
+  "mass": 0,
+  "stats": {
+    "armor": 250,
+    "fuelCapacity": 0,
+    "initiative": 12,
+    "dockCapacity": 200,
+    "repairBonus": 0.15,
+    "rangeBonus": 1,
+    "maxPopulation": 500000
+  },
+  "slots": [
+    {
+      "type": "OrbitalElectrical",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 24
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    },
+    {
+      "type": "Shield",
+      "count": 24
+    },
+    {
+      "type": "Electrical",
+      "count": 2
+    },
+    {
+      "type": "Electrical",
+      "count": 2
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    }
+  ],
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats.rangeBonus",
+    "stats.repairBonus"
+  ],
+  "notes": [
+    "Decompile table stores starbase hull costs doubled; values here match TRG p24-25 and craig-stars.",
+    "Starbase hulls have no engine; slot counts and positions follow the original hull table. dockCapacity: -1 = builds any ship, 0 = cannot build ships.",
+    "Scale50: gained Planetary/Orbital requirement 6 (this item had no such field in Stars!)."
+  ],
+  "legacy": {
+    "table": "rghuldefSB",
+    "index": 1,
+    "bitmapIndex": 132
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

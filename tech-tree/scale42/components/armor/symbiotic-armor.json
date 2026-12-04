@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "symbiotic-armor",
+  "name": "Symbiotic Armor",
+  "description": "Living armor that slowly knits itself back together between battles.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/symbiotic-armor.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 20,
+    "electronics": 0,
+    "biotechnology": 33,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 70,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 40
+  },
+  "mass": 12,
+  "stats": {
+    "armor": 1100,
+    "regenPerYear": 0.05
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "mine-dispenser-50",
+  "name": "Mine Dispenser 50",
+  "description": "Mine dispenser (standard mines): lays 50 mines per year.",
+  "category": "MineLayer",
+  "slotType": "MineLayer",
+  "image": "images/components/mine-dispenser-50.png",
+  "techLevel": {
+    "energy": 2,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 5,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 55,
+    "ironium": 2,
+    "boranium": 12,
+    "germanium": 10
+  },
+  "mass": 30,
+  "stats": {
+    "mineLayingRate": 50,
+    "minefieldType": "Standard"
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "bannedPRT WM: TRG p4 \"Mine layers are unavailable with the War Monger trait\"; decompile reads inverted",
+    "scale42: PRT gate removed (was requires ['WM']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rgmines",
+    "index": 1,
+    "bitmapIndex": 129
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

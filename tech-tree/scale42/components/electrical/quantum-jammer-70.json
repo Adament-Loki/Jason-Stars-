@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "quantum-jammer-70",
+  "name": "Quantum Jammer 70",
+  "description": "Deflects 70% of incoming torpedoes.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/quantum-jammer-70.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 36,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 40,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 18
+  },
+  "mass": 1,
+  "stats": {
+    "torpedoJamming": 0.7
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

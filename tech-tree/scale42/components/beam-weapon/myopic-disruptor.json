@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "myopic-disruptor",
+  "name": "Myopic Disruptor",
+  "description": "Beam weapon: power 169, range 1, initiative 9.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/myopic-disruptor.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 25,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 12,
+    "ironium": 0,
+    "boranium": 14,
+    "germanium": 0
+  },
+  "mass": 1,
+  "stats": {
+    "power": 169,
+    "range": 1,
+    "initiative": 9
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 15,
+    "bitmapIndex": 194
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}
