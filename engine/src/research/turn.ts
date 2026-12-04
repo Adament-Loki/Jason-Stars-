@@ -2,6 +2,7 @@ import type { ResearchConfig } from "./config.js";
 import { levelCost, sumLevels, type CostTable } from "./costs.js";
 import { evenAllocation, planResearchSpend } from "./allocate.js";
 import { FIELDS, emptyLevels, type Field } from "./fields.js";
+import { requirementLevels } from "./combined.js";
 import type { TechPart } from "./library.js";
 
 export type ResearchState = {
@@ -76,7 +77,7 @@ export function applyResearchTurn(options: {
   slowTech: boolean;
   generalized: boolean;
   prt: string;
-  parts?: readonly Pick<TechPart, "id" | "name" | "techLevel" | "techByPRT" | "mtOnly" | "acquisition">[];
+  parts?: readonly Pick<TechPart, "id" | "name" | "techLevel" | "techByPRT" | "mtOnly" | "acquisition" | "constituents">[];
 }): TurnResult {
   const before = options.parts ? unlockedIds(options.parts, options.state.level, options.prt, options.config) : new Set<string>();
   const plan = planResearchSpend({
@@ -134,14 +135,15 @@ export function applyResearchTurn(options: {
 }
 
 function unlockedIds(
-  parts: readonly Pick<TechPart, "id" | "techLevel" | "techByPRT">[],
+  parts: readonly Pick<TechPart, "id" | "techLevel" | "techByPRT" | "constituents">[],
   levels: Record<Field, number>,
   prt: string,
   config: ResearchConfig,
 ): Set<string> {
   const ids = new Set<string>();
+  const byId = new Map(parts.map((part) => [part.id, part]));
   for (const part of parts) {
-    const required = effectiveTechLevel(part, prt);
+    const required = requirementLevels(part, (id) => byId.get(id), prt);
     const met = FIELDS.every((field) => levels[field] >= required[field] && required[field] <= config.maxLevel);
     if (met) ids.add(part.id);
   }

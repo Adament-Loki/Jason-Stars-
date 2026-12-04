@@ -32,6 +32,14 @@ export type { ResearchFieldView, ResearchView } from "./view.js";
 export { parseResearchConfig } from "./config.js";
 export type { ResearchConfig } from "./config.js";
 export {
+  combinedTraitGates,
+  derivedCombination,
+  discountedCost,
+  requirementLevels,
+  shipCloakPercent,
+  shipJammer,
+} from "./combined.js";
+export {
   battleSpeed,
   fleetMaxWarp,
   fuelMg,

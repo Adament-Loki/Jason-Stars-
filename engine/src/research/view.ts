@@ -1,9 +1,10 @@
 import { formatWeight, normalizedGrWeights, planResearchSpend } from "./allocate.js";
+import { requirementLevels } from "./combined.js";
 import { levelCost, researchPool, sumLevels } from "./costs.js";
 import { FIELD_LABEL, FIELDS, type Field } from "./fields.js";
 import type { TechRegistry } from "./library.js";
 import type { ResearchProfile } from "./profile.js";
-import { effectiveTechLevel, type ResearchState } from "./turn.js";
+import type { ResearchState } from "./turn.js";
 
 export type ResearchFieldView = {
   field: Field;
@@ -129,7 +130,7 @@ function unlocksAt(registry: TechRegistry, field: Field, level: number, prt: str
   if (level <= 0 || level > registry.config.maxLevel) return [];
   const found: { id: string; name: string }[] = [];
   for (const part of registry.parts.values()) {
-    if (effectiveTechLevel(part, prt)[field] !== level) continue;
+    if (requirementLevels(part, (id) => registry.parts.get(id), prt)[field] !== level) continue;
     found.push({ id: part.id, name: part.name });
   }
   found.sort((a, b) => a.name.localeCompare(b.name));
