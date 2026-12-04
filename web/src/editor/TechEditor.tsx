@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FIELDS, FIELD_LABEL, contentHash, openEditor, redoEdit, replaceFile, undoEdit, type EditorSession } from "@jason-stars/engine/research/client";
+import { currentSelection, pathForPart, subscribeSelection } from "./selection";
 
 type EditorFile = { path: string; text: string; hash: string };
 
@@ -11,6 +12,8 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
   const [selected, setSelected] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
+  const filesRef = useRef<Record<string, string>>({});
+  filesRef.current = session?.files ?? {};
 
   useEffect(() => {
     let cancelled = false;
@@ -32,7 +35,8 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
         setBaseline(files);
         setHashes(nextHashes);
         setSession(openEditor(files));
-        setSelected(body.files[0]?.path ?? "");
+        const partId = new URLSearchParams(window.location.search).get("part") ?? currentSelection();
+        setSelected((partId && pathForPart(files, partId)) || body.files[0]?.path || "");
       })
       .catch(() => {
         if (!cancelled) setError("Could not reach the server.");
@@ -40,6 +44,13 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  useEffect(() => {
+    return subscribeSelection((partId) => {
+      const path = pathForPart(filesRef.current, partId);
+      if (path) setSelected(path);
+    });
   }, []);
 
   const text = session && selected ? session.files[selected] ?? "" : "";

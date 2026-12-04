@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { FIELD_LABEL, FIELDS, type Field } from "@jason-stars/engine/research/client";
 import { ApiError } from "../api";
+import { publishSelection } from "../editor/selection";
 import { fetchPart, fetchTree, focusPart, type PartDocument, type TreePart } from "./api";
 
 const TYPES = [
@@ -81,6 +82,10 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
     };
   }, [selectedId, parts]);
 
+  useEffect(() => {
+    if (selectedId) publishSelection(selectedId);
+  }, [selectedId]);
+
   const grouped = useMemo(() => {
     const buckets = new Map<string, TreePart[]>();
     for (const part of parts) {
@@ -155,37 +160,55 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
 
       <div className="tree-body">
         <div className="tree-main">
-          <div className="type-list">
-            {names.map((name) => (
-              <section key={name} aria-label={name}>
-                <h3>{name}</h3>
-                <ul>
-                  {(grouped.get(name) ?? []).map((part) => (
-                    <li key={part.id}>
-                      <button
-                        type="button"
-                        className={`type-row ${part.state} ${part.available ? "" : "unusable"}`}
-                        aria-pressed={selectedId === part.id}
-                        onClick={() => setSelectedId(part.id)}
-                      >
-                        <span className="type-sort">{part.sortNumber > 0 ? part.sortNumber : ""}</span>
-                        <span className="type-name">
-                          {part.fresh ? "New " : ""}
-                          {part.name}
-                          {part.combined ? " · combined" : ""}
-                        </span>
-                        <span className="type-state">{stateLabel(part)}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+          {type ? (
+            (grouped.get(type) ?? []).length === 0 ? <p>No parts of this type.</p> : (
+              <div className="tech-line" role="list" aria-label={`${type} tech line`}>
+                {(grouped.get(type) ?? []).map((part) => (
+                  <div key={part.id} role="listitem">
+                    <PartButton part={part} selected={selectedId === part.id} onSelect={setSelectedId} />
+                  </div>
+                ))}
+              </div>
+            )
+          ) : (
+            <div className="type-list">
+              {names.map((name) => (
+                <section key={name} aria-label={name}>
+                  <h3>{name}</h3>
+                  <ul>
+                    {(grouped.get(name) ?? []).map((part) => (
+                      <li key={part.id}>
+                        <PartButton part={part} selected={selectedId === part.id} onSelect={setSelectedId} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
         </div>
         <PartPanel detail={detail} onResearch={() => void researchThis()} />
       </div>
     </div>
+  );
+}
+
+function PartButton({ part, selected, onSelect }: { part: TreePart; selected: boolean; onSelect: (id: string) => void }) {
+  return (
+    <button
+      type="button"
+      className={`type-row ${part.state} ${part.available ? "" : "unusable"}`}
+      aria-pressed={selected}
+      onClick={() => onSelect(part.id)}
+    >
+      <span className="type-sort">{part.sortNumber > 0 ? part.sortNumber : ""}</span>
+      <span className="type-name">
+        {part.fresh ? "New " : ""}
+        {part.name}
+        {part.combined ? " · combined" : ""}
+      </span>
+      <span className="type-state">{stateLabel(part)}</span>
+    </button>
   );
 }
 

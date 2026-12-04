@@ -1,4 +1,5 @@
 import { useEffect, useState, type ComponentType } from "react";
+import { currentSelection, publishSelection } from "./selection";
 
 type EditorProps = { onClose: () => void };
 
@@ -37,8 +38,21 @@ export function TechEditorWindow() {
 }
 
 function openTechEditor() {
-  const url = new URL(window.location.href);
-  url.searchParams.set("tech-editor", "1");
-  const popup = window.open(url.toString(), "jason-stars-tech-editor", "popup,width=1100,height=820");
-  popup?.focus();
+  const part = currentSelection();
+  if (part) publishSelection(part);
+  const tab = window.open("", "jason-stars-tech-editor");
+  if (!tab) return;
+  let alreadyOpen = false;
+  try {
+    alreadyOpen = tab.location.href.includes("tech-editor=1");
+  } catch {
+    alreadyOpen = false;
+  }
+  if (!alreadyOpen) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tech-editor", "1");
+    if (part) url.searchParams.set("part", part);
+    tab.location.href = url.toString();
+  }
+  tab.focus();
 }

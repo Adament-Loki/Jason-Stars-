@@ -16,7 +16,7 @@ One JSON file per part.
 
 A part's `techLevel` is eight integers, one per field, from 0 to 42. `techByPRT` may lower or raise a non-zero field for one primary trait. A combined part lists `constituents`. Its requirement in each field is the higher of its own level and each constituent's level for the viewing race.
 
-Each component has `sortNumber`, its slot within its category. Slot 1 is the lowest relative value for that type: shield points, beam power, engine warp, and the matching primary stat for the other types. The research screen lists parts by component type in that order. Filter the list with the Type menu.
+Each component has `sortNumber`, its slot within its category. Slot 1 is the lowest relative value for that type: shield points, beam power, engine warp, and the matching primary stat for the other types. The research screen lists parts by component category in that order. Choosing one type in the Type menu puts that type on a single tech line, in slot order, instead of spacing those parts across research fields.
 
 Adding a component, or changing stats so its relative value moves, renumbers that category. Every component whose slot changes is written in the same save. A description-only edit leaves the other slots alone.
 
@@ -43,7 +43,7 @@ Numbers that change the feel of research belong in `research.config.json`.
 `FEATURE_TECH_EDITOR` is off unless the environment variable `FEATURE_TECH_EDITOR=true` is set when the server and the web build start. The environment overrides the config file. The server reads the flag once at startup.
 
 - Flag off: `/api/tech-editor` routes return 404 for everyone, including an admin. The production web build does not contain the editor.
-- Flag on: the Tech editor button opens the editor in its own window. `GET /api/tech-editor/session` requires the header `x-role: admin`. Writes also require the `x-csrf` token from that session. A production process that starts with the flag on prints a startup warning.
+- Flag on: the Tech editor button opens the editor in its own browser tab. Highlighting a part on the tech tree selects that part in the editor tab. `GET /api/tech-editor/session` requires the header `x-role: admin`. Writes also require the `x-csrf` token from that session. A production process that starts with the flag on prints a startup warning.
 
 ## Add a part
 
