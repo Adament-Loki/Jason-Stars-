@@ -107,6 +107,25 @@ describe("tech library reload", () => {
 });
 
 describe("research status", () => {
+  it("keeps listening when the dev file watch is on", async () => {
+    const { server, tech } = createUniverseServer({ watchTech: true });
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const address = server.address() as AddressInfo;
+    try {
+      const response = await fetch(`http://127.0.0.1:${address.port}/api/research/status`);
+      assert.equal(response.status, 200);
+      const body = (await response.json()) as { ready: boolean; components: number };
+      assert.equal(body.ready, true);
+      assert.equal(body.components, 250);
+    } finally {
+      tech.stop();
+      server.closeAllConnections();
+      server.close();
+      await once(server, "close");
+    }
+  });
+
   it("reports the loaded seed", async () => {
     const { server } = createUniverseServer();
     server.listen(0, "127.0.0.1");

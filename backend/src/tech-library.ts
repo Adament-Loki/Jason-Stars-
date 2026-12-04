@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync, watch, type FSWatcher } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, watch, type FSWatcher } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildLibrary, type LibraryBuild, type LibraryFile, type LibraryRules, type TechRegistry } from "@jason-stars/engine/research";
@@ -20,7 +20,10 @@ export type TechLibrary = {
 const cache = new Map<string, TechLibrary>();
 
 export function defaultTechRoot(): string {
-  return join(dirname(fileURLToPath(import.meta.url)), "../../tech-tree/scale42");
+  const besideSource = join(dirname(fileURLToPath(import.meta.url)), "../../tech-tree/scale42");
+  if (existsSync(besideSource)) return besideSource;
+  const fromCwd = [join(process.cwd(), "tech-tree/scale42"), join(process.cwd(), "../tech-tree/scale42")];
+  return fromCwd.find((candidate) => existsSync(candidate)) ?? besideSource;
 }
 
 export function loadTechLibrary(root: string, rules: LibraryRules = "strict"): LibraryBuild {
@@ -105,11 +108,25 @@ export function openTechLibrary(root: string, options: { watch?: boolean; cache?
     try {
       watcher = watch(resolved, { recursive: true }, () => {
         if (timer) clearTimeout(timer);
-        timer = setTimeout(() => library.reload(), 40);
+        timer = setTimeout(() => {
+          try {
+            library.reload();
+          } catch (error) {
+            console.error(`tech library reload failed: ${errorText(error)}`);
+          }
+        }, 40);
+      });
+      watcher.on("error", (error: unknown) => {
+        console.error(`tech library watch stopped: ${errorText(error)}`);
+        try {
+          watcher?.close();
+        } catch {
+          // The watcher may already be closed after the error.
+        }
+        watcher = undefined;
       });
     } catch (error) {
-      const message = error instanceof Error ? error.message : "watch failed";
-      problems = [...problems, message];
+      console.error(`tech library watch stopped: ${errorText(error)}`);
     }
   }
   if (useCache && registry) cache.set(resolved, library);
@@ -120,6 +137,10 @@ export function resolveTechEditorFlag(registry: TechRegistry | null, env: NodeJS
   if (env.FEATURE_TECH_EDITOR === "true") return true;
   if (env.FEATURE_TECH_EDITOR === "false") return false;
   return registry?.config.featureFlags.FEATURE_TECH_EDITOR ?? false;
+}
+
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : "watch failed";
 }
 
 function safeLoad(root: string): LibraryBuild {
