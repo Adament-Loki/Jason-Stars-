@@ -6,7 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./race": "./src/race/index.ts",
-    "./research": "./src/research/index.ts"
+    "./research": "./src/research/index.ts",
+    "./research/client": "./src/research/client.ts"
   },
   "dependencies": {
     "@jason-stars/contracts": "*",

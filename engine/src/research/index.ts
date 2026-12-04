@@ -14,6 +14,21 @@ export {
 export type { SpendPlan } from "./allocate.js";
 export { applyResearchTurn, effectiveTechLevel, initialResearchState } from "./turn.js";
 export type { ResearchEvent, ResearchState, TurnResult } from "./turn.js";
+export {
+  allInAllocation,
+  evenSplitAllocation,
+  fieldLabel,
+  focusAllocation,
+  isPrimaryField,
+  readAllocation,
+  readLocks,
+  redistributeAllocation,
+  validateAllocation,
+} from "./allocation-edit.js";
+export { researchProfileFromRace } from "./profile.js";
+export type { ResearchProfile } from "./profile.js";
+export { researchView } from "./view.js";
+export type { ResearchFieldView, ResearchView } from "./view.js";
 export { parseResearchConfig } from "./config.js";
 export type { ResearchConfig } from "./config.js";
 export { buildLibrary, clearSchemaCache } from "./library.js";
