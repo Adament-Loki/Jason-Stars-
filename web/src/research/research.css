@@ -242,6 +242,26 @@
   color: var(--muted);
 }
 
+.tech-editor {
+  margin: 16px 20px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.tech-editor textarea {
+  width: 100%;
+  min-height: 180px;
+  font-family: ui-monospace, monospace;
+}
+
+.tech-editor-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 @media (max-width: 720px) {
   .research-head,
   .research-row {

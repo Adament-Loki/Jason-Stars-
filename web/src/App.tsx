@@ -5,6 +5,7 @@ import { MapCanvas } from "./MapCanvas";
 import { PlanetSummary } from "./PlanetSummary";
 import { RaceWizard } from "./race/Wizard";
 import { ResearchScreen } from "./research/ResearchScreen";
+import { TechEditorGate } from "./editor/gate";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -140,6 +141,7 @@ export function App() {
           <button type="button" className="secondary" onClick={() => setWizardOpen(true)}>
             Custom race
           </button>
+          <TechEditorGate />
         </form>
       </header>
 

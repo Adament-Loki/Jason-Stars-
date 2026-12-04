@@ -12,6 +12,7 @@ import { UniverseInputError, createUniverse, listUniverseSizes } from "@jason-st
 import { sendJson } from "./http.js";
 import { createResearchEmpire, type ResearchEmpire } from "./research-empire.js";
 import { handleResearch } from "./research-http.js";
+import { createEditorToken, handleTechEditor } from "./tech-editor-http.js";
 import { UniverseStore } from "./store.js";
 import { defaultTechRoot, openTechLibrary, resolveTechEditorFlag, type TechLibrary } from "./tech-library.js";
 
@@ -31,7 +32,14 @@ const CONTENT_TYPES: Record<string, string> = {
 class BodyTooLarge extends Error {}
 
 export function createUniverseServer(
-  options: { store?: UniverseStore; staticRoot?: string; techRoot?: string; nodeEnv?: string; watchTech?: boolean } = {},
+  options: {
+    store?: UniverseStore;
+    staticRoot?: string;
+    techRoot?: string;
+    nodeEnv?: string;
+    watchTech?: boolean;
+    techEditorEnv?: NodeJS.ProcessEnv;
+  } = {},
 ) {
   const store = options.store ?? new UniverseStore();
   const staticRoot = options.staticRoot === undefined ? undefined : resolve(options.staticRoot);
@@ -41,7 +49,8 @@ export function createUniverseServer(
     cache: options.techRoot === undefined && options.watchTech !== true,
   });
   const empire = createResearchEmpire(tech);
-  const techEditorEnabled = resolveTechEditorFlag(tech.state().registry, process.env);
+  const techEditorEnabled = resolveTechEditorFlag(tech.state().registry, options.techEditorEnv ?? process.env);
+  const techEditorToken = createEditorToken();
   if (nodeEnv === "production" && !tech.state().ready) {
     throw new Error(`tech library failed to load:\n${tech.state().problems.join("\n")}`);
   }
@@ -50,7 +59,7 @@ export function createUniverseServer(
   }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -73,10 +82,15 @@ async function handle(
   staticRoot: string | undefined,
   tech: TechLibrary,
   empire: ResearchEmpire,
+  techEditorEnabled: boolean,
+  techEditorToken: string,
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
 
-  if (path.startsWith("/api/research") || path.startsWith("/api/tech-editor")) {
+  if (path.startsWith("/api/tech-editor")) {
+    if (await handleTechEditor(request, response, path, techEditorEnabled, techEditorToken, tech)) return;
+  }
+  if (path.startsWith("/api/research")) {
     if (await handleResearch(request, response, path, tech, empire)) return;
   }
 

@@ -31,6 +31,18 @@ export { researchView } from "./view.js";
 export type { ResearchFieldView, ResearchView } from "./view.js";
 export { buildCatalog, filterCatalog, partDetail, pathToPart, raceCodes } from "./tree.js";
 export type { CatalogEntry, PartAvailability, PartDetail, TreeQuery } from "./tree.js";
+export {
+  contentHash,
+  deletePart,
+  diffFiles,
+  openEditor,
+  redoEdit,
+  renamePart,
+  replaceFile,
+  stageImport,
+  undoEdit,
+} from "./editor.js";
+export type { EditorSession, FileDiff, FileMap } from "./editor.js";
 export { parseResearchConfig } from "./config.js";
 export type { ResearchConfig } from "./config.js";
 export {
