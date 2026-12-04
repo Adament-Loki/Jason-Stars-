@@ -31,5 +31,16 @@ export { researchView } from "./view.js";
 export type { ResearchFieldView, ResearchView } from "./view.js";
 export { parseResearchConfig } from "./config.js";
 export type { ResearchConfig } from "./config.js";
+export {
+  battleSpeed,
+  fleetMaxWarp,
+  fuelMg,
+  hullFitMessage,
+  initiative,
+  shipMaxWarp,
+  slotAccepts,
+  validateDesign,
+} from "./fitting.js";
+export type { DesignMessage, Mount } from "./fitting.js";
 export { buildLibrary, clearSchemaCache } from "./library.js";
 export type { LibraryBuild, LibraryFile, LibraryRules, TechPart, TechRegistry } from "./library.js";
