@@ -252,6 +252,29 @@ button.type-row.unusable {
   color: var(--muted);
 }
 
+.tech-tree-window {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.tech-tree-window > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px 0;
+}
+
+.tech-tree-window > header h1 {
+  margin: 2px 0 0;
+  font-size: 28px;
+}
+
+.tech-tree-window .tree {
+  padding: 12px 20px 32px;
+}
+
 .tech-editor-window {
   min-height: 100vh;
   padding: 16px;

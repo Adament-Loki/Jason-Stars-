@@ -6,6 +6,7 @@ import { PlanetSummary } from "./PlanetSummary";
 import { RaceWizard } from "./race/Wizard";
 import { ResearchScreen } from "./research/ResearchScreen";
 import { TechEditorGate, TechEditorWindow } from "./editor/gate";
+import { TechTreeWindow } from "./research/TechTree";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -15,7 +16,9 @@ const LABELS: Record<SizeName, string> = {
 };
 
 export function App() {
-  if (new URLSearchParams(window.location.search).get("tech-editor") === "1") return <TechEditorWindow />;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("tech-editor") === "1") return <TechEditorWindow />;
+  if (params.get("tech-tree") === "1") return <TechTreeWindow />;
   return <GameApp />;
 }
 

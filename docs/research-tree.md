@@ -16,7 +16,7 @@ One JSON file per part.
 
 A part's `techLevel` is eight integers, one per field, from 0 to 42. `techByPRT` may lower or raise a non-zero field for one primary trait. A combined part lists `constituents`. Its requirement in each field is the higher of its own level and each constituent's level for the viewing race.
 
-Each component has `sortNumber`, its slot within its category. Slot 1 is the lowest relative value for that type: shield points, beam power, engine warp, and the matching primary stat for the other types. The research screen lists parts by component category in that order. Choosing one type in the Type menu puts that type on a single tech line, in slot order, instead of spacing those parts across research fields.
+Each component has `sortNumber`, its slot within its category. Slot 1 is the lowest relative value for that type: shield points, beam power, engine warp, and the matching primary stat for the other types. The Tech tree button on the research screen opens the tree in its own browser tab. Parts are grouped by component category, in slot order. Choosing one type in the Type menu puts that type on a single tech line, in slot order, instead of spacing those parts across research fields. The research budget stays on the research screen and is still split across the eight research fields.
 
 Adding a component, or changing stats so its relative value moves, renumbers that category. Every component whose slot changes is written in the same save. A description-only edit leaves the other slots alone.
 

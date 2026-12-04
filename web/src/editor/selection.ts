@@ -21,6 +21,20 @@ export function subscribeSelection(onPart: (partId: string) => void): () => void
   return () => channel.close();
 }
 
+export function publishResearchChanged(): void {
+  const channel = new BroadcastChannel(CHANNEL);
+  channel.postMessage({ researchChanged: true });
+  channel.close();
+}
+
+export function subscribeResearchChanged(onChange: () => void): () => void {
+  const channel = new BroadcastChannel(CHANNEL);
+  channel.onmessage = (event: MessageEvent<{ researchChanged?: boolean }>) => {
+    if (event.data?.researchChanged) onChange();
+  };
+  return () => channel.close();
+}
+
 export function pathForPart(files: Readonly<Record<string, string>>, partId: string): string | null {
   for (const [path, text] of Object.entries(files)) {
     try {

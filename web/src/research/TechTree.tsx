@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { FIELD_LABEL, FIELDS, type Field } from "@jason-stars/engine/research/client";
 import { ApiError } from "../api";
-import { publishSelection } from "../editor/selection";
+import { TechEditorGate } from "../editor/gate";
+import { publishResearchChanged, publishSelection } from "../editor/selection";
 import { fetchPart, fetchTree, focusPart, type PartDocument, type TreePart } from "./api";
 
 const TYPES = [
@@ -24,6 +25,47 @@ const TYPES = [
   "Ship Hulls",
   "Starbase Hulls",
 ];
+
+export function openTechTree(): void {
+  const tab = window.open("", "jason-stars-tech-tree");
+  if (!tab) return;
+  let alreadyOpen = false;
+  try {
+    alreadyOpen = new URL(tab.location.href).searchParams.get("tech-tree") === "1";
+  } catch {
+    alreadyOpen = false;
+  }
+  if (!alreadyOpen) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tech-editor");
+    url.searchParams.set("tech-tree", "1");
+    tab.location.href = url.toString();
+  }
+  tab.focus();
+}
+
+export function TechTreeWindow() {
+  useEffect(() => {
+    const previous = document.title;
+    document.title = "Tech tree · Jason Stars";
+    return () => {
+      document.title = previous;
+    };
+  }, []);
+
+  return (
+    <main className="tech-tree-window">
+      <header>
+        <div>
+          <p className="eyebrow">Jason Stars</p>
+          <h1>Tech tree</h1>
+        </div>
+        <TechEditorGate />
+      </header>
+      <TechTree onChanged={publishResearchChanged} />
+    </main>
+  );
+}
 
 export function TechTree({ onChanged }: { onChanged: () => void }) {
   const [text, setText] = useState("");
