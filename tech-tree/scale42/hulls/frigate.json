@@ -1,0 +1,76 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "frigate",
+  "name": "Frigate",
+  "description": "Small warship with a built-in scanner and two scanner slots.",
+  "category": "ShipHull",
+  "hullType": "Fighter",
+  "shipClass": "Scout",
+  "image": "images/hulls/frigate.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 7,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 12,
+    "ironium": 4,
+    "boranium": 2,
+    "germanium": 4
+  },
+  "mass": 8,
+  "stats": {
+    "armor": 45,
+    "fuelCapacity": 125,
+    "cargoCapacity": 0,
+    "initiative": 4,
+    "builtInScanner": true,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "Scanner",
+      "count": 2
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 2
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 5,
+    "bitmapIndex": 20
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "small",
+  "sizeRank": 1,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

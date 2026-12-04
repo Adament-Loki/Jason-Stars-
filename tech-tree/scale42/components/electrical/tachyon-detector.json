@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "tachyon-detector",
+  "name": "Tachyon Detector",
+  "description": "Reduces the effectiveness of enemy cloaks (about 5% per detector).",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/tachyon-detector.png",
+  "techLevel": {
+    "energy": 18,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 24,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 70,
+    "ironium": 1,
+    "boranium": 5,
+    "germanium": 0
+  },
+  "mass": 1,
+  "stats": {
+    "reduceCloaking": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 15,
+    "bitmapIndex": 125
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['IS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

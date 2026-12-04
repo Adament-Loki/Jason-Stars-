@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "gravity-terraform-11",
+  "name": "Gravity Terraform ±11",
+  "description": "Terraforming: shifts gravity by up to 11 clicks toward ideal.",
+  "category": "Terraforming",
+  "slotType": "None",
+  "image": "images/components/gravity-terraform-11.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 13,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 4,
+    "miniaturization": 0,
+    "planetary": 16
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 100,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 0
+  },
+  "mass": 0,
+  "stats": {
+    "ability": 11,
+    "habType": "Grav"
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgterra",
+    "index": 10,
+    "bitmapIndex": 162
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "Scale50: gained Planetary/Orbital requirement 18 (this item had no such field in Stars!)."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

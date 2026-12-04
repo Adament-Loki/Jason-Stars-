@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "mega-poly-shell",
+  "name": "Mega Poly Shell",
+  "description": "Mystery Trader armor: 400 armor and 100 shield, with a built-in scanner, 20% cloak and torpedo jamming.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/mega-poly-shell.png",
+  "techLevel": {
+    "energy": 25,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 23,
+    "electronics": 24,
+    "biotechnology": 11,
+    "miniaturization": 17,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 65,
+    "ironium": 18,
+    "boranium": 6,
+    "germanium": 6
+  },
+  "mass": 20,
+  "stats": {
+    "armor": 400,
+    "scanRange": 80,
+    "scanRangePen": 40,
+    "cloakUnits": 40,
+    "shield": 100,
+    "torpedoJamming": 0.2,
+    "cloakPercent": 20
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgarmor",
+    "index": 9,
+    "bitmapIndex": 110
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc",
+  "needsReview": [
+    "PRT/acquisition cell was replaced with '?' in Jason's edit: read as 'no PRT gate' (all PRT gates are removed anyway) and Mystery Trader part kept (mtOnly=false)",
+    "Energy was '?' or left unedited in Jason's cell; used the fitted curve on the scale50 value 40",
+    "Electronics was '?' or left unedited in Jason's cell; used the fitted curve on the scale50 value 29",
+    "Biotechnology was '?' or left unedited in Jason's cell; used the fitted curve on the scale50 value 17"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "super-mine-layer",
+  "name": "Super Mine Layer",
+  "description": "Large mine-laying hull.",
+  "category": "ShipHull",
+  "hullType": "MineLayer",
+  "shipClass": "Utility",
+  "image": "images/hulls/super-mine-layer.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 22,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 30,
+    "ironium": 20,
+    "boranium": 3,
+    "germanium": 9
+  },
+  "mass": 30,
+  "stats": {
+    "armor": 1200,
+    "fuelCapacity": 2200,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "mineLayingBonus": 1,
+    "immuneToOwnDetonation": true,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 3
+    },
+    {
+      "type": "MineLayer",
+      "count": 8
+    },
+    {
+      "type": "MineLayer",
+      "count": 8
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 3
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 3
+    },
+    {
+      "type": "MineLayerElectricalMechanical",
+      "count": 3
+    }
+  ],
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats.mineLayingBonus",
+    "stats.immuneToOwnDetonation"
+  ],
+  "legacy": {
+    "table": "rghuldef",
+    "index": 28,
+    "bitmapIndex": 112
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "large",
+  "sizeRank": 4,
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SD']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

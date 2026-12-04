@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "alpha-drive-8",
+  "name": "Alpha Drive 8",
+  "description": "Engine: best at warp 8, free to warp 1, no breakdown risk to warp 9.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/alpha-drive-8.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 11,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 28,
+    "ironium": 16,
+    "boranium": 0,
+    "germanium": 3
+  },
+  "mass": 17,
+  "stats": {
+    "idealSpeed": 8,
+    "freeSpeed": 1,
+    "maxSafeSpeed": 9,
+    "fuelUsage": [
+      0,
+      0,
+      15,
+      50,
+      60,
+      70,
+      100,
+      100,
+      115,
+      700,
+      840
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgengine",
+    "index": 5,
+    "bitmapIndex": 3
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

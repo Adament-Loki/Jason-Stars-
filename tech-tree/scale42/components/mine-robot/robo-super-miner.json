@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "robo-super-miner",
+  "name": "Robo-Super-Miner",
+  "description": "Remote mining robot: mines 27 kT of each mineral per year from a planet.",
+  "category": "MineRobot",
+  "slotType": "Mining",
+  "image": "images/components/robo-super-miner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 16,
+    "electronics": 12,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "OBRM"
+  ],
+  "cost": {
+    "resources": 100,
+    "ironium": 30,
+    "boranium": 0,
+    "germanium": 7
+  },
+  "mass": 240,
+  "stats": {
+    "miningRate": 27
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "ARM gate: TRG p12 gives ARM (\"AR\") to Robo-Midget and Robo-Ultra only"
+  ],
+  "legacy": {
+    "table": "rgmining",
+    "index": 4,
+    "bitmapIndex": 142
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

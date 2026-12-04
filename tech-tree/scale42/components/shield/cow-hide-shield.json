@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "cow-hide-shield",
+  "name": "Cow-hide Shield",
+  "description": "Shield: absorbs 40 damage points.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/cow-hide-shield.png",
+  "techLevel": {
+    "energy": 3,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 5,
+    "ironium": 2,
+    "boranium": 0,
+    "germanium": 2
+  },
+  "mass": 1,
+  "stats": {
+    "shield": 40
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgshield",
+    "index": 1,
+    "bitmapIndex": 43
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

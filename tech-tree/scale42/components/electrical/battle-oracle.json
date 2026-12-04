@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "battle-oracle",
+  "name": "Battle Oracle",
+  "description": "Battle computer: +70% torpedo accuracy and +4 initiative.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/battle-oracle.png",
+  "techLevel": {
+    "energy": 29,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 40,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 80,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 24
+  },
+  "mass": 1,
+  "stats": {
+    "torpedoBonus": 0.7,
+    "initiativeBonus": 4
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

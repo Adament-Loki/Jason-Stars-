@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "aegis-lattice",
+  "name": "Aegis Lattice",
+  "description": "Woven energy lattice shield for ships that expect to be shot at for a long time.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/aegis-lattice.png",
+  "techLevel": {
+    "energy": 34,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 60,
+    "ironium": 10,
+    "boranium": 0,
+    "germanium": 40
+  },
+  "mass": 6,
+  "stats": {
+    "shield": 700
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

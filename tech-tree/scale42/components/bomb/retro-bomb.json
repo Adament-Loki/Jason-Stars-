@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "retro-bomb",
+  "name": "Retro Bomb",
+  "description": "Bomb that un-terraforms a planet's environment instead of killing colonists.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/retro-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 14,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 19,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 15,
+    "boranium": 15,
+    "germanium": 10
+  },
+  "mass": 45,
+  "stats": {
+    "killRate": 0,
+    "structureDestroyRate": 0,
+    "unterraformRate": 1
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 9,
+    "bitmapIndex": 174
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['CA']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

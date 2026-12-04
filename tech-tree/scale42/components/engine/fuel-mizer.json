@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "fuel-mizer",
+  "name": "Fuel Mizer",
+  "description": "Fuel-saving engine tuned for warp 5. Free to warp 3, but costs more and weighs more than before; above warp 6 ordinary engines beat it. Requires Improved Fuel Efficiency.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/fuel-mizer.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 7,
+    "construction": 0,
+    "electronics": 2,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "IFE"
+  ],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 16,
+    "ironium": 10,
+    "boranium": 0,
+    "germanium": 0
+  },
+  "mass": 8,
+  "stats": {
+    "idealSpeed": 5,
+    "freeSpeed": 3,
+    "maxSafeSpeed": 8,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      20,
+      65,
+      150,
+      230,
+      330,
+      470,
+      560
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": false,
+  "legacy": {
+    "table": "rgengine",
+    "index": 2,
+    "bitmapIndex": 9
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "unverifiedFields": [
+    "design: scale42 Fuel Mizer nerf (balance placeholder)"
+  ],
+  "notes": [
+    "scale42 nerf: mass 6->8, resources 11->16, iron 8->10, free warp 4->3, ideal 6->5, safe 9->8, fuel use 35/120/175/235/360/420 -> 20/65/150/230/330/470/560 (warp 4..10); still IFE only."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

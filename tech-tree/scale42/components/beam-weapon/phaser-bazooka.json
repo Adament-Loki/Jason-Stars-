@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "phaser-bazooka",
+  "name": "Phaser Bazooka",
+  "description": "Beam weapon: power 26, range 2, initiative 7.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/phaser-bazooka.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 9,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 11,
+    "ironium": 0,
+    "boranium": 8,
+    "germanium": 0
+  },
+  "mass": 2,
+  "stats": {
+    "power": 26,
+    "range": 2,
+    "initiative": 7
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 5,
+    "bitmapIndex": 21
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

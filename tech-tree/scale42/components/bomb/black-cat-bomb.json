@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "black-cat-bomb",
+  "name": "Black Cat Bomb",
+  "description": "Conventional bomb: kills 0.9% of colonists (min 300) and destroys 4 installations per bomb.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/black-cat-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 5,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 7,
+    "ironium": 1,
+    "boranium": 22,
+    "germanium": 0
+  },
+  "mass": 45,
+  "stats": {
+    "killRate": 0.9,
+    "structureDestroyRate": 4,
+    "minKillRate": 300
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 1,
+    "bitmapIndex": 36
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

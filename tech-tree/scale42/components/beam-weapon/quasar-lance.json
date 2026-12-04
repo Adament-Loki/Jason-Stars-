@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "quasar-lance",
+  "name": "Quasar Lance",
+  "description": "Long-range lance beam fed by a collapsing quasar core.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/quasar-lance.png",
+  "techLevel": {
+    "energy": 33,
+    "weapons": 39,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 55,
+    "ironium": 5,
+    "boranium": 28,
+    "germanium": 16
+  },
+  "mass": 32,
+  "stats": {
+    "power": 820,
+    "range": 3,
+    "initiative": 8
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

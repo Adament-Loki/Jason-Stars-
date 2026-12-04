@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "cheetah-scanner",
+  "name": "Cheetah Scanner",
+  "description": "Scanner: 275 ly range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/cheetah-scanner.png",
+  "techLevel": {
+    "energy": 11,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 20,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 3,
+    "boranium": 1,
+    "germanium": 13
+  },
+  "mass": 4,
+  "stats": {
+    "scanRange": 275
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 11,
+    "bitmapIndex": 62
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "battle-super-computer",
+  "name": "Battle Super Computer",
+  "description": "Boosts torpedo accuracy by 30% and initiative by +2.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/battle-super-computer.png",
+  "techLevel": {
+    "energy": 11,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 19,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 14,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 25
+  },
+  "mass": 1,
+  "stats": {
+    "torpedoBonus": 0.3,
+    "initiativeBonus": 2
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 6,
+    "bitmapIndex": 166
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

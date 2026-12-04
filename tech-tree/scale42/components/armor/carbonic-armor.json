@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "carbonic-armor",
+  "name": "Carbonic Armor",
+  "description": "Armor plating: 100 damage points at 25 kT.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/carbonic-armor.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 5,
+    "electronics": 0,
+    "biotechnology": 5,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 5
+  },
+  "mass": 25,
+  "stats": {
+    "armor": 100
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgarmor",
+    "index": 2,
+    "bitmapIndex": 70
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

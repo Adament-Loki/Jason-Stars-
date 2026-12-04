@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "snooper-500x",
+  "name": "Snooper 500X",
+  "description": "Planetary scanner: 500 ly range, 250 ly penetrating.",
+  "category": "PlanetaryScanner",
+  "slotType": "None",
+  "image": "images/components/snooper-500x.png",
+  "techLevel": {
+    "energy": 13,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 26,
+    "biotechnology": 12,
+    "miniaturization": 0,
+    "planetary": 27
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 100,
+    "ironium": 10,
+    "boranium": 10,
+    "germanium": 70
+  },
+  "mass": 0,
+  "stats": {
+    "scanRange": 500,
+    "scanRangePen": 250
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgplanetary",
+    "index": 7,
+    "bitmapIndex": 86
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "Scale50: gained Planetary/Orbital requirement 31 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['AR']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

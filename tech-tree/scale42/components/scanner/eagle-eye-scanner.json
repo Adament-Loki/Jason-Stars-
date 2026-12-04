@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "eagle-eye-scanner",
+  "name": "Eagle Eye Scanner",
+  "description": "Scanner: 335 ly range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/eagle-eye-scanner.png",
+  "techLevel": {
+    "energy": 14,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 24,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 64,
+    "ironium": 3,
+    "boranium": 2,
+    "germanium": 21
+  },
+  "mass": 3,
+  "stats": {
+    "scanRange": 335
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 13,
+    "bitmapIndex": 51
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

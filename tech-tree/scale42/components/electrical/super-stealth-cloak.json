@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "super-stealth-cloak",
+  "name": "Super-Stealth Cloak",
+  "description": "Improved cloak: 55% (140 cloak units).",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/super-stealth-cloak.png",
+  "techLevel": {
+    "energy": 8,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 17,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 8,
+    "boranium": 0,
+    "germanium": 8
+  },
+  "mass": 3,
+  "stats": {
+    "cloakUnits": 140,
+    "cloakPercent": 55
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 2,
+    "bitmapIndex": 100
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

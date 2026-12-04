@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "fuel-transport",
+  "name": "Fuel Transport",
+  "description": "Fuel tanker that generates 200 mg of fuel per year.",
+  "category": "ShipHull",
+  "hullType": "FuelTransport",
+  "shipClass": "FuelTransport",
+  "image": "images/hulls/fuel-transport.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 4,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 10,
+    "boranium": 0,
+    "germanium": 5
+  },
+  "mass": 12,
+  "stats": {
+    "armor": 5,
+    "fuelCapacity": 750,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "fuelGeneration": 200,
+    "repairBonus": 0.05,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "Shield",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 25,
+    "bitmapIndex": 100
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "small",
+  "sizeRank": 1,
+  "notes": [
+    "scale42: PRT gate removed (was requires ['IS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

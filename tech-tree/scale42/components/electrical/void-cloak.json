@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "void-cloak",
+  "name": "Void Cloak",
+  "description": "Cloaks a ship against all but the best detectors: 90% (800 cloak units).",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/void-cloak.png",
+  "techLevel": {
+    "energy": 28,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 38,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 100,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 40
+  },
+  "mass": 4,
+  "stats": {
+    "cloakUnits": 800,
+    "cloakPercent": 90
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

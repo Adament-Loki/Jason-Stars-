@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "phantom-suite",
+  "name": "Phantom Suite",
+  "description": "Ultra-Stealth Cloak, Jammer 30 and Tachyon Detector in one Electrical slot.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/phantom-suite.png",
+  "techLevel": {
+    "energy": 36,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 27,
+    "biotechnology": 0,
+    "miniaturization": 33,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 144,
+    "ironium": 15,
+    "boranium": 7,
+    "germanium": 20
+  },
+  "mass": 7,
+  "stats": {
+    "cloakUnits": 540,
+    "cloakPercent": 85,
+    "reduceCloaking": true,
+    "torpedoJamming": 0.3
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented combined part: stats summed from constituents, cost 1.25x"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "constituents": [
+    "ultra-stealth-cloak",
+    "jammer-30",
+    "tachyon-detector"
+  ],
+  "combination": {
+    "costPremium": 1.25,
+    "cloakCap": 0.9,
+    "jammerCap": 0.95
+  },
+  "techSource": "invented"
+}

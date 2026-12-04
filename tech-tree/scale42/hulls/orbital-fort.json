@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "orbital-fort",
+  "name": "Orbital Fort",
+  "description": "Cheap orbital starbase for defense; has no space dock.",
+  "category": "StarbaseHull",
+  "hullType": "OrbitalFort",
+  "image": "images/hulls/orbital-fort.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 40,
+    "ironium": 12,
+    "boranium": 0,
+    "germanium": 17
+  },
+  "mass": 0,
+  "stats": {
+    "armor": 100,
+    "fuelCapacity": 0,
+    "initiative": 10,
+    "dockCapacity": 0,
+    "repairBonus": 0.03,
+    "rangeBonus": 1,
+    "orbitalConstructionHull": true,
+    "maxPopulation": 250000
+  },
+  "slots": [
+    {
+      "type": "OrbitalElectrical",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 12
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 12
+    },
+    {
+      "type": "Weapon",
+      "count": 12
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 12
+    }
+  ],
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats.rangeBonus",
+    "stats.repairBonus"
+  ],
+  "notes": [
+    "Decompile table stores starbase hull costs doubled; values here match TRG p24-25 and craig-stars.",
+    "Starbase hulls have no engine; slot counts and positions follow the original hull table. dockCapacity: -1 = builds any ship, 0 = cannot build ships."
+  ],
+  "legacy": {
+    "table": "rghuldefSB",
+    "index": 0,
+    "bitmapIndex": 128
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

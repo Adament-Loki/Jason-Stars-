@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "hush-a-boom",
+  "name": "Hush-a-Boom",
+  "description": "Mystery Trader bomb: kills 3% of colonists and destroys 2 installations per bomb.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/hush-a-boom.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 16,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 22,
+    "biotechnology": 20,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 5,
+    "ironium": 1,
+    "boranium": 5,
+    "germanium": 0
+  },
+  "mass": 5,
+  "stats": {
+    "killRate": 3,
+    "structureDestroyRate": 2
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgbomb",
+    "index": 8,
+    "bitmapIndex": 182
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

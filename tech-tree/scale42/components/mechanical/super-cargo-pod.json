@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "super-cargo-pod",
+  "name": "Super Cargo Pod",
+  "description": "Adds 100 kT of cargo capacity.",
+  "category": "Mechanical",
+  "slotType": "Mechanical",
+  "image": "images/components/super-cargo-pod.png",
+  "techLevel": {
+    "energy": 5,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 12,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 8,
+    "boranium": 0,
+    "germanium": 2
+  },
+  "mass": 7,
+  "stats": {
+    "cargoBonus": 100
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialM",
+    "index": 3,
+    "bitmapIndex": 97
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

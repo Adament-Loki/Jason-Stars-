@@ -1,0 +1,532 @@
+{
+  "policy": "All PRT requires/bans removed except on engines (Jason, t55u). Re-introduce gating with techByPRT overrides or race rules.",
+  "removedItems": [
+    {
+      "id": "gatling-neutrino-cannon",
+      "requiresPRT": [
+        "WM"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "blunderbuss",
+      "requiresPRT": [
+        "WM"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "retro-bomb",
+      "requiresPRT": [
+        "CA"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "smart-bomb",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "IS"
+      ]
+    },
+    {
+      "id": "neutron-bomb",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "IS"
+      ]
+    },
+    {
+      "id": "enriched-neutron-bomb",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "IS"
+      ]
+    },
+    {
+      "id": "peerless-bomb",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "IS"
+      ]
+    },
+    {
+      "id": "annihilator-bomb",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "IS"
+      ]
+    },
+    {
+      "id": "pick-pocket-scanner",
+      "requiresPRT": [
+        "SS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "chameleon-scanner",
+      "requiresPRT": [
+        "SS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "robber-baron-scanner",
+      "requiresPRT": [
+        "SS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "transport-cloaking",
+      "requiresPRT": [
+        "SS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "ultra-stealth-cloak",
+      "requiresPRT": [
+        "SS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "jammer-10",
+      "requiresPRT": [
+        "IS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "jammer-50",
+      "requiresPRT": [
+        "IS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "flux-capacitor",
+      "requiresPRT": [
+        "HE"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "energy-dampener",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "tachyon-detector",
+      "requiresPRT": [
+        "IS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "anti-matter-generator",
+      "requiresPRT": [
+        "IT"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "colonization-module",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "orbital-construction-module",
+      "requiresPRT": [
+        "AR"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "orbital-adjuster",
+      "requiresPRT": [
+        "CA"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "mine-dispenser-40",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "mine-dispenser-50",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "WM"
+      ]
+    },
+    {
+      "id": "mine-dispenser-80",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "mine-dispenser-130",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "heavy-dispenser-50",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "heavy-dispenser-110",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "heavy-dispenser-200",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "speed-trap-20",
+      "requiresPRT": [
+        "IS",
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "speed-trap-30",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "speed-trap-50",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "stargate-100-250",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "HE"
+      ]
+    },
+    {
+      "id": "stargate-any-300",
+      "requiresPRT": [
+        "IT"
+      ],
+      "bannedPRT": [
+        "HE"
+      ]
+    },
+    {
+      "id": "stargate-150-600",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "HE"
+      ]
+    },
+    {
+      "id": "stargate-300-500",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "HE"
+      ]
+    },
+    {
+      "id": "stargate-100-any",
+      "requiresPRT": [
+        "IT"
+      ],
+      "bannedPRT": [
+        "HE"
+      ]
+    },
+    {
+      "id": "stargate-any-800",
+      "requiresPRT": [
+        "IT"
+      ],
+      "bannedPRT": [
+        "HE"
+      ]
+    },
+    {
+      "id": "stargate-any-any",
+      "requiresPRT": [
+        "IT"
+      ],
+      "bannedPRT": [
+        "HE"
+      ]
+    },
+    {
+      "id": "mass-driver-5",
+      "requiresPRT": [
+        "PP"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "mass-driver-6",
+      "requiresPRT": [
+        "PP"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "super-driver-8",
+      "requiresPRT": [
+        "PP"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "super-driver-9",
+      "requiresPRT": [
+        "PP"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "ultra-driver-11",
+      "requiresPRT": [
+        "PP"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "ultra-driver-12",
+      "requiresPRT": [
+        "PP"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "ultra-driver-13",
+      "requiresPRT": [
+        "PP"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "viewer-50",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "viewer-90",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "scoper-150",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "scoper-220",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "scoper-280",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "snooper-320x",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "snooper-400x",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "snooper-500x",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "snooper-620x",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "sdi",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "missile-battery",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR"
+      ]
+    },
+    {
+      "id": "laser-battery",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR",
+        "WM"
+      ]
+    },
+    {
+      "id": "planetary-shield",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR",
+        "WM"
+      ]
+    },
+    {
+      "id": "neutron-shield",
+      "requiresPRT": [],
+      "bannedPRT": [
+        "AR",
+        "WM"
+      ]
+    },
+    {
+      "id": "stealth-screen",
+      "requiresPRT": [
+        "SS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "super-freighter",
+      "requiresPRT": [
+        "IS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "battle-cruiser",
+      "requiresPRT": [
+        "WM"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "dreadnought",
+      "requiresPRT": [
+        "WM"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "rogue",
+      "requiresPRT": [
+        "SS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "mini-colony-ship",
+      "requiresPRT": [
+        "HE"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "stealth-bomber",
+      "requiresPRT": [
+        "SS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "fuel-transport",
+      "requiresPRT": [
+        "IS"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "mini-mine-layer",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "super-mine-layer",
+      "requiresPRT": [
+        "SD"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "meta-morph",
+      "requiresPRT": [
+        "HE"
+      ],
+      "bannedPRT": []
+    },
+    {
+      "id": "death-star",
+      "requiresPRT": [
+        "AR"
+      ],
+      "bannedPRT": []
+    }
+  ],
+  "removedItemCount": 72,
+  "removedGateCount": 80,
+  "kept": [
+    {
+      "id": "settlers-delight",
+      "requiresPRT": [
+        "HE"
+      ],
+      "bannedPRT": []
+    }
+  ]
+}

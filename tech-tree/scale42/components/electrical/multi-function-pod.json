@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "multi-function-pod",
+  "name": "Multi Function Pod",
+  "description": "Mystery Trader pod combining a small cloak (30%), a 10% torpedo jammer and +1 square of battle movement.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/multi-function-pod.png",
+  "techLevel": {
+    "energy": 23,
+    "weapons": 0,
+    "propulsion": 15,
+    "construction": 0,
+    "electronics": 20,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 5,
+    "boranium": 0,
+    "germanium": 5
+  },
+  "mass": 2,
+  "stats": {
+    "cloakUnits": 60,
+    "torpedoJamming": 0.1,
+    "movementBonus": 1,
+    "cloakPercent": 30
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 4,
+    "bitmapIndex": 189
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

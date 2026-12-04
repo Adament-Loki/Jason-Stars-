@@ -1,0 +1,110 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "battleship",
+  "name": "Battleship",
+  "description": "Large capital ship hull.",
+  "category": "ShipHull",
+  "hullType": "CapitalShip",
+  "shipClass": "Warship",
+  "image": "images/hulls/battleship.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 17,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 225,
+    "ironium": 120,
+    "boranium": 25,
+    "germanium": 20
+  },
+  "mass": 222,
+  "stats": {
+    "armor": 2000,
+    "fuelCapacity": 2800,
+    "cargoCapacity": 0,
+    "initiative": 10,
+    "battleSpeedBase": 1
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 3
+    },
+    {
+      "type": "ManeuverEngine",
+      "count": 1
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 1
+    },
+    {
+      "type": "Shield",
+      "count": 8
+    },
+    {
+      "type": "Weapon",
+      "count": 6
+    },
+    {
+      "type": "Weapon",
+      "count": 6
+    },
+    {
+      "type": "Weapon",
+      "count": 2
+    },
+    {
+      "type": "Weapon",
+      "count": 2
+    },
+    {
+      "type": "Weapon",
+      "count": 4
+    },
+    {
+      "type": "Armor",
+      "count": 6
+    },
+    {
+      "type": "Electrical",
+      "count": 3
+    },
+    {
+      "type": "Electrical",
+      "count": 3
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 9,
+    "bitmapIndex": 36
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "capital",
+  "sizeRank": 5,
+  "mtOnly": false,
+  "notes": [
+    "scale42: capital-size warship; one travel Engine slot was converted to a ManeuverEngine (battle) slot (sets battle speed/initiative). A ship may leave the maneuver slot empty."
+  ],
+  "maneuverEngineSlot": true,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "neutronium",
+  "name": "Neutronium",
+  "description": "Armor plating: 275 damage points at 45 kT.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/neutronium.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 15,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 30,
+    "ironium": 11,
+    "boranium": 2,
+    "germanium": 1
+  },
+  "mass": 45,
+  "stats": {
+    "armor": 275
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgarmor",
+    "index": 8,
+    "bitmapIndex": 69
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

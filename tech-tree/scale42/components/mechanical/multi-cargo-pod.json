@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "multi-cargo-pod",
+  "name": "Multi Cargo Pod",
+  "description": "Mystery Trader pod: +250 kT cargo with some armor and a little cloaking.",
+  "category": "Mechanical",
+  "slotType": "Mechanical",
+  "image": "images/components/multi-cargo-pod.png",
+  "techLevel": {
+    "energy": 12,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 15,
+    "electronics": 10,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 25,
+    "ironium": 12,
+    "boranium": 0,
+    "germanium": 3
+  },
+  "mass": 9,
+  "stats": {
+    "cloakUnits": 20,
+    "armor": 50,
+    "cargoBonus": 250,
+    "cloakPercent": 10
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgspecialM",
+    "index": 4,
+    "bitmapIndex": 118
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

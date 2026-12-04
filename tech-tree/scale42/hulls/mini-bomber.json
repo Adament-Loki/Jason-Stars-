@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "mini-bomber",
+  "name": "Mini Bomber",
+  "description": "Small bomber hull.",
+  "category": "ShipHull",
+  "hullType": "Bomber",
+  "shipClass": "Bomber",
+  "image": "images/hulls/mini-bomber.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 1,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 35,
+    "ironium": 20,
+    "boranium": 5,
+    "germanium": 10
+  },
+  "mass": 28,
+  "stats": {
+    "armor": 50,
+    "fuelCapacity": 120,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "Bomb",
+      "count": 2
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 16,
+    "bitmapIndex": 64
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "small",
+  "sizeRank": 1,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

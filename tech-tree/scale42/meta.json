@@ -1,0 +1,24 @@
+{
+  "game": "Stars!-derived tech tree remapped to 8 fields and levels 0-42",
+  "formatVersion": "2.1.0",
+  "maxLevel": 42,
+  "fields": [
+    "energy",
+    "weapons",
+    "propulsion",
+    "construction",
+    "electronics",
+    "biotechnology",
+    "miniaturization",
+    "planetary"
+  ],
+  "layout": {
+    "config": "research.config.json",
+    "components": "components/<category>/<id>.json",
+    "hulls": "hulls/<id>.json",
+    "slotTypes": "slot-types.json",
+    "costs": "research-costs.json"
+  },
+  "traitCodes": "PRT codes are the game PRTs (HE, AR, JoAT, IL, WM); LRT codes are the Stars! LRT codes (map to your own LRTs via traitMap in config).",
+  "config": "research.config.json"
+}

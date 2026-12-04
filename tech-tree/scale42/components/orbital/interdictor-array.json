@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "interdictor-array",
+  "name": "Interdictor Array",
+  "description": "Orbital array that jams stargate arrival in a large radius. Enemy gates cannot deliver ships near this star.",
+  "category": "Orbital",
+  "slotType": "Orbital",
+  "image": "images/components/interdictor-array.png",
+  "techLevel": {
+    "energy": 30,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 33
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 150,
+    "ironium": 20,
+    "boranium": 20,
+    "germanium": 60
+  },
+  "mass": 0,
+  "stats": {
+    "interdictRange": 200
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

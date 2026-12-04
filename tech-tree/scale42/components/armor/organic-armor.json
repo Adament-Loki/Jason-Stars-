@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "organic-armor",
+  "name": "Organic Armor",
+  "description": "Armor plating: 175 damage points at 15 kT.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/organic-armor.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 8,
+    "electronics": 0,
+    "biotechnology": 10,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 6
+  },
+  "mass": 15,
+  "stats": {
+    "armor": 175
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgarmor",
+    "index": 4,
+    "bitmapIndex": 71
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

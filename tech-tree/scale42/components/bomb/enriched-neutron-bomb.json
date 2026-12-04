@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "enriched-neutron-bomb",
+  "name": "Enriched Neutron Bomb",
+  "description": "Smart bomb: kills 3.5% of colonists per bomb and ignores planetary defenses.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/enriched-neutron-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 20,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 19,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 25,
+    "ironium": 1,
+    "boranium": 36,
+    "germanium": 0
+  },
+  "mass": 64,
+  "stats": {
+    "killRate": 3.5,
+    "structureDestroyRate": 0,
+    "smart": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 12,
+    "bitmapIndex": 114
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['IS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

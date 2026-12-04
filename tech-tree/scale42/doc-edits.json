@@ -1,0 +1,1790 @@
+{
+  "sourceFile": "source/Tech-Tree-1-50-edited-by-jason.odt",
+  "cellDiffCount": 66,
+  "itemsEdited": 58,
+  "itemsAdded": 0,
+  "itemsRemoved": 0,
+  "namesChanged": 0,
+  "note": "itemsAdded counts additions Jason made in the doc (none); invented parts are listed in invented-parts.md",
+  "chaptersEdited": [
+    "Armor",
+    "Shields",
+    "Beam Weapons",
+    "Torpedoes",
+    "Engines (2 items)"
+  ],
+  "chaptersUntouched": [
+    "Bombs",
+    "Scanners",
+    "Electrical",
+    "Mechanical",
+    "Mine Layers",
+    "Mining Robots",
+    "Orbital",
+    "Planetary Defenses",
+    "Planetary Scanners",
+    "Terraforming",
+    "Planetary",
+    "Combined Parts",
+    "Ship Hulls",
+    "Starbase Hulls"
+  ],
+  "curveFit": {
+    "energy": {
+      "pairs": [
+        [
+          6,
+          4
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          28,
+          12
+        ],
+        [
+          31,
+          13
+        ],
+        [
+          34,
+          18
+        ],
+        [
+          36,
+          18
+        ],
+        [
+          38,
+          20
+        ],
+        [
+          45,
+          30
+        ],
+        [
+          48,
+          36
+        ]
+      ],
+      "knots": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          4.0
+        ],
+        [
+          11.0,
+          6.0
+        ],
+        [
+          16.0,
+          7.5
+        ],
+        [
+          21.0,
+          7.5
+        ],
+        [
+          24.0,
+          9.5
+        ],
+        [
+          25.0,
+          9.5
+        ],
+        [
+          28.0,
+          12.0
+        ],
+        [
+          31.0,
+          13.0
+        ],
+        [
+          34.0,
+          18.0
+        ],
+        [
+          36.0,
+          18.0
+        ],
+        [
+          38.0,
+          20.0
+        ],
+        [
+          45.0,
+          30.0
+        ],
+        [
+          48.0,
+          36.0
+        ]
+      ]
+    },
+    "weapons": {
+      "pairs": [
+        [
+          5,
+          4
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          21,
+          17
+        ],
+        [
+          23,
+          16
+        ],
+        [
+          23,
+          19
+        ],
+        [
+          25,
+          21
+        ],
+        [
+          26,
+          22
+        ],
+        [
+          27,
+          14
+        ],
+        [
+          28,
+          24
+        ],
+        [
+          30,
+          25
+        ],
+        [
+          31,
+          22
+        ],
+        [
+          32,
+          28
+        ],
+        [
+          34,
+          22
+        ],
+        [
+          34,
+          30
+        ],
+        [
+          36,
+          34
+        ],
+        [
+          37,
+          30
+        ],
+        [
+          37,
+          33
+        ],
+        [
+          39,
+          36
+        ],
+        [
+          41,
+          28
+        ],
+        [
+          41,
+          37
+        ],
+        [
+          43,
+          38
+        ],
+        [
+          45,
+          38
+        ],
+        [
+          45,
+          42
+        ],
+        [
+          49,
+          34
+        ],
+        [
+          49,
+          45
+        ]
+      ],
+      "knots": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          4.0
+        ],
+        [
+          8.0,
+          5.5
+        ],
+        [
+          9.0,
+          5.5
+        ],
+        [
+          11.0,
+          8.0
+        ],
+        [
+          12.0,
+          9.0
+        ],
+        [
+          14.0,
+          11.0
+        ],
+        [
+          16.0,
+          12.0
+        ],
+        [
+          17.0,
+          13.5
+        ],
+        [
+          21.0,
+          17.0
+        ],
+        [
+          23.0,
+          17.5
+        ],
+        [
+          25.0,
+          19.0
+        ],
+        [
+          26.0,
+          19.0
+        ],
+        [
+          27.0,
+          19.0
+        ],
+        [
+          28.0,
+          23.67
+        ],
+        [
+          30.0,
+          23.67
+        ],
+        [
+          31.0,
+          23.67
+        ],
+        [
+          32.0,
+          26.67
+        ],
+        [
+          34.0,
+          26.67
+        ],
+        [
+          36.0,
+          32.33
+        ],
+        [
+          37.0,
+          32.33
+        ],
+        [
+          39.0,
+          33.67
+        ],
+        [
+          41.0,
+          33.67
+        ],
+        [
+          43.0,
+          38.0
+        ],
+        [
+          45.0,
+          39.75
+        ],
+        [
+          49.0,
+          39.75
+        ]
+      ]
+    },
+    "propulsion": {
+      "pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          14,
+          11
+        ]
+      ],
+      "knots": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          4.0
+        ],
+        [
+          8.0,
+          5.0
+        ],
+        [
+          9.0,
+          7.0
+        ],
+        [
+          12.0,
+          10.0
+        ],
+        [
+          14.0,
+          11.0
+        ]
+      ]
+    },
+    "construction": {
+      "pairs": [
+        [
+          6,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          22,
+          14
+        ],
+        [
+          22,
+          16
+        ],
+        [
+          26,
+          18
+        ],
+        [
+          31,
+          25
+        ],
+        [
+          34,
+          24
+        ],
+        [
+          46,
+          34
+        ]
+      ],
+      "knots": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          3.0
+        ],
+        [
+          10.0,
+          4.0
+        ],
+        [
+          12.0,
+          8.0
+        ],
+        [
+          19.0,
+          13.0
+        ],
+        [
+          22.0,
+          15.0
+        ],
+        [
+          26.0,
+          18.0
+        ],
+        [
+          31.0,
+          24.5
+        ],
+        [
+          34.0,
+          24.5
+        ],
+        [
+          46.0,
+          34.0
+        ]
+      ]
+    },
+    "biotechnology": {
+      "pairs": [
+        [
+          10,
+          5
+        ],
+        [
+          18,
+          10
+        ]
+      ],
+      "knots": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          10.0,
+          5.0
+        ],
+        [
+          18.0,
+          10.0
+        ]
+      ]
+    }
+  },
+  "edits": [
+    {
+      "id": "alpha-torpedo",
+      "name": "Alpha Torpedo",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 2,
+        "propulsion": 1
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp2 Pr1"
+    },
+    {
+      "id": "anti-matter-pulverizer",
+      "name": "Anti-Matter Pulverizer",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 45
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 45"
+    },
+    {
+      "id": "armageddon-missile",
+      "name": "Armageddon Missile",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 38,
+        "propulsion": 16,
+        "miniaturization": 22
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 38, Pr 16, Mini 22"
+    },
+    {
+      "id": "bear-neutrino-barrier",
+      "name": "Bear Neutrino Barrier",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 13
+      },
+      "unresolved": [],
+      "rawTechCell": "En 13"
+    },
+    {
+      "id": "beta-torpedo",
+      "name": "Beta Torpedo",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 5,
+        "propulsion": 2,
+        "electronics": 1
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 5, Pr 2 , Elec 1"
+    },
+    {
+      "id": "big-mutha-cannon",
+      "name": "Big Mutha Cannon",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 38,
+        "miniaturization": 12
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 38, Mini 12"
+    },
+    {
+      "id": "blackjack",
+      "name": "Blackjack",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 9,
+        "miniaturization": 1
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 9,Mini 1"
+    },
+    {
+      "id": "bludgeon",
+      "name": "Bludgeon",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 21,
+        "energy": 9
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 21, Engery 9"
+    },
+    {
+      "id": "blunderbuss",
+      "name": "Blunderbuss",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 34,
+        "energy": 13
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 34, En 13"
+    },
+    {
+      "id": "carbonic-armor",
+      "name": "Carbonic Armor",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "biotechnology": 5,
+        "construction": 4
+      },
+      "unresolved": [],
+      "rawTechCell": "Bio 5,Co 4"
+    },
+    {
+      "id": "colloidal-phaser",
+      "name": "Colloidal Phaser",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 15
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 15"
+    },
+    {
+      "id": "complete-phase-shield",
+      "name": "Complete Phase Shield",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 36
+      },
+      "unresolved": [],
+      "rawTechCell": "En 36"
+    },
+    {
+      "id": "cow-hide-shield",
+      "name": "Cow-hide Shield",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 4
+      },
+      "unresolved": [],
+      "rawTechCell": "En 4"
+    },
+    {
+      "id": "crobmnium",
+      "name": "Crobmnium",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "construction": 3
+      },
+      "unresolved": [],
+      "rawTechCell": "Co 3"
+    },
+    {
+      "id": "croby-sharmor",
+      "name": "Croby Sharmor",
+      "columns": [
+        1,
+        2
+      ],
+      "tech": {
+        "energy": 9,
+        "construction": 4,
+        "miniaturization": 3
+      },
+      "unresolved": [],
+      "rawTechCell": "En 9, Co 4, Mini 3",
+      "prtCellNow": "",
+      "prtCellWas": "Requires PRT: IS (Inner Strength)"
+    },
+    {
+      "id": "delta-torpedo",
+      "name": "Delta Torpedo",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 12,
+        "propulsion": 4,
+        "electronics": 4
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 12, Pr 4, Elect 4"
+    },
+    {
+      "id": "depleted-neutronium",
+      "name": "Depleted Neutronium",
+      "columns": [
+        1,
+        2,
+        4
+      ],
+      "tech": {
+        "construction": 16,
+        "electronics": 7,
+        "miniaturization": 5
+      },
+      "unresolved": [],
+      "rawTechCell": "Co 16, El 7, Mini 5",
+      "prtCellNow": "",
+      "prtCellWas": "Requires PRT: SS (Super Stealth)",
+      "descriptionNow": "An example of the power of minituraization, a 200 armor with a built-in 25% cloak.",
+      "descriptionWas": "Super Stealth armor: 200 armor with a built-in 25% cloak."
+    },
+    {
+      "id": "disruptor",
+      "name": "Disruptor",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 33
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 33"
+    },
+    {
+      "id": "doomsday-missile",
+      "name": "Doomsday Missile",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 30,
+        "propulsion": 14,
+        "miniaturization": 18
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 30, Pr 14, Mini 18"
+    },
+    {
+      "id": "elephant-hide-fortress",
+      "name": "Elephant Hide Fortress",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 30
+      },
+      "unresolved": [],
+      "rawTechCell": "En 30"
+    },
+    {
+      "id": "epsilon-torpedo",
+      "name": "Epsilon Torpedo",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 14,
+        "propulsion": 5,
+        "electronics": 7
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 14, Pr 5, Electornics 7"
+    },
+    {
+      "id": "fielded-kelarium",
+      "name": "Fielded Kelarium",
+      "columns": [
+        1,
+        2,
+        4
+      ],
+      "tech": {
+        "energy": 6,
+        "construction": 14,
+        "miniaturization": 6
+      },
+      "unresolved": [],
+      "rawTechCell": "En 6, Co 14, Mini 6",
+      "prtCellNow": "",
+      "prtCellWas": "Requires PRT: IS (Inner Strength)",
+      "descriptionNow": "An example of the power of miniaturization 175 armor plus a 50 shield.",
+      "descriptionWas": "Inner Strength armor: 175 armor plus a 50 shield."
+    },
+    {
+      "id": "fuel-mizer",
+      "name": "Fuel Mizer",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "propulsion": 8,
+        "electronics": 2
+      },
+      "unresolved": [],
+      "rawTechCell": "Pr 8, El 2"
+    },
+    {
+      "id": "gatling-gun",
+      "name": "Gatling Gun",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 17
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 17"
+    },
+    {
+      "id": "gatling-neutrino-cannon",
+      "name": "Gatling Neutrino Cannon",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 28
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 28"
+    },
+    {
+      "id": "gorilla-delagator",
+      "name": "Gorilla Delagator",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 20
+      },
+      "unresolved": [],
+      "rawTechCell": "En 20"
+    },
+    {
+      "id": "heavy-blaster",
+      "name": "Heavy Blaster",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 25
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 25"
+    },
+    {
+      "id": "jihad-missile",
+      "name": "Jihad Missile",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 16,
+        "propulsion": 6,
+        "miniaturization": 6
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 16, Pr 6, Mini 6"
+    },
+    {
+      "id": "juggernaut-missile",
+      "name": "Juggernaut Missile",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 22,
+        "propulsion": 8,
+        "miniaturization": 12
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 22, Pr 8, Mini 12"
+    },
+    {
+      "id": "kelarium",
+      "name": "Kelarium",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "construction": 13
+      },
+      "unresolved": [],
+      "rawTechCell": "Co 13"
+    },
+    {
+      "id": "langston-shell",
+      "name": "Langston Shell",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 18
+      },
+      "unresolved": [
+        "propulsion",
+        "electronics"
+      ],
+      "rawTechCell": "En 18, Pr ?, El 1?"
+    },
+    {
+      "id": "laser",
+      "name": "Laser",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 1
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp1"
+    },
+    {
+      "id": "mark-iv-blaster",
+      "name": "Mark IV Blaster",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 22
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 22"
+    },
+    {
+      "id": "mega-disruptor",
+      "name": "Mega Disruptor",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 37
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 37"
+    },
+    {
+      "id": "mega-poly-shell",
+      "name": "Mega Poly Shell",
+      "columns": [
+        1,
+        2
+      ],
+      "tech": {
+        "miniaturization": 20,
+        "construction": 25
+      },
+      "unresolved": [
+        "energy",
+        "electronics",
+        "biotechnology"
+      ],
+      "rawTechCell": "Mini 20, En ? Co 25 En 40, Co 31, El 29, Bio 17",
+      "prtCellNow": "?",
+      "prtCellWas": "Mystery Trader (not researched)"
+    },
+    {
+      "id": "mini-blaster",
+      "name": "Mini Blaster",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 19
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 19"
+    },
+    {
+      "id": "mini-gun",
+      "name": "Mini Gun",
+      "columns": [
+        1,
+        2
+      ],
+      "tech": {
+        "weapons": 6
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 6",
+      "prtCellNow": "",
+      "prtCellWas": "Requires PRT: IS (Inner Strength)"
+    },
+    {
+      "id": "mole-skin-shield",
+      "name": "Mole-skin Shield",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 1
+      },
+      "unresolved": [],
+      "rawTechCell": "En 1"
+    },
+    {
+      "id": "myopic-disruptor",
+      "name": "Myopic Disruptor",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 30
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 30"
+    },
+    {
+      "id": "neutronium",
+      "name": "Neutronium",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "construction": 18
+      },
+      "unresolved": [],
+      "rawTechCell": "Co 18"
+    },
+    {
+      "id": "omega-torpedo",
+      "name": "Omega Torpedo",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 34,
+        "propulsion": 11,
+        "electronics": 12
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 34, Pr 11, Elect 12"
+    },
+    {
+      "id": "organic-armor",
+      "name": "Organic Armor",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "biotechnology": 10,
+        "construction": 10
+      },
+      "unresolved": [],
+      "rawTechCell": "Bio 10, Co 10"
+    },
+    {
+      "id": "phased-sapper",
+      "name": "Phased Sapper",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 12,
+        "weapons": 24
+      },
+      "unresolved": [],
+      "rawTechCell": "En 12, Wp 24"
+    },
+    {
+      "id": "phaser-bazooka",
+      "name": "Phaser Bazooka",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 11
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 11"
+    },
+    {
+      "id": "pulsed-sapper",
+      "name": "Pulsed Sapper",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 8,
+        "weapons": 12
+      },
+      "unresolved": [],
+      "rawTechCell": "En 8 Wp 12"
+    },
+    {
+      "id": "quick-jump-5",
+      "name": "Quick Jump 5",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "propulsion": 2
+      },
+      "unresolved": [],
+      "rawTechCell": "Prop2"
+    },
+    {
+      "id": "rho-torpedo",
+      "name": "Rho Torpedo",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 22,
+        "propulsion": 7,
+        "electronics": 9
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 22, Pr 7, Elect 9"
+    },
+    {
+      "id": "shadow-shield",
+      "name": "Shadow Shield",
+      "columns": [
+        1,
+        2
+      ],
+      "tech": {
+        "energy": 10,
+        "miniaturization": 7
+      },
+      "unresolved": [
+        "electronics"
+      ],
+      "rawTechCell": "En 10, El ? Mini 7",
+      "prtCellNow": "",
+      "prtCellWas": "Requires PRT: SS (Super Stealth)"
+    },
+    {
+      "id": "streaming-pulverizer",
+      "name": "Streaming Pulverizer",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 42
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 42"
+    },
+    {
+      "id": "strobnium",
+      "name": "Strobnium",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "construction": 8
+      },
+      "unresolved": [],
+      "rawTechCell": "Co 8"
+    },
+    {
+      "id": "superlatanium",
+      "name": "Superlatanium",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "construction": 34
+      },
+      "unresolved": [],
+      "rawTechCell": "Co 34"
+    },
+    {
+      "id": "syncro-sapper",
+      "name": "Syncro Sapper",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 18,
+        "weapons": 36
+      },
+      "unresolved": [],
+      "rawTechCell": "En 18, Wp 36"
+    },
+    {
+      "id": "tritanium",
+      "name": "Tritanium",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "construction": 1
+      },
+      "unresolved": [],
+      "rawTechCell": "Co 1"
+    },
+    {
+      "id": "upsilon-torpedo",
+      "name": "Upsilon Torpedo",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 28,
+        "propulsion": 10,
+        "electronics": 10
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 28, Pr 10, Elect 10"
+    },
+    {
+      "id": "valanium",
+      "name": "Valanium",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "construction": 24
+      },
+      "unresolved": [],
+      "rawTechCell": "Co 24"
+    },
+    {
+      "id": "wolverine-diffuse-shield",
+      "name": "Wolverine Diffuse Shield",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "energy": 7
+      },
+      "unresolved": [],
+      "rawTechCell": "En 7"
+    },
+    {
+      "id": "x-ray-laser",
+      "name": "X-Ray Laser",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 4
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 4"
+    },
+    {
+      "id": "yakimora-light-phaser",
+      "name": "Yakimora Light Phaser",
+      "columns": [
+        1
+      ],
+      "tech": {
+        "weapons": 8
+      },
+      "unresolved": [],
+      "rawTechCell": "Wp 8"
+    }
+  ],
+  "cellDiffs": [
+    {
+      "chapterTable": 0,
+      "item": "Tritanium",
+      "column": "Required tech",
+      "was": "None",
+      "now": "Co 1"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Crobmnium",
+      "column": "Required tech",
+      "was": "Co 6",
+      "now": "Co 3"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Carbonic Armor",
+      "column": "Required tech",
+      "was": "Bio 10",
+      "now": "Bio 5,Co 4"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Strobnium",
+      "column": "Required tech",
+      "was": "Co 12",
+      "now": "Co 8"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Organic Armor",
+      "column": "Required tech",
+      "was": "Bio 18",
+      "now": "Bio 10, Co 10"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Kelarium",
+      "column": "Required tech",
+      "was": "Co 19",
+      "now": "Co 13"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Depleted Neutronium",
+      "column": "Required tech",
+      "was": "Co 22, El 7",
+      "now": "Co 16, El 7, Mini 5"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Depleted Neutronium",
+      "column": "PRT / LRT",
+      "was": "Requires PRT: SS (Super Stealth)",
+      "now": ""
+    },
+    {
+      "chapterTable": 0,
+      "item": "Depleted Neutronium",
+      "column": "Description",
+      "was": "Super Stealth armor: 200 armor with a built-in 25% cloak.",
+      "now": "An example of the power of minituraization, a 200 armor with a built-in 25% cloak."
+    },
+    {
+      "chapterTable": 0,
+      "item": "Fielded Kelarium",
+      "column": "Required tech",
+      "was": "En 11, Co 22",
+      "now": "En 6, Co 14, Mini 6"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Fielded Kelarium",
+      "column": "PRT / LRT",
+      "was": "Requires PRT: IS (Inner Strength)",
+      "now": ""
+    },
+    {
+      "chapterTable": 0,
+      "item": "Fielded Kelarium",
+      "column": "Description",
+      "was": "Inner Strength armor: 175 armor plus a 50 shield.",
+      "now": "An example of the power of miniaturization 175 armor plus a 50 shield."
+    },
+    {
+      "chapterTable": 0,
+      "item": "Neutronium",
+      "column": "Required tech",
+      "was": "Co 26",
+      "now": "Co 18"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Valanium",
+      "column": "Required tech",
+      "was": "Co 34",
+      "now": "Co 24"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Mega Poly Shell",
+      "column": "Required tech",
+      "was": "En 40, Co 31, El 29, Bio 17",
+      "now": "Mini 20, En ? Co 25 En 40, Co 31, El 29, Bio 17"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Mega Poly Shell",
+      "column": "PRT / LRT",
+      "was": "Mystery Trader (not researched)",
+      "now": "?"
+    },
+    {
+      "chapterTable": 0,
+      "item": "Superlatanium",
+      "column": "Required tech",
+      "was": "Co 46",
+      "now": "Co 34"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Mole-skin Shield",
+      "column": "Required tech",
+      "was": "None",
+      "now": "En 1"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Cow-hide Shield",
+      "column": "Required tech",
+      "was": "En 6",
+      "now": "En 4"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Wolverine Diffuse Shield",
+      "column": "Required tech",
+      "was": "En 21",
+      "now": "En 7"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Shadow Shield",
+      "column": "Required tech",
+      "was": "En 24, El 6",
+      "now": "En 10, El ? Mini 7"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Shadow Shield",
+      "column": "PRT / LRT",
+      "was": "Requires PRT: SS (Super Stealth)",
+      "now": ""
+    },
+    {
+      "chapterTable": 1,
+      "item": "Croby Sharmor",
+      "column": "Required tech",
+      "was": "En 25, Co 10",
+      "now": "En 9, Co 4, Mini 3"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Croby Sharmor",
+      "column": "PRT / LRT",
+      "was": "Requires PRT: IS (Inner Strength)",
+      "now": ""
+    },
+    {
+      "chapterTable": 1,
+      "item": "Bear Neutrino Barrier",
+      "column": "Required tech",
+      "was": "En 31",
+      "now": "En 13"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Langston Shell",
+      "column": "Required tech",
+      "was": "En 36, Pr 19, El 19",
+      "now": "En 18, Pr ?, El 1?"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Gorilla Delagator",
+      "column": "Required tech",
+      "was": "En 38",
+      "now": "En 20"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Elephant Hide Fortress",
+      "column": "Required tech",
+      "was": "En 45",
+      "now": "En 30"
+    },
+    {
+      "chapterTable": 1,
+      "item": "Complete Phase Shield",
+      "column": "Required tech",
+      "was": "En 48",
+      "now": "En 36"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Laser",
+      "column": "Required tech",
+      "was": "None",
+      "now": "Wp1"
+    },
+    {
+      "chapterTable": 2,
+      "item": "X-Ray Laser",
+      "column": "Required tech",
+      "was": "Wp 5",
+      "now": "Wp 4"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Mini Gun",
+      "column": "Required tech",
+      "was": "Wp 8",
+      "now": "Wp 6"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Mini Gun",
+      "column": "PRT / LRT",
+      "was": "Requires PRT: IS (Inner Strength)",
+      "now": ""
+    },
+    {
+      "chapterTable": 2,
+      "item": "Yakimora Light Phaser",
+      "column": "Required tech",
+      "was": "Wp 11",
+      "now": "Wp 8"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Blackjack",
+      "column": "Required tech",
+      "was": "Wp 12",
+      "now": "Wp 9,Mini 1"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Phaser Bazooka",
+      "column": "Required tech",
+      "was": "Wp 14",
+      "now": "Wp 11"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Pulsed Sapper",
+      "column": "Required tech",
+      "was": "En 16, Wp 16",
+      "now": "En 8 Wp 12"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Colloidal Phaser",
+      "column": "Required tech",
+      "was": "Wp 17",
+      "now": "Wp 15"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Gatling Gun",
+      "column": "Required tech",
+      "was": "Wp 21",
+      "now": "Wp 17"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Mini Blaster",
+      "column": "Required tech",
+      "was": "Wp 23",
+      "now": "Wp 19"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Bludgeon",
+      "column": "Required tech",
+      "was": "Wp 25",
+      "now": "Wp 21, Engery 9"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Mark IV Blaster",
+      "column": "Required tech",
+      "was": "Wp 26",
+      "now": "Wp 22"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Phased Sapper",
+      "column": "Required tech",
+      "was": "En 28, Wp 28",
+      "now": "En 12, Wp 24"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Heavy Blaster",
+      "column": "Required tech",
+      "was": "Wp 30",
+      "now": "Wp 25"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Gatling Neutrino Cannon",
+      "column": "Required tech",
+      "was": "Wp 32",
+      "now": "Wp 28"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Myopic Disruptor",
+      "column": "Required tech",
+      "was": "Wp 34",
+      "now": "Wp 30"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Blunderbuss",
+      "column": "Required tech",
+      "was": "Wp 36",
+      "now": "Wp 34, En 13"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Disruptor",
+      "column": "Required tech",
+      "was": "Wp 37",
+      "now": "Wp 33"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Syncro Sapper",
+      "column": "Required tech",
+      "was": "En 34, Wp 39",
+      "now": "En 18, Wp 36"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Mega Disruptor",
+      "column": "Required tech",
+      "was": "Wp 41",
+      "now": "Wp 37"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Big Mutha Cannon",
+      "column": "Required tech",
+      "was": "Wp 43",
+      "now": "Wp 38, Mini 12"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Streaming Pulverizer",
+      "column": "Required tech",
+      "was": "Wp 45",
+      "now": "Wp 42"
+    },
+    {
+      "chapterTable": 2,
+      "item": "Anti-Matter Pulverizer",
+      "column": "Required tech",
+      "was": "Wp 49",
+      "now": "Wp 45"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Alpha Torpedo",
+      "column": "Required tech",
+      "was": "None",
+      "now": "Wp2 Pr1"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Beta Torpedo",
+      "column": "Required tech",
+      "was": "Wp 9, Pr 2",
+      "now": "Wp 5, Pr 2 , Elec 1"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Delta Torpedo",
+      "column": "Required tech",
+      "was": "Wp 17, Pr 5",
+      "now": "Wp 12, Pr 4, Elect 4"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Jihad Missile",
+      "column": "Required tech",
+      "was": "Wp 23, Pr 14",
+      "now": "Wp 16, Pr 6, Mini 6"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Epsilon Torpedo",
+      "column": "Required tech",
+      "was": "Wp 27, Pr 8",
+      "now": "Wp 14, Pr 5, Electornics 7"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Juggernaut Missile",
+      "column": "Required tech",
+      "was": "Wp 31, Pr 17",
+      "now": "Wp 22, Pr 8, Mini 12"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Rho Torpedo",
+      "column": "Required tech",
+      "was": "Wp 34, Pr 9",
+      "now": "Wp 22, Pr 7, Elect 9"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Doomsday Missile",
+      "column": "Required tech",
+      "was": "Wp 37, Pr 20",
+      "now": "Wp 30, Pr 14, Mini 18"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Upsilon Torpedo",
+      "column": "Required tech",
+      "was": "Wp 41, Pr 12",
+      "now": "Wp 28, Pr 10, Elect 10"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Armageddon Missile",
+      "column": "Required tech",
+      "was": "Wp 45, Pr 21",
+      "now": "Wp 38, Pr 16, Mini 22"
+    },
+    {
+      "chapterTable": 3,
+      "item": "Omega Torpedo",
+      "column": "Required tech",
+      "was": "Wp 49, Pr 14",
+      "now": "Wp 34, Pr 11, Elect 12"
+    },
+    {
+      "chapterTable": 5,
+      "item": "Quick Jump 5",
+      "column": "Required tech",
+      "was": "None",
+      "now": "Prop2"
+    },
+    {
+      "chapterTable": 5,
+      "item": "Fuel Mizer",
+      "column": "Required tech",
+      "was": "Pr 4",
+      "now": "Pr 8, El 2"
+    }
+  ]
+}

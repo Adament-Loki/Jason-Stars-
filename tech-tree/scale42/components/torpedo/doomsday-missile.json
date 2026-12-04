@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "doomsday-missile",
+  "name": "Doomsday Missile",
+  "description": "Capital-ship missile: power 280, range 6, accuracy 25%, initiative 2.",
+  "category": "Torpedo",
+  "slotType": "Torpedo",
+  "image": "images/components/doomsday-missile.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 25,
+    "propulsion": 13,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 15,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 60,
+    "boranium": 20,
+    "germanium": 13
+  },
+  "mass": 35,
+  "stats": {
+    "power": 280,
+    "range": 6,
+    "initiative": 2,
+    "accuracy": 25,
+    "capitalShipMissile": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgtorp",
+    "index": 10,
+    "bitmapIndex": 202
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

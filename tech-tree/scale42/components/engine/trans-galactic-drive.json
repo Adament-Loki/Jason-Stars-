@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "trans-galactic-drive",
+  "name": "Trans-Galactic Drive",
+  "description": "Engine: best at warp 9, free to warp 1, no breakdown risk to warp 9.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/trans-galactic-drive.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 12,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 20,
+    "boranium": 20,
+    "germanium": 9
+  },
+  "mass": 25,
+  "stats": {
+    "idealSpeed": 9,
+    "freeSpeed": 1,
+    "maxSafeSpeed": 9,
+    "fuelUsage": [
+      0,
+      0,
+      15,
+      35,
+      45,
+      55,
+      70,
+      80,
+      90,
+      100,
+      120
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgengine",
+    "index": 6,
+    "bitmapIndex": 4
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

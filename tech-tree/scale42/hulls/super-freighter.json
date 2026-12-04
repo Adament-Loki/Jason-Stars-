@@ -1,0 +1,78 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "super-freighter",
+  "name": "Super Freighter",
+  "description": "Biggest freighter (3000 kT).",
+  "category": "ShipHull",
+  "hullType": "Freighter",
+  "shipClass": "Freighter",
+  "image": "images/hulls/super-freighter.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 17,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 125,
+    "ironium": 45,
+    "boranium": 0,
+    "germanium": 21
+  },
+  "mass": 175,
+  "stats": {
+    "armor": 400,
+    "fuelCapacity": 8000,
+    "cargoCapacity": 3000,
+    "initiative": 0,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 3
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 3
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 5
+    },
+    {
+      "type": "Electrical",
+      "count": 2
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 3,
+    "bitmapIndex": 12
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "large",
+  "sizeRank": 4,
+  "notes": [
+    "scale42: PRT gate removed (was requires ['IS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

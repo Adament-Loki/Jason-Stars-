@@ -1,0 +1,79 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "privateer",
+  "name": "Privateer",
+  "description": "Small armed freighter (multi-purpose).",
+  "category": "ShipHull",
+  "hullType": "MultiPurposeFreighter",
+  "shipClass": "Utility",
+  "image": "images/hulls/privateer.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 4,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 50,
+    "boranium": 3,
+    "germanium": 2
+  },
+  "mass": 65,
+  "stats": {
+    "armor": 150,
+    "fuelCapacity": 650,
+    "cargoCapacity": 250,
+    "initiative": 3,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 2
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 11,
+    "bitmapIndex": 44
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "medium",
+  "sizeRank": 2,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

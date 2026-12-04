@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "heavy-blaster",
+  "name": "Heavy Blaster",
+  "description": "Beam weapon: power 66, range 3, initiative 5.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/heavy-blaster.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 21,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 25,
+    "ironium": 0,
+    "boranium": 20,
+    "germanium": 0
+  },
+  "mass": 2,
+  "stats": {
+    "power": 66,
+    "range": 3,
+    "initiative": 5
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 13,
+    "bitmapIndex": 193
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "syncro-sapper",
+  "name": "Syncro Sapper",
+  "description": "Shield sapper (damages shields only): power 541, range 3, initiative 14.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/syncro-sapper.png",
+  "techLevel": {
+    "energy": 23,
+    "weapons": 30,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 21,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 8
+  },
+  "mass": 1,
+  "stats": {
+    "power": 541,
+    "range": 3,
+    "initiative": 14,
+    "damageShieldsOnly": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 19,
+    "bitmapIndex": 16
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

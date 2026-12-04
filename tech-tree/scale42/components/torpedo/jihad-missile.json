@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "jihad-missile",
+  "name": "Jihad Missile",
+  "description": "Capital-ship missile: power 85, range 5, accuracy 20%, initiative 0.",
+  "category": "Torpedo",
+  "slotType": "Torpedo",
+  "image": "images/components/jihad-missile.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 13,
+    "propulsion": 6,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 5,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 13,
+    "ironium": 37,
+    "boranium": 13,
+    "germanium": 9
+  },
+  "mass": 35,
+  "stats": {
+    "power": 85,
+    "range": 5,
+    "initiative": 0,
+    "accuracy": 20,
+    "capitalShipMissile": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgtorp",
+    "index": 8,
+    "bitmapIndex": 200
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

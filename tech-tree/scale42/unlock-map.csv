@@ -1,0 +1,292 @@
+id,name,kind,category,techSource,origin,scale50_energy,scale50_weapons,scale50_propulsion,scale50_construction,scale50_electronics,scale50_biotechnology,scale50_miniaturization,scale50_planetary,scale42_energy,scale42_weapons,scale42_propulsion,scale42_construction,scale42_electronics,scale42_biotechnology,scale42_miniaturization,scale42_planetary
+adamantine-plate,Adamantine Plate,component,Armor,invented,invented,0,0,0,0,0,0,0,0,0,0,0,37,0,0,0,0
+carbonic-armor,Carbonic Armor,component,Armor,edited-doc,stars-derived,0,0,0,0,0,10,0,0,0,0,0,5,0,5,0,0
+crobmnium,Crobmnium,component,Armor,edited-doc,stars-derived,0,0,0,6,0,0,0,0,0,0,0,3,0,0,0,0
+dark-matter-lattice,Dark Matter Lattice,component,Armor,invented,invented,0,0,0,0,0,0,0,0,30,0,0,41,0,0,30,0
+depleted-neutronium,Depleted Neutronium,component,Armor,edited-doc,stars-derived,0,0,0,22,7,0,0,0,0,0,0,13,6,0,4,0
+fielded-kelarium,Fielded Kelarium,component,Armor,edited-doc,stars-derived,11,0,0,22,0,0,0,0,7,0,0,13,0,0,5,0
+kelarium,Kelarium,component,Armor,edited-doc,stars-derived,0,0,0,19,0,0,0,0,0,0,0,11,0,0,0,0
+mega-poly-shell,Mega Poly Shell,component,Armor,edited-doc,stars-derived,40,0,0,31,29,17,0,0,25,0,0,23,24,11,17,0
+neutronium,Neutronium,component,Armor,edited-doc,stars-derived,0,0,0,26,0,0,0,0,0,0,0,15,0,0,0,0
+organic-armor,Organic Armor,component,Armor,edited-doc,stars-derived,0,0,0,0,0,18,0,0,0,0,0,8,0,10,0,0
+strobnium,Strobnium,component,Armor,edited-doc,stars-derived,0,0,0,12,0,0,0,0,0,0,0,8,0,0,0,0
+superlatanium,Superlatanium,component,Armor,edited-doc,stars-derived,0,0,0,46,0,0,0,0,0,0,0,29,0,0,0,0
+symbiotic-armor,Symbiotic Armor,component,Armor,invented,invented,0,0,0,0,0,0,0,0,0,0,0,20,0,33,0,0
+tritanium,Tritanium,component,Armor,edited-doc,stars-derived,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+valanium,Valanium,component,Armor,edited-doc,stars-derived,0,0,0,34,0,0,0,0,0,0,0,20,0,0,0,0
+anti-matter-pulverizer,Anti-Matter Pulverizer,component,BeamWeapon,edited-doc,stars-derived,0,49,0,0,0,0,0,0,0,38,0,0,0,0,0,0
+big-mutha-cannon,Big Mutha Cannon,component,BeamWeapon,edited-doc,stars-derived,0,43,0,0,0,0,0,0,0,32,0,0,0,0,10,0
+blackjack,Blackjack,component,BeamWeapon,edited-doc,stars-derived,0,12,0,0,0,0,0,0,0,8,0,0,0,0,1,0
+bludgeon,Bludgeon,component,BeamWeapon,edited-doc,stars-derived,0,25,0,0,0,0,0,0,17,18,0,0,0,0,0,0
+blunderbuss,Blunderbuss,component,BeamWeapon,edited-doc,stars-derived,0,36,0,0,0,0,0,0,20,29,0,0,0,0,0,0
+colloidal-phaser,Colloidal Phaser,component,BeamWeapon,edited-doc,stars-derived,0,17,0,0,0,0,0,0,0,13,0,0,0,0,0,0
+disruptor,Disruptor,component,BeamWeapon,edited-doc,stars-derived,0,37,0,0,0,0,0,0,0,28,0,0,0,0,0,0
+gatling-gun,Gatling Gun,component,BeamWeapon,edited-doc,stars-derived,0,21,0,0,0,0,0,0,0,14,0,0,0,0,0,0
+gatling-neutrino-cannon,Gatling Neutrino Cannon,component,BeamWeapon,edited-doc,stars-derived,0,32,0,0,0,0,0,0,0,24,0,0,0,0,0,0
+heavy-blaster,Heavy Blaster,component,BeamWeapon,edited-doc,stars-derived,0,30,0,0,0,0,0,0,0,21,0,0,0,0,0,0
+laser,Laser,component,BeamWeapon,edited-doc,stars-derived,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+mark-iv-blaster,Mark IV Blaster,component,BeamWeapon,edited-doc,stars-derived,0,26,0,0,0,0,0,0,0,18,0,0,0,0,0,0
+mega-disruptor,Mega Disruptor,component,BeamWeapon,edited-doc,stars-derived,0,41,0,0,0,0,0,0,0,31,0,0,0,0,0,0
+mini-blaster,Mini Blaster,component,BeamWeapon,edited-doc,stars-derived,0,23,0,0,0,0,0,0,0,16,0,0,0,0,0,0
+mini-gun,Mini Gun,component,BeamWeapon,edited-doc,stars-derived,0,8,0,0,0,0,0,0,0,5,0,0,0,0,0,0
+multi-contained-munition,Multi Contained Munition,component,BeamWeapon,extrapolated,stars-derived,47,39,0,0,32,28,0,0,31,28,0,0,28,21,0,0
+myopic-disruptor,Myopic Disruptor,component,BeamWeapon,edited-doc,stars-derived,0,34,0,0,0,0,0,0,0,25,0,0,0,0,0,0
+nova-cutter,Nova Cutter,component,BeamWeapon,invented,invented,0,0,0,0,0,0,0,0,0,36,0,0,0,0,0,0
+phased-sapper,Phased Sapper,component,BeamWeapon,edited-doc,stars-derived,28,28,0,0,0,0,0,0,18,20,0,0,0,0,0,0
+phaser-bazooka,Phaser Bazooka,component,BeamWeapon,edited-doc,stars-derived,0,14,0,0,0,0,0,0,0,9,0,0,0,0,0,0
+pulsed-sapper,Pulsed Sapper,component,BeamWeapon,edited-doc,stars-derived,16,16,0,0,0,0,0,0,14,10,0,0,0,0,0,0
+quasar-lance,Quasar Lance,component,BeamWeapon,invented,invented,0,0,0,0,0,0,0,0,33,39,0,0,0,0,0,0
+streaming-pulverizer,Streaming Pulverizer,component,BeamWeapon,edited-doc,stars-derived,0,45,0,0,0,0,0,0,0,35,0,0,0,0,0,0
+syncro-sapper,Syncro Sapper,component,BeamWeapon,edited-doc,stars-derived,34,39,0,0,0,0,0,0,23,30,0,0,0,0,0,0
+void-lance,Void Lance,component,BeamWeapon,invented,invented,0,0,0,0,0,0,0,0,41,42,0,0,0,0,0,0
+x-ray-laser,X-Ray Laser,component,BeamWeapon,edited-doc,stars-derived,0,5,0,0,0,0,0,0,0,3,0,0,0,0,0,0
+yakimora-light-phaser,Yakimora Light Phaser,component,BeamWeapon,edited-doc,stars-derived,0,11,0,0,0,0,0,0,0,7,0,0,0,0,0,0
+annihilator-bomb,Annihilator Bomb,component,Bomb,extrapolated,stars-derived,0,50,0,0,0,33,0,0,0,33,0,0,0,25,0,0
+black-cat-bomb,Black Cat Bomb,component,Bomb,extrapolated,stars-derived,0,8,0,0,0,0,0,0,0,5,0,0,0,0,0,0
+cherry-bomb,Cherry Bomb,component,Bomb,extrapolated,stars-derived,0,26,0,0,0,0,0,0,0,16,0,0,0,0,0,0
+enriched-neutron-bomb,Enriched Neutron Bomb,component,Bomb,extrapolated,stars-derived,0,28,0,0,0,27,0,0,0,20,0,0,0,19,0,0
+hush-a-boom,Hush-a-Boom,component,Bomb,extrapolated,stars-derived,0,24,0,0,26,27,0,0,0,16,0,0,22,20,0,0
+lbu-17-bomb,LBU-17 Bomb,component,Bomb,extrapolated,stars-derived,0,10,0,0,17,0,0,0,0,6,0,0,14,0,0,0
+lbu-32-bomb,LBU-32 Bomb,component,Bomb,extrapolated,stars-derived,0,18,0,0,22,0,0,0,0,12,0,0,18,0,0,0
+lbu-74-bomb,LBU-74 Bomb,component,Bomb,extrapolated,stars-derived,0,29,0,0,25,0,0,0,0,21,0,0,21,0,0,0
+lady-finger-bomb,Lady Finger Bomb,component,Bomb,extrapolated,stars-derived,0,3,0,0,0,0,0,0,0,2,0,0,0,0,0,0
+m-70-bomb,M-70 Bomb,component,Bomb,extrapolated,stars-derived,0,14,0,0,0,0,0,0,0,9,0,0,0,0,0,0
+m-80-bomb,M-80 Bomb,component,Bomb,extrapolated,stars-derived,0,21,0,0,0,0,0,0,0,14,0,0,0,0,0,0
+neutron-bomb,Neutron Bomb,component,Bomb,extrapolated,stars-derived,0,19,0,0,0,23,0,0,0,13,0,0,0,14,0,0
+peerless-bomb,Peerless Bomb,component,Bomb,extrapolated,stars-derived,0,42,0,0,0,30,0,0,0,30,0,0,0,23,0,0
+plague-bomb,Plague Bomb,component,Bomb,invented,invented,0,0,0,0,0,0,0,0,0,33,0,0,0,36,0,0
+retro-bomb,Retro Bomb,component,Bomb,extrapolated,stars-derived,0,19,0,0,0,26,0,0,0,14,0,0,0,19,0,0
+smart-bomb,Smart Bomb,component,Bomb,extrapolated,stars-derived,0,10,0,0,0,19,0,0,0,6,0,0,0,11,0,0
+void-bomb,Void Bomb,component,Bomb,invented,invented,0,0,0,0,0,0,0,0,0,37,0,0,0,0,0,0
+anti-matter-generator,Anti-matter Generator,component,Electrical,extrapolated,stars-derived,0,24,0,0,0,19,0,0,0,15,0,0,0,11,0,0
+apex-suite,Apex Suite,component,Electrical,invented,invented,0,0,0,0,0,0,0,0,37,0,0,0,37,0,42,0
+battle-computer,Battle Computer,component,Electrical,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+battle-nexus,Battle Nexus,component,Electrical,extrapolated,stars-derived,33,0,0,0,37,0,0,0,22,0,0,0,32,0,0,0
+battle-oracle,Battle Oracle,component,Electrical,invented,invented,0,0,0,0,0,0,0,0,29,0,0,0,40,0,0,0
+battle-super-computer,Battle Super Computer,component,Electrical,extrapolated,stars-derived,17,0,0,0,23,0,0,0,11,0,0,0,19,0,0,0
+command-nexus,Command Nexus,component,Electrical,invented,invented,0,0,0,0,0,0,0,0,37,0,0,0,37,0,38,0
+energy-capacitor,Energy Capacitor,component,Electrical,extrapolated,stars-derived,25,0,0,0,8,0,0,0,16,0,0,0,7,0,0,0
+energy-dampener,Energy Dampener,component,Electrical,extrapolated,stars-derived,39,0,16,0,0,0,0,0,25,0,11,0,0,0,0,0
+flux-capacitor,Flux Capacitor,component,Electrical,extrapolated,stars-derived,39,0,0,0,17,0,0,0,25,0,0,0,14,0,0,0
+jammer-10,Jammer 10,component,Electrical,extrapolated,stars-derived,4,0,0,0,12,0,0,0,3,0,0,0,10,0,0,0
+jammer-20,Jammer 20,component,Electrical,extrapolated,stars-derived,12,0,0,0,20,0,0,0,8,0,0,0,17,0,0,0
+jammer-30,Jammer 30,component,Electrical,extrapolated,stars-derived,29,0,0,0,31,0,0,0,19,0,0,0,26,0,0,0
+jammer-50,Jammer 50,component,Electrical,extrapolated,stars-derived,43,0,0,0,42,0,0,0,27,0,0,0,37,0,0,0
+multi-function-pod,Multi Function Pod,component,Electrical,extrapolated,stars-derived,35,0,23,0,24,0,0,0,23,0,15,0,20,0,0,0
+phantom-suite,Phantom Suite,component,Electrical,invented,invented,0,0,0,0,0,0,0,0,36,0,0,0,27,0,33,0
+quantum-jammer-70,Quantum Jammer 70,component,Electrical,invented,invented,0,0,0,0,0,0,0,0,0,0,0,0,36,0,0,0
+resonance-capacitor,Resonance Capacitor,component,Electrical,invented,invented,0,0,0,0,0,0,0,0,36,20,0,0,0,0,0,0
+stealth-cloak,Stealth Cloak,component,Electrical,extrapolated,stars-derived,4,0,0,0,10,0,0,0,2,0,0,0,8,0,0,0
+super-stealth-cloak,Super-Stealth Cloak,component,Electrical,extrapolated,stars-derived,12,0,0,0,20,0,0,0,8,0,0,0,17,0,0,0
+tachyon-detector,Tachyon Detector,component,Electrical,extrapolated,stars-derived,28,0,0,0,28,0,0,0,18,0,0,0,24,0,0,0
+transport-cloaking,Transport Cloaking,component,Electrical,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ultra-stealth-cloak,Ultra-Stealth Cloak,component,Electrical,extrapolated,stars-derived,32,0,0,0,25,0,0,0,21,0,0,0,21,0,0,0
+void-cloak,Void Cloak,component,Electrical,invented,invented,0,0,0,0,0,0,0,0,28,0,0,0,38,0,0,0
+zero-point-generator,Zero-Point Generator,component,Electrical,invented,invented,0,0,0,0,0,0,0,0,40,0,0,21,0,0,0,0
+alpha-drive-8,Alpha Drive 8,component,Engine,extrapolated,stars-derived,0,0,15,0,0,0,0,0,0,0,11,0,0,0,0,0
+cinder-drive,Cinder Drive,component,Engine,new-engine-rework,invented,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+daddy-long-legs-7,Daddy Long Legs 7,component,Engine,extrapolated,stars-derived,0,0,10,0,0,0,0,0,0,0,7,0,0,0,0,0
+enigma-pulsar,Enigma Pulsar,component,Engine,extrapolated,stars-derived,26,0,26,11,19,0,0,0,17,0,16,6,16,0,0,0
+fuel-mizer,Fuel Mizer,component,Engine,edited-doc,stars-derived,0,0,4,0,0,0,0,0,0,0,7,0,2,0,0,0
+galaxy-scoop,Galaxy Scoop,component,Engine,extrapolated,stars-derived,19,0,38,0,0,0,0,0,12,0,28,0,0,0,0,0
+gravimetric-vector-drive,Gravimetric Vector Drive,component,Engine,invented,invented,0,0,0,0,0,0,0,0,32,0,35,0,0,0,0,0
+interspace-10,Interspace-10,component,Engine,extrapolated,stars-derived,0,0,22,0,0,0,0,0,0,0,14,0,0,0,0,0
+ion-vector-drive,Ion Vector Drive,component,Engine,new-engine-rework,invented,14,0,18,0,0,0,0,0,21,0,16,0,0,0,0,0
+long-hump-6,Long Hump 6,component,Engine,extrapolated,stars-derived,0,0,6,0,0,0,0,0,0,0,4,0,0,0,0,0
+pathfinder-drive,Pathfinder Drive,component,Engine,new-engine-rework,invented,0,0,5,0,0,0,0,0,0,0,4,0,0,0,0,0
+phase-drive,Phase Drive,component,Engine,invented,invented,0,0,0,0,0,0,0,0,26,0,37,0,0,0,0,0
+plasma-vector-drive,Plasma Vector Drive,component,Engine,new-engine-rework,invented,26,0,30,0,0,0,0,0,27,0,25,0,0,0,0,0
+quick-jump-5,Quick Jump 5,component,Engine,edited-doc,stars-derived,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0
+radiating-hydro-ram-scoop,Radiating Hydro-Ram Scoop,component,Engine,extrapolated,stars-derived,5,0,13,0,0,0,0,0,3,0,10,0,0,0,0,0
+rift-drive,Rift Drive,component,Engine,invented,invented,0,0,0,0,0,0,0,0,33,0,42,0,0,0,0,0
+settlers-delight,Settler's Delight,component,Engine,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+starlance-drive,Starlance Drive,component,Engine,invented,invented,0,0,0,0,0,0,0,0,0,0,32,0,0,0,0,0
+sub-galactic-fuel-scoop,Sub-Galactic Fuel Scoop,component,Engine,extrapolated,stars-derived,5,0,16,0,0,0,0,0,4,0,11,0,0,0,0,0
+trans-galactic-drive,Trans-Galactic Drive,component,Engine,extrapolated,stars-derived,0,0,18,0,0,0,0,0,0,0,12,0,0,0,0,0
+trans-galactic-fuel-scoop,Trans-Galactic Fuel Scoop,component,Engine,extrapolated,stars-derived,7,0,18,0,0,0,0,0,5,0,12,0,0,0,0,0
+trans-galactic-mizer-scoop,Trans-Galactic Mizer Scoop,component,Engine,extrapolated,stars-derived,13,0,31,0,0,0,0,0,11,0,20,0,0,0,0,0
+trans-galactic-super-scoop,Trans-Galactic Super Scoop,component,Engine,extrapolated,stars-derived,13,0,24,0,0,0,0,0,10,0,14,0,0,0,0,0
+trans-star-10,Trans-Star 10,component,Engine,extrapolated,stars-derived,0,0,44,0,0,0,0,0,0,0,35,0,0,0,0,0
+vector-thruster,Vector Thruster,component,Engine,new-engine-rework,invented,5,0,8,0,0,0,0,0,4,0,7,0,0,0,0,0
+void-scoop,Void Scoop,component,Engine,invented,invented,0,0,0,0,0,0,0,0,31,0,40,0,0,0,0,0
+beam-deflector,Beam Deflector,component,Mechanical,extrapolated,stars-derived,22,11,0,14,14,0,0,0,15,7,0,8,12,0,0,0
+cargo-pod,Cargo Pod,component,Mechanical,extrapolated,stars-derived,0,0,0,6,0,0,0,0,0,0,0,3,0,0,0,0
+colonization-module,Colonization Module,component,Mechanical,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fuel-tank,Fuel Tank,component,Mechanical,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+jump-gate,Jump Gate,component,Mechanical,extrapolated,stars-derived,43,0,38,38,33,0,0,0,28,0,28,23,29,0,0,0
+maneuvering-jet,Maneuvering Jet,component,Mechanical,extrapolated,stars-derived,3,0,6,0,0,0,0,0,2,0,4,0,0,0,0,0
+multi-cargo-pod,Multi Cargo Pod,component,Mechanical,extrapolated,stars-derived,19,0,0,25,11,0,0,0,12,0,0,15,10,0,0,0
+orbital-construction-module,Orbital Construction Module,component,Mechanical,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+overthruster,Overthruster,component,Mechanical,extrapolated,stars-derived,18,0,24,0,0,0,0,0,10,0,15,0,0,0,0,0
+regenerative-pod,Regenerative Pod,component,Mechanical,invented,invented,0,0,0,0,0,0,0,0,0,0,0,25,0,42,0,0
+slipstream-thruster,Slipstream Thruster,component,Mechanical,invented,invented,0,0,0,0,0,0,0,0,0,0,30,20,0,0,0,0
+super-cargo-pod,Super Cargo Pod,component,Mechanical,extrapolated,stars-derived,8,0,0,20,0,0,0,0,5,0,0,12,0,0,0,0
+super-fuel-tank,Super Fuel Tank,component,Mechanical,extrapolated,stars-derived,23,0,9,30,0,0,0,0,14,0,6,19,0,0,0,0
+titan-cargo-pod,Titan Cargo Pod,component,Mechanical,invented,invented,0,0,0,0,0,0,0,0,0,0,0,34,0,0,0,0
+heavy-dispenser-110,Heavy Dispenser 110,component,MineLayer,extrapolated,stars-derived,30,0,0,0,0,14,0,0,19,0,0,0,0,7,0,0
+heavy-dispenser-200,Heavy Dispenser 200,component,MineLayer,extrapolated,stars-derived,38,0,0,0,0,20,0,0,24,0,0,0,0,12,0,0
+heavy-dispenser-50,Heavy Dispenser 50,component,MineLayer,extrapolated,stars-derived,16,0,0,0,0,7,0,0,9,0,0,0,0,3,0,0
+mine-dispenser-130,Mine Dispenser 130,component,MineLayer,extrapolated,stars-derived,21,0,0,0,0,26,0,0,10,0,0,0,0,19,0,0
+mine-dispenser-40,Mine Dispenser 40,component,MineLayer,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+mine-dispenser-50,Mine Dispenser 50,component,MineLayer,extrapolated,stars-derived,3,0,0,0,0,10,0,0,2,0,0,0,0,5,0,0
+mine-dispenser-80,Mine Dispenser 80,component,MineLayer,extrapolated,stars-derived,7,0,0,0,0,18,0,0,5,0,0,0,0,10,0,0
+speed-trap-20,Speed Trap 20,component,MineLayer,extrapolated,stars-derived,0,0,4,0,0,4,0,0,0,0,3,0,0,2,0,0
+speed-trap-30,Speed Trap 30,component,MineLayer,extrapolated,stars-derived,0,0,7,0,0,16,0,0,0,0,5,0,0,9,0,0
+speed-trap-50,Speed Trap 50,component,MineLayer,extrapolated,stars-derived,0,0,12,0,0,25,0,0,0,0,9,0,0,16,0,0
+alien-miner,Alien Miner,component,MineRobot,extrapolated,stars-derived,20,0,0,23,11,14,0,0,13,0,0,13,10,8,0,0
+hive-miner,Hive Miner,component,MineRobot,invented,invented,0,0,0,0,0,0,0,0,0,0,0,26,0,38,0,0
+orbital-adjuster,Orbital Adjuster,component,MineRobot,extrapolated,stars-derived,0,0,0,0,0,15,0,10,0,0,0,0,0,9,0,8
+robo-maxi-miner,Robo-Maxi-Miner,component,MineRobot,extrapolated,stars-derived,0,0,0,15,9,0,0,0,0,0,0,9,8,0,0,0
+robo-midget-miner,Robo-Midget Miner,component,MineRobot,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+robo-miner,Robo-Miner,component,MineRobot,extrapolated,stars-derived,0,0,0,9,4,0,0,0,0,0,0,5,3,0,0,0
+robo-mini-miner,Robo-Mini-Miner,component,MineRobot,extrapolated,stars-derived,0,0,0,4,3,0,0,0,0,0,0,2,3,0,0,0
+robo-super-miner,Robo-Super-Miner,component,MineRobot,extrapolated,stars-derived,0,0,0,27,13,0,0,0,0,0,0,16,12,0,0,0
+robo-ultra-miner,Robo-Ultra-Miner,component,MineRobot,extrapolated,stars-derived,0,0,0,33,18,0,0,0,0,0,0,22,15,0,0,0
+interdictor-array,Interdictor Array,component,Orbital,invented,invented,0,0,0,0,0,0,0,0,30,0,0,0,0,0,0,33
+mass-driver-5,Mass Driver 5,component,Orbital,extrapolated,stars-derived,10,0,0,0,0,0,0,6,6,0,0,0,0,0,0,5
+mass-driver-6,Mass Driver 6,component,Orbital,extrapolated,stars-derived,24,0,0,0,0,0,0,12,16,0,0,0,0,0,0,10
+mass-driver-7,Mass Driver 7,component,Orbital,extrapolated,stars-derived,30,0,0,0,0,0,0,16,20,0,0,0,0,0,0,14
+stargate-100-250,Stargate 100/250,component,Orbital,extrapolated,stars-derived,0,0,11,11,0,0,0,8,0,0,9,6,0,0,0,7
+stargate-100-any,Stargate 100/any,component,Orbital,extrapolated,stars-derived,0,0,32,27,0,0,0,31,0,0,23,16,0,0,0,27
+stargate-150-600,Stargate 150/600,component,Orbital,extrapolated,stars-derived,0,0,22,16,0,0,0,20,0,0,15,9,0,0,0,18
+stargate-300-500,Stargate 300/500,component,Orbital,extrapolated,stars-derived,0,0,19,29,0,0,0,24,0,0,13,18,0,0,0,21
+stargate-any-300,Stargate any/300,component,Orbital,extrapolated,stars-derived,0,0,13,23,0,0,0,19,0,0,10,14,0,0,0,17
+stargate-any-800,Stargate any/800,component,Orbital,extrapolated,stars-derived,0,0,25,36,0,0,0,34,0,0,17,23,0,0,0,30
+stargate-any-any,Stargate any/any,component,Orbital,extrapolated,stars-derived,0,0,37,46,0,0,0,46,0,0,28,29,0,0,0,41
+super-driver-8,Super Driver 8,component,Orbital,extrapolated,stars-derived,34,0,0,0,0,0,0,20,22,0,0,0,0,0,0,18
+super-driver-9,Super Driver 9,component,Orbital,extrapolated,stars-derived,37,0,0,0,0,0,0,24,24,0,0,0,0,0,0,21
+ultra-driver-10,Ultra Driver 10,component,Orbital,extrapolated,stars-derived,41,0,0,0,0,0,0,28,26,0,0,0,0,0,0,25
+ultra-driver-11,Ultra Driver 11,component,Orbital,extrapolated,stars-derived,44,0,0,0,0,0,0,32,28,0,0,0,0,0,0,28
+ultra-driver-12,Ultra Driver 12,component,Orbital,extrapolated,stars-derived,46,0,0,0,0,0,0,38,29,0,0,0,0,0,0,34
+ultra-driver-13,Ultra Driver 13,component,Orbital,extrapolated,stars-derived,50,0,0,0,0,0,0,46,42,0,0,0,0,0,0,41
+ultra-driver-14,Ultra Driver 14,component,Orbital,invented,invented,0,0,0,0,0,0,0,0,33,0,0,0,0,0,0,42
+genesis-device,Genesis Device,component,Planetary,extrapolated,stars-derived,46,20,21,38,22,38,0,38,30,15,14,24,19,31,0,34
+aegis-dome,Aegis Dome,component,PlanetaryDefense,invented,invented,0,0,0,0,0,0,0,0,31,0,0,0,0,0,0,34
+laser-battery,Laser Battery,component,PlanetaryDefense,extrapolated,stars-derived,31,0,0,0,0,0,0,18,20,0,0,0,0,0,0,16
+missile-battery,Missile Battery,component,PlanetaryDefense,extrapolated,stars-derived,15,0,0,0,0,0,0,8,9,0,0,0,0,0,0,7
+neutron-shield,Neutron Shield,component,PlanetaryDefense,extrapolated,stars-derived,49,0,0,0,0,0,0,44,36,0,0,0,0,0,0,39
+planetary-lance,Planetary Lance,component,PlanetaryDefense,invented,invented,0,0,0,0,0,0,0,0,34,30,0,0,0,0,0,40
+planetary-shield,Planetary Shield,component,PlanetaryDefense,extrapolated,stars-derived,42,0,0,0,0,0,0,30,26,0,0,0,0,0,0,26
+sdi,SDI,component,PlanetaryDefense,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+oracle-eye-1000x,Oracle Eye 1000X,component,PlanetaryScanner,invented,invented,0,0,0,0,0,0,0,0,0,0,0,0,38,0,0,42
+scoper-150,Scoper 150,component,PlanetaryScanner,extrapolated,stars-derived,0,0,0,0,6,0,0,4,0,0,0,0,5,0,0,3
+scoper-220,Scoper 220,component,PlanetaryScanner,extrapolated,stars-derived,0,0,0,0,12,0,0,10,0,0,0,0,11,0,0,9
+scoper-280,Scoper 280,component,PlanetaryScanner,extrapolated,stars-derived,0,0,0,0,16,0,0,14,0,0,0,0,13,0,0,13
+snooper-320x,Snooper 320X,component,PlanetaryScanner,extrapolated,stars-derived,9,0,0,0,21,9,0,19,6,0,0,0,19,6,0,17
+snooper-400x,Snooper 400X,component,PlanetaryScanner,extrapolated,stars-derived,14,0,0,0,27,17,0,24,13,0,0,0,23,10,0,21
+snooper-500x,Snooper 500X,component,PlanetaryScanner,extrapolated,stars-derived,20,0,0,0,31,20,0,31,13,0,0,0,26,12,0,27
+snooper-620x,Snooper 620X,component,PlanetaryScanner,extrapolated,stars-derived,27,0,0,0,44,22,0,44,18,0,0,0,40,13,0,39
+snooper-800x,Snooper 800X,component,PlanetaryScanner,invented,invented,0,0,0,0,0,0,0,0,0,0,0,0,30,0,0,36
+viewer-50,Viewer 50,component,PlanetaryScanner,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+viewer-90,Viewer 90,component,PlanetaryScanner,extrapolated,stars-derived,0,0,0,0,2,0,0,3,0,0,0,0,2,0,0,3
+bat-scanner,Bat Scanner,component,Scanner,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+chameleon-scanner,Chameleon Scanner,component,Scanner,extrapolated,stars-derived,6,0,0,0,13,0,0,0,4,0,0,0,11,0,0,0
+cheetah-scanner,Cheetah Scanner,component,Scanner,extrapolated,stars-derived,17,0,0,0,23,0,0,0,11,0,0,0,20,0,0,0
+dna-scanner,DNA Scanner,component,Scanner,extrapolated,stars-derived,0,0,7,0,0,16,0,0,0,0,5,0,0,8,0,0
+dolphin-scanner,Dolphin Scanner,component,Scanner,extrapolated,stars-derived,18,0,0,0,21,11,0,0,12,0,0,0,18,6,0,0
+eagle-eye-scanner,Eagle Eye Scanner,component,Scanner,extrapolated,stars-derived,22,0,0,0,28,0,0,0,14,0,0,0,24,0,0,0
+elephant-scanner,Elephant Scanner,component,Scanner,extrapolated,stars-derived,23,0,0,0,32,21,0,0,15,0,0,0,28,13,0,0
+ferret-scanner,Ferret Scanner,component,Scanner,extrapolated,stars-derived,8,0,0,0,15,6,0,0,6,0,0,0,13,4,0,0
+gazelle-scanner,Gazelle Scanner,component,Scanner,extrapolated,stars-derived,10,0,0,0,16,0,0,0,7,0,0,0,13,0,0,0
+longshot-array,Longshot Array,component,Scanner,invented,invented,0,0,0,0,0,0,0,0,35,0,17,19,42,0,39,0
+mole-scanner,Mole Scanner,component,Scanner,extrapolated,stars-derived,0,0,0,0,8,0,0,0,0,0,0,0,7,0,0,0
+omniscient-array,Omniscient Array,component,Scanner,invented,invented,0,0,0,0,0,0,0,0,32,0,0,0,41,0,0,0
+oracle-scanner,Oracle Scanner,component,Scanner,invented,invented,0,0,0,0,0,0,0,0,0,0,0,0,34,0,0,0
+peerless-scanner,Peerless Scanner,component,Scanner,extrapolated,stars-derived,26,0,0,0,46,0,0,0,17,0,0,0,42,0,0,0
+pick-pocket-scanner,Pick Pocket Scanner,component,Scanner,extrapolated,stars-derived,11,0,0,0,9,11,0,0,7,0,0,0,9,6,0,0
+possum-scanner,Possum Scanner,component,Scanner,extrapolated,stars-derived,0,0,0,0,10,0,0,0,0,0,0,0,8,0,0,0
+rna-scanner,RNA Scanner,component,Scanner,extrapolated,stars-derived,0,0,11,0,0,23,0,0,0,0,8,0,0,14,0,0
+rhino-scanner,Rhino Scanner,component,Scanner,extrapolated,stars-derived,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0
+robber-baron-scanner,Robber Baron Scanner,component,Scanner,extrapolated,stars-derived,33,0,0,0,30,24,0,0,22,0,0,0,25,16,0,0
+scout-suite,Scout Suite,component,Scanner,extrapolated,stars-derived,4,0,0,0,10,0,8,0,34,0,0,0,12,0,7,0
+aegis-bastion,Aegis Bastion,component,Shield,invented,invented,0,0,0,0,0,0,0,0,37,0,0,16,0,0,35,0
+aegis-lattice,Aegis Lattice,component,Shield,invented,invented,0,0,0,0,0,0,0,0,34,0,0,0,0,0,0,0
+battle-screen,Battle Screen,component,Shield,extrapolated,stars-derived,31,0,0,0,31,0,22,0,35,0,0,0,26,0,18,0
+bear-neutrino-barrier,Bear Neutrino Barrier,component,Shield,edited-doc,stars-derived,31,0,0,0,0,0,0,0,19,0,0,0,0,0,0,0
+complete-phase-shield,Complete Phase Shield,component,Shield,edited-doc,stars-derived,48,0,0,0,0,0,0,0,32,0,0,0,0,0,0,0
+cow-hide-shield,Cow-hide Shield,component,Shield,edited-doc,stars-derived,6,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0
+croby-sharmor,Croby Sharmor,component,Shield,edited-doc,stars-derived,25,0,0,10,0,0,0,0,15,0,0,6,0,0,3,0
+elephant-hide-fortress,Elephant Hide Fortress,component,Shield,edited-doc,stars-derived,45,0,0,0,0,0,0,0,29,0,0,0,0,0,0,0
+gorilla-delagator,Gorilla Delagator,component,Shield,edited-doc,stars-derived,38,0,0,0,0,0,0,0,24,0,0,0,0,0,0,0
+langston-shell,Langston Shell,component,Shield,edited-doc,stars-derived,36,0,19,0,19,0,0,0,23,0,12,0,16,0,0,0
+mole-skin-shield,Mole-skin Shield,component,Shield,edited-doc,stars-derived,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+phase-veil,Phase Veil,component,Shield,extrapolated,stars-derived,48,0,0,0,20,0,36,0,38,0,0,0,17,0,42,0
+shadow-shield,Shadow Shield,component,Shield,edited-doc,stars-derived,24,0,0,0,6,0,0,0,16,0,0,0,5,0,6,0
+singularity-shield,Singularity Shield,component,Shield,invented,invented,0,0,0,0,0,0,0,0,39,0,0,0,18,0,0,0
+stealth-screen,Stealth Screen,component,Shield,extrapolated,stars-derived,24,0,0,0,20,0,14,0,35,0,0,0,20,0,12,0
+wolverine-diffuse-shield,Wolverine Diffuse Shield,component,Shield,edited-doc,stars-derived,21,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0
+b-17-bomber,B-17 Bomber,hull,ShipHull,extrapolated,stars-derived,0,0,0,12,0,0,0,0,0,0,0,7,0,0,0,0
+b-52-bomber,B-52 Bomber,hull,ShipHull,extrapolated,stars-derived,0,0,0,32,0,0,0,0,0,0,0,21,0,0,0,0
+battle-cruiser,Battle Cruiser,hull,ShipHull,extrapolated,stars-derived,0,0,0,21,0,0,0,0,0,0,0,12,0,0,0,0
+battleship,Battleship,hull,ShipHull,extrapolated,stars-derived,0,0,0,28,0,0,0,0,0,0,0,17,0,0,0,0
+colony-ship,Colony Ship,hull,ShipHull,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+colossus-freighter,Colossus Freighter,hull,ShipHull,invented,invented,0,0,0,0,0,0,0,0,0,0,0,36,0,0,0,0
+cruiser,Cruiser,hull,ShipHull,extrapolated,stars-derived,0,0,0,19,0,0,0,0,0,0,0,11,0,0,0,0
+destroyer,Destroyer,hull,ShipHull,extrapolated,stars-derived,0,0,0,7,0,0,0,0,0,0,0,3,0,0,0,0
+dreadnought,Dreadnought,hull,ShipHull,extrapolated,stars-derived,0,0,0,34,0,0,0,0,0,0,0,21,0,0,0,0
+frigate,Frigate,hull,ShipHull,extrapolated,stars-derived,0,0,0,13,0,0,0,0,0,0,0,7,0,0,0,0
+fuel-transport,Fuel Transport,hull,ShipHull,extrapolated,stars-derived,0,0,0,8,0,0,0,0,0,0,0,4,0,0,0,0
+galleon,Galleon,hull,ShipHull,extrapolated,stars-derived,0,0,0,24,0,0,0,0,0,0,0,14,0,0,0,0
+large-freighter,Large Freighter,hull,ShipHull,extrapolated,stars-derived,0,0,0,17,0,0,0,0,0,0,0,10,0,0,0,0
+leviathan,Leviathan,hull,ShipHull,invented,invented,0,0,0,0,0,0,0,0,0,0,0,40,0,0,24,0
+maxi-miner,Maxi-Miner,hull,ShipHull,extrapolated,stars-derived,0,0,0,24,0,0,0,0,0,0,0,14,0,0,0,0
+medium-freighter,Medium Freighter,hull,ShipHull,extrapolated,stars-derived,0,0,0,7,0,0,0,0,0,0,0,4,0,0,0,0
+meta-morph,Meta Morph,hull,ShipHull,extrapolated,stars-derived,0,0,0,21,0,0,0,0,0,0,0,12,0,0,0,0
+midget-miner,Midget Miner,hull,ShipHull,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+miner,Miner,hull,ShipHull,extrapolated,stars-derived,0,0,0,13,0,0,0,0,0,0,0,7,0,0,0,0
+mini-bomber,Mini Bomber,hull,ShipHull,extrapolated,stars-derived,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0
+mini-mine-layer,Mini Mine Layer,hull,ShipHull,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+mini-morph,Mini Morph,hull,ShipHull,extrapolated,stars-derived,0,0,0,17,0,0,0,0,0,0,0,10,0,0,0,0
+mini-colony-ship,Mini-Colony Ship,hull,ShipHull,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+mini-miner,Mini-Miner,hull,ShipHull,extrapolated,stars-derived,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0
+nubian,Nubian,hull,ShipHull,extrapolated,stars-derived,0,0,0,50,0,0,0,0,0,0,0,42,0,0,0,0
+privateer,Privateer,hull,ShipHull,extrapolated,stars-derived,0,0,0,8,0,0,0,0,0,0,0,4,0,0,0,0
+rogue,Rogue,hull,ShipHull,extrapolated,stars-derived,0,0,0,18,0,0,0,0,0,0,0,10,0,0,0,0
+scout,Scout,hull,ShipHull,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+small-freighter,Small Freighter,hull,ShipHull,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+stealth-bomber,Stealth Bomber,hull,ShipHull,extrapolated,stars-derived,0,0,0,18,0,0,0,0,0,0,0,11,0,0,0,0
+super-freighter,Super Freighter,hull,ShipHull,extrapolated,stars-derived,0,0,0,28,0,0,0,0,0,0,0,17,0,0,0,0
+super-mine-layer,Super Mine Layer,hull,ShipHull,extrapolated,stars-derived,0,0,0,32,0,0,0,0,0,0,0,22,0,0,0,0
+super-fuel-xport,Super-Fuel Xport,hull,ShipHull,extrapolated,stars-derived,0,0,0,15,0,0,0,0,0,0,0,9,0,0,0,0
+ultra-miner,Ultra-Miner,hull,ShipHull,extrapolated,stars-derived,0,0,0,30,0,0,0,0,0,0,0,19,0,0,0,0
+warden,Warden,hull,ShipHull,invented,invented,0,0,0,0,0,0,0,0,0,0,0,31,0,0,0,0
+citadel-station,Citadel Station,hull,StarbaseHull,invented,invented,0,0,0,0,0,0,0,0,0,0,0,39,0,0,0,38
+death-star,Death Star,hull,StarbaseHull,extrapolated,stars-derived,0,0,0,35,0,0,0,32,0,0,0,22,0,0,0,28
+orbital-fort,Orbital Fort,hull,StarbaseHull,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+space-dock,Space Dock,hull,StarbaseHull,extrapolated,stars-derived,0,0,0,9,0,0,0,6,0,0,0,5,0,0,0,5
+space-station,Space Station,hull,StarbaseHull,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ultra-station,Ultra Station,hull,StarbaseHull,extrapolated,stars-derived,0,0,0,26,0,0,0,22,0,0,0,15,0,0,0,19
+gravity-terraform-11,Gravity Terraform ±11,component,Terraforming,extrapolated,stars-derived,0,0,20,0,0,8,0,18,0,0,13,0,0,4,0,16
+gravity-terraform-15,Gravity Terraform ±15,component,Terraforming,extrapolated,stars-derived,0,0,31,0,0,12,0,30,0,0,20,0,0,7,0,26
+gravity-terraform-3,Gravity Terraform ±3,component,Terraforming,extrapolated,stars-derived,0,0,2,0,0,2,0,2,0,0,2,0,0,1,0,2
+gravity-terraform-7,Gravity Terraform ±7,component,Terraforming,extrapolated,stars-derived,0,0,10,0,0,4,0,8,0,0,8,0,0,2,0,7
+radiation-terraform-11,Radiation Terraform ±11,component,Terraforming,extrapolated,stars-derived,0,18,0,0,0,8,0,18,0,12,0,0,0,4,0,16
+radiation-terraform-15,Radiation Terraform ±15,component,Terraforming,extrapolated,stars-derived,0,30,0,0,0,12,0,30,0,21,0,0,0,7,0,26
+radiation-terraform-3,Radiation Terraform ±3,component,Terraforming,extrapolated,stars-derived,0,1,0,0,0,2,0,2,0,1,0,0,0,1,0,2
+radiation-terraform-7,Radiation Terraform ±7,component,Terraforming,extrapolated,stars-derived,0,9,0,0,0,5,0,9,0,5,0,0,0,2,0,8
+temp-terraform-11,Temp Terraform ±11,component,Terraforming,extrapolated,stars-derived,32,0,0,0,0,9,0,19,21,0,0,0,0,5,0,17
+temp-terraform-15,Temp Terraform ±15,component,Terraforming,extrapolated,stars-derived,42,0,0,0,0,13,0,31,27,0,0,0,0,8,0,27
+temp-terraform-3,Temp Terraform ±3,component,Terraforming,extrapolated,stars-derived,2,0,0,0,0,3,0,2,1,0,0,0,0,1,0,2
+temp-terraform-7,Temp Terraform ±7,component,Terraforming,extrapolated,stars-derived,15,0,0,0,0,5,0,9,9,0,0,0,0,3,0,9
+total-terraform-40,Total Terraform +/-40,component,Terraforming,invented,invented,0,0,0,0,0,0,0,0,0,0,0,0,0,40,0,36
+total-terraform-10,Total Terraform ±10,component,Terraforming,extrapolated,stars-derived,0,0,0,0,0,22,0,16,0,0,0,0,0,12,0,14
+total-terraform-15,Total Terraform ±15,component,Terraforming,extrapolated,stars-derived,0,0,0,0,0,29,0,25,0,0,0,0,0,21,0,22
+total-terraform-20,Total Terraform ±20,component,Terraforming,extrapolated,stars-derived,0,0,0,0,0,33,0,32,0,0,0,0,0,25,0,28
+total-terraform-25,Total Terraform ±25,component,Terraforming,extrapolated,stars-derived,0,0,0,0,0,42,0,42,0,0,0,0,0,36,0,37
+total-terraform-3,Total Terraform ±3,component,Terraforming,extrapolated,stars-derived,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+total-terraform-30,Total Terraform ±30,component,Terraforming,extrapolated,stars-derived,0,0,0,0,0,48,0,48,0,0,0,0,0,42,0,42
+total-terraform-5,Total Terraform ±5,component,Terraforming,extrapolated,stars-derived,0,0,0,0,0,7,0,4,0,0,0,0,0,3,0,3
+total-terraform-7,Total Terraform ±7,component,Terraforming,extrapolated,stars-derived,0,0,0,0,0,15,0,10,0,0,0,0,0,9,0,8
+alpha-torpedo,Alpha Torpedo,component,Torpedo,edited-doc,stars-derived,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0
+anti-matter-torpedo,Anti Matter Torpedo,component,Torpedo,extrapolated,stars-derived,0,22,25,0,0,40,0,0,0,15,17,0,0,34,0,0
+armageddon-missile,Armageddon Missile,component,Torpedo,edited-doc,stars-derived,0,45,21,0,0,0,0,0,0,32,16,0,0,0,18,0
+beta-torpedo,Beta Torpedo,component,Torpedo,edited-doc,stars-derived,0,9,2,0,0,0,0,0,0,4,2,0,1,0,0,0
+delta-torpedo,Delta Torpedo,component,Torpedo,edited-doc,stars-derived,0,17,5,0,0,0,0,0,0,10,3,0,3,0,0,0
+doomsday-missile,Doomsday Missile,component,Torpedo,edited-doc,stars-derived,0,37,20,0,0,0,0,0,0,25,13,0,0,0,15,0
+epsilon-torpedo,Epsilon Torpedo,component,Torpedo,edited-doc,stars-derived,0,27,8,0,0,0,0,0,0,12,5,0,6,0,0,0
+jihad-missile,Jihad Missile,component,Torpedo,edited-doc,stars-derived,0,23,14,0,0,0,0,0,0,13,6,0,0,0,5,0
+juggernaut-missile,Juggernaut Missile,component,Torpedo,edited-doc,stars-derived,0,31,17,0,0,0,0,0,0,19,8,0,0,0,10,0
+omega-torpedo,Omega Torpedo,component,Torpedo,edited-doc,stars-derived,0,49,14,0,0,0,0,0,0,29,10,0,11,0,0,0
+rho-torpedo,Rho Torpedo,component,Torpedo,edited-doc,stars-derived,0,34,9,0,0,0,0,0,0,18,6,0,9,0,0,0
+singularity-torpedo,Singularity Torpedo,component,Torpedo,invented,invented,0,0,0,0,0,0,0,0,0,40,24,0,22,0,0,0
+upsilon-torpedo,Upsilon Torpedo,component,Torpedo,edited-doc,stars-derived,0,41,12,0,0,0,0,0,0,24,9,0,9,0,0,0

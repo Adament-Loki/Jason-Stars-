@@ -1,0 +1,88 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "destroyer",
+  "name": "Destroyer",
+  "description": "Light warship hull with a built-in scanner.",
+  "category": "ShipHull",
+  "hullType": "Fighter",
+  "shipClass": "Scout",
+  "image": "images/hulls/destroyer.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 3,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 35,
+    "ironium": 15,
+    "boranium": 3,
+    "germanium": 5
+  },
+  "mass": 30,
+  "stats": {
+    "armor": 200,
+    "fuelCapacity": 280,
+    "cargoCapacity": 0,
+    "initiative": 3,
+    "builtInScanner": true,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 1
+    },
+    {
+      "type": "Armor",
+      "count": 2
+    },
+    {
+      "type": "Mechanical",
+      "count": 1
+    },
+    {
+      "type": "Electrical",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 6,
+    "bitmapIndex": 24
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "medium",
+  "sizeRank": 2,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

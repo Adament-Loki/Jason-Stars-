@@ -1,0 +1,88 @@
+{
+  "kind": "slotTypes",
+  "slotTypes": {
+    "Engine": [
+      "Engine"
+    ],
+    "Scanner": [
+      "Scanner"
+    ],
+    "Shield": [
+      "Shield"
+    ],
+    "Armor": [
+      "Armor"
+    ],
+    "Weapon": [
+      "Beam",
+      "Torpedo"
+    ],
+    "Bomb": [
+      "Bomb"
+    ],
+    "Mining": [
+      "Mining"
+    ],
+    "MineLayer": [
+      "MineLayer"
+    ],
+    "Electrical": [
+      "Electrical"
+    ],
+    "Mechanical": [
+      "Mechanical"
+    ],
+    "ElectricalMechanical": [
+      "Electrical",
+      "Mechanical"
+    ],
+    "ShieldArmor": [
+      "Shield",
+      "Armor"
+    ],
+    "ShieldElectricalMechanical": [
+      "Shield",
+      "Electrical",
+      "Mechanical"
+    ],
+    "ScannerElectricalMechanical": [
+      "Scanner",
+      "Electrical",
+      "Mechanical"
+    ],
+    "ScannerArmorElectricalMechanical": [
+      "Scanner",
+      "Armor",
+      "Electrical",
+      "Mechanical"
+    ],
+    "MineLayerElectricalMechanical": [
+      "MineLayer",
+      "Electrical",
+      "Mechanical"
+    ],
+    "WeaponShield": [
+      "Beam",
+      "Torpedo",
+      "Shield"
+    ],
+    "General": [
+      "Scanner",
+      "Shield",
+      "Armor",
+      "Beam",
+      "Torpedo",
+      "MineLayer",
+      "Electrical",
+      "Mechanical"
+    ],
+    "OrbitalElectrical": [
+      "Orbital",
+      "Electrical"
+    ],
+    "ManeuverEngine": [
+      "ManeuverEngine"
+    ]
+  },
+  "notes": "Engine slots accept travel engines (engineRole=travel); ManeuverEngine slots accept maneuver engines only."
+}

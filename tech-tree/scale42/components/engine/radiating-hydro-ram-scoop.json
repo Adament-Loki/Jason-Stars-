@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "radiating-hydro-ram-scoop",
+  "name": "Radiating Hydro-Ram Scoop",
+  "description": "Early ram-scoop engine that generates fuel from warp 7, but radiates (carries the Stars! 'HR' warning).",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/radiating-hydro-ram-scoop.png",
+  "techLevel": {
+    "energy": 3,
+    "weapons": 0,
+    "propulsion": 10,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NRSE"
+  ],
+  "cost": {
+    "resources": 8,
+    "ironium": 3,
+    "boranium": 2,
+    "germanium": 9
+  },
+  "mass": 10,
+  "stats": {
+    "idealSpeed": 6,
+    "freeSpeed": 6,
+    "maxSafeSpeed": 9,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      165,
+      375,
+      600,
+      720
+    ],
+    "ramScoop": true,
+    "radiating": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgengine",
+    "index": 10,
+    "bitmapIndex": 7
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "minHullSizeRank": 3,
+  "notes": [
+    "scale42: ram scoops mount only on Cruiser-size and larger hulls (sizeRank >= 3)."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

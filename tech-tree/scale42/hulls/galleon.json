@@ -1,0 +1,98 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "galleon",
+  "name": "Galleon",
+  "description": "Large armed freighter (multi-purpose).",
+  "category": "ShipHull",
+  "hullType": "MultiPurposeFreighter",
+  "shipClass": "Utility",
+  "image": "images/hulls/galleon.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 14,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 105,
+    "ironium": 70,
+    "boranium": 5,
+    "germanium": 5
+  },
+  "mass": 125,
+  "stats": {
+    "armor": 900,
+    "fuelCapacity": 2500,
+    "cargoCapacity": 1000,
+    "initiative": 4,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 3
+    },
+    {
+      "type": "ManeuverEngine",
+      "count": 1
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 2
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 2
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "MineLayerElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "ElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "Scanner",
+      "count": 2
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 13,
+    "bitmapIndex": 52
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "large",
+  "sizeRank": 4,
+  "mtOnly": false,
+  "notes": [
+    "scale42: owner-named capital ship (keeps its physical size class); one travel Engine slot was converted to a ManeuverEngine (battle) slot (sets battle speed/initiative). A ship may leave the maneuver slot empty."
+  ],
+  "maneuverEngineSlot": true,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

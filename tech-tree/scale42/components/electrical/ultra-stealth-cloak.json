@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "ultra-stealth-cloak",
+  "name": "Ultra-Stealth Cloak",
+  "description": "Best cloak: 85% (540 cloak units).",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/ultra-stealth-cloak.png",
+  "techLevel": {
+    "energy": 21,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 21,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 25,
+    "ironium": 10,
+    "boranium": 0,
+    "germanium": 10
+  },
+  "mass": 5,
+  "stats": {
+    "cloakUnits": 540,
+    "cloakPercent": 85
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 3,
+    "bitmapIndex": 101
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

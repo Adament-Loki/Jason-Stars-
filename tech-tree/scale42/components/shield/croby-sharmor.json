@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "croby-sharmor",
+  "name": "Croby Sharmor",
+  "description": "Shield: 60 shield plus 65 armor, but heavy (10 kT).",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/croby-sharmor.png",
+  "techLevel": {
+    "energy": 15,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 6,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 3,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 7,
+    "boranium": 0,
+    "germanium": 4
+  },
+  "mass": 10,
+  "stats": {
+    "shield": 60,
+    "armor": 65
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgshield",
+    "index": 3,
+    "bitmapIndex": 40
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT requirement removed by Jason's edit of the Technology Browser doc."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

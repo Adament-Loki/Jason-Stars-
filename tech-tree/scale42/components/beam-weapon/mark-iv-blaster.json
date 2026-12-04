@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "mark-iv-blaster",
+  "name": "Mark IV Blaster",
+  "description": "Beam weapon: power 66, range 2, initiative 7.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/mark-iv-blaster.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 18,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 0,
+    "boranium": 12,
+    "germanium": 0
+  },
+  "mass": 2,
+  "stats": {
+    "power": 66,
+    "range": 2,
+    "initiative": 7
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 11,
+    "bitmapIndex": 25
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

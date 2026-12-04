@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "rna-scanner",
+  "name": "RNA Scanner",
+  "description": "Scanner: 230 ly range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/rna-scanner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 8,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 14,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 1,
+    "boranium": 1,
+    "germanium": 2
+  },
+  "mass": 2,
+  "stats": {
+    "scanRange": 230
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "NAS ban: TRG/wiki ban Ferret, Dolphin, Elephant (penetrating) only; decompile index 10 is a bug"
+  ],
+  "legacy": {
+    "table": "rgscanner",
+    "index": 10,
+    "bitmapIndex": 60
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

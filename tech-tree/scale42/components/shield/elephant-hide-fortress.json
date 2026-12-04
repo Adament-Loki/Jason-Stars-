@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "elephant-hide-fortress",
+  "name": "Elephant Hide Fortress",
+  "description": "Shield: absorbs 300 damage points.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/elephant-hide-fortress.png",
+  "techLevel": {
+    "energy": 29,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 8,
+    "boranium": 0,
+    "germanium": 10
+  },
+  "mass": 1,
+  "stats": {
+    "shield": 300
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgshield",
+    "index": 8,
+    "bitmapIndex": 47
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

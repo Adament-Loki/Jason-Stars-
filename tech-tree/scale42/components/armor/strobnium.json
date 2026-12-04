@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "strobnium",
+  "name": "Strobnium",
+  "description": "Armor plating: 120 damage points at 54 kT.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/strobnium.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 8,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 18,
+    "ironium": 8,
+    "boranium": 0,
+    "germanium": 0
+  },
+  "mass": 54,
+  "stats": {
+    "armor": 120
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgarmor",
+    "index": 3,
+    "bitmapIndex": 68
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}
