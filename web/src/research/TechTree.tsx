@@ -205,6 +205,7 @@ function Timeline({
 }) {
   return (
     <div className="lanes" role="group" aria-label="Research timeline">
+      <StartingParts parts={parts} selectedId={selectedId} onSelect={onSelect} />
       {FIELDS.map((field) => (
         <div key={field} className="lane">
           <div className="lane-label">
@@ -226,6 +227,29 @@ function Timeline({
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+function StartingParts({
+  parts,
+  selectedId,
+  onSelect,
+}: {
+  parts: TreePart[];
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+}) {
+  const starting = parts.filter((part) => FIELDS.every((field) => (part.required[field] ?? 0) === 0));
+  if (starting.length === 0) return null;
+  return (
+    <div className="lane">
+      <div className="lane-label">Available at the start</div>
+      <div className="starting-parts">
+        {starting.map((part) => (
+          <PartMark key={part.id} part={part} selected={selectedId === part.id} onSelect={onSelect} />
+        ))}
+      </div>
     </div>
   );
 }

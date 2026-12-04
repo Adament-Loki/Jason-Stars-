@@ -103,7 +103,7 @@ export function App() {
             </button>
           </nav>
         </div>
-        <form onSubmit={onSubmit}>
+        {view === "universe" ? <form onSubmit={onSubmit}>
           <label>
             Size
             <select
@@ -142,7 +142,7 @@ export function App() {
             Custom race
           </button>
           <TechEditorGate />
-        </form>
+        </form> : <TechEditorGate />}
       </header>
 
       {error ? (

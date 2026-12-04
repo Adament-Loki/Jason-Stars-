@@ -105,6 +105,13 @@ input {
   width: 11rem;
 }
 
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.1rem;
+  min-height: 1.1rem;
+  padding: 0;
+}
+
 button {
   padding: 8px 14px;
   background: #1a3358;
