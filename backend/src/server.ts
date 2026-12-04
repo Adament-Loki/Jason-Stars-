@@ -5,12 +5,14 @@ import {
   SCHEMA_VERSION,
   errorDocument,
   parseUniverseRequest,
-  type ErrorDocument,
   type UniverseCatalog,
   type UniverseSnapshot,
 } from "@jason-stars/contracts";
 import { UniverseInputError, createUniverse, listUniverseSizes } from "@jason-stars/engine";
+import { sendJson } from "./http.js";
+import { handleResearch } from "./research-http.js";
 import { UniverseStore } from "./store.js";
+import { defaultTechRoot, openTechLibrary, resolveTechEditorFlag, type TechLibrary } from "./tech-library.js";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -27,12 +29,26 @@ const CONTENT_TYPES: Record<string, string> = {
 
 class BodyTooLarge extends Error {}
 
-export function createUniverseServer(options: { store?: UniverseStore; staticRoot?: string } = {}) {
+export function createUniverseServer(
+  options: { store?: UniverseStore; staticRoot?: string; techRoot?: string; nodeEnv?: string; watchTech?: boolean } = {},
+) {
   const store = options.store ?? new UniverseStore();
   const staticRoot = options.staticRoot === undefined ? undefined : resolve(options.staticRoot);
+  const nodeEnv = options.nodeEnv ?? "development";
+  const tech = openTechLibrary(options.techRoot ?? defaultTechRoot(), {
+    watch: options.watchTech === true,
+    cache: options.techRoot === undefined && options.watchTech !== true,
+  });
+  const techEditorEnabled = resolveTechEditorFlag(tech.state().registry, process.env);
+  if (nodeEnv === "production" && !tech.state().ready) {
+    throw new Error(`tech library failed to load:\n${tech.state().problems.join("\n")}`);
+  }
+  if (nodeEnv === "production" && techEditorEnabled) {
+    console.warn("WARNING: FEATURE_TECH_EDITOR is enabled in production. The tech editor can write part files.");
+  }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -45,7 +61,7 @@ export function createUniverseServer(options: { store?: UniverseStore; staticRoo
     });
   });
 
-  return { server, store };
+  return { server, store, tech, techEditorEnabled };
 }
 
 async function handle(
@@ -53,8 +69,13 @@ async function handle(
   response: ServerResponse,
   store: UniverseStore,
   staticRoot: string | undefined,
+  tech: TechLibrary,
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
+
+  if (path.startsWith("/api/research") || path.startsWith("/api/tech-editor")) {
+    if (await handleResearch(request, response, path, tech)) return;
+  }
 
   if (path === "/api/sizes" && request.method === "GET") {
     const catalog: UniverseCatalog = {
@@ -139,20 +160,6 @@ async function readBody(request: IncomingMessage): Promise<string> {
     chunks.push(buffer);
   }
   return Buffer.concat(chunks).toString("utf8");
-}
-
-function sendJson(
-  response: ServerResponse,
-  status: number,
-  body: ErrorDocument | UniverseCatalog | UniverseSnapshot | unknown,
-): void {
-  const payload = JSON.stringify(body);
-  response.writeHead(status, {
-    "content-type": "application/json; charset=utf-8",
-    "cache-control": "no-store",
-    "content-length": Buffer.byteLength(payload),
-  });
-  response.end(payload);
 }
 
 async function serveStatic(
