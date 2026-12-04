@@ -305,7 +305,7 @@ export const LRTS: readonly LrtDef[] = [
     id: "GeneralizedResearch",
     name: "Generalized Research",
     price: -50,
-    effect: "50% of research goes to the current field and 15% to each of the other five fields.",
+    effect: "The research pool is split by the Generalized Research weights in the research config.",
   },
   {
     id: "UltimateRecycling",
