@@ -10,6 +10,7 @@ import {
 } from "@jason-stars/engine/research/client";
 import { ApiError } from "../api";
 import { applyResearchTurn, fetchResearchState, saveAllocation, type ResearchStateDoc } from "./api";
+import { TechTree } from "./TechTree";
 import "./research.css";
 
 export function ResearchScreen() {
@@ -19,6 +20,7 @@ export function ResearchScreen() {
   const [locks, setLocks] = useState<Record<Field, boolean> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pane, setPane] = useState<"budget" | "tree">("budget");
   const docRef = useRef<ResearchStateDoc | null>(null);
   const saveTimer = useRef<number | null>(null);
 
@@ -148,6 +150,23 @@ export function ResearchScreen() {
 
   return (
     <section className="research-screen" aria-label="Research" data-research-screen>
+      <div className="tree-modes" role="tablist" aria-label="Research">
+        <button type="button" role="tab" aria-selected={pane === "budget"} onClick={() => setPane("budget")}>
+          Budget
+        </button>
+        <button type="button" role="tab" aria-selected={pane === "tree"} onClick={() => setPane("tree")}>
+          Tech tree
+        </button>
+      </div>
+      {pane === "tree" ? (
+        <TechTree
+          onChanged={() => {
+            void fetchResearchState().then(adopt).catch((reason: unknown) => setError(messageOf(reason)));
+          }}
+        />
+      ) : null}
+      {pane === "budget" ? (
+      <>
       <header className="research-head">
         <div>
           <h2>Research</h2>
@@ -311,6 +330,8 @@ export function ResearchScreen() {
             <li key={notice}>{notice}</li>
           ))}
         </ul>
+      ) : null}
+      </>
       ) : null}
     </section>
   );

@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { formatWeight, normalizedGrWeights } from "@jason-stars/engine/research";
+import { formatWeight, isField, normalizedGrWeights, type PartAvailability } from "@jason-stars/engine/research";
 import { sendJson } from "./http.js";
 import type { ResearchEmpire } from "./research-empire.js";
 import type { TechLibrary } from "./tech-library.js";
@@ -58,6 +58,24 @@ export async function handleResearch(
     return reply(response, empire.setRace(body));
   }
   if (path === "/api/research/turn" && request.method === "POST") return reply(response, empire.applyTurn());
+  if (path === "/api/research/tree" && request.method === "GET") {
+    const url = new URL(request.url ?? "/", "http://127.0.0.1");
+    const field = url.searchParams.get("field");
+    const state = url.searchParams.get("state");
+    return sendResult(response, empire.tree({
+      showUnusable: url.searchParams.get("showUnusable") === "1",
+      combinedOnly: url.searchParams.get("combined") === "1",
+      planetaryOnly: url.searchParams.get("planetary") === "1",
+      ...(field && isField(field) ? { field } : {}),
+      ...(isAvailability(state) ? { state } : {}),
+      ...(url.searchParams.get("category") ? { category: url.searchParams.get("category") ?? "" } : {}),
+      ...(url.searchParams.get("text") ? { text: url.searchParams.get("text") ?? "" } : {}),
+    }));
+  }
+  if (path.startsWith("/api/research/parts/") && request.method === "GET") {
+    const partId = decodeURIComponent(path.slice("/api/research/parts/".length));
+    return sendResult(response, empire.detail(partId));
+  }
   if (path === "/api/research/focus" && request.method === "POST") {
     const body = await readJson(request);
     if (body instanceof ReadFailure) return fail(response, body);
@@ -67,6 +85,19 @@ export async function handleResearch(
     return reply(response, empire.focus(partId));
   }
   sendJson(response, 404, { schema: "researchError", message: "Not found." });
+  return true;
+}
+
+function isAvailability(value: string | null): value is PartAvailability {
+  return value === "researched" || value === "soon" || value === "locked" || value === "special";
+}
+
+function sendResult(response: ServerResponse, result: ReturnType<ResearchEmpire["tree"]>): boolean {
+  if (!result.ok) {
+    sendJson(response, result.status, { schema: "researchError", message: result.message });
+    return true;
+  }
+  sendJson(response, 200, result.body);
   return true;
 }
 

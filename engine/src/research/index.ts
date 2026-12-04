@@ -29,6 +29,8 @@ export { researchProfileFromRace } from "./profile.js";
 export type { ResearchProfile } from "./profile.js";
 export { researchView } from "./view.js";
 export type { ResearchFieldView, ResearchView } from "./view.js";
+export { buildCatalog, filterCatalog, partDetail, pathToPart, raceCodes } from "./tree.js";
+export type { CatalogEntry, PartAvailability, PartDetail, TreeQuery } from "./tree.js";
 export { parseResearchConfig } from "./config.js";
 export type { ResearchConfig } from "./config.js";
 export {

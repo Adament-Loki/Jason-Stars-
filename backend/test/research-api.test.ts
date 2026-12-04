@@ -5,6 +5,19 @@ import { describe, it } from "node:test";
 import { createUniverseServer } from "../src/server.js";
 
 describe("research api", () => {
+  it("serves the race's tech tree", async () => {
+    await withServer(async (base) => {
+      const tree = await json(await fetch(`${base}/api/research/tree?text=cinder`));
+      const cinder = tree.parts.find((part: { id: string }) => part.id === "cinder-drive");
+      assert.equal(cinder.state, "researched");
+      const hidden = await json(await fetch(`${base}/api/research/tree?text=settler`));
+      assert.equal(hidden.parts.some((part: { id: string }) => part.id === "settlers-delight"), false);
+      const shown = await json(await fetch(`${base}/api/research/parts/settlers-delight`));
+      assert.equal(shown.part.available, false);
+      assert.match(shown.part.reason, /Requires PRT: HE/);
+    });
+  });
+
   it("uses one empire-wide budget and rejects a bad split", async () => {
     await withServer(async (base) => {
       const state = await json(await fetch(`${base}/api/research/state`));

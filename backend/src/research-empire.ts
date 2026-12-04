@@ -11,7 +11,11 @@ import {
   readLocks,
   researchProfileFromRace,
   researchView,
+  buildCatalog,
+  filterCatalog,
+  partDetail,
   validateAllocation,
+  type TreeQuery,
   type Field,
   type ResearchProfile,
   type ResearchState,
@@ -28,12 +32,17 @@ export type ResearchEmpire = {
   setRace(body: unknown): EmpireResult;
   applyTurn(): EmpireResult;
   focus(partId: string): EmpireResult;
+  tree(query: TreeQuery): JsonResult;
+  detail(partId: string): JsonResult;
 };
+
+export type JsonResult = { ok: true; body: unknown } | { ok: false; status: number; message: string };
 
 export function createResearchEmpire(tech: TechLibrary): ResearchEmpire {
   let profile: ResearchProfile | null = null;
   let state: ResearchState | null = null;
   let notices: string[] = [];
+  let fresh = new Set<string>();
 
   function ready(): { registry: TechRegistry; profile: ResearchProfile; state: ResearchState } | null {
     const registry = tech.state().registry;
@@ -150,6 +159,7 @@ export function createResearchEmpire(tech: TechLibrary): ResearchEmpire {
         grPrimary: current.state.grPrimary,
       });
       notices = [];
+      fresh = new Set();
       return present();
     },
     applyTurn(): EmpireResult {
@@ -170,7 +180,33 @@ export function createResearchEmpire(tech: TechLibrary): ResearchEmpire {
       notices = turned.events.map((event) =>
         event.type === "level" ? `${label(event.field)} reached level ${event.level}.` : `${event.name} is researched.`,
       );
+      fresh = new Set(turned.events.filter((event) => event.type === "unlock").map((event) => event.partId));
       return present();
+    },
+    tree(query: TreeQuery): JsonResult {
+      const current = ready();
+      if (!current) return { ok: false, status: 500, message: "The tech library is not ready." };
+      const parts = filterCatalog(
+        buildCatalog({ registry: current.registry, profile: current.profile, state: current.state, fresh }),
+        query,
+      );
+      return {
+        ok: true,
+        body: { schema: "researchTree", levels: current.state.level, parts, notices },
+      };
+    },
+    detail(partId: string): JsonResult {
+      const current = ready();
+      if (!current) return { ok: false, status: 500, message: "The tech library is not ready." };
+      const detail = partDetail({
+        registry: current.registry,
+        profile: current.profile,
+        state: current.state,
+        partId,
+        fresh,
+      });
+      if (!detail) return { ok: false, status: 404, message: "Unknown part." };
+      return { ok: true, body: { schema: "researchPart", part: detail } };
     },
     focus(partId: string): EmpireResult {
       const current = ready();

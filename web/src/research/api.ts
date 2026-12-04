@@ -57,6 +57,67 @@ export async function saveAllocation(body: AllocationDraft): Promise<ResearchSta
   );
 }
 
+export type TreePart = {
+  id: string;
+  name: string;
+  category: string;
+  group: string;
+  description: string;
+  available: boolean;
+  reason: string | null;
+  state: "researched" | "soon" | "locked" | "special";
+  researchable: boolean;
+  required: Record<string, number>;
+  missing: Record<string, number>;
+  missingLevels: number;
+  combined: boolean;
+  planetary: boolean;
+  multi: boolean;
+  mt: boolean;
+  fresh: boolean;
+};
+
+export type TreeDocument = {
+  schema: "researchTree";
+  levels: Record<string, number>;
+  parts: TreePart[];
+  notices: string[];
+};
+
+export type PartDocument = {
+  schema: "researchPart";
+  part: TreePart & {
+    mass: number;
+    cost: { resources: number; ironium: number; boranium: number; germanium: number };
+    discounted: { resources: number; ironium: number; boranium: number; germanium: number };
+    stats: { label: string; value: string }[];
+    hullRules: string[];
+    path: {
+      resources: number;
+      turns: number | null;
+      steps: { field: string; label: string; from: number; to: number }[];
+    };
+  };
+};
+
+export async function fetchTree(query: URLSearchParams): Promise<TreeDocument> {
+  return readResearch(await fetch(`/api/research/tree?${query.toString()}`));
+}
+
+export async function fetchPart(id: string): Promise<PartDocument> {
+  return readResearch(await fetch(`/api/research/parts/${encodeURIComponent(id)}`));
+}
+
+export async function focusPart(partId: string): Promise<ResearchStateDoc> {
+  return readResearch(
+    await fetch("/api/research/focus", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ partId }),
+    }),
+  );
+}
+
 export async function applyResearchTurn(): Promise<ResearchStateDoc> {
   return readResearch(await fetch("/api/research/turn", { method: "POST" }));
 }
