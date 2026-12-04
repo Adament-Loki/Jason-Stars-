@@ -4,6 +4,7 @@
   "name": "Energy Capacitor",
   "description": "Increases the damage of all your beam weapons on the ship by 10%.",
   "category": "Electrical",
+  "sortNumber": 5,
   "slotType": "Electrical",
   "image": "images/components/energy-capacitor.png",
   "techLevel": {

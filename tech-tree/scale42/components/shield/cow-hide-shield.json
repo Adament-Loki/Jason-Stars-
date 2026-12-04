@@ -4,6 +4,7 @@
   "name": "Cow-hide Shield",
   "description": "Shield: absorbs 40 damage points.",
   "category": "Shield",
+  "sortNumber": 2,
   "slotType": "Shield",
   "image": "images/components/cow-hide-shield.png",
   "techLevel": {

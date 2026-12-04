@@ -4,6 +4,7 @@
   "name": "Neutronium",
   "description": "Armor plating: 275 damage points at 45 kT.",
   "category": "Armor",
+  "sortNumber": 9,
   "slotType": "Armor",
   "image": "images/components/neutronium.png",
   "techLevel": {

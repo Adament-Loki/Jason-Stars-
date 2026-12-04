@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { ORIGINAL_REFERENCE_SUM, buildLibrary, type LibraryFile } from "../src/research/index.js";
+import { ORIGINAL_REFERENCE_SUM, assignSortNumbers, buildLibrary, type LibraryFile } from "../src/research/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../tech-tree/scale42");
 
@@ -32,6 +32,18 @@ describe("tech library", () => {
     assert.equal(sum, 1_185_430);
     const ratio = sum / ORIGINAL_REFERENCE_SUM;
     assert.ok(Math.abs(ratio - 1.75) <= 0.001);
+    const slots = assignSortNumbers(
+      [...built.registry.components.values()].map((part) => ({
+        path: part.relativePath,
+        id: part.id,
+        name: part.name,
+        category: part.category,
+        stats: part.stats,
+      })),
+    );
+    for (const part of built.registry.components.values()) {
+      assert.equal(part.sortNumber, slots.get(part.relativePath), part.id);
+    }
     for (const field of ["energy", "weapons", "propulsion", "construction", "electronics", "biotechnology", "miniaturization", "planetary"] as const) {
       const levels: number[] = [...built.registry.byFieldLevel[field].keys()];
       const late = levels.filter((level) => level >= 30);

@@ -70,17 +70,25 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
       headers: { "content-type": "application/json", "x-role": "admin", "x-csrf": csrf },
       body: JSON.stringify({ files: [...files, ...removed] }),
     });
-    const body = (await response.json()) as { message?: string };
+    const body = (await response.json()) as { message?: string; files?: { path: string; text: string }[] };
     if (!response.ok) {
       setError(body.message ?? "Save failed.");
       return;
     }
+    const written = body.files ?? [];
     const nextHashes = { ...hashes };
-    const nextBaseline = { ...session.files };
-    for (const file of files) nextHashes[file.path] = contentHash(file.text.endsWith("\n") ? file.text : `${file.text}\n`);
+    const nextFiles = { ...session.files };
+    const nextBaseline = { ...baseline };
+    for (const file of written) {
+      nextHashes[file.path] = contentHash(file.text);
+      nextFiles[file.path] = file.text;
+      nextBaseline[file.path] = file.text;
+    }
     setHashes(nextHashes);
     setBaseline(nextBaseline);
-    setStatus("Saved.");
+    setSession({ files: nextFiles, undoStack: [], redoStack: [] });
+    const others = written.filter((file) => !files.some((change) => change.path === file.path) && !removed.some((change) => change.path === file.path));
+    setStatus(others.length > 0 ? `Saved. Updated slot numbers on ${others.length} other component${others.length === 1 ? "" : "s"}.` : "Saved.");
   }
 
   return (

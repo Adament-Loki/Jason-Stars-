@@ -4,6 +4,7 @@
   "name": "Interdictor Array",
   "description": "Orbital array that jams stargate arrival in a large radius. Enemy gates cannot deliver ships near this star.",
   "category": "Orbital",
+  "sortNumber": 1,
   "slotType": "Orbital",
   "image": "images/components/interdictor-array.png",
   "techLevel": {

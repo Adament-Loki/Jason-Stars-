@@ -4,6 +4,7 @@
   "name": "Organic Armor",
   "description": "Armor plating: 175 damage points at 15 kT.",
   "category": "Armor",
+  "sortNumber": 5,
   "slotType": "Armor",
   "image": "images/components/organic-armor.png",
   "techLevel": {

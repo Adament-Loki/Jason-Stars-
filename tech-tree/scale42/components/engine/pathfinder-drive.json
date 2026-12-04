@@ -4,6 +4,7 @@
   "name": "Pathfinder Drive",
   "description": "Cheap long-range engine for small and medium hulls only. Efficient to warp 6, so scouts and colony ships can still explore.",
   "category": "Engine",
+  "sortNumber": 8,
   "slotType": "Engine",
   "image": "images/components/pathfinder-drive.png",
   "techLevel": {

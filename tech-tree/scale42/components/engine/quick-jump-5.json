@@ -4,6 +4,7 @@
   "name": "Quick Jump 5",
   "description": "Early engine, a big step up from the Cinder Drive: best at warp 5, free to warp 1, no breakdown risk to warp 9.",
   "category": "Engine",
+  "sortNumber": 7,
   "slotType": "Engine",
   "image": "images/components/quick-jump-5.png",
   "techLevel": {

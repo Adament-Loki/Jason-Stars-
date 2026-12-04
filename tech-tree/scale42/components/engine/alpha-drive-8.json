@@ -4,6 +4,7 @@
   "name": "Alpha Drive 8",
   "description": "Engine: best at warp 8, free to warp 1, no breakdown risk to warp 9.",
   "category": "Engine",
+  "sortNumber": 14,
   "slotType": "Engine",
   "image": "images/components/alpha-drive-8.png",
   "techLevel": {

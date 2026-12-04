@@ -4,6 +4,7 @@
   "name": "Longshot Array",
   "description": "Peerless Scanner, Super Fuel Tank and Stealth Cloak in one Scanner slot.",
   "category": "Scanner",
+  "sortNumber": 18,
   "slotType": "Scanner",
   "image": "images/components/longshot-array.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Gorilla Delagator",
   "description": "Shield: absorbs 175 damage points.",
   "category": "Shield",
+  "sortNumber": 10,
   "slotType": "Shield",
   "image": "images/components/gorilla-delagator.png",
   "techLevel": {

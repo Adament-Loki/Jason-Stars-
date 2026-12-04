@@ -4,6 +4,7 @@
   "name": "Mega Disruptor",
   "description": "Beam weapon: power 169, range 3, initiative 6.",
   "category": "BeamWeapon",
+  "sortNumber": 17,
   "slotType": "Beam",
   "image": "images/components/mega-disruptor.png",
   "techLevel": {

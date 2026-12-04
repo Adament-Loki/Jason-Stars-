@@ -4,6 +4,7 @@
   "name": "Chameleon Scanner",
   "description": "Scanner 160/45 ly with a built-in 20% cloak.",
   "category": "Scanner",
+  "sortNumber": 8,
   "slotType": "Scanner",
   "image": "images/components/chameleon-scanner.png",
   "techLevel": {

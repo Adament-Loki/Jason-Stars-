@@ -4,6 +4,7 @@
   "name": "Rhino Scanner",
   "description": "Scanner: 50 ly range.",
   "category": "Scanner",
+  "sortNumber": 2,
   "slotType": "Scanner",
   "image": "images/components/rhino-scanner.png",
   "techLevel": {

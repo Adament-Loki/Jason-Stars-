@@ -4,6 +4,7 @@
   "name": "Dolphin Scanner",
   "description": "Penetrating scanner: 220 ly normal range, 100 ly planet-penetrating range.",
   "category": "Scanner",
+  "sortNumber": 10,
   "slotType": "Scanner",
   "image": "images/components/dolphin-scanner.png",
   "techLevel": {

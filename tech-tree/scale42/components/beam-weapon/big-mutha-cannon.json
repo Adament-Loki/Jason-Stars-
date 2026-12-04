@@ -4,6 +4,7 @@
   "name": "Big Mutha Cannon",
   "description": "Gatling beam (hits all targets in range): power 204, range 2, initiative 13.",
   "category": "BeamWeapon",
+  "sortNumber": 18,
   "slotType": "Beam",
   "image": "images/components/big-mutha-cannon.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Neutron Shield",
   "description": "Planetary defense: each unit adds 3.79 coverage against attackers.",
   "category": "PlanetaryDefense",
+  "sortNumber": 5,
   "slotType": "None",
   "image": "images/components/neutron-shield.png",
   "techLevel": {

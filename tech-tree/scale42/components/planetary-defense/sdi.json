@@ -4,6 +4,7 @@
   "name": "SDI",
   "description": "Planetary defense: each unit adds 0.99 coverage against attackers.",
   "category": "PlanetaryDefense",
+  "sortNumber": 1,
   "slotType": "None",
   "image": "images/components/sdi.png",
   "techLevel": {

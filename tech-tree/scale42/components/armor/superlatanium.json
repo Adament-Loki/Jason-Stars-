@@ -4,6 +4,7 @@
   "name": "Superlatanium",
   "description": "Armor plating: 1500 damage points at 30 kT.",
   "category": "Armor",
+  "sortNumber": 13,
   "slotType": "Armor",
   "image": "images/components/superlatanium.png",
   "techLevel": {

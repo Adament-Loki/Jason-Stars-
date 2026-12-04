@@ -4,6 +4,7 @@
   "name": "Cinder Drive",
   "description": "Basic starter engine. Acceptable to warp 4; above that it burns fuel very fast and risks breakdown past warp 6.",
   "category": "Engine",
+  "sortNumber": 5,
   "slotType": "Engine",
   "image": "images/components/cinder-drive.png",
   "techLevel": {

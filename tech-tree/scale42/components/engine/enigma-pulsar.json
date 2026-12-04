@@ -4,6 +4,7 @@
   "name": "Enigma Pulsar",
   "description": "Mystery Trader engine with a built-in 10% cloak (20 cloak units) and +1/2 square of battle movement.",
   "category": "Engine",
+  "sortNumber": 26,
   "slotType": "Engine",
   "image": "images/components/enigma-pulsar.png",
   "techLevel": {

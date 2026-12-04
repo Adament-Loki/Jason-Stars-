@@ -4,6 +4,7 @@
   "name": "Kelarium",
   "description": "Armor plating: 180 damage points at 50 kT.",
   "category": "Armor",
+  "sortNumber": 7,
   "slotType": "Armor",
   "image": "images/components/kelarium.png",
   "techLevel": {

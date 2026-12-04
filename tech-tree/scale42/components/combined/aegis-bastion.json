@@ -4,6 +4,7 @@
   "name": "Aegis Bastion",
   "description": "Gorilla Delegator shield fused with Neutronium armor in one Shield slot.",
   "category": "Shield",
+  "sortNumber": 11,
   "slotType": "Shield",
   "image": "images/components/aegis-bastion.png",
   "techLevel": {

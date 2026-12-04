@@ -4,6 +4,7 @@
   "name": "Overthruster",
   "description": "+2 squares of movement in battle.",
   "category": "Mechanical",
+  "sortNumber": 5,
   "slotType": "Mechanical",
   "image": "images/components/overthruster.png",
   "techLevel": {

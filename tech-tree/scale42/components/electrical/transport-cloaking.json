@@ -4,6 +4,7 @@
   "name": "Transport Cloaking",
   "description": "Cloaks unarmed ships by 75%. Has no effect on ships carrying weapons.",
   "category": "Electrical",
+  "sortNumber": 21,
   "slotType": "Electrical",
   "image": "images/components/transport-cloaking.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Super-Stealth Cloak",
   "description": "Improved cloak: 55% (140 cloak units).",
   "category": "Electrical",
+  "sortNumber": 20,
   "slotType": "Electrical",
   "image": "images/components/super-stealth-cloak.png",
   "techLevel": {

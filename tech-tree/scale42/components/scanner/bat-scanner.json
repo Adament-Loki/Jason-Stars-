@@ -4,6 +4,7 @@
   "name": "Bat Scanner",
   "description": "Basic scanner with no range; only sees the ship's own location.",
   "category": "Scanner",
+  "sortNumber": 1,
   "slotType": "Scanner",
   "image": "images/components/bat-scanner.png",
   "techLevel": {

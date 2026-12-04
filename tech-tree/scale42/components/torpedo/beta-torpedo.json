@@ -4,6 +4,7 @@
   "name": "Beta Torpedo",
   "description": "Torpedo: power 12, range 4, accuracy 45%, initiative 1.",
   "category": "Torpedo",
+  "sortNumber": 2,
   "slotType": "Torpedo",
   "image": "images/components/beta-torpedo.png",
   "techLevel": {

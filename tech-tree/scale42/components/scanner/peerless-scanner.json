@@ -4,6 +4,7 @@
   "name": "Peerless Scanner",
   "description": "Scanner: 500 ly range.",
   "category": "Scanner",
+  "sortNumber": 17,
   "slotType": "Scanner",
   "image": "images/components/peerless-scanner.png",
   "techLevel": {

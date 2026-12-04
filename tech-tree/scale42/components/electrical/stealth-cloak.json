@@ -4,6 +4,7 @@
   "name": "Stealth Cloak",
   "description": "Basic cloak: 35% (70 cloak units).",
   "category": "Electrical",
+  "sortNumber": 19,
   "slotType": "Electrical",
   "image": "images/components/stealth-cloak.png",
   "techLevel": {

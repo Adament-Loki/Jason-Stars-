@@ -4,6 +4,7 @@
   "name": "Symbiotic Armor",
   "description": "Living armor that slowly knits itself back together between battles.",
   "category": "Armor",
+  "sortNumber": 12,
   "slotType": "Armor",
   "image": "images/components/symbiotic-armor.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Langston Shell",
   "description": "Mystery Trader shield: 125 shield, 65 armor, with built-in scanner, cloak and torpedo jamming.",
   "category": "Shield",
+  "sortNumber": 9,
   "slotType": "Shield",
   "image": "images/components/langston-shell.png",
   "techLevel": {

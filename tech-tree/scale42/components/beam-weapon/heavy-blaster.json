@@ -4,6 +4,7 @@
   "name": "Heavy Blaster",
   "description": "Beam weapon: power 66, range 3, initiative 5.",
   "category": "BeamWeapon",
+  "sortNumber": 10,
   "slotType": "Beam",
   "image": "images/components/heavy-blaster.png",
   "techLevel": {

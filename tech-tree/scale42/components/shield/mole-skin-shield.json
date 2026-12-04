@@ -4,6 +4,7 @@
   "name": "Mole-skin Shield",
   "description": "Shield: absorbs 25 damage points.",
   "category": "Shield",
+  "sortNumber": 1,
   "slotType": "Shield",
   "image": "images/components/mole-skin-shield.png",
   "techLevel": {

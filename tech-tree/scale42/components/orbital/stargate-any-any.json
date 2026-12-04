@@ -4,6 +4,7 @@
   "name": "Stargate any/any",
   "description": "Starbase stargate: safe up to any over any.",
   "category": "Orbital",
+  "sortNumber": 8,
   "slotType": "Orbital",
   "image": "images/components/stargate-any-any.png",
   "techLevel": {

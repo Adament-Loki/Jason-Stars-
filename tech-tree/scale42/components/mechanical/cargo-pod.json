@@ -4,6 +4,7 @@
   "name": "Cargo Pod",
   "description": "Adds 50 kT of cargo capacity.",
   "category": "Mechanical",
+  "sortNumber": 11,
   "slotType": "Mechanical",
   "image": "images/components/cargo-pod.png",
   "techLevel": {

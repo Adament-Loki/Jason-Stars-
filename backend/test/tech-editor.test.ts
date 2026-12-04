@@ -100,6 +100,37 @@ describe("tech editor flag", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("renumbers the rest of a type when a component is upgraded", async () => {
+    const root = mkdtempSync(join(tmpdir(), "tech-editor-sort-"));
+    cpSync(seed, root, { recursive: true });
+    try {
+      await withServer({ techRoot: root, techEditorEnv: { FEATURE_TECH_EDITOR: "true" } }, async (base) => {
+        const session = (await (await fetch(`${base}/api/tech-editor/session`, { headers: { "x-role": "admin" } })).json()) as {
+          csrf: string;
+          files: { path: string; text: string; hash: string }[];
+        };
+        const mole = session.files.find((file) => file.path === "components/shield/mole-skin-shield.json");
+        const cow = session.files.find((file) => file.path === "components/shield/cow-hide-shield.json");
+        assert.ok(mole && cow);
+        if (!mole || !cow) return;
+        const before = JSON.parse(cow.text) as { sortNumber: number };
+        const edited = JSON.parse(mole.text) as { stats: { shield: number } };
+        edited.stats.shield = 99999;
+        const saved = await put(base, session.csrf, [{ path: mole.path, text: `${JSON.stringify(edited, null, 2)}\n`, hash: mole.hash }]);
+        const body = (await saved.json()) as { message?: string; files?: { path: string }[] };
+        assert.equal(saved.status, 200, body.message);
+        assert.equal(body.files?.some((file) => file.path === cow.path), true);
+        const cowAfter = JSON.parse(readFileSync(join(root, cow.path), "utf8")) as { sortNumber: number };
+        const moleAfter = JSON.parse(readFileSync(join(root, mole.path), "utf8")) as { sortNumber: number; stats: { shield: number } };
+        assert.equal(moleAfter.stats.shield, 99999);
+        assert.notEqual(cowAfter.sortNumber, before.sortNumber);
+        assert.ok(moleAfter.sortNumber > cowAfter.sortNumber);
+      });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 async function withServer(

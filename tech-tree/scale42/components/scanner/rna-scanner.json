@@ -4,6 +4,7 @@
   "name": "RNA Scanner",
   "description": "Scanner: 230 ly range.",
   "category": "Scanner",
+  "sortNumber": 13,
   "slotType": "Scanner",
   "image": "images/components/rna-scanner.png",
   "techLevel": {

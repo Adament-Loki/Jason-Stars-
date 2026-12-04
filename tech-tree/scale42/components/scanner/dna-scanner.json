@@ -4,6 +4,7 @@
   "name": "DNA Scanner",
   "description": "Scanner: 125 ly range.",
   "category": "Scanner",
+  "sortNumber": 6,
   "slotType": "Scanner",
   "image": "images/components/dna-scanner.png",
   "techLevel": {

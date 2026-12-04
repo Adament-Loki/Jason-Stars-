@@ -4,6 +4,7 @@
   "name": "Neutron Bomb",
   "description": "Smart bomb: kills 2.2% of colonists per bomb and ignores planetary defenses.",
   "category": "Bomb",
+  "sortNumber": 10,
   "slotType": "Bomb",
   "image": "images/components/neutron-bomb.png",
   "techLevel": {

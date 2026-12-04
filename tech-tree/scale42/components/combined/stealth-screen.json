@@ -4,6 +4,7 @@
   "name": "Stealth Screen",
   "description": "Combined Shadow Shield, Stealth Cloak and Jammer 20. One Shield slot;.",
   "category": "Shield",
+  "sortNumber": 6,
   "slotType": "Shield",
   "image": "images/components/stealth-screen.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Lady Finger Bomb",
   "description": "Conventional bomb: kills 0.6% of colonists (min 300) and destroys 2 installations per bomb.",
   "category": "Bomb",
+  "sortNumber": 5,
   "slotType": "Bomb",
   "image": "images/components/lady-finger-bomb.png",
   "techLevel": {

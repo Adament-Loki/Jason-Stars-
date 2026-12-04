@@ -4,6 +4,7 @@
   "name": "Phantom Suite",
   "description": "Ultra-Stealth Cloak, Jammer 30 and Tachyon Detector in one Electrical slot.",
   "category": "Electrical",
+  "sortNumber": 23,
   "slotType": "Electrical",
   "image": "images/components/phantom-suite.png",
   "techLevel": {

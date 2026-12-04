@@ -4,6 +4,7 @@
   "name": "Carbonic Armor",
   "description": "Armor plating: 100 damage points at 25 kT.",
   "category": "Armor",
+  "sortNumber": 3,
   "slotType": "Armor",
   "image": "images/components/carbonic-armor.png",
   "techLevel": {

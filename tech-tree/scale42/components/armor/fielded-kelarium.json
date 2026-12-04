@@ -4,6 +4,7 @@
   "name": "Fielded Kelarium",
   "description": "An example of the power of miniaturization 175 armor plus a 50 shield.",
   "category": "Armor",
+  "sortNumber": 6,
   "slotType": "Armor",
   "image": "images/components/fielded-kelarium.png",
   "techLevel": {

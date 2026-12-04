@@ -4,6 +4,7 @@
   "name": "Daddy Long Legs 7",
   "description": "Engine: best at warp 7, free to warp 1, no breakdown risk to warp 9.",
   "category": "Engine",
+  "sortNumber": 12,
   "slotType": "Engine",
   "image": "images/components/daddy-long-legs-7.png",
   "techLevel": {

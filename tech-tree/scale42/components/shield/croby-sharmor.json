@@ -4,6 +4,7 @@
   "name": "Croby Sharmor",
   "description": "Shield: 60 shield plus 65 armor, but heavy (10 kT).",
   "category": "Shield",
+  "sortNumber": 4,
   "slotType": "Shield",
   "image": "images/components/croby-sharmor.png",
   "techLevel": {

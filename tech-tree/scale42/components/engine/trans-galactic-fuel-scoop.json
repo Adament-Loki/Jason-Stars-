@@ -4,6 +4,7 @@
   "name": "Trans-Galactic Fuel Scoop",
   "description": "Engine: best at warp 8, free to warp 6, no breakdown risk to warp 9. Ram scoop: makes fuel at speed.",
   "category": "Engine",
+  "sortNumber": 15,
   "slotType": "Engine",
   "image": "images/components/trans-galactic-fuel-scoop.png",
   "techLevel": {

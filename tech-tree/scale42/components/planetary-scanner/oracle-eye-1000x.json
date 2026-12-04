@@ -4,6 +4,7 @@
   "name": "Oracle Eye 1000X",
   "description": "Planetary scanner: 1000 ly range, 500 ly penetrating.",
   "category": "PlanetaryScanner",
+  "sortNumber": 11,
   "slotType": "None",
   "image": "images/components/oracle-eye-1000x.png",
   "techLevel": {

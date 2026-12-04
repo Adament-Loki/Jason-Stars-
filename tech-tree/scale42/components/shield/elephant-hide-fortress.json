@@ -4,6 +4,7 @@
   "name": "Elephant Hide Fortress",
   "description": "Shield: absorbs 300 damage points.",
   "category": "Shield",
+  "sortNumber": 12,
   "slotType": "Shield",
   "image": "images/components/elephant-hide-fortress.png",
   "techLevel": {

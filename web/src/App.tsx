@@ -5,7 +5,7 @@ import { MapCanvas } from "./MapCanvas";
 import { PlanetSummary } from "./PlanetSummary";
 import { RaceWizard } from "./race/Wizard";
 import { ResearchScreen } from "./research/ResearchScreen";
-import { TechEditorGate } from "./editor/gate";
+import { TechEditorGate, TechEditorWindow } from "./editor/gate";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -15,6 +15,11 @@ const LABELS: Record<SizeName, string> = {
 };
 
 export function App() {
+  if (new URLSearchParams(window.location.search).get("tech-editor") === "1") return <TechEditorWindow />;
+  return <GameApp />;
+}
+
+function GameApp() {
   const [sizes, setSizes] = useState<Size[] | null>(null);
   const [size, setSize] = useState<SizeName>("small");
   const [seedText, setSeedText] = useState("");

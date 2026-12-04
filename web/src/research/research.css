@@ -128,60 +128,67 @@
   min-width: 0;
 }
 
-.lanes {
-  overflow-x: auto;
+.type-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
 }
 
-.lane-label {
-  margin-bottom: 4px;
-  color: var(--muted);
-}
-
-.lane-track {
-  display: grid;
-  grid-template-columns: repeat(43, 88px);
-  gap: 4px;
-}
-
-.lane-cell {
-  min-height: 8px;
-}
-
-.lane-cell.current {
-  outline: 1px dashed var(--accent);
-}
-
-.mark {
-  display: block;
-  width: 100%;
+.type-list h3 {
   margin: 0 0 4px;
-  text-align: left;
-  border-radius: 999px;
+  font-size: 14px;
 }
 
-.mark.square {
+.type-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button.type-row {
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  border: 0;
   border-radius: 4px;
-}
-
-.mark.researched {
-  background: #1d3b2a;
-}
-
-.mark.soon {
   background: transparent;
-  border-color: var(--accent);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.35;
 }
 
-.mark.locked,
-.mark.special {
+button.type-row[aria-pressed="true"] {
+  background: #1a3358;
+}
+
+button.type-row.researched .type-name {
+  color: #b7e0c4;
+}
+
+button.type-row.soon .type-state {
+  color: var(--accent);
+}
+
+button.type-row.locked,
+button.type-row.special,
+button.type-row.unusable {
   opacity: 0.72;
 }
 
-.mark.unusable {
-  opacity: 0.45;
+.type-sort,
+.type-state {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.type-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .part-panel {
@@ -193,42 +200,9 @@
   background: var(--panel);
 }
 
-.part-art {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--muted);
-}
-
-.path-graph svg {
-  width: 100%;
-  height: 80px;
-}
-
-.path-graph rect {
-  fill: #1c2740;
-  stroke: var(--accent);
-}
-
-.path-graph text,
-.path-graph line {
-  stroke: var(--muted);
-  fill: var(--ink);
-}
-
-.categories section {
-  margin-bottom: 12px;
-}
-
-.categories ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 4px;
+.part-panel h3,
+.part-panel p {
+  margin: 0 0 8px;
 }
 
 .tree-check {
@@ -238,19 +212,18 @@
   color: var(--ink);
 }
 
-.starting-parts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.starting-parts .mark {
-  width: auto;
-}
-
 .tree-notice {
   margin: 0;
   color: var(--muted);
+}
+
+.tech-editor-window {
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.tech-editor-window .tech-editor {
+  margin: 0;
 }
 
 .tech-editor {
@@ -285,10 +258,6 @@
 
   .part-panel {
     max-width: none;
-  }
-
-  .lane-track {
-    grid-template-columns: repeat(43, 72px);
   }
 }
 

@@ -4,6 +4,7 @@
   "name": "Anti-Matter Pulverizer",
   "description": "Beam weapon: power 433, range 2, initiative 8.",
   "category": "BeamWeapon",
+  "sortNumber": 22,
   "slotType": "Beam",
   "image": "images/components/anti-matter-pulverizer.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Trans-Galactic Mizer Scoop",
   "description": "Engine: best at warp 10, free to warp 8, no breakdown risk to warp 10. Ram scoop: makes fuel at speed.",
   "category": "Engine",
+  "sortNumber": 23,
   "slotType": "Engine",
   "image": "images/components/trans-galactic-mizer-scoop.png",
   "techLevel": {

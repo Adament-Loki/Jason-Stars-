@@ -4,6 +4,7 @@
   "name": "Slipstream Thruster",
   "description": "Mechanical thruster pod: adds +1 warp to the ship it is mounted on (like Overthruster, but safe on large hulls).",
   "category": "Mechanical",
+  "sortNumber": 4,
   "slotType": "Mechanical",
   "image": "images/components/slipstream-thruster.png",
   "techLevel": {

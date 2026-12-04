@@ -4,6 +4,7 @@
   "name": "Resonance Capacitor",
   "description": "Raises the damage of all beams on the ship by 30%.",
   "category": "Electrical",
+  "sortNumber": 7,
   "slotType": "Electrical",
   "image": "images/components/resonance-capacitor.png",
   "techLevel": {

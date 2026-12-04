@@ -53,6 +53,7 @@ export type TechPart = {
   sizeRank: number | null;
   maneuverEngineSlot: boolean;
   slots: readonly { type: string; count: number }[];
+  sortNumber: number;
   document: unknown;
 };
 
@@ -251,6 +252,7 @@ function toPart(
     sizeRank: typeof source.sizeRank === "number" ? source.sizeRank : null,
     maneuverEngineSlot: source.maneuverEngineSlot === true,
     slots,
+    sortNumber: typeof source.sortNumber === "number" ? source.sortNumber : 0,
     document: source,
   };
 }
@@ -551,6 +553,7 @@ function finishRegistry(
   for (const part of parts.values()) {
     const list = byCategory.get(part.category) ?? [];
     list.push(part);
+    list.sort((a, b) => a.sortNumber - b.sortNumber || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     byCategory.set(part.category, list);
   }
   const byFieldLevel = emptyFieldMaps();

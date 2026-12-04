@@ -4,6 +4,7 @@
   "name": "Wolverine Diffuse Shield",
   "description": "Shield: absorbs 60 damage points.",
   "category": "Shield",
+  "sortNumber": 3,
   "slotType": "Shield",
   "image": "images/components/wolverine-diffuse-shield.png",
   "techLevel": {

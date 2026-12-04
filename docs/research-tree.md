@@ -16,6 +16,10 @@ One JSON file per part.
 
 A part's `techLevel` is eight integers, one per field, from 0 to 42. `techByPRT` may lower or raise a non-zero field for one primary trait. A combined part lists `constituents`. Its requirement in each field is the higher of its own level and each constituent's level for the viewing race.
 
+Each component has `sortNumber`, its slot within its category. Slot 1 is the lowest relative value for that type: shield points, beam power, engine warp, and the matching primary stat for the other types. The research screen lists parts by component type in that order. Filter the list with the Type menu.
+
+Adding a component, or changing stats so its relative value moves, renumbers that category. Every component whose slot changes is written in the same save. A description-only edit leaves the other slots alone.
+
 Check the library with:
 
 ```bash
@@ -39,13 +43,13 @@ Numbers that change the feel of research belong in `research.config.json`.
 `FEATURE_TECH_EDITOR` is off unless the environment variable `FEATURE_TECH_EDITOR=true` is set when the server and the web build start. The environment overrides the config file. The server reads the flag once at startup.
 
 - Flag off: `/api/tech-editor` routes return 404 for everyone, including an admin. The production web build does not contain the editor.
-- Flag on: `GET /api/tech-editor/session` requires the header `x-role: admin`. Writes also require the `x-csrf` token from that session. A production process that starts with the flag on prints a startup warning.
+- Flag on: the Tech editor button opens the editor in its own window. `GET /api/tech-editor/session` requires the header `x-role: admin`. Writes also require the `x-csrf` token from that session. A production process that starts with the flag on prints a startup warning.
 
 ## Add a part
 
 1. Copy a nearby part in the same category folder.
 2. Set a new `id`. The file name must be `<id>.json`.
-3. Set `techLevel`, cost, mass, and stats. Leave `verified` false until the numbers are reviewed.
+3. Set `techLevel`, cost, mass, stats, and `sortNumber`. Leave `verified` false until the numbers are reviewed. Saving from the tech editor fills the slot and renumbers the rest of that type.
 4. If it is a combined part, list `constituents` and a `combination` block. Its own level in a field must not sit below a constituent.
 5. Run `npm run validate-tech`.
 6. In development the server reloads the library when a file changes. The new part shows up on the tech tree for a race that meets its trait gates.

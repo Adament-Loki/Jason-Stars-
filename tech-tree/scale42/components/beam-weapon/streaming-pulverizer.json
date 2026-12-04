@@ -4,6 +4,7 @@
   "name": "Streaming Pulverizer",
   "description": "Beam weapon: power 433, range 1, initiative 9.",
   "category": "BeamWeapon",
+  "sortNumber": 21,
   "slotType": "Beam",
   "image": "images/components/streaming-pulverizer.png",
   "techLevel": {

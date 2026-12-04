@@ -4,6 +4,7 @@
   "name": "Quantum Jammer 70",
   "description": "Deflects 70% of incoming torpedoes.",
   "category": "Electrical",
+  "sortNumber": 17,
   "slotType": "Electrical",
   "image": "images/components/quantum-jammer-70.png",
   "techLevel": {
