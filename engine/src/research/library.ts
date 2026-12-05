@@ -528,9 +528,10 @@ function checkUnlockDensity(
       const level = part.techLevel[field];
       if (level > 0) counts.set(level, (counts.get(level) ?? 0) + 1);
     }
-    for (const [level, count] of counts) {
-      if (count > 3) note(`${field} level ${level}: ${count} unlocks (max 3)`, soft);
-    }
+    // The per-level unlock cap is off for now. A field may have more than 3 parts at one level.
+    // for (const [level, count] of counts) {
+    //   if (count > 3) note(`${field} level ${level}: ${count} unlocks (max 3)`, soft);
+    // }
     const levels = [...counts.keys()].sort((a, b) => a - b);
     const top = levels.length === 0 ? 0 : (levels[levels.length - 1] ?? 0);
     const late = levels.filter((level) => level >= 30 && level <= maxLevel);

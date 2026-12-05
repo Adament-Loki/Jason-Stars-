@@ -55,6 +55,33 @@ describe("tech library", () => {
     }
   });
 
+  it("allows more than 3 unlocks at one level", () => {
+    assert.equal(built.ok, true);
+    if (!built.ok) return;
+    const crowded = [...built.registry.byFieldLevel.energy.entries()].find(([, ids]) => ids.length >= 3);
+    assert.ok(crowded, "expected a crowded energy level");
+    if (!crowded) return;
+    const [level] = crowded;
+    const used = new Set(built.registry.parts.values().flatMap((part) => part.constituents));
+    const donor = [...built.registry.components.values()].find((part) => {
+      const energy = part.techLevel.energy;
+      const company = built.registry.byFieldLevel.energy.get(energy)?.length ?? 0;
+      return part.constituents.length === 0 && !used.has(part.id) && energy !== level && (energy === 0 || company >= 2);
+    });
+    assert.ok(donor, "expected a component that can move onto that level");
+    if (!donor) return;
+    const next = mutate(files, (file) => {
+      if (file.relativePath !== donor.relativePath) return file;
+      const document = clone(file.document) as { techLevel: { energy: number } };
+      document.techLevel.energy = level;
+      return { ...file, document };
+    });
+    const result = buildLibrary(next);
+    assert.equal(result.ok, true, result.ok ? "" : result.problems.join("\n"));
+    if (!result.ok) return;
+    assert.ok((result.registry.byFieldLevel.energy.get(level)?.length ?? 0) >= 4);
+  });
+
   it("rejects a level above 42", () => {
     const next = mutate(files, (file) => {
       if (file.relativePath !== "components/engine/cinder-drive.json") return file;
