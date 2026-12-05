@@ -4,6 +4,7 @@
   "name": "Blackjack",
   "description": "Beam weapon: power 90, range 0, initiative 10.",
   "category": "BeamWeapon",
+  "sortNumber": 13,
   "slotType": "Beam",
   "image": "images/components/blackjack.png",
   "techLevel": {

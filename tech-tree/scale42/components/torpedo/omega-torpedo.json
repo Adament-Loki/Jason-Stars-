@@ -4,6 +4,7 @@
   "name": "Omega Torpedo",
   "description": "Torpedo: power 316, range 5, accuracy 80%, initiative 4.",
   "category": "Torpedo",
+  "sortNumber": 11,
   "slotType": "Torpedo",
   "image": "images/components/omega-torpedo.png",
   "techLevel": {

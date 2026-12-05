@@ -75,6 +75,7 @@ export type TreePart = {
   multi: boolean;
   mt: boolean;
   fresh: boolean;
+  sortNumber: number;
 };
 
 export type TreeDocument = {

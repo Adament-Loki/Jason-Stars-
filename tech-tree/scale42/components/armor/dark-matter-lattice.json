@@ -4,6 +4,7 @@
   "name": "Dark Matter Lattice",
   "description": "Miniaturized dark-matter armor lattice. Far lighter than plate for its strength.",
   "category": "Armor",
+  "sortNumber": 15,
   "slotType": "Armor",
   "image": "images/components/dark-matter-lattice.png",
   "techLevel": {

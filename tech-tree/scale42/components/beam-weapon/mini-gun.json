@@ -4,6 +4,7 @@
   "name": "Mini Gun",
   "description": "Gatling beam: hits all targets in range.",
   "category": "BeamWeapon",
+  "sortNumber": 2,
   "slotType": "Beam",
   "image": "images/components/mini-gun.png",
   "techLevel": {

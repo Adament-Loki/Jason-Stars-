@@ -4,6 +4,7 @@
   "name": "Orbital Construction Module",
   "description": "Orbital colonizing module: lets a ship found an orbital colony instead of landing colonists.",
   "category": "Mechanical",
+  "sortNumber": 6,
   "slotType": "Mechanical",
   "image": "images/components/orbital-construction-module.png",
   "techLevel": {

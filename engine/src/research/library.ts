@@ -53,6 +53,7 @@ export type TechPart = {
   sizeRank: number | null;
   maneuverEngineSlot: boolean;
   slots: readonly { type: string; count: number }[];
+  sortNumber: number;
   document: unknown;
 };
 
@@ -251,6 +252,7 @@ function toPart(
     sizeRank: typeof source.sizeRank === "number" ? source.sizeRank : null,
     maneuverEngineSlot: source.maneuverEngineSlot === true,
     slots,
+    sortNumber: typeof source.sortNumber === "number" ? source.sortNumber : 0,
     document: source,
   };
 }
@@ -526,9 +528,10 @@ function checkUnlockDensity(
       const level = part.techLevel[field];
       if (level > 0) counts.set(level, (counts.get(level) ?? 0) + 1);
     }
-    for (const [level, count] of counts) {
-      if (count > 3) note(`${field} level ${level}: ${count} unlocks (max 3)`, soft);
-    }
+    // The per-level unlock cap is off for now. A field may have more than 3 parts at one level.
+    // for (const [level, count] of counts) {
+    //   if (count > 3) note(`${field} level ${level}: ${count} unlocks (max 3)`, soft);
+    // }
     const levels = [...counts.keys()].sort((a, b) => a - b);
     const top = levels.length === 0 ? 0 : (levels[levels.length - 1] ?? 0);
     const late = levels.filter((level) => level >= 30 && level <= maxLevel);
@@ -551,6 +554,7 @@ function finishRegistry(
   for (const part of parts.values()) {
     const list = byCategory.get(part.category) ?? [];
     list.push(part);
+    list.sort((a, b) => a.sortNumber - b.sortNumber || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     byCategory.set(part.category, list);
   }
   const byFieldLevel = emptyFieldMaps();

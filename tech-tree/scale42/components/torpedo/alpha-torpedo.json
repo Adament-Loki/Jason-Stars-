@@ -4,6 +4,7 @@
   "name": "Alpha Torpedo",
   "description": "Torpedo: power 5, range 4, accuracy 35%, initiative 0.",
   "category": "Torpedo",
+  "sortNumber": 1,
   "slotType": "Torpedo",
   "image": "images/components/alpha-torpedo.png",
   "techLevel": {

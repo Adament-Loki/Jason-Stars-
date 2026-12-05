@@ -4,6 +4,7 @@
   "name": "Mark IV Blaster",
   "description": "Beam weapon: power 66, range 2, initiative 7.",
   "category": "BeamWeapon",
+  "sortNumber": 9,
   "slotType": "Beam",
   "image": "images/components/mark-iv-blaster.png",
   "techLevel": {

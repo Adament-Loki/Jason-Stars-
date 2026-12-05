@@ -4,6 +4,7 @@
   "name": "Shadow Shield",
   "description": "Shield: 75 shield with a built-in 35% cloak.",
   "category": "Shield",
+  "sortNumber": 5,
   "slotType": "Shield",
   "image": "images/components/shadow-shield.png",
   "techLevel": {

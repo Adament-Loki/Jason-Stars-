@@ -4,6 +4,7 @@
   "name": "Stargate 300/500",
   "description": "Starbase stargate: safe up to 300 kT over 500 ly.",
   "category": "Orbital",
+  "sortNumber": 4,
   "slotType": "Orbital",
   "image": "images/components/stargate-300-500.png",
   "techLevel": {

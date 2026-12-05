@@ -4,6 +4,7 @@
   "name": "Laser Battery",
   "description": "Planetary defense: each unit adds 2.39 coverage against attackers.",
   "category": "PlanetaryDefense",
+  "sortNumber": 3,
   "slotType": "None",
   "image": "images/components/laser-battery.png",
   "techLevel": {

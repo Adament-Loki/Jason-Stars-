@@ -4,6 +4,7 @@
   "name": "Delta Torpedo",
   "description": "Torpedo: power 26, range 4, accuracy 60%, initiative 1.",
   "category": "Torpedo",
+  "sortNumber": 3,
   "slotType": "Torpedo",
   "image": "images/components/delta-torpedo.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Tachyon Detector",
   "description": "Reduces the effectiveness of enemy cloaks (about 5% per detector).",
   "category": "Electrical",
+  "sortNumber": 1,
   "slotType": "Electrical",
   "image": "images/components/tachyon-detector.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Orbital Adjuster",
   "description": "Part that occupies a mining slot but alters a planet's environment instead of mining.",
   "category": "MineRobot",
+  "sortNumber": 1,
   "slotType": "Mining",
   "image": "images/components/orbital-adjuster.png",
   "techLevel": {

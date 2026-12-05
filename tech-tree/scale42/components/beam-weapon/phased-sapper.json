@@ -4,6 +4,7 @@
   "name": "Phased Sapper",
   "description": "Shield sapper (damages shields only): power 211, range 3, initiative 14.",
   "category": "BeamWeapon",
+  "sortNumber": 19,
   "slotType": "Beam",
   "image": "images/components/phased-sapper.png",
   "techLevel": {

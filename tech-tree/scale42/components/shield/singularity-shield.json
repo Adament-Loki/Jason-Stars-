@@ -4,6 +4,7 @@
   "name": "Singularity Shield",
   "description": "Bends incoming fire around a micro-singularity. The best shield in the game.",
   "category": "Shield",
+  "sortNumber": 16,
   "slotType": "Shield",
   "image": "images/components/singularity-shield.png",
   "techLevel": {

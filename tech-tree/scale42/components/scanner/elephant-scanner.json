@@ -4,6 +4,7 @@
   "name": "Elephant Scanner",
   "description": "Penetrating scanner: 300 ly normal range, 200 ly planet-penetrating range.",
   "category": "Scanner",
+  "sortNumber": 15,
   "slotType": "Scanner",
   "image": "images/components/elephant-scanner.png",
   "techLevel": {

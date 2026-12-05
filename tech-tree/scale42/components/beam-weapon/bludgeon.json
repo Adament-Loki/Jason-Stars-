@@ -4,6 +4,7 @@
   "name": "Bludgeon",
   "description": "Beam weapon: power 231, range 0, initiative 10.",
   "category": "BeamWeapon",
+  "sortNumber": 20,
   "slotType": "Beam",
   "image": "images/components/bludgeon.png",
   "techLevel": {

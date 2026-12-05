@@ -4,6 +4,7 @@
   "name": "Phase Drive",
   "description": "Phase-shifting travel engine: free to warp 5 and safe at warp 10.",
   "category": "Engine",
+  "sortNumber": 21,
   "slotType": "Engine",
   "image": "images/components/phase-drive.png",
   "techLevel": {

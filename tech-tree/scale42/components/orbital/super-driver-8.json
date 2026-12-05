@@ -4,6 +4,7 @@
   "name": "Super Driver 8",
   "description": "Mass driver: flings mineral packets at warp 8.",
   "category": "Orbital",
+  "sortNumber": 12,
   "slotType": "Orbital",
   "image": "images/components/super-driver-8.png",
   "techLevel": {

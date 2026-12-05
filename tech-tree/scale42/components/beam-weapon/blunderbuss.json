@@ -4,6 +4,7 @@
   "name": "Blunderbuss",
   "description": "Beam: power 592, range 0, initiative 11.",
   "category": "BeamWeapon",
+  "sortNumber": 24,
   "slotType": "Beam",
   "image": "images/components/blunderbuss.png",
   "techLevel": {

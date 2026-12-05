@@ -4,6 +4,7 @@
   "name": "Quasar Lance",
   "description": "Long-range lance beam fed by a collapsing quasar core.",
   "category": "BeamWeapon",
+  "sortNumber": 26,
   "slotType": "Beam",
   "image": "images/components/quasar-lance.png",
   "techLevel": {

@@ -207,6 +207,7 @@
         "description",
         "category",
         "slotType",
+        "sortNumber",
         "image",
         "techLevel",
         "requiresPRT",
@@ -660,6 +661,11 @@
           "items": {
             "type": "string"
           }
+        },
+        "sortNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Slot of this component within its category. 1 is the lowest relative value for that type. Adding a component, or changing stats that move its relative value, renumbers every component in the category whose slot changes."
         },
         "category": {
           "enum": [

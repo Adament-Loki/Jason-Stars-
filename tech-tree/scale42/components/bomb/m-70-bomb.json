@@ -4,6 +4,7 @@
   "name": "M-70 Bomb",
   "description": "Conventional bomb: kills 1.2% of colonists (min 300) and destroys 6 installations per bomb.",
   "category": "Bomb",
+  "sortNumber": 7,
   "slotType": "Bomb",
   "image": "images/components/m-70-bomb.png",
   "techLevel": {

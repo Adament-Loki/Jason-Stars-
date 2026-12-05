@@ -4,6 +4,7 @@
   "name": "Aegis Dome",
   "description": "Planetary defense: each unit adds 4.6 coverage against attackers.",
   "category": "PlanetaryDefense",
+  "sortNumber": 6,
   "slotType": "None",
   "image": "images/components/aegis-dome.png",
   "techLevel": {

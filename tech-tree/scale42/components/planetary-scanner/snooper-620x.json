@@ -4,6 +4,7 @@
   "name": "Snooper 620X",
   "description": "Planetary scanner: 620 ly range, 310 ly penetrating.",
   "category": "PlanetaryScanner",
+  "sortNumber": 9,
   "slotType": "None",
   "image": "images/components/snooper-620x.png",
   "techLevel": {

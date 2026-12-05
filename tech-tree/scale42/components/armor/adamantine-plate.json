@@ -4,6 +4,7 @@
   "name": "Adamantine Plate",
   "description": "Dense late-game armor plate: heavy but cheap per point of armor.",
   "category": "Armor",
+  "sortNumber": 14,
   "slotType": "Armor",
   "image": "images/components/adamantine-plate.png",
   "techLevel": {

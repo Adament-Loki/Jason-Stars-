@@ -4,6 +4,7 @@
   "name": "Flux Capacitor",
   "description": "Increases the damage of all your beam weapons on the ship by 20%.",
   "category": "Electrical",
+  "sortNumber": 6,
   "slotType": "Electrical",
   "image": "images/components/flux-capacitor.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Trans-Star 10",
   "description": "Engine: best at warp 10, free to warp 1, no breakdown risk to warp 10.",
   "category": "Engine",
+  "sortNumber": 20,
   "slotType": "Engine",
   "image": "images/components/trans-star-10.png",
   "techLevel": {

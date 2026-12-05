@@ -4,6 +4,7 @@
   "name": "Plasma Vector Drive",
   "description": "Maneuvering engine for capital hulls: +3 battle speed and +2 initiative.",
   "category": "Engine",
+  "sortNumber": 3,
   "slotType": "ManeuverEngine",
   "image": "images/components/plasma-vector-drive.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Void Cloak",
   "description": "Cloaks a ship against all but the best detectors: 90% (800 cloak units).",
   "category": "Electrical",
+  "sortNumber": 25,
   "slotType": "Electrical",
   "image": "images/components/void-cloak.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Ion Vector Drive",
   "description": "Maneuvering engine for capital hulls: +2 battle speed and +1 initiative.",
   "category": "Engine",
+  "sortNumber": 2,
   "slotType": "ManeuverEngine",
   "image": "images/components/ion-vector-drive.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Command Nexus",
   "description": "Battle Nexus, Flux Capacitor and Jammer 50 in one Electrical slot. Inner-minded races miniaturize it sooner.",
   "category": "Electrical",
+  "sortNumber": 16,
   "slotType": "Electrical",
   "image": "images/components/command-nexus.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Missile Battery",
   "description": "Planetary defense: each unit adds 1.99 coverage against attackers.",
   "category": "PlanetaryDefense",
+  "sortNumber": 2,
   "slotType": "None",
   "image": "images/components/missile-battery.png",
   "techLevel": {

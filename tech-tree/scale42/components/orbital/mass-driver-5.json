@@ -4,6 +4,7 @@
   "name": "Mass Driver 5",
   "description": "Mass driver: flings mineral packets at warp 5.",
   "category": "Orbital",
+  "sortNumber": 9,
   "slotType": "Orbital",
   "image": "images/components/mass-driver-5.png",
   "techLevel": {

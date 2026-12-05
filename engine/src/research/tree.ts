@@ -26,6 +26,7 @@ export type CatalogEntry = {
   multi: boolean;
   mt: boolean;
   fresh: boolean;
+  sortNumber: number;
 };
 
 export type PartDetail = CatalogEntry & {
@@ -233,7 +234,8 @@ function catalogEntry(
     id: part.id,
     name: part.name,
     category: part.category,
-    group: part.constituents.length > 0 ? "Combined Parts" : (GROUP_LABEL[part.category] ?? part.category),
+    group: GROUP_LABEL[part.category] ?? part.category,
+    sortNumber: part.kind === "component" ? part.sortNumber : (part.sizeRank ?? 0),
     description: part.description,
     available: gate === null,
     reason: gate,

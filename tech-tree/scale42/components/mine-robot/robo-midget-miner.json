@@ -4,6 +4,7 @@
   "name": "Robo-Midget Miner",
   "description": "Remote mining robot: mines 5 kT of each mineral per year from a planet.",
   "category": "MineRobot",
+  "sortNumber": 3,
   "slotType": "Mining",
   "image": "images/components/robo-midget-miner.png",
   "techLevel": {

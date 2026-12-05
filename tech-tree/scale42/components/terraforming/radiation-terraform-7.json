@@ -4,6 +4,7 @@
   "name": "Radiation Terraform ±7",
   "description": "Terraforming: shifts radiation by up to 7 clicks toward ideal.",
   "category": "Terraforming",
+  "sortNumber": 7,
   "slotType": "None",
   "image": "images/components/radiation-terraform-7.png",
   "techLevel": {

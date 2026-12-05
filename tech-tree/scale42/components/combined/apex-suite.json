@@ -4,6 +4,7 @@
   "name": "Apex Suite",
   "description": "The ultimate miniaturization: Battle Nexus, Ultra-Stealth Cloak, Jammer 50 and Flux Capacitor in one Electrical slot.",
   "category": "Electrical",
+  "sortNumber": 24,
   "slotType": "Electrical",
   "image": "images/components/apex-suite.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Myopic Disruptor",
   "description": "Beam weapon: power 169, range 1, initiative 9.",
   "category": "BeamWeapon",
+  "sortNumber": 15,
   "slotType": "Beam",
   "image": "images/components/myopic-disruptor.png",
   "techLevel": {

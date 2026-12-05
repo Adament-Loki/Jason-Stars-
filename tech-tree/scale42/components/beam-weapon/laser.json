@@ -4,6 +4,7 @@
   "name": "Laser",
   "description": "Beam weapon: power 10, range 1, initiative 9.",
   "category": "BeamWeapon",
+  "sortNumber": 1,
   "slotType": "Beam",
   "image": "images/components/laser.png",
   "techLevel": {
