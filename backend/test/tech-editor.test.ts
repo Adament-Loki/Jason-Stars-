@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { once } from "node:events";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -126,6 +126,48 @@ describe("tech editor flag", () => {
         assert.equal(moleAfter.stats.shield, 99999);
         assert.notEqual(cowAfter.sortNumber, before.sortNumber);
         assert.ok(moleAfter.sortNumber > cowAfter.sortNumber);
+      });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps an existing id and assigns one for a new part", async () => {
+    const root = mkdtempSync(join(tmpdir(), "tech-editor-id-"));
+    cpSync(seed, root, { recursive: true });
+    try {
+      await withServer({ techRoot: root, techEditorEnv: { FEATURE_TECH_EDITOR: "true" } }, async (base) => {
+        const session = (await (await fetch(`${base}/api/tech-editor/session`, { headers: { "x-role": "admin" } })).json()) as {
+          csrf: string;
+          files: { path: string; text: string; hash: string }[];
+        };
+        const cinder = session.files.find((file) => file.path === "components/engine/cinder-drive.json");
+        const mole = session.files.find((file) => file.path === "components/shield/mole-skin-shield.json");
+        assert.ok(cinder && mole);
+        if (!cinder || !mole) return;
+        const renamed = JSON.parse(cinder.text) as { id: string; description: string };
+        renamed.id = "not-cinder";
+        renamed.description = "Id is assigned by the API.";
+        const kept = await put(base, session.csrf, [{ path: cinder.path, text: `${JSON.stringify(renamed, null, 2)}\n`, hash: cinder.hash }]);
+        const keptBody = (await kept.json()) as { message?: string; problems?: string[] };
+        assert.equal(kept.status, 200, `${keptBody.message ?? ""} ${keptBody.problems?.join(" ") ?? ""}`);
+        const stored = JSON.parse(readFileSync(join(root, cinder.path), "utf8")) as { id: string; description: string };
+        assert.equal(stored.id, "cinder-drive");
+        assert.equal(stored.description, "Id is assigned by the API.");
+
+        const created = JSON.parse(mole.text) as { id?: string; name: string; image?: string; techLevel: Record<string, number> };
+        delete created.id;
+        created.name = "Hide Shield";
+        created.image = "images/components/draft.png";
+        for (const field of Object.keys(created.techLevel)) created.techLevel[field] = 0;
+        const added = await put(base, session.csrf, [{ path: "components/shield/draft.json", text: `${JSON.stringify(created, null, 2)}\n`, hash: "" }]);
+        const addedBody = (await added.json()) as { message?: string; problems?: string[]; moved?: { from: string; to: string }[] };
+        assert.equal(added.status, 200, `${addedBody.message ?? ""} ${addedBody.problems?.join(" ") ?? ""}`);
+        assert.equal(existsSync(join(root, "components/shield/draft.json")), false);
+        const hide = JSON.parse(readFileSync(join(root, "components/shield/hide-shield.json"), "utf8")) as { id: string; image: string };
+        assert.equal(hide.id, "hide-shield");
+        assert.equal(hide.image, "images/components/hide-shield.png");
+        assert.deepEqual(addedBody.moved, [{ from: "components/shield/draft.json", to: "components/shield/hide-shield.json" }]);
       });
     } finally {
       rmSync(root, { recursive: true, force: true });

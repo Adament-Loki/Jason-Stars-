@@ -58,7 +58,7 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
 
   function update(next: string) {
     if (!session || !selected) return;
-    setSession(replaceFile(session, selected, next));
+    setSession(replaceFile(session, selected, keepId(next, idOf(baseline[selected]))));
   }
 
   function setLevel(field: string, value: number) {
@@ -81,20 +81,34 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
       headers: { "content-type": "application/json", "x-role": "admin", "x-csrf": csrf },
       body: JSON.stringify({ files: [...files, ...removed] }),
     });
-    const body = (await response.json()) as { message?: string; files?: { path: string; text: string }[] };
+    const body = (await response.json()) as {
+      message?: string;
+      problems?: string[];
+      files?: { path: string; text: string }[];
+      moved?: { from: string; to: string }[];
+    };
     if (!response.ok) {
-      setError(body.message ?? "Save failed.");
+      const problems = body.problems ?? [];
+      setError([body.message ?? "Save failed.", ...problems].filter((line) => line.length > 0).join("\n"));
       return;
     }
     const written = body.files ?? [];
+    const moved = body.moved ?? [];
     const nextHashes = { ...hashes };
     const nextFiles = { ...session.files };
     const nextBaseline = { ...baseline };
+    for (const move of moved) {
+      delete nextHashes[move.from];
+      delete nextFiles[move.from];
+      delete nextBaseline[move.from];
+    }
     for (const file of written) {
       nextHashes[file.path] = contentHash(file.text);
       nextFiles[file.path] = file.text;
       nextBaseline[file.path] = file.text;
     }
+    const relocated = moved.find((move) => move.from === selected);
+    if (relocated) setSelected(relocated.to);
     setHashes(nextHashes);
     setBaseline(nextBaseline);
     setSession({ files: nextFiles, undoStack: [], redoStack: [] });
@@ -102,16 +116,21 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
     setStatus(others.length > 0 ? `Saved. Updated slot numbers on ${others.length} other component${others.length === 1 ? "" : "s"}.` : "Saved.");
   }
 
+  const assignedId = idOf(baseline[selected]) ?? parsed?.id ?? null;
+
   return (
     <section className="tech-editor" data-tech-editor-root aria-label="Tech editor">
-      <header>
-        <h2>Tech editor</h2>
+      <header className="tech-editor-bar">
+        <div className="tech-editor-actions">
+          <button type="button" onClick={() => session && setSession(undoEdit(session))} disabled={!session}>Undo</button>
+          <button type="button" onClick={() => session && setSession(redoEdit(session))} disabled={!session}>Redo</button>
+          <button type="button" onClick={() => void save()} disabled={!session}>Save</button>
+        </div>
         <button type="button" onClick={onClose}>Close</button>
       </header>
-      {error ? <p role="alert">{error}</p> : null}
-      {status ? <p role="status">{status}</p> : null}
-      {!session ? <p>Loading the library.</p> : (
+      {!session ? <p className="tech-editor-body">Loading the library.</p> : (
         <div className="tech-editor-body">
+          {status ? <p role="status">{status}</p> : null}
           <label>
             Part file
             <select value={selected} onChange={(event) => setSelected(event.target.value)}>
@@ -120,6 +139,7 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
               ))}
             </select>
           </label>
+          <p className="tech-editor-id">Id {assignedId ?? "assigned on save"}</p>
           {parsed ? (
             <div className="tech-editor-levels">
               {FIELDS.map((field) => (
@@ -137,18 +157,36 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
             </div>
           ) : <p>This file is not a part, or its JSON is invalid.</p>}
           <textarea aria-label="Part JSON" value={text} spellCheck={false} onChange={(event) => update(event.target.value)} />
-          <div>
-            <button type="button" onClick={() => session && setSession(undoEdit(session))}>Undo</button>
-            <button type="button" onClick={() => session && setSession(redoEdit(session))}>Redo</button>
-            <button type="button" onClick={() => void save()}>Save</button>
-          </div>
         </div>
       )}
+      {error ? <p className="tech-editor-error" role="alert">{error}</p> : null}
     </section>
   );
 }
 
-function parsePart(text: string): { techLevel: Record<string, number> } | null {
+function idOf(text: string | undefined): string | null {
+  if (!text) return null;
+  try {
+    const id = (JSON.parse(text) as { id?: unknown }).id;
+    return typeof id === "string" ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function keepId(text: string, id: string | null): string {
+  if (!id) return text;
+  try {
+    const document = JSON.parse(text) as { id?: unknown };
+    if (document.id === id) return text;
+    document.id = id;
+    return `${JSON.stringify(document, null, 2)}\n`;
+  } catch {
+    return text;
+  }
+}
+
+function parsePart(text: string): { id?: string; techLevel: Record<string, number> } | null {
   try {
     const document = JSON.parse(text) as { techLevel?: Record<string, number> };
     if (!document.techLevel) return null;

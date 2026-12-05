@@ -48,7 +48,7 @@ Numbers that change the feel of research belong in `research.config.json`.
 ## Add a part
 
 1. Copy a nearby part in the same category folder.
-2. Set a new `id`. The file name must be `<id>.json`.
+2. Set a name. Saving from the tech editor assigns `id` from that name for a new file, and keeps the id already stored for a file that is already in the library. The file is named `<id>.json`. The `image` path follows that id. There are no image files in the repository; `image` is only the path string.
 3. Set `techLevel`, cost, mass, stats, and `sortNumber`. Leave `verified` false until the numbers are reviewed. Saving from the tech editor fills the slot and renumbers the rest of that type.
 4. If it is a combined part, list `constituents` and a `combination` block. Its own level in a field must not sit below a constituent.
 5. Run `npm run validate-tech`.

@@ -64,6 +64,8 @@ export {
   validateDesign,
 } from "./fitting.js";
 export type { DesignMessage, Mount } from "./fitting.js";
+export { sealPartIds } from "./ids.js";
+export type { PartMove } from "./ids.js";
 export { applySortNumbers, assignSortNumbers, categoriesTouched, withSortNumber } from "./sort.js";
 export type { SortableComponent } from "./sort.js";
 export { buildLibrary, clearSchemaCache } from "./library.js";

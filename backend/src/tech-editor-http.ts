@@ -53,7 +53,7 @@ export async function handleTechEditor(
       return true;
     }
     tech.reload();
-    sendJson(response, 200, { schema: "techEditorSave", backup: saved.backup, files: saved.files });
+    sendJson(response, 200, { schema: "techEditorSave", backup: saved.backup, files: saved.files, moved: saved.moved });
     return true;
   }
   if (path === "/api/tech-editor/import" && request.method === "POST") {

@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
-import { applySortNumbers, buildLibrary, categoriesTouched, contentHash, diffFiles, type FileDiff, type FileMap } from "@jason-stars/engine/research";
+import { applySortNumbers, buildLibrary, categoriesTouched, contentHash, diffFiles, sealPartIds, type FileDiff, type FileMap, type PartMove } from "@jason-stars/engine/research";
 import { readLibraryFiles } from "./tech-library.js";
 
 export type EditorChange = { path: string; text: string; hash: string; deleted?: boolean };
@@ -8,11 +8,12 @@ export type EditorChange = { path: string; text: string; hash: string; deleted?:
 export function saveTechFiles(
   root: string,
   changes: readonly EditorChange[],
-): { ok: true; backup: string; files: { path: string; text: string }[] } | { ok: false; status: number; message: string; problems?: string[] } {
+): { ok: true; backup: string; files: { path: string; text: string }[]; moved: PartMove[] } | { ok: false; status: number; message: string; problems?: string[] } {
   if (changes.length === 0) return { ok: false, status: 400, message: "Nothing to save." };
   const resolved = resolve(root);
   const current = readLibraryFiles(resolved);
-  const documents = new Map(current.files.map((file) => [file.relativePath, file.document]));
+  const originals = new Map(current.files.map((file) => [file.relativePath, file.document]));
+  const documents = new Map(originals);
   const before = componentTexts(resolved);
   const after = new Map(before);
   for (const change of changes) {
@@ -36,6 +37,12 @@ export function saveTechFiles(
     }
     if (change.path.startsWith("components/") && change.path.endsWith(".json")) after.set(change.path, text);
   }
+  const sealed = sealPartIds(originals, documents);
+  if (!sealed.ok) return { ok: false, status: 400, message: sealed.message };
+  for (const move of sealed.moved) after.delete(move.from);
+  for (const [path, text] of sealed.texts) {
+    if (path.startsWith("components/") && path.endsWith(".json")) after.set(path, text);
+  }
   const patched = applySortNumbers(after, categoriesTouched(before, after));
   for (const [path, text] of patched) {
     try {
@@ -50,9 +57,15 @@ export function saveTechFiles(
   );
   if (!built.ok) return { ok: false, status: 400, message: "The library is not valid.", problems: built.problems };
   const writes = new Map<string, string | null>();
+  const movedFrom = new Set(sealed.moved.map((move) => move.from));
   for (const change of changes) {
+    if (movedFrom.has(change.path)) continue;
     if (change.deleted) writes.set(change.path, null);
-    else writes.set(change.path, patched.get(change.path) ?? (change.text.endsWith("\n") ? change.text : `${change.text}\n`));
+    else writes.set(change.path, patched.get(change.path) ?? sealed.texts.get(change.path) ?? (change.text.endsWith("\n") ? change.text : `${change.text}\n`));
+  }
+  for (const move of sealed.moved) {
+    const text = patched.get(move.to) ?? sealed.texts.get(move.to);
+    if (text) writes.set(move.to, text);
   }
   for (const [path, text] of patched) {
     if (!writes.has(path)) writes.set(path, text);
@@ -78,7 +91,7 @@ export function saveTechFiles(
     renameSync(temporary, full);
     files.push({ path, text });
   }
-  return { ok: true, backup: stamp, files };
+  return { ok: true, backup: stamp, files, moved: sealed.moved };
 }
 
 export function importDiff(root: string, incoming: FileMap): FileDiff[] {
