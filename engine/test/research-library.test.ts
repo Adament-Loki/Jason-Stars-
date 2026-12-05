@@ -62,7 +62,7 @@ describe("tech library", () => {
     assert.ok(crowded, "expected a crowded energy level");
     if (!crowded) return;
     const [level] = crowded;
-    const used = new Set(built.registry.parts.values().flatMap((part) => part.constituents));
+    const used = new Set([...built.registry.parts.values()].flatMap((part) => part.constituents));
     const donor = [...built.registry.components.values()].find((part) => {
       const energy = part.techLevel.energy;
       const company = built.registry.byFieldLevel.energy.get(energy)?.length ?? 0;
