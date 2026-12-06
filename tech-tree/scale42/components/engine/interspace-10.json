@@ -4,6 +4,7 @@
   "name": "Interspace-10",
   "description": "Warp 10 engine, safe to warp 10; only available to races that chose No Ram Scoop Engines (NRSE).",
   "category": "Engine",
+  "sortNumber": 19,
   "slotType": "Engine",
   "image": "images/components/interspace-10.png",
   "techLevel": {

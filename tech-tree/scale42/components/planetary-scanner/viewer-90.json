@@ -4,6 +4,7 @@
   "name": "Viewer 90",
   "description": "Planetary scanner: 90 ly range.",
   "category": "PlanetaryScanner",
+  "sortNumber": 2,
   "slotType": "None",
   "image": "images/components/viewer-90.png",
   "techLevel": {

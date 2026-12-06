@@ -4,6 +4,7 @@
   "name": "Rift Drive",
   "description": "Folds space ahead of the ship. Free to warp 7, the best travel engine.",
   "category": "Engine",
+  "sortNumber": 22,
   "slotType": "Engine",
   "image": "images/components/rift-drive.png",
   "techLevel": {

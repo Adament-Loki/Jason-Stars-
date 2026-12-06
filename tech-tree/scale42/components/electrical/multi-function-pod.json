@@ -4,6 +4,7 @@
   "name": "Multi Function Pod",
   "description": "Mystery Trader pod combining a small cloak (30%), a 10% torpedo jammer and +1 square of battle movement.",
   "category": "Electrical",
+  "sortNumber": 18,
   "slotType": "Electrical",
   "image": "images/components/multi-function-pod.png",
   "techLevel": {

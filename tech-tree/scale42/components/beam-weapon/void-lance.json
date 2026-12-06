@@ -4,6 +4,7 @@
   "name": "Void Lance",
   "description": "Apex beam weapon: the largest damage and range of any beam.",
   "category": "BeamWeapon",
+  "sortNumber": 27,
   "slotType": "Beam",
   "image": "images/components/void-lance.png",
   "techLevel": {

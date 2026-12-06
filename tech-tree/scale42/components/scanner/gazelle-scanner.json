@@ -4,6 +4,7 @@
   "name": "Gazelle Scanner",
   "description": "Scanner: 225 ly range.",
   "category": "Scanner",
+  "sortNumber": 12,
   "slotType": "Scanner",
   "image": "images/components/gazelle-scanner.png",
   "techLevel": {

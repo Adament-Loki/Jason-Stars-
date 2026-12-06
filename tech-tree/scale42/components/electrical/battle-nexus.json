@@ -4,6 +4,7 @@
   "name": "Battle Nexus",
   "description": "Boosts torpedo accuracy by 50% and initiative by +3.",
   "category": "Electrical",
+  "sortNumber": 10,
   "slotType": "Electrical",
   "image": "images/components/battle-nexus.png",
   "techLevel": {

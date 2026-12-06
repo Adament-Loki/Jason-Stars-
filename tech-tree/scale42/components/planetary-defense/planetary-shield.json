@@ -4,6 +4,7 @@
   "name": "Planetary Shield",
   "description": "Planetary defense: each unit adds 2.99 coverage against attackers.",
   "category": "PlanetaryDefense",
+  "sortNumber": 4,
   "slotType": "None",
   "image": "images/components/planetary-shield.png",
   "techLevel": {

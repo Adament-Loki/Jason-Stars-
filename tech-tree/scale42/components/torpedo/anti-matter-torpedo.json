@@ -4,6 +4,7 @@
   "name": "Anti Matter Torpedo",
   "description": "Mystery Trader torpedo: power 60, range 6, 85% accuracy.",
   "category": "Torpedo",
+  "sortNumber": 5,
   "slotType": "Torpedo",
   "image": "images/components/anti-matter-torpedo.png",
   "techLevel": {

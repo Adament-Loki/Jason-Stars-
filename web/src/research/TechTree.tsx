@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { FIELD_LABEL, FIELDS, type Field } from "@jason-stars/engine/research/client";
 import { ApiError } from "../api";
+import { TechEditorGate } from "../editor/gate";
+import { publishResearchChanged, publishSelection } from "../editor/selection";
 import { fetchPart, fetchTree, focusPart, type PartDocument, type TreePart } from "./api";
 
-const GROUPS = [
+const TYPES = [
   "Armor",
   "Shields",
   "Beam Weapons",
@@ -20,22 +22,59 @@ const GROUPS = [
   "Planetary Scanners",
   "Terraforming",
   "Planetary",
-  "Combined Parts",
   "Ship Hulls",
   "Starbase Hulls",
 ];
 
+export function openTechTree(): void {
+  const tab = window.open("", "jason-stars-tech-tree");
+  if (!tab) return;
+  let alreadyOpen = false;
+  try {
+    alreadyOpen = new URL(tab.location.href).searchParams.get("tech-tree") === "1";
+  } catch {
+    alreadyOpen = false;
+  }
+  if (!alreadyOpen) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tech-editor");
+    url.searchParams.set("tech-tree", "1");
+    tab.location.href = url.toString();
+  }
+  tab.focus();
+}
+
+export function TechTreeWindow() {
+  useEffect(() => {
+    const previous = document.title;
+    document.title = "Tech tree · Jason Stars";
+    return () => {
+      document.title = previous;
+    };
+  }, []);
+
+  return (
+    <main className="tech-tree-window">
+      <header>
+        <div>
+          <p className="eyebrow">Jason Stars</p>
+          <h1>Tech tree</h1>
+        </div>
+        <TechEditorGate />
+      </header>
+      <TechTree onChanged={publishResearchChanged} />
+    </main>
+  );
+}
+
 export function TechTree({ onChanged }: { onChanged: () => void }) {
   const [text, setText] = useState("");
-  const [field, setField] = useState("");
-  const [group, setGroup] = useState("");
+  const [type, setType] = useState("");
   const [state, setState] = useState("");
   const [showUnusable, setShowUnusable] = useState(false);
   const [combined, setCombined] = useState(false);
   const [planetary, setPlanetary] = useState(false);
-  const [mode, setMode] = useState<"timeline" | "categories" | "path">("timeline");
   const [parts, setParts] = useState<TreePart[]>([]);
-  const [levels, setLevels] = useState<Record<string, number>>({});
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detail, setDetail] = useState<PartDocument["part"] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -44,8 +83,7 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
   useEffect(() => {
     const query = new URLSearchParams();
     if (text.trim()) query.set("text", text.trim());
-    if (field) query.set("field", field);
-    if (group) query.set("category", group);
+    if (type) query.set("category", type);
     if (state) query.set("state", state);
     if (showUnusable) query.set("showUnusable", "1");
     if (combined) query.set("combined", "1");
@@ -56,7 +94,6 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
         .then((document) => {
           if (cancelled) return;
           setParts(document.parts);
-          setLevels(document.levels);
           setError(null);
         })
         .catch((reason: unknown) => {
@@ -67,7 +104,7 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [text, field, group, state, showUnusable, combined, planetary]);
+  }, [text, type, state, showUnusable, combined, planetary]);
 
   useEffect(() => {
     if (!selectedId) {
@@ -87,6 +124,10 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
     };
   }, [selectedId, parts]);
 
+  useEffect(() => {
+    if (selectedId) publishSelection(selectedId);
+  }, [selectedId]);
+
   const grouped = useMemo(() => {
     const buckets = new Map<string, TreePart[]>();
     for (const part of parts) {
@@ -94,7 +135,9 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
       list.push(part);
       buckets.set(part.group, list);
     }
-    for (const list of buckets.values()) list.sort((a, b) => a.missingLevels - b.missingLevels || a.name.localeCompare(b.name));
+    for (const list of buckets.values()) {
+      list.sort((a, b) => a.sortNumber - b.sortNumber || a.name.localeCompare(b.name));
+    }
     return buckets;
   }, [parts]);
 
@@ -110,6 +153,8 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
     }
   }
 
+  const names = TYPES.filter((name) => grouped.has(name));
+
   return (
     <div className="tree">
       <form className="tree-filters" onSubmit={(event) => event.preventDefault()}>
@@ -118,21 +163,10 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
           <input value={text} onChange={(event) => setText(event.target.value)} aria-label="Search parts" />
         </label>
         <label>
-          Field
-          <select value={field} onChange={(event) => setField(event.target.value)}>
-            <option value="">Any field</option>
-            {FIELDS.map((name) => (
-              <option key={name} value={name}>
-                {FIELD_LABEL[name]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Category
-          <select value={group} onChange={(event) => setGroup(event.target.value)}>
-            <option value="">Any category</option>
-            {GROUPS.map((name) => (
+          Type
+          <select value={type} aria-label="Component type" onChange={(event) => setType(event.target.value)}>
+            <option value="">All types</option>
+            {TYPES.map((name) => (
               <option key={name} value={name}>
                 {name}
               </option>
@@ -163,28 +197,37 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
         </label>
       </form>
 
-      <div className="tree-modes" role="tablist" aria-label="Tech tree layout">
-        {(
-          [
-            ["timeline", "Timeline"],
-            ["categories", "Categories"],
-            ["path", "Path"],
-          ] as const
-        ).map(([id, label]) => (
-          <button key={id} type="button" role="tab" aria-selected={mode === id} onClick={() => setMode(id)}>
-            {label}
-          </button>
-        ))}
-      </div>
-
       {error ? <p className="research-error" role="alert">{error}</p> : null}
       {notice ? <p className="tree-notice" role="status">{notice}</p> : null}
 
       <div className="tree-body">
         <div className="tree-main">
-          {mode === "timeline" ? <Timeline parts={parts} levels={levels} selectedId={selectedId} onSelect={setSelectedId} /> : null}
-          {mode === "categories" ? <Categories grouped={grouped} selectedId={selectedId} onSelect={setSelectedId} /> : null}
-          {mode === "path" ? <PathGraph detail={detail} /> : null}
+          {type ? (
+            (grouped.get(type) ?? []).length === 0 ? <p>No parts of this type.</p> : (
+              <div className="tech-line" role="list" aria-label={`${type} tech line`}>
+                {(grouped.get(type) ?? []).map((part) => (
+                  <div key={part.id} role="listitem">
+                    <PartButton part={part} selected={selectedId === part.id} onSelect={setSelectedId} />
+                  </div>
+                ))}
+              </div>
+            )
+          ) : (
+            <div className="type-list">
+              {names.map((name) => (
+                <section key={name} aria-label={name}>
+                  <h3>{name}</h3>
+                  <ul>
+                    {(grouped.get(name) ?? []).map((part) => (
+                      <li key={part.id}>
+                        <PartButton part={part} selected={selectedId === part.id} onSelect={setSelectedId} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
         </div>
         <PartPanel detail={detail} onResearch={() => void researchThis()} />
       </div>
@@ -192,121 +235,22 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
   );
 }
 
-function Timeline({
-  parts,
-  levels,
-  selectedId,
-  onSelect,
-}: {
-  parts: TreePart[];
-  levels: Record<string, number>;
-  selectedId: string | null;
-  onSelect: (id: string) => void;
-}) {
+function PartButton({ part, selected, onSelect }: { part: TreePart; selected: boolean; onSelect: (id: string) => void }) {
   return (
-    <div className="lanes" role="group" aria-label="Research timeline">
-      <StartingParts parts={parts} selectedId={selectedId} onSelect={onSelect} />
-      {FIELDS.map((field) => (
-        <div key={field} className="lane">
-          <div className="lane-label">
-            {FIELD_LABEL[field]}
-            <span> now {levels[field] ?? 0}</span>
-          </div>
-          <div className="lane-track">
-            {Array.from({ length: 43 }, (_, level) => {
-              const marks = parts.filter((part) => (part.required[field] ?? 0) === level && level > 0);
-              const current = (levels[field] ?? 0) === level;
-              return (
-                <div key={level} className={current ? "lane-cell current" : "lane-cell"}>
-                  {marks.map((part) => (
-                    <PartMark key={part.id} part={part} selected={selectedId === part.id} onSelect={onSelect} />
-                  ))}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function StartingParts({
-  parts,
-  selectedId,
-  onSelect,
-}: {
-  parts: TreePart[];
-  selectedId: string | null;
-  onSelect: (id: string) => void;
-}) {
-  const starting = parts.filter((part) => FIELDS.every((field) => (part.required[field] ?? 0) === 0));
-  if (starting.length === 0) return null;
-  return (
-    <div className="lane">
-      <div className="lane-label">Available at the start</div>
-      <div className="starting-parts">
-        {starting.map((part) => (
-          <PartMark key={part.id} part={part} selected={selectedId === part.id} onSelect={onSelect} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Categories({
-  grouped,
-  selectedId,
-  onSelect,
-}: {
-  grouped: Map<string, TreePart[]>;
-  selectedId: string | null;
-  onSelect: (id: string) => void;
-}) {
-  const names = GROUPS.filter((name) => grouped.has(name));
-  return (
-    <div className="categories">
-      {names.map((name) => (
-        <section key={name}>
-          <h3>{name}</h3>
-          <ul>
-            {(grouped.get(name) ?? []).map((part) => (
-              <li key={part.id}>
-                <PartMark part={part} selected={selectedId === part.id} onSelect={onSelect} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-function PathGraph({ detail }: { detail: PartDocument["part"] | null }) {
-  if (!detail) return <p>Select a part to see the path from your current levels.</p>;
-  const steps = detail.path.steps;
-  return (
-    <div className="path-graph">
-      <ol>
-        {steps.length === 0 ? <li>Every requirement is already met.</li> : null}
-        {steps.map((step) => (
-          <li key={step.field}>
-            {step.label}: level {step.from} to {step.to}
-          </li>
-        ))}
-      </ol>
-      <svg viewBox={`0 0 ${Math.max(240, steps.length * 140)} 80`} role="img" aria-label="Path to the selected part">
-        {steps.map((step, index) => (
-          <g key={step.field} transform={`translate(${20 + index * 140}, 20)`}>
-            {index > 0 ? <line x1={-80} y1={16} x2={0} y2={16} /> : null}
-            <rect width="110" height="32" rx="6" />
-            <text x="8" y="20">
-              {step.label} {step.to}
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
+    <button
+      type="button"
+      className={`type-row ${part.state} ${part.available ? "" : "unusable"}`}
+      aria-pressed={selected}
+      onClick={() => onSelect(part.id)}
+    >
+      <span className="type-sort">{part.sortNumber > 0 ? part.sortNumber : ""}</span>
+      <span className="type-name">
+        {part.fresh ? "New " : ""}
+        {part.name}
+        {part.combined ? " · combined" : ""}
+      </span>
+      <span className="type-state">{stateLabel(part)}</span>
+    </button>
   );
 }
 
@@ -314,13 +258,11 @@ function PartPanel({ detail, onResearch }: { detail: PartDocument["part"] | null
   if (!detail) return <aside className="part-panel">Select a part.</aside>;
   return (
     <aside className="part-panel" aria-live="polite">
-      <div className="part-art" aria-hidden="true">
-        {detail.group.slice(0, 1)}
-      </div>
       <h3>{detail.name}</h3>
+      <p className="research-meta">{detail.group}{detail.sortNumber > 0 ? ` · slot ${detail.sortNumber}` : ""}</p>
       <p>{detail.description}</p>
       <p>
-        <StateLabel part={detail} />
+        {stateLabel(detail)}
         {detail.mt ? " · MT" : ""}
         {detail.fresh ? " · newly unlocked" : ""}
       </p>
@@ -349,27 +291,12 @@ function PartPanel({ detail, onResearch }: { detail: PartDocument["part"] | null
   );
 }
 
-function PartMark({ part, selected, onSelect }: { part: TreePart; selected: boolean; onSelect: (id: string) => void }) {
-  return (
-    <button
-      type="button"
-      className={`mark ${part.state} ${part.multi ? "square" : "round"} ${part.available ? "" : "unusable"}`}
-      aria-pressed={selected}
-      aria-label={`${part.name}, ${part.state}${part.multi ? ", several fields" : ", one field"}${part.reason ? `, ${part.reason}` : ""}`}
-      onClick={() => onSelect(part.id)}
-    >
-      {part.fresh ? "New " : ""}
-      {part.name}
-    </button>
-  );
-}
-
-function StateLabel({ part }: { part: TreePart }) {
-  if (!part.available) return <>Cannot use</>;
-  if (part.state === "researched") return <>Researched</>;
-  if (part.state === "soon") return <>Available soon</>;
-  if (part.state === "special") return <>Special</>;
-  return <>Locked</>;
+function stateLabel(part: TreePart): string {
+  if (!part.available) return "Cannot use";
+  if (part.state === "researched") return "Researched";
+  if (part.state === "soon") return "Soon";
+  if (part.state === "special") return "Special";
+  return "Locked";
 }
 
 function messageOf(reason: unknown): string {

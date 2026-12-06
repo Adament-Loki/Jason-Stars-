@@ -4,6 +4,7 @@
   "name": "Strobnium",
   "description": "Armor plating: 120 damage points at 54 kT.",
   "category": "Armor",
+  "sortNumber": 4,
   "slotType": "Armor",
   "image": "images/components/strobnium.png",
   "techLevel": {

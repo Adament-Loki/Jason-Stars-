@@ -4,6 +4,7 @@
   "name": "Armageddon Missile",
   "description": "Capital-ship missile: power 525, range 6, accuracy 30%, initiative 3.",
   "category": "Torpedo",
+  "sortNumber": 12,
   "slotType": "Torpedo",
   "image": "images/components/armageddon-missile.png",
   "techLevel": {

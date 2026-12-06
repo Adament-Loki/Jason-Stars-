@@ -4,6 +4,7 @@
   "name": "Alien Miner",
   "description": "Mystery Trader mining robot (10 kT/yr) with 30% cloak, torpedo jamming and +1/2 battle movement.",
   "category": "MineRobot",
+  "sortNumber": 4,
   "slotType": "Mining",
   "image": "images/components/alien-miner.png",
   "techLevel": {

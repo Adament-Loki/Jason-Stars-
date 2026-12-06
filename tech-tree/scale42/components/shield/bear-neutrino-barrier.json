@@ -4,10 +4,11 @@
   "name": "Bear Neutrino Barrier",
   "description": "Shield: absorbs 100 damage points.",
   "category": "Shield",
+  "sortNumber": 7,
   "slotType": "Shield",
   "image": "images/components/bear-neutrino-barrier.png",
   "techLevel": {
-    "energy": 19,
+    "energy": 12,
     "weapons": 0,
     "propulsion": 0,
     "construction": 0,

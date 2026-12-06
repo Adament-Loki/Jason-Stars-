@@ -4,6 +4,7 @@
   "name": "Maneuvering Jet",
   "description": "+1 square of movement in battle.",
   "category": "Mechanical",
+  "sortNumber": 3,
   "slotType": "Mechanical",
   "image": "images/components/maneuvering-jet.png",
   "techLevel": {

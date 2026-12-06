@@ -4,6 +4,7 @@
   "name": "Singularity Torpedo",
   "description": "Long-range torpedo with a micro-singularity warhead.",
   "category": "Torpedo",
+  "sortNumber": 13,
   "slotType": "Torpedo",
   "image": "images/components/singularity-torpedo.png",
   "techLevel": {

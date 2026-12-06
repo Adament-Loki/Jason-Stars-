@@ -4,6 +4,7 @@
   "name": "Hive Miner",
   "description": "Self-replicating mining drones: mines 45 kT of each mineral per year.",
   "category": "MineRobot",
+  "sortNumber": 9,
   "slotType": "Mining",
   "image": "images/components/hive-miner.png",
   "techLevel": {

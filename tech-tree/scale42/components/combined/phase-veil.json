@@ -4,6 +4,7 @@
   "name": "Phase Veil",
   "description": "Combined Complete Phase Shield and Super-Stealth Cloak. One Shield slot; a late combined part.",
   "category": "Shield",
+  "sortNumber": 14,
   "slotType": "Shield",
   "image": "images/components/phase-veil.png",
   "techLevel": {
@@ -55,7 +56,7 @@
     "scale50-combined-sample",
     "scale42"
   ],
-  "mtOnly": false,
+  "mtOnly": true,
   "origin": "stars-derived",
   "techSource": "extrapolated"
 }

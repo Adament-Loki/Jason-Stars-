@@ -4,6 +4,7 @@
   "name": "Pick Pocket Scanner",
   "description": "Scanner (80 ly) that can steal cargo from fleets at the same location.",
   "category": "Scanner",
+  "sortNumber": 4,
   "slotType": "Scanner",
   "image": "images/components/pick-pocket-scanner.png",
   "techLevel": {

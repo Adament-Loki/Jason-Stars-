@@ -4,6 +4,7 @@
   "name": "Ultra Driver 13",
   "description": "Mass driver: flings mineral packets at warp 13.",
   "category": "Orbital",
+  "sortNumber": 17,
   "slotType": "Orbital",
   "image": "images/components/ultra-driver-13.png",
   "techLevel": {

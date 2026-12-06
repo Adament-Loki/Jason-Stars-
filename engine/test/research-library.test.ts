@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { ORIGINAL_REFERENCE_SUM, buildLibrary, type LibraryFile } from "../src/research/index.js";
+import { ORIGINAL_REFERENCE_SUM, assignSortNumbers, buildLibrary, type LibraryFile } from "../src/research/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../tech-tree/scale42");
 
@@ -32,15 +32,51 @@ describe("tech library", () => {
     assert.equal(sum, 1_185_430);
     const ratio = sum / ORIGINAL_REFERENCE_SUM;
     assert.ok(Math.abs(ratio - 1.75) <= 0.001);
+    const slots = assignSortNumbers(
+      [...built.registry.components.values()].map((part) => ({
+        path: part.relativePath,
+        id: part.id,
+        name: part.name,
+        category: part.category,
+        stats: part.stats,
+      })),
+    );
+    for (const part of built.registry.components.values()) {
+      assert.equal(part.sortNumber, slots.get(part.relativePath), part.id);
+    }
     for (const field of ["energy", "weapons", "propulsion", "construction", "electronics", "biotechnology", "miniaturization", "planetary"] as const) {
       const levels: number[] = [...built.registry.byFieldLevel[field].keys()];
       const late = levels.filter((level) => level >= 30);
       assert.ok(levels.some((level) => level >= 40), field);
       assert.ok(late.length >= 6, field);
-      for (const idsAtLevel of built.registry.byFieldLevel[field].values()) {
-        assert.ok(idsAtLevel.length <= 3);
-      }
     }
+  });
+
+  it("allows more than 3 unlocks at one level", () => {
+    assert.equal(built.ok, true);
+    if (!built.ok) return;
+    const crowded = [...built.registry.byFieldLevel.energy.entries()].find(([, ids]) => ids.length >= 3);
+    assert.ok(crowded, "expected a crowded energy level");
+    if (!crowded) return;
+    const [level] = crowded;
+    const used = new Set([...built.registry.parts.values()].flatMap((part) => part.constituents));
+    const donor = [...built.registry.components.values()].find((part) => {
+      const energy = part.techLevel.energy;
+      const company = built.registry.byFieldLevel.energy.get(energy)?.length ?? 0;
+      return part.constituents.length === 0 && !used.has(part.id) && energy !== level && (energy === 0 || company >= 2);
+    });
+    assert.ok(donor, "expected a component that can move onto that level");
+    if (!donor) return;
+    const next = mutate(files, (file) => {
+      if (file.relativePath !== donor.relativePath) return file;
+      const document = clone(file.document) as { techLevel: { energy: number } };
+      document.techLevel.energy = level;
+      return { ...file, document };
+    });
+    const result = buildLibrary(next);
+    assert.equal(result.ok, true, result.ok ? "" : result.problems.join("\n"));
+    if (!result.ok) return;
+    assert.ok((result.registry.byFieldLevel.energy.get(level)?.length ?? 0) >= 4);
   });
 
   it("rejects a level above 42", () => {

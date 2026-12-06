@@ -4,6 +4,7 @@
   "name": "Gravity Terraform ±11",
   "description": "Terraforming: shifts gravity by up to 11 clicks toward ideal.",
   "category": "Terraforming",
+  "sortNumber": 11,
   "slotType": "None",
   "image": "images/components/gravity-terraform-11.png",
   "techLevel": {

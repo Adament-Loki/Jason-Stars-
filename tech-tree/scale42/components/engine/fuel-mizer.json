@@ -4,6 +4,7 @@
   "name": "Fuel Mizer",
   "description": "Fuel-saving engine tuned for warp 5. Free to warp 3, but costs more and weighs more than before; above warp 6 ordinary engines beat it. Requires Improved Fuel Efficiency.",
   "category": "Engine",
+  "sortNumber": 6,
   "slotType": "Engine",
   "image": "images/components/fuel-mizer.png",
   "techLevel": {

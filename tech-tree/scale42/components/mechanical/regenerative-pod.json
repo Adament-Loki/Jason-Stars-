@@ -4,6 +4,7 @@
   "name": "Regenerative Pod",
   "description": "Repairs a fleet's armor each year while it sits in orbit of a friendly planet.",
   "category": "Mechanical",
+  "sortNumber": 8,
   "slotType": "Mechanical",
   "image": "images/components/regenerative-pod.png",
   "techLevel": {

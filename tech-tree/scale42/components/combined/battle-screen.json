@@ -4,6 +4,7 @@
   "name": "Battle Screen",
   "description": "Combined Bear Neutrino Barrier, Energy Capacitor and Jammer 30. One Shield slot.",
   "category": "Shield",
+  "sortNumber": 8,
   "slotType": "Shield",
   "image": "images/components/battle-screen.png",
   "techLevel": {
@@ -56,7 +57,7 @@
     "scale50-combined-sample",
     "scale42"
   ],
-  "mtOnly": false,
+  "mtOnly": true,
   "origin": "stars-derived",
   "techSource": "extrapolated"
 }

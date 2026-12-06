@@ -4,6 +4,7 @@
   "name": "Colonization Module",
   "description": "Lets a hull carry and drop colonists to found a colony.",
   "category": "Mechanical",
+  "sortNumber": 1,
   "slotType": "Mechanical",
   "image": "images/components/colonization-module.png",
   "techLevel": {

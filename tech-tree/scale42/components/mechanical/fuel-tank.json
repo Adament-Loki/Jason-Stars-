@@ -4,6 +4,7 @@
   "name": "Fuel Tank",
   "description": "Adds 250 mg of fuel capacity.",
   "category": "Mechanical",
+  "sortNumber": 9,
   "slotType": "Mechanical",
   "image": "images/components/fuel-tank.png",
   "techLevel": {

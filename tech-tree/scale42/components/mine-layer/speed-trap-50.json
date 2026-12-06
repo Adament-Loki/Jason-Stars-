@@ -4,6 +4,7 @@
   "name": "Speed Trap 50",
   "description": "Speed trap (mines that slow ships, no damage): lays 50 mines per year.",
   "category": "MineLayer",
+  "sortNumber": 6,
   "slotType": "MineLayer",
   "image": "images/components/speed-trap-50.png",
   "techLevel": {

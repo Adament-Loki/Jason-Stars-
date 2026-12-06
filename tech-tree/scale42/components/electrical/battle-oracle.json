@@ -4,6 +4,7 @@
   "name": "Battle Oracle",
   "description": "Battle computer: +70% torpedo accuracy and +4 initiative.",
   "category": "Electrical",
+  "sortNumber": 11,
   "slotType": "Electrical",
   "image": "images/components/battle-oracle.png",
   "techLevel": {

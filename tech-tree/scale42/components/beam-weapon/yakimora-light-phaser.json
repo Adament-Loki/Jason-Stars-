@@ -4,6 +4,7 @@
   "name": "Yakimora Light Phaser",
   "description": "Beam weapon: power 26, range 1, initiative 9.",
   "category": "BeamWeapon",
+  "sortNumber": 4,
   "slotType": "Beam",
   "image": "images/components/yakimora-light-phaser.png",
   "techLevel": {

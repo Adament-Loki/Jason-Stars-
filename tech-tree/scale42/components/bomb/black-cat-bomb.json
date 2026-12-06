@@ -4,6 +4,7 @@
   "name": "Black Cat Bomb",
   "description": "Conventional bomb: kills 0.9% of colonists (min 300) and destroys 4 installations per bomb.",
   "category": "Bomb",
+  "sortNumber": 6,
   "slotType": "Bomb",
   "image": "images/components/black-cat-bomb.png",
   "techLevel": {

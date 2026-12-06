@@ -4,10 +4,11 @@
   "name": "Colloidal Phaser",
   "description": "Beam weapon: power 26, range 3, initiative 5.",
   "category": "BeamWeapon",
+  "sortNumber": 6,
   "slotType": "Beam",
   "image": "images/components/colloidal-phaser.png",
   "techLevel": {
-    "energy": 0,
+    "energy": 5,
     "weapons": 13,
     "propulsion": 0,
     "construction": 0,

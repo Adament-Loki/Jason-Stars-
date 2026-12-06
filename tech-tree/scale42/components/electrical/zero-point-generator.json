@@ -4,6 +4,7 @@
   "name": "Zero-Point Generator",
   "description": "400 mg fuel tank that generates 150 mg of fuel per year from vacuum energy.",
   "category": "Electrical",
+  "sortNumber": 3,
   "slotType": "Electrical",
   "image": "images/components/zero-point-generator.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Energy Dampener",
   "description": "Slows enemy ships in battle by one square of movement.",
   "category": "Electrical",
+  "sortNumber": 4,
   "slotType": "Electrical",
   "image": "images/components/energy-dampener.png",
   "techLevel": {

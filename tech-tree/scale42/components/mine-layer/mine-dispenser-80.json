@@ -4,6 +4,7 @@
   "name": "Mine Dispenser 80",
   "description": "Mine dispenser (standard mines): lays 80 mines per year.",
   "category": "MineLayer",
+  "sortNumber": 7,
   "slotType": "MineLayer",
   "image": "images/components/mine-dispenser-80.png",
   "techLevel": {

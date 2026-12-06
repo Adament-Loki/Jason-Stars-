@@ -4,6 +4,7 @@
   "name": "Doomsday Missile",
   "description": "Capital-ship missile: power 280, range 6, accuracy 25%, initiative 2.",
   "category": "Torpedo",
+  "sortNumber": 10,
   "slotType": "Torpedo",
   "image": "images/components/doomsday-missile.png",
   "techLevel": {

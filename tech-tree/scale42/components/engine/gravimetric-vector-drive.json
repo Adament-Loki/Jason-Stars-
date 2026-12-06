@@ -4,6 +4,7 @@
   "name": "Gravimetric Vector Drive",
   "description": "Top maneuvering engine for capital hulls: +4 battle speed and +3 initiative.",
   "category": "Engine",
+  "sortNumber": 4,
   "slotType": "ManeuverEngine",
   "image": "images/components/gravimetric-vector-drive.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Retro Bomb",
   "description": "Bomb that un-terraforms a planet's environment instead of killing colonists.",
   "category": "Bomb",
+  "sortNumber": 1,
   "slotType": "Bomb",
   "image": "images/components/retro-bomb.png",
   "techLevel": {

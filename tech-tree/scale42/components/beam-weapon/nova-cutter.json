@@ -4,6 +4,7 @@
   "name": "Nova Cutter",
   "description": "Focused-plasma beam: short range, high initiative. War-minded races reach it sooner.",
   "category": "BeamWeapon",
+  "sortNumber": 25,
   "slotType": "Beam",
   "image": "images/components/nova-cutter.png",
   "techLevel": {

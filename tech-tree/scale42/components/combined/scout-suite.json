@@ -4,6 +4,7 @@
   "name": "Scout Suite",
   "description": "Combined Rhino Scanner, Fuel Tank and Stealth Cloak. One Scanner slot instead of three; costs more than the parts alone.",
   "category": "Scanner",
+  "sortNumber": 3,
   "slotType": "Scanner",
   "image": "images/components/scout-suite.png",
   "techLevel": {

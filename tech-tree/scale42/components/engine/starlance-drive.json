@@ -4,6 +4,7 @@
   "name": "Starlance Drive",
   "description": "Efficient mid-late travel engine. Hyper Expansion races reach it sooner.",
   "category": "Engine",
+  "sortNumber": 18,
   "slotType": "Engine",
   "image": "images/components/starlance-drive.png",
   "techLevel": {

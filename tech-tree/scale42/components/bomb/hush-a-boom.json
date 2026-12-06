@@ -4,6 +4,7 @@
   "name": "Hush-a-Boom",
   "description": "Mystery Trader bomb: kills 3% of colonists and destroys 2 installations per bomb.",
   "category": "Bomb",
+  "sortNumber": 12,
   "slotType": "Bomb",
   "image": "images/components/hush-a-boom.png",
   "techLevel": {

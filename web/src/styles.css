@@ -358,6 +358,11 @@ canvas:active {
     align-items: stretch;
   }
 
+  .top > button {
+    align-self: flex-start;
+    width: auto;
+  }
+
   form,
   form label,
   form input,

@@ -4,6 +4,7 @@
   "name": "Cherry Bomb",
   "description": "Conventional bomb: kills 2.5% of colonists (min 300) and destroys 10 installations per bomb.",
   "category": "Bomb",
+  "sortNumber": 11,
   "slotType": "Bomb",
   "image": "images/components/cherry-bomb.png",
   "techLevel": {

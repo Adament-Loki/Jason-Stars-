@@ -4,6 +4,7 @@
   "name": "Tritanium",
   "description": "Armor plating: 50 damage points at 60 kT.",
   "category": "Armor",
+  "sortNumber": 1,
   "slotType": "Armor",
   "image": "images/components/tritanium.png",
   "techLevel": {

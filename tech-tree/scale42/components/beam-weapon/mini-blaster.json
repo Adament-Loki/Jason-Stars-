@@ -4,6 +4,7 @@
   "name": "Mini Blaster",
   "description": "Beam weapon: power 66, range 1, initiative 9.",
   "category": "BeamWeapon",
+  "sortNumber": 8,
   "slotType": "Beam",
   "image": "images/components/mini-blaster.png",
   "techLevel": {

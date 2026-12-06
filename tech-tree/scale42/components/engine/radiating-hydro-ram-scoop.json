@@ -4,6 +4,7 @@
   "name": "Radiating Hydro-Ram Scoop",
   "description": "Early ram-scoop engine that generates fuel from warp 7, but radiates (carries the Stars! 'HR' warning).",
   "category": "Engine",
+  "sortNumber": 11,
   "slotType": "Engine",
   "image": "images/components/radiating-hydro-ram-scoop.png",
   "techLevel": {

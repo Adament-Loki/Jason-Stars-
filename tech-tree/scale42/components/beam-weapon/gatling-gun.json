@@ -4,6 +4,7 @@
   "name": "Gatling Gun",
   "description": "Gatling beam (hits all targets in range): power 31, range 2, initiative 12.",
   "category": "BeamWeapon",
+  "sortNumber": 7,
   "slotType": "Beam",
   "image": "images/components/gatling-gun.png",
   "techLevel": {
@@ -11,7 +12,7 @@
     "weapons": 14,
     "propulsion": 0,
     "construction": 0,
-    "electronics": 0,
+    "electronics": 8,
     "biotechnology": 0,
     "miniaturization": 0,
     "planetary": 0

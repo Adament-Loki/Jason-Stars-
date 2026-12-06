@@ -4,6 +4,7 @@
   "name": "Upsilon Torpedo",
   "description": "Torpedo: power 169, range 5, accuracy 75%, initiative 3.",
   "category": "Torpedo",
+  "sortNumber": 9,
   "slotType": "Torpedo",
   "image": "images/components/upsilon-torpedo.png",
   "techLevel": {

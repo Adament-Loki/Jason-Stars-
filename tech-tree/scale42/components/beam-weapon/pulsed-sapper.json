@@ -4,6 +4,7 @@
   "name": "Pulsed Sapper",
   "description": "Shield sapper (damages shields only): power 82, range 3, initiative 14.",
   "category": "BeamWeapon",
+  "sortNumber": 12,
   "slotType": "Beam",
   "image": "images/components/pulsed-sapper.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Galaxy Scoop",
   "description": "Top-tier ram scoop (Improved Fuel Efficiency only): generates fuel from warp 9.",
   "category": "Engine",
+  "sortNumber": 24,
   "slotType": "Engine",
   "image": "images/components/galaxy-scoop.png",
   "techLevel": {

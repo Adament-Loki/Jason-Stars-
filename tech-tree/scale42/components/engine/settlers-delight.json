@@ -4,6 +4,7 @@
   "name": "Settler's Delight",
   "description": "Cheap ram-scoop engine that burns no fuel up to warp 6; only fits the Mini-Colony Ship. Hyper Expansion only.",
   "category": "Engine",
+  "sortNumber": 10,
   "slotType": "Engine",
   "image": "images/components/settlers-delight.png",
   "techLevel": {
