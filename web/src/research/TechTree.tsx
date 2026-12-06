@@ -4,6 +4,7 @@ import { ApiError } from "../api";
 import { TechEditorGate } from "../editor/gate";
 import { publishResearchChanged, publishSelection } from "../editor/selection";
 import { fetchPart, fetchTree, focusPart, type PartDocument, type TreePart } from "./api";
+import { PartIcon } from "./icon";
 
 const TYPES = [
   "Armor",
@@ -244,6 +245,7 @@ function PartButton({ part, selected, onSelect }: { part: TreePart; selected: bo
       onClick={() => onSelect(part.id)}
     >
       <span className="type-sort">{part.sortNumber > 0 ? part.sortNumber : ""}</span>
+      <PartIcon image={part.image} />
       <span className="type-name">
         {part.fresh ? "New " : ""}
         {part.name}
@@ -258,6 +260,7 @@ function PartPanel({ detail, onResearch }: { detail: PartDocument["part"] | null
   if (!detail) return <aside className="part-panel">Select a part.</aside>;
   return (
     <aside className="part-panel" aria-live="polite">
+      <PartIcon image={detail.image} size="lg" />
       <h3>{detail.name}</h3>
       <p className="research-meta">{detail.group}{detail.sortNumber > 0 ? ` · slot ${detail.sortNumber}` : ""}</p>
       <p>{detail.description}</p>

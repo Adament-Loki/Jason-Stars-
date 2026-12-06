@@ -36,6 +36,7 @@ describe("tech tree", () => {
     const banned = catalogFor("JoAT", ["NoRamScoopEngines"]);
     assert.match(banned.find((part) => part.id === "void-scoop")?.reason ?? "", /Banned for your race: NRSE/);
     assert.equal(joat.find((part) => part.id === "cinder-drive")?.state, "researched");
+    assert.equal(joat.find((part) => part.id === "cinder-drive")?.image, "images/components/cinder-drive.png");
     assert.equal(joat.find((part) => part.id === "quick-jump-5")?.state, "soon");
     assert.equal(joat.find((part) => part.id === "langston-shell")?.researchable, true);
     assert.equal(joat.find((part) => part.id === "langston-shell")?.mt, true);

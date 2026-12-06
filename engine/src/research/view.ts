@@ -19,7 +19,7 @@ export type ResearchFieldView = {
   weightLabel: string | null;
   lastShare: number;
   estTurns: string;
-  unlocks: { id: string; name: string }[];
+  unlocks: { id: string; name: string; image: string }[];
 };
 
 export type ResearchView = {
@@ -126,12 +126,12 @@ function estimate(cost: number | null, progress: number, share: number, lastPool
   return String(Math.ceil(need / share));
 }
 
-function unlocksAt(registry: TechRegistry, field: Field, level: number, prt: string): { id: string; name: string }[] {
+function unlocksAt(registry: TechRegistry, field: Field, level: number, prt: string): { id: string; name: string; image: string }[] {
   if (level <= 0 || level > registry.config.maxLevel) return [];
-  const found: { id: string; name: string }[] = [];
+  const found: { id: string; name: string; image: string }[] = [];
   for (const part of registry.parts.values()) {
     if (requirementLevels(part, (id) => registry.parts.get(id), prt)[field] !== level) continue;
-    found.push({ id: part.id, name: part.name });
+    found.push({ id: part.id, name: part.name, image: part.image });
   }
   found.sort((a, b) => a.name.localeCompare(b.name));
   return found.slice(0, 4);
