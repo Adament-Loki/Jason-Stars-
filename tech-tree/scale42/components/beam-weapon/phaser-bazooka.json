@@ -8,7 +8,7 @@
   "slotType": "Beam",
   "image": "images/components/phaser-bazooka.png",
   "techLevel": {
-    "energy": 0,
+    "energy": 3,
     "weapons": 9,
     "propulsion": 0,
     "construction": 0,

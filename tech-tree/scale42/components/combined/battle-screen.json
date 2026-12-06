@@ -57,7 +57,7 @@
     "scale50-combined-sample",
     "scale42"
   ],
-  "mtOnly": false,
+  "mtOnly": true,
   "origin": "stars-derived",
   "techSource": "extrapolated"
 }

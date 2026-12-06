@@ -11,10 +11,10 @@
     "energy": 0,
     "weapons": 8,
     "propulsion": 0,
-    "construction": 0,
+    "construction": 2,
     "electronics": 0,
     "biotechnology": 0,
-    "miniaturization": 1,
+    "miniaturization": 3,
     "planetary": 0
   },
   "requiresPRT": [],

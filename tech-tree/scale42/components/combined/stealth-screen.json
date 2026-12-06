@@ -8,13 +8,13 @@
   "slotType": "Shield",
   "image": "images/components/stealth-screen.png",
   "techLevel": {
-    "energy": 35,
+    "energy": 12,
     "weapons": 0,
     "propulsion": 0,
-    "construction": 0,
+    "construction": 10,
     "electronics": 20,
     "biotechnology": 0,
-    "miniaturization": 12,
+    "miniaturization": 15,
     "planetary": 0
   },
   "requiresPRT": [],
@@ -22,9 +22,9 @@
   "requiresLRT": [],
   "bannedLRT": [],
   "cost": {
-    "resources": 40,
+    "resources": 50,
     "ironium": 8,
-    "boranium": 0,
+    "boranium": 3,
     "germanium": 13
   },
   "mass": 5,

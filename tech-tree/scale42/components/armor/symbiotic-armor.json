@@ -4,7 +4,7 @@
   "name": "Symbiotic Armor",
   "description": "Living armor that slowly knits itself back together between battles.",
   "category": "Armor",
-  "sortNumber": 12,
+  "sortNumber": 10,
   "slotType": "Armor",
   "image": "images/components/symbiotic-armor.png",
   "techLevel": {
@@ -13,7 +13,7 @@
     "propulsion": 0,
     "construction": 20,
     "electronics": 0,
-    "biotechnology": 33,
+    "biotechnology": 20,
     "miniaturization": 0,
     "planetary": 0
   },
@@ -29,8 +29,8 @@
   },
   "mass": 12,
   "stats": {
-    "armor": 1100,
-    "regenPerYear": 0.05
+    "armor": 400,
+    "regenPerBattleTurn": 0.05
   },
   "acquisition": "research",
   "mtOnly": false,

@@ -8,7 +8,7 @@
   "slotType": "Beam",
   "image": "images/components/mark-iv-blaster.png",
   "techLevel": {
-    "energy": 0,
+    "energy": 6,
     "weapons": 18,
     "propulsion": 0,
     "construction": 0,

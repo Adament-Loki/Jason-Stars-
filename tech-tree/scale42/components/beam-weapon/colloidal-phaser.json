@@ -8,7 +8,7 @@
   "slotType": "Beam",
   "image": "images/components/colloidal-phaser.png",
   "techLevel": {
-    "energy": 0,
+    "energy": 5,
     "weapons": 13,
     "propulsion": 0,
     "construction": 0,

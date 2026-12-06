@@ -4,7 +4,7 @@
   "name": "Mega Poly Shell",
   "description": "Mystery Trader armor: 400 armor and 100 shield, with a built-in scanner, 20% cloak and torpedo jamming.",
   "category": "Armor",
-  "sortNumber": 10,
+  "sortNumber": 11,
   "slotType": "Armor",
   "image": "images/components/mega-poly-shell.png",
   "techLevel": {

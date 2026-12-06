@@ -33,7 +33,7 @@
     "armor": 275
   },
   "acquisition": "research",
-  "mtOnly": false,
+  "mtOnly": true,
   "origin": "invented",
   "verified": false,
   "unverifiedFields": [

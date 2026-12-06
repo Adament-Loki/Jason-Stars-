@@ -8,10 +8,10 @@
   "slotType": "Shield",
   "image": "images/components/croby-sharmor.png",
   "techLevel": {
-    "energy": 15,
+    "energy": 9,
     "weapons": 0,
     "propulsion": 0,
-    "construction": 6,
+    "construction": 8,
     "electronics": 0,
     "biotechnology": 0,
     "miniaturization": 3,

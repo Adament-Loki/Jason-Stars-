@@ -8,13 +8,13 @@
   "slotType": "Shield",
   "image": "images/components/langston-shell.png",
   "techLevel": {
-    "energy": 23,
+    "energy": 14,
     "weapons": 0,
-    "propulsion": 12,
-    "construction": 0,
-    "electronics": 16,
+    "propulsion": 0,
+    "construction": 10,
+    "electronics": 18,
     "biotechnology": 0,
-    "miniaturization": 0,
+    "miniaturization": 10,
     "planetary": 0
   },
   "requiresPRT": [],

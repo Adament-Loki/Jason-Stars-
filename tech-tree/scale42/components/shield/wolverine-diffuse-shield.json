@@ -8,7 +8,7 @@
   "slotType": "Shield",
   "image": "images/components/wolverine-diffuse-shield.png",
   "techLevel": {
-    "energy": 8,
+    "energy": 7,
     "weapons": 0,
     "propulsion": 0,
     "construction": 0,
