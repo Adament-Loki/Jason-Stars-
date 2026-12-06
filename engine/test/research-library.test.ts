@@ -1,0 +1,188 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import { ORIGINAL_REFERENCE_SUM, buildLibrary, type LibraryFile } from "../src/research/index.js";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../../tech-tree/scale42");
+
+describe("tech library", () => {
+  const files = readSeed();
+  const built = buildLibrary(files);
+
+  it("loads the seed library", () => {
+    assert.equal(built.ok, true, built.ok ? "" : built.problems.slice(0, 20).join("\n"));
+    if (!built.ok) return;
+    assert.equal(built.registry.componentCount, 250);
+    assert.equal(built.registry.hullCount, 41);
+    assert.equal(built.registry.parts.size, 291);
+    const ids = new Set(built.registry.parts.keys());
+    assert.equal(ids.size, 291);
+    const gates = [...built.registry.parts.values()].filter(
+      (part) => part.requiresPRT.length > 0 || part.bannedPRT.length > 0,
+    );
+    assert.deepEqual(
+      gates.map((part) => part.id),
+      ["settlers-delight"],
+    );
+    assert.equal(built.registry.costs.baseCost.length, 43);
+    assert.equal(built.registry.costs.baseCost[0], 0);
+    const sum = built.registry.costs.baseCost.slice(1).reduce((total, value) => total + value, 0);
+    assert.equal(sum, 1_185_430);
+    const ratio = sum / ORIGINAL_REFERENCE_SUM;
+    assert.ok(Math.abs(ratio - 1.75) <= 0.001);
+    for (const field of ["energy", "weapons", "propulsion", "construction", "electronics", "biotechnology", "miniaturization", "planetary"] as const) {
+      const levels: number[] = [...built.registry.byFieldLevel[field].keys()];
+      const late = levels.filter((level) => level >= 30);
+      assert.ok(levels.some((level) => level >= 40), field);
+      assert.ok(late.length >= 6, field);
+      for (const idsAtLevel of built.registry.byFieldLevel[field].values()) {
+        assert.ok(idsAtLevel.length <= 3);
+      }
+    }
+  });
+
+  it("rejects a level above 42", () => {
+    const next = mutate(files, (file) => {
+      if (file.relativePath !== "components/engine/cinder-drive.json") return file;
+      const document = clone(file.document) as { techLevel: { weapons: number } };
+      document.techLevel.weapons = 43;
+      return { ...file, document };
+    });
+    const result = buildLibrary(next);
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.match(result.problems.join("\n"), /43|<= 42|maximum/);
+  });
+
+  it("rejects a ram scoop without a size rule", () => {
+    const next = mutate(files, (file) => {
+      if (file.relativePath !== "components/engine/cinder-drive.json") return file;
+      const document = clone(file.document) as {
+        stats: { ramScoop?: boolean };
+        minHullSizeRank?: number;
+        allowedHulls?: string[];
+      };
+      document.stats.ramScoop = true;
+      delete document.minHullSizeRank;
+      document.allowedHulls = [];
+      return { ...file, document };
+    });
+    const result = buildLibrary(next);
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.match(result.problems.join("\n"), /ram scoop/);
+  });
+
+  it("rejects a capital hull without a maneuver slot", () => {
+    const next = mutate(files, (file) => {
+      if (file.relativePath !== "hulls/battle-cruiser.json") return file;
+      const document = clone(file.document) as {
+        maneuverEngineSlot?: boolean;
+        slots: { type: string; count: number }[];
+      };
+      document.maneuverEngineSlot = false;
+      document.slots = document.slots.filter((slot) => slot.type !== "ManeuverEngine");
+      return { ...file, document };
+    });
+    const result = buildLibrary(next);
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.match(result.problems.join("\n"), /ManeuverEngine|maneuverEngineSlot/);
+  });
+
+  it("rejects a missing constituent and a duplicate id", () => {
+    const missing = mutate(files, (file) => {
+      if (file.relativePath !== "components/combined/scout-suite.json") return file;
+      const document = clone(file.document) as { constituents: string[] };
+      document.constituents = [...document.constituents, "not-a-part"];
+      return { ...file, document };
+    });
+    const missingResult = buildLibrary(missing);
+    assert.equal(missingResult.ok, false);
+    if (!missingResult.ok) assert.match(missingResult.problems.join("\n"), /unknown constituent/);
+
+    const duplicate = [
+      ...files,
+      {
+        relativePath: "components/engine/cinder-drive-copy.json",
+        document: clone(files.find((file) => file.relativePath.endsWith("cinder-drive.json"))?.document),
+      },
+    ];
+    const duplicateResult = buildLibrary(duplicate);
+    assert.equal(duplicateResult.ok, false);
+    if (!duplicateResult.ok) assert.match(duplicateResult.problems.join("\n"), /duplicate id cinder-drive|file name != id/);
+  });
+
+  it("accepts a new part file with no code change", () => {
+    const source = files.find((file) => file.relativePath === "components/engine/cinder-drive.json");
+    assert.ok(source);
+    const document = clone(source.document) as { id: string; image: string };
+    document.id = "ember-drive";
+    document.image = "images/components/ember-drive.png";
+    const result = buildLibrary([...files, { relativePath: "components/engine/ember-drive.json", document }]);
+    assert.equal(result.ok, true, result.ok ? "" : result.problems.join("\n"));
+    if (!result.ok) return;
+    assert.equal(result.registry.componentCount, 251);
+    assert.equal(result.registry.parts.has("ember-drive"), true);
+  });
+
+  it("reports a PRT gate on a non-engine and allows it when the policy is off", () => {
+    const armor = files.find((file) => file.relativePath.startsWith("components/armor/"));
+    assert.ok(armor);
+    const withGate = mutate(files, (file) => {
+      if (file.relativePath !== armor.relativePath) return file;
+      const document = clone(file.document) as { requiresPRT: string[] };
+      document.requiresPRT = ["HE"];
+      return { ...file, document };
+    });
+    const blocked = buildLibrary(withGate);
+    assert.equal(blocked.ok, false);
+    if (!blocked.ok) assert.match(blocked.problems.join("\n"), /PRT gate on a non-engine/);
+
+    const allowed = mutate(withGate, (file) => {
+      if (file.relativePath !== "research.config.json") return file;
+      const document = clone(file.document) as { policy: { prtGatesOnlyOnEngines: boolean } };
+      document.policy.prtGatesOnlyOnEngines = false;
+      return { ...file, document };
+    });
+    const open = buildLibrary(allowed);
+    assert.equal(open.ok, true, open.ok ? "" : open.problems.join("\n"));
+  });
+});
+
+function readSeed(): LibraryFile[] {
+  const paths = [
+    ...walk(join(root, "components")),
+    ...walk(join(root, "hulls")),
+    join(root, "slot-types.json"),
+    join(root, "research-costs.json"),
+    join(root, "research.config.json"),
+    join(root, "trait-map.json"),
+    join(root, "schema/component.schema.json"),
+    join(root, "schema/hull.schema.json"),
+  ];
+  return paths.map((path) => ({
+    relativePath: relative(root, path).split(sep).join("/"),
+    document: JSON.parse(readFileSync(path, "utf8")) as unknown,
+  }));
+}
+
+function walk(directory: string): string[] {
+  const files: string[] = [];
+  for (const name of readdirSync(directory)) {
+    const path = join(directory, name);
+    if (statSync(path).isDirectory()) files.push(...walk(path));
+    else if (name.endsWith(".json")) files.push(path);
+  }
+  return files;
+}
+
+function clone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function mutate(files: readonly LibraryFile[], edit: (file: LibraryFile) => LibraryFile): LibraryFile[] {
+  return files.map((file) => edit({ relativePath: file.relativePath, document: file.document }));
+}

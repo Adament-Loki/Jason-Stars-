@@ -4,6 +4,8 @@ import { ApiError, fetchCatalog, fetchUniverse, generateUniverse, parseSeed } fr
 import { MapCanvas } from "./MapCanvas";
 import { PlanetSummary } from "./PlanetSummary";
 import { RaceWizard } from "./race/Wizard";
+import { ResearchScreen } from "./research/ResearchScreen";
+import { TechEditorGate } from "./editor/gate";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -23,6 +25,7 @@ export function App() {
   const [generating, setGenerating] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [view, setView] = useState<"universe" | "research">("universe");
 
   useEffect(() => {
     let cancelled = false;
@@ -90,9 +93,17 @@ export function App() {
       <header className="top">
         <div>
           <p className="eyebrow">Jason Stars</p>
-          <h1>Universe</h1>
+          <h1>{view === "research" ? "Research" : "Universe"}</h1>
+          <nav className="view-nav" aria-label="Main">
+            <button type="button" aria-current={view === "universe" ? "page" : undefined} onClick={() => setView("universe")}>
+              Universe
+            </button>
+            <button type="button" aria-current={view === "research" ? "page" : undefined} onClick={() => setView("research")}>
+              Research
+            </button>
+          </nav>
         </div>
-        <form onSubmit={onSubmit}>
+        {view === "universe" ? <form onSubmit={onSubmit}>
           <label>
             Size
             <select
@@ -130,7 +141,8 @@ export function App() {
           <button type="button" className="secondary" onClick={() => setWizardOpen(true)}>
             Custom race
           </button>
-        </form>
+          <TechEditorGate />
+        </form> : <TechEditorGate />}
       </header>
 
       {error ? (
@@ -139,7 +151,9 @@ export function App() {
         </div>
       ) : null}
 
-      <section className="map-panel" aria-label="Universe map">
+      {view === "research" ? <ResearchScreen /> : null}
+
+      {view === "universe" ? <section className="map-panel" aria-label="Universe map">
         {universe ? (
           <div className="map-body">
             <MapCanvas
@@ -160,7 +174,7 @@ export function App() {
             ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · edges connect · ${universe.planets.length.toLocaleString("en-US")} planets · ${universe.planets.filter((planet) => planet.homeworld).length} homeworlds · seed ${universe.seed}.`
             : "No planets yet. Clusters are not drawn."}
         </p>
-      </section>
+      </section> : null}
       {wizardOpen ? <RaceWizard onClose={() => setWizardOpen(false)} /> : null}
     </div>
   );

@@ -5,10 +5,13 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./race": "./src/race/index.ts"
+    "./race": "./src/race/index.ts",
+    "./research": "./src/research/index.ts",
+    "./research/client": "./src/research/client.ts"
   },
   "dependencies": {
-    "@jason-stars/contracts": "*"
+    "@jason-stars/contracts": "*",
+    "ajv": "^8.20.0"
   },
   "scripts": {
     "test": "tsx --test test/**/*.test.ts",

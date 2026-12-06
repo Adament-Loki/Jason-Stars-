@@ -1,0 +1,23 @@
+{
+  "kind": "trait-map",
+  "note": "Game lesser-trait ids map to the Stars! codes stored on part files. One game trait may count as one part-file code. Part files are not rewritten.",
+  "traits": {
+    "ImprovedFuelEfficiency": ["IFE"],
+    "AdvancedTerraforming": ["TT"],
+    "AdvancedRemoteMining": ["ARM"],
+    "AdvancedStarbases": ["ISB"],
+    "GeneralizedResearch": ["GR"],
+    "UltimateRecycling": ["UR"],
+    "MineralAlchemy": ["MA"],
+    "NoRamScoopEngines": ["NRSE"],
+    "CheapEngines": ["CE"],
+    "OnlyBasicRemoteMining": ["OBRM"],
+    "NoPenetratingSensors": ["NAS"],
+    "BleedingEdgeTechnology": ["BET"],
+    "RegeneratingShields": ["RS"],
+    "AdvancedMinefields": [],
+    "NoConventionalBombs": [],
+    "NoCapitalShipMissiles": [],
+    "AdvancedCapitalShips": []
+  }
+}

@@ -1,0 +1,302 @@
+.research-screen {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.research-head,
+.research-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  align-items: start;
+}
+
+.research-head h2,
+.research-row h3 {
+  margin: 0;
+}
+
+.research-head p,
+.research-meta,
+.research-lock,
+.research-summary,
+.research-budget p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.research-total {
+  margin: 0;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.research-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--danger-line);
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.research-budget,
+.research-row,
+.research-summary,
+.research-notices {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.research-budget input[type="range"],
+.research-row-split input[type="range"] {
+  width: 100%;
+}
+
+.research-primary {
+  max-width: 280px;
+}
+
+.research-actions,
+.research-row-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+
+.research-fields {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.research-meter {
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 99px;
+  background: #1c2740;
+  overflow: hidden;
+}
+
+.research-meter span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.research-number {
+  width: 72px;
+}
+
+.research-notices {
+  margin: 0;
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tree-filters,
+.tree-modes,
+.tree-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+
+.tree-body {
+  align-items: start;
+}
+
+.tree-main {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.lanes {
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lane-label {
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+.lane-track {
+  display: grid;
+  grid-template-columns: repeat(43, 88px);
+  gap: 4px;
+}
+
+.lane-cell {
+  min-height: 8px;
+}
+
+.lane-cell.current {
+  outline: 1px dashed var(--accent);
+}
+
+.mark {
+  display: block;
+  width: 100%;
+  margin: 0 0 4px;
+  text-align: left;
+  border-radius: 999px;
+}
+
+.mark.square {
+  border-radius: 4px;
+}
+
+.mark.researched {
+  background: #1d3b2a;
+}
+
+.mark.soon {
+  background: transparent;
+  border-color: var(--accent);
+}
+
+.mark.locked,
+.mark.special {
+  opacity: 0.72;
+}
+
+.mark.unusable {
+  opacity: 0.45;
+}
+
+.part-panel {
+  flex: 1 1 240px;
+  max-width: 360px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.part-art {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.path-graph svg {
+  width: 100%;
+  height: 80px;
+}
+
+.path-graph rect {
+  fill: #1c2740;
+  stroke: var(--accent);
+}
+
+.path-graph text,
+.path-graph line {
+  stroke: var(--muted);
+  fill: var(--ink);
+}
+
+.categories section {
+  margin-bottom: 12px;
+}
+
+.categories ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.tree-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.starting-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.starting-parts .mark {
+  width: auto;
+}
+
+.tree-notice {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tech-editor {
+  margin: 16px 20px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.tech-editor textarea {
+  width: 100%;
+  min-height: 180px;
+  font-family: ui-monospace, monospace;
+}
+
+.tech-editor-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .research-head,
+  .research-row {
+    grid-template-columns: 1fr;
+  }
+
+  .research-screen {
+    padding: 12px;
+  }
+
+  .part-panel {
+    max-width: none;
+  }
+
+  .lane-track {
+    grid-template-columns: repeat(43, 72px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-screen *,
+  .research-screen *::before,
+  .research-screen *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

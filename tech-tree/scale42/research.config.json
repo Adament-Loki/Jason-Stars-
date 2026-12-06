@@ -12,6 +12,7 @@
     "grPrimaryPct": 50,
     "grOtherPct": 10,
     "grNormalizeTo100": true,
+    "lockedFieldEfficiency": 1,
     "note": "50 + 7*10 = 120. With grNormalizeTo100 the shares are scaled to 100: primary 41.67%, others 8.33%. Set grNormalizeTo100=false to reject configs that do not already sum to 100."
   },
   "researchBudget": {
@@ -34,5 +35,25 @@
   "slowTechMultiplier": 2,
   "featureFlags": {
     "FEATURE_TECH_EDITOR": false
+  },
+  "maxedFieldPolicy": "redistribute",
+  "miniaturization": {
+    "discountPerLevel": 0.04,
+    "maxDiscount": 0.75
+  },
+  "availableSoonThreshold": 3,
+  "policy": {
+    "prtGatesOnlyOnEngines": true
+  },
+  "battleSpeed": {
+    "min": 1,
+    "max": 8
+  },
+  "fuel": {
+    "coefficientScale": 100,
+    "distanceScale": 200
+  },
+  "demo": {
+    "resourcesPerTurn": 1000
   }
 }
