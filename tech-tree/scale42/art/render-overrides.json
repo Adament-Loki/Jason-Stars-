@@ -1,0 +1,54 @@
+{
+ "anti-matter-torpedo": {
+  "reason": "redraw",
+  "appended": "REDRAW NOTE: plain unmarked hull plating; absolutely no letters, numbers, glyphs, insignia, emblems or decals anywhere on the object."
+ },
+ "armageddon-missile": {
+  "reason": "redraw",
+  "appended": "REDRAW NOTE: plain unmarked hull plating; absolutely no letters, numbers, glyphs, insignia, emblems or decals anywhere on the object."
+ },
+ "epsilon-torpedo": {
+  "reason": "no-markings line added up front",
+  "appended": "Plain unmarked hull plating; no letters, numbers, glyphs, insignia or decals anywhere."
+ },
+ "galleon": {
+  "reason": "redraw",
+  "appended": "REDRAW NOTE: must not look like a pointed warship; make it a broad, flat, blunt-nosed wedge hauler with a large recessed cargo deck and hatch grid occupying the middle of the hull, flanked by a few small gun turrets; darker gunmetal grey than the other white warships."
+ },
+ "jihad-missile": {
+  "reason": "no-markings line added up front",
+  "appended": "Plain unmarked hull plating; no letters, numbers, glyphs, insignia or decals anywhere."
+ },
+ "juggernaut-missile": {
+  "reason": "no-markings line added up front",
+  "appended": "Plain unmarked hull plating; no letters, numbers, glyphs, insignia or decals anywhere."
+ },
+ "mini-miner": {
+  "reason": "redraw",
+  "appended": "REDRAW NOTE: this is NOT a warship or fighter; draw a small stubby industrial mining barge, boxy and wide, with forward ore scoops / drill heads and a hopper bay, hazard-yellow accents on grey."
+ },
+ "mini-morph": {
+  "reason": "redraw",
+  "appended": "REDRAW NOTE: not a conventional arrowhead warship; a small asymmetric shape-shifting hull of overlapping sliding plates and teal bio-luminous seams, partly reconfigured, rounded organic-mechanical silhouette."
+ },
+ "phaser-bazooka": {
+  "reason": "redraw",
+  "appended": "REDRAW NOTE: this is a turret-style weapon module bolted to a ship hardpoint bracket; absolutely no handle, grip, trigger or shoulder stock anywhere."
+ },
+ "rho-torpedo": {
+  "reason": "no-markings line added up front",
+  "appended": "Plain unmarked hull plating; no letters, numbers, glyphs, insignia or decals anywhere."
+ },
+ "singularity-torpedo": {
+  "reason": "no-markings line added up front",
+  "appended": "Plain unmarked hull plating; no letters, numbers, glyphs, insignia or decals anywhere."
+ },
+ "ultra-miner": {
+  "reason": "redraw",
+  "appended": "REDRAW NOTE: this is NOT a warship; draw a huge late-game industrial mining platform, wide and heavy, with multiple forward drill heads and ore-scoop arms, open ore hoppers and conveyor spines, hazard-yellow accents on dark grey, clearly bigger and more advanced than a small mining barge."
+ },
+ "upsilon-torpedo": {
+  "reason": "no-markings line added up front",
+  "appended": "Plain unmarked hull plating; no letters, numbers, glyphs, insignia or decals anywhere."
+ }
+}
