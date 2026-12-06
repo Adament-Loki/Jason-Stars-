@@ -27,6 +27,7 @@ export type CatalogEntry = {
   mt: boolean;
   fresh: boolean;
   sortNumber: number;
+  image: string;
 };
 
 export type PartDetail = CatalogEntry & {
@@ -249,6 +250,7 @@ function catalogEntry(
     multi: needed.length > 1,
     mt: part.acquisition === "mysteryTrader",
     fresh: options.fresh,
+    image: part.image,
   };
 }
 

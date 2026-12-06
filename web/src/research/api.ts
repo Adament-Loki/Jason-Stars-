@@ -13,7 +13,7 @@ export type ResearchField = {
   weightLabel: string | null;
   lastShare: number;
   estTurns: string;
-  unlocks: { id: string; name: string }[];
+  unlocks: { id: string; name: string; image: string }[];
 };
 
 export type ResearchStateDoc = {
@@ -76,6 +76,7 @@ export type TreePart = {
   mt: boolean;
   fresh: boolean;
   sortNumber: number;
+  image: string;
 };
 
 export type TreeDocument = {

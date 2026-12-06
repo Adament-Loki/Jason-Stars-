@@ -124,6 +124,10 @@ async function handle(
     return;
   }
 
+  if (request.method === "GET" || request.method === "HEAD") {
+    if (await serveTechImage(request, response, tech.root, path)) return;
+  }
+
   if (request.method !== "GET" && request.method !== "HEAD") {
     sendJson(response, 405, errorDocument("invalidMessage", "notFound"));
     return;
@@ -177,6 +181,28 @@ async function readBody(request: IncomingMessage): Promise<string> {
     chunks.push(buffer);
   }
   return Buffer.concat(chunks).toString("utf8");
+}
+
+const TECH_IMAGE = /^\/images\/(?:components|hulls)(?:\/128)?\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
+
+async function serveTechImage(
+  request: IncomingMessage,
+  response: ServerResponse,
+  techRoot: string,
+  pathname: string,
+): Promise<boolean> {
+  if (!TECH_IMAGE.test(pathname)) return false;
+  const root = resolve(techRoot);
+  const filePath = resolve(root, `.${pathname}`);
+  const images = `${root}${sep}images${sep}`;
+  if (!filePath.startsWith(images)) return false;
+  const body = await readFile(filePath).catch(() => undefined);
+  if (!body) {
+    sendJson(response, 404, errorDocument("invalidMessage", "notFound"));
+    return true;
+  }
+  writeBytes(response, request.method === "HEAD", body, "image/png");
+  return true;
 }
 
 async function serveStatic(

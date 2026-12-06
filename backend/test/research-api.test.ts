@@ -15,6 +15,17 @@ describe("research api", () => {
       const shown = await json(await fetch(`${base}/api/research/parts/settlers-delight`));
       assert.equal(shown.part.available, false);
       assert.match(shown.part.reason, /Requires PRT: HE/);
+      assert.equal(cinder.image, "images/components/cinder-drive.png");
+      const tile = await fetch(`${base}/images/components/cinder-drive.png`);
+      assert.equal(tile.status, 200);
+      assert.equal(tile.headers.get("content-type"), "image/png");
+      const bytes = new Uint8Array(await tile.arrayBuffer());
+      assert.equal(bytes[0], 0x89);
+      assert.equal(bytes[1], 0x50);
+      const retina = await fetch(`${base}/images/components/128/cinder-drive.png`);
+      assert.equal(retina.status, 200);
+      const blocked = await fetch(`${base}/images/components/../research.config.json`);
+      assert.equal(blocked.status, 404);
     });
   });
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FIELDS, FIELD_LABEL, contentHash, openEditor, redoEdit, replaceFile, undoEdit, type EditorSession } from "@jason-stars/engine/research/client";
+import { PartIcon } from "../research/icon";
 import { currentSelection, pathForPart, subscribeSelection } from "./selection";
 
 type EditorFile = { path: string; text: string; hash: string };
@@ -139,7 +140,10 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
               ))}
             </select>
           </label>
-          <p className="tech-editor-id">Id {assignedId ?? "assigned on save"}</p>
+          <div className="tech-editor-identity">
+            <PartIcon image={parsed?.image} size="lg" />
+            <p className="tech-editor-id">Id {assignedId ?? "assigned on save"}</p>
+          </div>
           {parsed ? (
             <div className="tech-editor-levels">
               {FIELDS.map((field) => (
@@ -186,11 +190,14 @@ function keepId(text: string, id: string | null): string {
   }
 }
 
-function parsePart(text: string): { id?: string; techLevel: Record<string, number> } | null {
+function parsePart(text: string): { id?: string; image?: string; techLevel: Record<string, number> } | null {
   try {
-    const document = JSON.parse(text) as { techLevel?: Record<string, number> };
+    const document = JSON.parse(text) as { id?: unknown; image?: unknown; techLevel?: Record<string, number> };
     if (!document.techLevel) return null;
-    return { ...document, techLevel: document.techLevel };
+    const part: { id?: string; image?: string; techLevel: Record<string, number> } = { techLevel: document.techLevel };
+    if (typeof document.id === "string") part.id = document.id;
+    if (typeof document.image === "string") part.image = document.image;
+    return part;
   } catch {
     return null;
   }

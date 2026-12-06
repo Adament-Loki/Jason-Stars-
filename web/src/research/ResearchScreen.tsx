@@ -11,6 +11,7 @@ import {
 import { ApiError } from "../api";
 import { subscribeResearchChanged } from "../editor/selection";
 import { applyResearchTurn, fetchResearchState, saveAllocation, type ResearchStateDoc } from "./api";
+import { PartIcon } from "./icon";
 import { openTechTree } from "./TechTree";
 import "./research.css";
 
@@ -262,7 +263,17 @@ export function ResearchScreen() {
                   {doc.projectedShares[field] ?? 0} this turn
                   {" · "}
                   {row.estTurns} turns
-                  {row.unlocks.length > 0 ? ` · Next: ${row.unlocks.map((part) => part.name).join(", ")}` : ""}
+                  {row.unlocks.length > 0 ? (
+                    <span className="next-unlocks">
+                      {" · Next: "}
+                      {row.unlocks.map((part) => (
+                        <span key={part.id} className="next-unlock">
+                          <PartIcon image={part.image} size="sm" />
+                          {part.name}
+                        </span>
+                      ))}
+                    </span>
+                  ) : null}
                 </p>
                 {row.lockReason ? <p className="research-lock">{row.lockReason}</p> : null}
               </div>
