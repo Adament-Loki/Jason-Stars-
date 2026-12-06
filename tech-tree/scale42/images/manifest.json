@@ -1,9 +1,10 @@
 {
   "art": "original",
-  "note": "Procedural tiles drawn for this project by art/generate_icons.py. Not derived from Stars! or craig-stars sprites.",
+  "note": "AI-rendered from per-item prompts (art/prompts.json), original to this project; tiles built by art/build_tiles.py. Not derived from Stars! or craig-stars sprites.",
   "tile": 64,
   "retina": 128,
-  "background": "#06070c",
+  "master": 1024,
+  "background": "dark navy gradient",
   "components": 250,
   "hulls": 41,
   "items": {
@@ -12,2037 +13,2328 @@
       "name": "Adamantine Plate",
       "category": "Armor",
       "image": "images/components/adamantine-plate.png",
-      "image128": "images/components/128/adamantine-plate.png"
+      "image128": "images/components/128/adamantine-plate.png",
+      "master": "art/masters/adamantine-plate.jpg"
     },
     "aegis-bastion": {
       "kind": "component",
       "name": "Aegis Bastion",
       "category": "Shield",
       "image": "images/components/aegis-bastion.png",
-      "image128": "images/components/128/aegis-bastion.png"
+      "image128": "images/components/128/aegis-bastion.png",
+      "master": "art/masters/aegis-bastion.jpg"
     },
     "aegis-dome": {
       "kind": "component",
       "name": "Aegis Dome",
       "category": "PlanetaryDefense",
       "image": "images/components/aegis-dome.png",
-      "image128": "images/components/128/aegis-dome.png"
+      "image128": "images/components/128/aegis-dome.png",
+      "master": "art/masters/aegis-dome.jpg"
     },
     "aegis-lattice": {
       "kind": "component",
       "name": "Aegis Lattice",
       "category": "Shield",
       "image": "images/components/aegis-lattice.png",
-      "image128": "images/components/128/aegis-lattice.png"
+      "image128": "images/components/128/aegis-lattice.png",
+      "master": "art/masters/aegis-lattice.jpg"
     },
     "alien-miner": {
       "kind": "component",
       "name": "Alien Miner",
       "category": "MineRobot",
       "image": "images/components/alien-miner.png",
-      "image128": "images/components/128/alien-miner.png"
+      "image128": "images/components/128/alien-miner.png",
+      "master": "art/masters/alien-miner.jpg"
     },
     "alpha-drive-8": {
       "kind": "component",
       "name": "Alpha Drive 8",
       "category": "Engine",
       "image": "images/components/alpha-drive-8.png",
-      "image128": "images/components/128/alpha-drive-8.png"
+      "image128": "images/components/128/alpha-drive-8.png",
+      "master": "art/masters/alpha-drive-8.jpg"
     },
     "alpha-torpedo": {
       "kind": "component",
       "name": "Alpha Torpedo",
       "category": "Torpedo",
       "image": "images/components/alpha-torpedo.png",
-      "image128": "images/components/128/alpha-torpedo.png"
+      "image128": "images/components/128/alpha-torpedo.png",
+      "master": "art/masters/alpha-torpedo.jpg"
     },
     "annihilator-bomb": {
       "kind": "component",
       "name": "Annihilator Bomb",
       "category": "Bomb",
       "image": "images/components/annihilator-bomb.png",
-      "image128": "images/components/128/annihilator-bomb.png"
+      "image128": "images/components/128/annihilator-bomb.png",
+      "master": "art/masters/annihilator-bomb.jpg"
     },
     "anti-matter-generator": {
       "kind": "component",
       "name": "Anti-matter Generator",
       "category": "Electrical",
       "image": "images/components/anti-matter-generator.png",
-      "image128": "images/components/128/anti-matter-generator.png"
+      "image128": "images/components/128/anti-matter-generator.png",
+      "master": "art/masters/anti-matter-generator.jpg"
     },
     "anti-matter-pulverizer": {
       "kind": "component",
       "name": "Anti-Matter Pulverizer",
       "category": "BeamWeapon",
       "image": "images/components/anti-matter-pulverizer.png",
-      "image128": "images/components/128/anti-matter-pulverizer.png"
+      "image128": "images/components/128/anti-matter-pulverizer.png",
+      "master": "art/masters/anti-matter-pulverizer.jpg"
     },
     "anti-matter-torpedo": {
       "kind": "component",
       "name": "Anti Matter Torpedo",
       "category": "Torpedo",
       "image": "images/components/anti-matter-torpedo.png",
-      "image128": "images/components/128/anti-matter-torpedo.png"
+      "image128": "images/components/128/anti-matter-torpedo.png",
+      "master": "art/masters/anti-matter-torpedo.jpg"
     },
     "apex-suite": {
       "kind": "component",
       "name": "Apex Suite",
       "category": "Electrical",
       "image": "images/components/apex-suite.png",
-      "image128": "images/components/128/apex-suite.png"
+      "image128": "images/components/128/apex-suite.png",
+      "master": "art/masters/apex-suite.jpg"
     },
     "armageddon-missile": {
       "kind": "component",
       "name": "Armageddon Missile",
       "category": "Torpedo",
       "image": "images/components/armageddon-missile.png",
-      "image128": "images/components/128/armageddon-missile.png"
+      "image128": "images/components/128/armageddon-missile.png",
+      "master": "art/masters/armageddon-missile.jpg"
     },
     "b-17-bomber": {
       "kind": "hull",
       "name": "B-17 Bomber",
       "category": "ShipHull",
       "image": "images/hulls/b-17-bomber.png",
-      "image128": "images/hulls/128/b-17-bomber.png"
+      "image128": "images/hulls/128/b-17-bomber.png",
+      "master": "art/masters/b-17-bomber.jpg"
     },
     "b-52-bomber": {
       "kind": "hull",
       "name": "B-52 Bomber",
       "category": "ShipHull",
       "image": "images/hulls/b-52-bomber.png",
-      "image128": "images/hulls/128/b-52-bomber.png"
+      "image128": "images/hulls/128/b-52-bomber.png",
+      "master": "art/masters/b-52-bomber.jpg"
     },
     "bat-scanner": {
       "kind": "component",
       "name": "Bat Scanner",
       "category": "Scanner",
       "image": "images/components/bat-scanner.png",
-      "image128": "images/components/128/bat-scanner.png"
+      "image128": "images/components/128/bat-scanner.png",
+      "master": "art/masters/bat-scanner.jpg"
     },
     "battle-computer": {
       "kind": "component",
       "name": "Battle Computer",
       "category": "Electrical",
       "image": "images/components/battle-computer.png",
-      "image128": "images/components/128/battle-computer.png"
+      "image128": "images/components/128/battle-computer.png",
+      "master": "art/masters/battle-computer.jpg"
     },
     "battle-cruiser": {
       "kind": "hull",
       "name": "Battle Cruiser",
       "category": "ShipHull",
       "image": "images/hulls/battle-cruiser.png",
-      "image128": "images/hulls/128/battle-cruiser.png"
+      "image128": "images/hulls/128/battle-cruiser.png",
+      "master": "art/masters/battle-cruiser.jpg"
     },
     "battle-nexus": {
       "kind": "component",
       "name": "Battle Nexus",
       "category": "Electrical",
       "image": "images/components/battle-nexus.png",
-      "image128": "images/components/128/battle-nexus.png"
+      "image128": "images/components/128/battle-nexus.png",
+      "master": "art/masters/battle-nexus.jpg"
     },
     "battle-oracle": {
       "kind": "component",
       "name": "Battle Oracle",
       "category": "Electrical",
       "image": "images/components/battle-oracle.png",
-      "image128": "images/components/128/battle-oracle.png"
+      "image128": "images/components/128/battle-oracle.png",
+      "master": "art/masters/battle-oracle.jpg"
     },
     "battle-screen": {
       "kind": "component",
       "name": "Battle Screen",
       "category": "Shield",
       "image": "images/components/battle-screen.png",
-      "image128": "images/components/128/battle-screen.png"
+      "image128": "images/components/128/battle-screen.png",
+      "master": "art/masters/battle-screen.jpg"
     },
     "battle-super-computer": {
       "kind": "component",
       "name": "Battle Super Computer",
       "category": "Electrical",
       "image": "images/components/battle-super-computer.png",
-      "image128": "images/components/128/battle-super-computer.png"
+      "image128": "images/components/128/battle-super-computer.png",
+      "master": "art/masters/battle-super-computer.jpg"
     },
     "battleship": {
       "kind": "hull",
       "name": "Battleship",
       "category": "ShipHull",
       "image": "images/hulls/battleship.png",
-      "image128": "images/hulls/128/battleship.png"
+      "image128": "images/hulls/128/battleship.png",
+      "master": "art/masters/battleship.jpg"
     },
     "beam-deflector": {
       "kind": "component",
       "name": "Beam Deflector",
       "category": "Mechanical",
       "image": "images/components/beam-deflector.png",
-      "image128": "images/components/128/beam-deflector.png"
+      "image128": "images/components/128/beam-deflector.png",
+      "master": "art/masters/beam-deflector.jpg"
     },
     "bear-neutrino-barrier": {
       "kind": "component",
       "name": "Bear Neutrino Barrier",
       "category": "Shield",
       "image": "images/components/bear-neutrino-barrier.png",
-      "image128": "images/components/128/bear-neutrino-barrier.png"
+      "image128": "images/components/128/bear-neutrino-barrier.png",
+      "master": "art/masters/bear-neutrino-barrier.jpg"
     },
     "beta-torpedo": {
       "kind": "component",
       "name": "Beta Torpedo",
       "category": "Torpedo",
       "image": "images/components/beta-torpedo.png",
-      "image128": "images/components/128/beta-torpedo.png"
+      "image128": "images/components/128/beta-torpedo.png",
+      "master": "art/masters/beta-torpedo.jpg"
     },
     "big-mutha-cannon": {
       "kind": "component",
       "name": "Big Mutha Cannon",
       "category": "BeamWeapon",
       "image": "images/components/big-mutha-cannon.png",
-      "image128": "images/components/128/big-mutha-cannon.png"
+      "image128": "images/components/128/big-mutha-cannon.png",
+      "master": "art/masters/big-mutha-cannon.jpg"
     },
     "black-cat-bomb": {
       "kind": "component",
       "name": "Black Cat Bomb",
       "category": "Bomb",
       "image": "images/components/black-cat-bomb.png",
-      "image128": "images/components/128/black-cat-bomb.png"
+      "image128": "images/components/128/black-cat-bomb.png",
+      "master": "art/masters/black-cat-bomb.jpg"
     },
     "blackjack": {
       "kind": "component",
       "name": "Blackjack",
       "category": "BeamWeapon",
       "image": "images/components/blackjack.png",
-      "image128": "images/components/128/blackjack.png"
+      "image128": "images/components/128/blackjack.png",
+      "master": "art/masters/blackjack.jpg"
     },
     "bludgeon": {
       "kind": "component",
       "name": "Bludgeon",
       "category": "BeamWeapon",
       "image": "images/components/bludgeon.png",
-      "image128": "images/components/128/bludgeon.png"
+      "image128": "images/components/128/bludgeon.png",
+      "master": "art/masters/bludgeon.jpg"
     },
     "blunderbuss": {
       "kind": "component",
       "name": "Blunderbuss",
       "category": "BeamWeapon",
       "image": "images/components/blunderbuss.png",
-      "image128": "images/components/128/blunderbuss.png"
+      "image128": "images/components/128/blunderbuss.png",
+      "master": "art/masters/blunderbuss.jpg"
     },
     "carbonic-armor": {
       "kind": "component",
       "name": "Carbonic Armor",
       "category": "Armor",
       "image": "images/components/carbonic-armor.png",
-      "image128": "images/components/128/carbonic-armor.png"
+      "image128": "images/components/128/carbonic-armor.png",
+      "master": "art/masters/carbonic-armor.jpg"
     },
     "cargo-pod": {
       "kind": "component",
       "name": "Cargo Pod",
       "category": "Mechanical",
       "image": "images/components/cargo-pod.png",
-      "image128": "images/components/128/cargo-pod.png"
+      "image128": "images/components/128/cargo-pod.png",
+      "master": "art/masters/cargo-pod.jpg"
     },
     "chameleon-scanner": {
       "kind": "component",
       "name": "Chameleon Scanner",
       "category": "Scanner",
       "image": "images/components/chameleon-scanner.png",
-      "image128": "images/components/128/chameleon-scanner.png"
+      "image128": "images/components/128/chameleon-scanner.png",
+      "master": "art/masters/chameleon-scanner.jpg"
     },
     "cheetah-scanner": {
       "kind": "component",
       "name": "Cheetah Scanner",
       "category": "Scanner",
       "image": "images/components/cheetah-scanner.png",
-      "image128": "images/components/128/cheetah-scanner.png"
+      "image128": "images/components/128/cheetah-scanner.png",
+      "master": "art/masters/cheetah-scanner.jpg"
     },
     "cherry-bomb": {
       "kind": "component",
       "name": "Cherry Bomb",
       "category": "Bomb",
       "image": "images/components/cherry-bomb.png",
-      "image128": "images/components/128/cherry-bomb.png"
+      "image128": "images/components/128/cherry-bomb.png",
+      "master": "art/masters/cherry-bomb.jpg"
     },
     "cinder-drive": {
       "kind": "component",
       "name": "Cinder Drive",
       "category": "Engine",
       "image": "images/components/cinder-drive.png",
-      "image128": "images/components/128/cinder-drive.png"
+      "image128": "images/components/128/cinder-drive.png",
+      "master": "art/masters/cinder-drive.jpg"
     },
     "citadel-station": {
       "kind": "hull",
       "name": "Citadel Station",
       "category": "StarbaseHull",
       "image": "images/hulls/citadel-station.png",
-      "image128": "images/hulls/128/citadel-station.png"
+      "image128": "images/hulls/128/citadel-station.png",
+      "master": "art/masters/citadel-station.jpg"
     },
     "colloidal-phaser": {
       "kind": "component",
       "name": "Colloidal Phaser",
       "category": "BeamWeapon",
       "image": "images/components/colloidal-phaser.png",
-      "image128": "images/components/128/colloidal-phaser.png"
+      "image128": "images/components/128/colloidal-phaser.png",
+      "master": "art/masters/colloidal-phaser.jpg"
     },
     "colonization-module": {
       "kind": "component",
       "name": "Colonization Module",
       "category": "Mechanical",
       "image": "images/components/colonization-module.png",
-      "image128": "images/components/128/colonization-module.png"
+      "image128": "images/components/128/colonization-module.png",
+      "master": "art/masters/colonization-module.jpg"
     },
     "colony-ship": {
       "kind": "hull",
       "name": "Colony Ship",
       "category": "ShipHull",
       "image": "images/hulls/colony-ship.png",
-      "image128": "images/hulls/128/colony-ship.png"
+      "image128": "images/hulls/128/colony-ship.png",
+      "master": "art/masters/colony-ship.jpg"
     },
     "colossus-freighter": {
       "kind": "hull",
       "name": "Colossus Freighter",
       "category": "ShipHull",
       "image": "images/hulls/colossus-freighter.png",
-      "image128": "images/hulls/128/colossus-freighter.png"
+      "image128": "images/hulls/128/colossus-freighter.png",
+      "master": "art/masters/colossus-freighter.jpg"
     },
     "command-nexus": {
       "kind": "component",
       "name": "Command Nexus",
       "category": "Electrical",
       "image": "images/components/command-nexus.png",
-      "image128": "images/components/128/command-nexus.png"
+      "image128": "images/components/128/command-nexus.png",
+      "master": "art/masters/command-nexus.jpg"
     },
     "complete-phase-shield": {
       "kind": "component",
       "name": "Complete Phase Shield",
       "category": "Shield",
       "image": "images/components/complete-phase-shield.png",
-      "image128": "images/components/128/complete-phase-shield.png"
+      "image128": "images/components/128/complete-phase-shield.png",
+      "master": "art/masters/complete-phase-shield.jpg"
     },
     "cow-hide-shield": {
       "kind": "component",
       "name": "Cow-hide Shield",
       "category": "Shield",
       "image": "images/components/cow-hide-shield.png",
-      "image128": "images/components/128/cow-hide-shield.png"
+      "image128": "images/components/128/cow-hide-shield.png",
+      "master": "art/masters/cow-hide-shield.jpg"
     },
     "crobmnium": {
       "kind": "component",
       "name": "Crobmnium",
       "category": "Armor",
       "image": "images/components/crobmnium.png",
-      "image128": "images/components/128/crobmnium.png"
+      "image128": "images/components/128/crobmnium.png",
+      "master": "art/masters/crobmnium.jpg"
     },
     "croby-sharmor": {
       "kind": "component",
       "name": "Croby Sharmor",
       "category": "Shield",
       "image": "images/components/croby-sharmor.png",
-      "image128": "images/components/128/croby-sharmor.png"
+      "image128": "images/components/128/croby-sharmor.png",
+      "master": "art/masters/croby-sharmor.jpg"
     },
     "cruiser": {
       "kind": "hull",
       "name": "Cruiser",
       "category": "ShipHull",
       "image": "images/hulls/cruiser.png",
-      "image128": "images/hulls/128/cruiser.png"
+      "image128": "images/hulls/128/cruiser.png",
+      "master": "art/masters/cruiser.jpg"
     },
     "daddy-long-legs-7": {
       "kind": "component",
       "name": "Daddy Long Legs 7",
       "category": "Engine",
       "image": "images/components/daddy-long-legs-7.png",
-      "image128": "images/components/128/daddy-long-legs-7.png"
+      "image128": "images/components/128/daddy-long-legs-7.png",
+      "master": "art/masters/daddy-long-legs-7.jpg"
     },
     "dark-matter-lattice": {
       "kind": "component",
       "name": "Dark Matter Lattice",
       "category": "Armor",
       "image": "images/components/dark-matter-lattice.png",
-      "image128": "images/components/128/dark-matter-lattice.png"
+      "image128": "images/components/128/dark-matter-lattice.png",
+      "master": "art/masters/dark-matter-lattice.jpg"
     },
     "death-star": {
       "kind": "hull",
       "name": "Death Star",
       "category": "StarbaseHull",
       "image": "images/hulls/death-star.png",
-      "image128": "images/hulls/128/death-star.png"
+      "image128": "images/hulls/128/death-star.png",
+      "master": "art/masters/death-star.jpg"
     },
     "delta-torpedo": {
       "kind": "component",
       "name": "Delta Torpedo",
       "category": "Torpedo",
       "image": "images/components/delta-torpedo.png",
-      "image128": "images/components/128/delta-torpedo.png"
+      "image128": "images/components/128/delta-torpedo.png",
+      "master": "art/masters/delta-torpedo.jpg"
     },
     "depleted-neutronium": {
       "kind": "component",
       "name": "Depleted Neutronium",
       "category": "Armor",
       "image": "images/components/depleted-neutronium.png",
-      "image128": "images/components/128/depleted-neutronium.png"
+      "image128": "images/components/128/depleted-neutronium.png",
+      "master": "art/masters/depleted-neutronium.jpg"
     },
     "destroyer": {
       "kind": "hull",
       "name": "Destroyer",
       "category": "ShipHull",
       "image": "images/hulls/destroyer.png",
-      "image128": "images/hulls/128/destroyer.png"
+      "image128": "images/hulls/128/destroyer.png",
+      "master": "art/masters/destroyer.jpg"
     },
     "disruptor": {
       "kind": "component",
       "name": "Disruptor",
       "category": "BeamWeapon",
       "image": "images/components/disruptor.png",
-      "image128": "images/components/128/disruptor.png"
+      "image128": "images/components/128/disruptor.png",
+      "master": "art/masters/disruptor.jpg"
     },
     "dna-scanner": {
       "kind": "component",
       "name": "DNA Scanner",
       "category": "Scanner",
       "image": "images/components/dna-scanner.png",
-      "image128": "images/components/128/dna-scanner.png"
+      "image128": "images/components/128/dna-scanner.png",
+      "master": "art/masters/dna-scanner.jpg"
     },
     "dolphin-scanner": {
       "kind": "component",
       "name": "Dolphin Scanner",
       "category": "Scanner",
       "image": "images/components/dolphin-scanner.png",
-      "image128": "images/components/128/dolphin-scanner.png"
+      "image128": "images/components/128/dolphin-scanner.png",
+      "master": "art/masters/dolphin-scanner.jpg"
     },
     "doomsday-missile": {
       "kind": "component",
       "name": "Doomsday Missile",
       "category": "Torpedo",
       "image": "images/components/doomsday-missile.png",
-      "image128": "images/components/128/doomsday-missile.png"
+      "image128": "images/components/128/doomsday-missile.png",
+      "master": "art/masters/doomsday-missile.jpg"
     },
     "dreadnought": {
       "kind": "hull",
       "name": "Dreadnought",
       "category": "ShipHull",
       "image": "images/hulls/dreadnought.png",
-      "image128": "images/hulls/128/dreadnought.png"
+      "image128": "images/hulls/128/dreadnought.png",
+      "master": "art/masters/dreadnought.jpg"
     },
     "eagle-eye-scanner": {
       "kind": "component",
       "name": "Eagle Eye Scanner",
       "category": "Scanner",
       "image": "images/components/eagle-eye-scanner.png",
-      "image128": "images/components/128/eagle-eye-scanner.png"
+      "image128": "images/components/128/eagle-eye-scanner.png",
+      "master": "art/masters/eagle-eye-scanner.jpg"
     },
     "elephant-hide-fortress": {
       "kind": "component",
       "name": "Elephant Hide Fortress",
       "category": "Shield",
       "image": "images/components/elephant-hide-fortress.png",
-      "image128": "images/components/128/elephant-hide-fortress.png"
+      "image128": "images/components/128/elephant-hide-fortress.png",
+      "master": "art/masters/elephant-hide-fortress.jpg"
     },
     "elephant-scanner": {
       "kind": "component",
       "name": "Elephant Scanner",
       "category": "Scanner",
       "image": "images/components/elephant-scanner.png",
-      "image128": "images/components/128/elephant-scanner.png"
+      "image128": "images/components/128/elephant-scanner.png",
+      "master": "art/masters/elephant-scanner.jpg"
     },
     "energy-capacitor": {
       "kind": "component",
       "name": "Energy Capacitor",
       "category": "Electrical",
       "image": "images/components/energy-capacitor.png",
-      "image128": "images/components/128/energy-capacitor.png"
+      "image128": "images/components/128/energy-capacitor.png",
+      "master": "art/masters/energy-capacitor.jpg"
     },
     "energy-dampener": {
       "kind": "component",
       "name": "Energy Dampener",
       "category": "Electrical",
       "image": "images/components/energy-dampener.png",
-      "image128": "images/components/128/energy-dampener.png"
+      "image128": "images/components/128/energy-dampener.png",
+      "master": "art/masters/energy-dampener.jpg"
     },
     "enigma-pulsar": {
       "kind": "component",
       "name": "Enigma Pulsar",
       "category": "Engine",
       "image": "images/components/enigma-pulsar.png",
-      "image128": "images/components/128/enigma-pulsar.png"
+      "image128": "images/components/128/enigma-pulsar.png",
+      "master": "art/masters/enigma-pulsar.jpg"
     },
     "enriched-neutron-bomb": {
       "kind": "component",
       "name": "Enriched Neutron Bomb",
       "category": "Bomb",
       "image": "images/components/enriched-neutron-bomb.png",
-      "image128": "images/components/128/enriched-neutron-bomb.png"
+      "image128": "images/components/128/enriched-neutron-bomb.png",
+      "master": "art/masters/enriched-neutron-bomb.jpg"
     },
     "epsilon-torpedo": {
       "kind": "component",
       "name": "Epsilon Torpedo",
       "category": "Torpedo",
       "image": "images/components/epsilon-torpedo.png",
-      "image128": "images/components/128/epsilon-torpedo.png"
+      "image128": "images/components/128/epsilon-torpedo.png",
+      "master": "art/masters/epsilon-torpedo.jpg"
     },
     "ferret-scanner": {
       "kind": "component",
       "name": "Ferret Scanner",
       "category": "Scanner",
       "image": "images/components/ferret-scanner.png",
-      "image128": "images/components/128/ferret-scanner.png"
+      "image128": "images/components/128/ferret-scanner.png",
+      "master": "art/masters/ferret-scanner.jpg"
     },
     "fielded-kelarium": {
       "kind": "component",
       "name": "Fielded Kelarium",
       "category": "Armor",
       "image": "images/components/fielded-kelarium.png",
-      "image128": "images/components/128/fielded-kelarium.png"
+      "image128": "images/components/128/fielded-kelarium.png",
+      "master": "art/masters/fielded-kelarium.jpg"
     },
     "flux-capacitor": {
       "kind": "component",
       "name": "Flux Capacitor",
       "category": "Electrical",
       "image": "images/components/flux-capacitor.png",
-      "image128": "images/components/128/flux-capacitor.png"
+      "image128": "images/components/128/flux-capacitor.png",
+      "master": "art/masters/flux-capacitor.jpg"
     },
     "frigate": {
       "kind": "hull",
       "name": "Frigate",
       "category": "ShipHull",
       "image": "images/hulls/frigate.png",
-      "image128": "images/hulls/128/frigate.png"
+      "image128": "images/hulls/128/frigate.png",
+      "master": "art/masters/frigate.jpg"
     },
     "fuel-mizer": {
       "kind": "component",
       "name": "Fuel Mizer",
       "category": "Engine",
       "image": "images/components/fuel-mizer.png",
-      "image128": "images/components/128/fuel-mizer.png"
+      "image128": "images/components/128/fuel-mizer.png",
+      "master": "art/masters/fuel-mizer.jpg"
     },
     "fuel-tank": {
       "kind": "component",
       "name": "Fuel Tank",
       "category": "Mechanical",
       "image": "images/components/fuel-tank.png",
-      "image128": "images/components/128/fuel-tank.png"
+      "image128": "images/components/128/fuel-tank.png",
+      "master": "art/masters/fuel-tank.jpg"
     },
     "fuel-transport": {
       "kind": "hull",
       "name": "Fuel Transport",
       "category": "ShipHull",
       "image": "images/hulls/fuel-transport.png",
-      "image128": "images/hulls/128/fuel-transport.png"
+      "image128": "images/hulls/128/fuel-transport.png",
+      "master": "art/masters/fuel-transport.jpg"
     },
     "galaxy-scoop": {
       "kind": "component",
       "name": "Galaxy Scoop",
       "category": "Engine",
       "image": "images/components/galaxy-scoop.png",
-      "image128": "images/components/128/galaxy-scoop.png"
+      "image128": "images/components/128/galaxy-scoop.png",
+      "master": "art/masters/galaxy-scoop.jpg"
     },
     "galleon": {
       "kind": "hull",
       "name": "Galleon",
       "category": "ShipHull",
       "image": "images/hulls/galleon.png",
-      "image128": "images/hulls/128/galleon.png"
+      "image128": "images/hulls/128/galleon.png",
+      "master": "art/masters/galleon.jpg"
     },
     "gatling-gun": {
       "kind": "component",
       "name": "Gatling Gun",
       "category": "BeamWeapon",
       "image": "images/components/gatling-gun.png",
-      "image128": "images/components/128/gatling-gun.png"
+      "image128": "images/components/128/gatling-gun.png",
+      "master": "art/masters/gatling-gun.jpg"
     },
     "gatling-neutrino-cannon": {
       "kind": "component",
       "name": "Gatling Neutrino Cannon",
       "category": "BeamWeapon",
       "image": "images/components/gatling-neutrino-cannon.png",
-      "image128": "images/components/128/gatling-neutrino-cannon.png"
+      "image128": "images/components/128/gatling-neutrino-cannon.png",
+      "master": "art/masters/gatling-neutrino-cannon.jpg"
     },
     "gazelle-scanner": {
       "kind": "component",
       "name": "Gazelle Scanner",
       "category": "Scanner",
       "image": "images/components/gazelle-scanner.png",
-      "image128": "images/components/128/gazelle-scanner.png"
+      "image128": "images/components/128/gazelle-scanner.png",
+      "master": "art/masters/gazelle-scanner.jpg"
     },
     "genesis-device": {
       "kind": "component",
       "name": "Genesis Device",
       "category": "Planetary",
       "image": "images/components/genesis-device.png",
-      "image128": "images/components/128/genesis-device.png"
+      "image128": "images/components/128/genesis-device.png",
+      "master": "art/masters/genesis-device.jpg"
     },
     "gorilla-delagator": {
       "kind": "component",
       "name": "Gorilla Delagator",
       "category": "Shield",
       "image": "images/components/gorilla-delagator.png",
-      "image128": "images/components/128/gorilla-delagator.png"
+      "image128": "images/components/128/gorilla-delagator.png",
+      "master": "art/masters/gorilla-delagator.jpg"
     },
     "gravimetric-vector-drive": {
       "kind": "component",
       "name": "Gravimetric Vector Drive",
       "category": "Engine",
       "image": "images/components/gravimetric-vector-drive.png",
-      "image128": "images/components/128/gravimetric-vector-drive.png"
+      "image128": "images/components/128/gravimetric-vector-drive.png",
+      "master": "art/masters/gravimetric-vector-drive.jpg"
     },
     "gravity-terraform-11": {
       "kind": "component",
       "name": "Gravity Terraform \u00b111",
       "category": "Terraforming",
       "image": "images/components/gravity-terraform-11.png",
-      "image128": "images/components/128/gravity-terraform-11.png"
+      "image128": "images/components/128/gravity-terraform-11.png",
+      "master": "art/masters/gravity-terraform-11.jpg"
     },
     "gravity-terraform-15": {
       "kind": "component",
       "name": "Gravity Terraform \u00b115",
       "category": "Terraforming",
       "image": "images/components/gravity-terraform-15.png",
-      "image128": "images/components/128/gravity-terraform-15.png"
+      "image128": "images/components/128/gravity-terraform-15.png",
+      "master": "art/masters/gravity-terraform-15.jpg"
     },
     "gravity-terraform-3": {
       "kind": "component",
       "name": "Gravity Terraform \u00b13",
       "category": "Terraforming",
       "image": "images/components/gravity-terraform-3.png",
-      "image128": "images/components/128/gravity-terraform-3.png"
+      "image128": "images/components/128/gravity-terraform-3.png",
+      "master": "art/masters/gravity-terraform-3.jpg"
     },
     "gravity-terraform-7": {
       "kind": "component",
       "name": "Gravity Terraform \u00b17",
       "category": "Terraforming",
       "image": "images/components/gravity-terraform-7.png",
-      "image128": "images/components/128/gravity-terraform-7.png"
+      "image128": "images/components/128/gravity-terraform-7.png",
+      "master": "art/masters/gravity-terraform-7.jpg"
     },
     "heavy-blaster": {
       "kind": "component",
       "name": "Heavy Blaster",
       "category": "BeamWeapon",
       "image": "images/components/heavy-blaster.png",
-      "image128": "images/components/128/heavy-blaster.png"
+      "image128": "images/components/128/heavy-blaster.png",
+      "master": "art/masters/heavy-blaster.jpg"
     },
     "heavy-dispenser-110": {
       "kind": "component",
       "name": "Heavy Dispenser 110",
       "category": "MineLayer",
       "image": "images/components/heavy-dispenser-110.png",
-      "image128": "images/components/128/heavy-dispenser-110.png"
+      "image128": "images/components/128/heavy-dispenser-110.png",
+      "master": "art/masters/heavy-dispenser-110.jpg"
     },
     "heavy-dispenser-200": {
       "kind": "component",
       "name": "Heavy Dispenser 200",
       "category": "MineLayer",
       "image": "images/components/heavy-dispenser-200.png",
-      "image128": "images/components/128/heavy-dispenser-200.png"
+      "image128": "images/components/128/heavy-dispenser-200.png",
+      "master": "art/masters/heavy-dispenser-200.jpg"
     },
     "heavy-dispenser-50": {
       "kind": "component",
       "name": "Heavy Dispenser 50",
       "category": "MineLayer",
       "image": "images/components/heavy-dispenser-50.png",
-      "image128": "images/components/128/heavy-dispenser-50.png"
+      "image128": "images/components/128/heavy-dispenser-50.png",
+      "master": "art/masters/heavy-dispenser-50.jpg"
     },
     "hive-miner": {
       "kind": "component",
       "name": "Hive Miner",
       "category": "MineRobot",
       "image": "images/components/hive-miner.png",
-      "image128": "images/components/128/hive-miner.png"
+      "image128": "images/components/128/hive-miner.png",
+      "master": "art/masters/hive-miner.jpg"
     },
     "hush-a-boom": {
       "kind": "component",
       "name": "Hush-a-Boom",
       "category": "Bomb",
       "image": "images/components/hush-a-boom.png",
-      "image128": "images/components/128/hush-a-boom.png"
+      "image128": "images/components/128/hush-a-boom.png",
+      "master": "art/masters/hush-a-boom.jpg"
     },
     "interdictor-array": {
       "kind": "component",
       "name": "Interdictor Array",
       "category": "Orbital",
       "image": "images/components/interdictor-array.png",
-      "image128": "images/components/128/interdictor-array.png"
+      "image128": "images/components/128/interdictor-array.png",
+      "master": "art/masters/interdictor-array.jpg"
     },
     "interspace-10": {
       "kind": "component",
       "name": "Interspace-10",
       "category": "Engine",
       "image": "images/components/interspace-10.png",
-      "image128": "images/components/128/interspace-10.png"
+      "image128": "images/components/128/interspace-10.png",
+      "master": "art/masters/interspace-10.jpg"
     },
     "ion-vector-drive": {
       "kind": "component",
       "name": "Ion Vector Drive",
       "category": "Engine",
       "image": "images/components/ion-vector-drive.png",
-      "image128": "images/components/128/ion-vector-drive.png"
+      "image128": "images/components/128/ion-vector-drive.png",
+      "master": "art/masters/ion-vector-drive.jpg"
     },
     "jammer-10": {
       "kind": "component",
       "name": "Jammer 10",
       "category": "Electrical",
       "image": "images/components/jammer-10.png",
-      "image128": "images/components/128/jammer-10.png"
+      "image128": "images/components/128/jammer-10.png",
+      "master": "art/masters/jammer-10.jpg"
     },
     "jammer-20": {
       "kind": "component",
       "name": "Jammer 20",
       "category": "Electrical",
       "image": "images/components/jammer-20.png",
-      "image128": "images/components/128/jammer-20.png"
+      "image128": "images/components/128/jammer-20.png",
+      "master": "art/masters/jammer-20.jpg"
     },
     "jammer-30": {
       "kind": "component",
       "name": "Jammer 30",
       "category": "Electrical",
       "image": "images/components/jammer-30.png",
-      "image128": "images/components/128/jammer-30.png"
+      "image128": "images/components/128/jammer-30.png",
+      "master": "art/masters/jammer-30.jpg"
     },
     "jammer-50": {
       "kind": "component",
       "name": "Jammer 50",
       "category": "Electrical",
       "image": "images/components/jammer-50.png",
-      "image128": "images/components/128/jammer-50.png"
+      "image128": "images/components/128/jammer-50.png",
+      "master": "art/masters/jammer-50.jpg"
     },
     "jihad-missile": {
       "kind": "component",
       "name": "Jihad Missile",
       "category": "Torpedo",
       "image": "images/components/jihad-missile.png",
-      "image128": "images/components/128/jihad-missile.png"
+      "image128": "images/components/128/jihad-missile.png",
+      "master": "art/masters/jihad-missile.jpg"
     },
     "juggernaut-missile": {
       "kind": "component",
       "name": "Juggernaut Missile",
       "category": "Torpedo",
       "image": "images/components/juggernaut-missile.png",
-      "image128": "images/components/128/juggernaut-missile.png"
+      "image128": "images/components/128/juggernaut-missile.png",
+      "master": "art/masters/juggernaut-missile.jpg"
     },
     "jump-gate": {
       "kind": "component",
       "name": "Jump Gate",
       "category": "Mechanical",
       "image": "images/components/jump-gate.png",
-      "image128": "images/components/128/jump-gate.png"
+      "image128": "images/components/128/jump-gate.png",
+      "master": "art/masters/jump-gate.jpg"
     },
     "kelarium": {
       "kind": "component",
       "name": "Kelarium",
       "category": "Armor",
       "image": "images/components/kelarium.png",
-      "image128": "images/components/128/kelarium.png"
+      "image128": "images/components/128/kelarium.png",
+      "master": "art/masters/kelarium.jpg"
     },
     "lady-finger-bomb": {
       "kind": "component",
       "name": "Lady Finger Bomb",
       "category": "Bomb",
       "image": "images/components/lady-finger-bomb.png",
-      "image128": "images/components/128/lady-finger-bomb.png"
+      "image128": "images/components/128/lady-finger-bomb.png",
+      "master": "art/masters/lady-finger-bomb.jpg"
     },
     "langston-shell": {
       "kind": "component",
       "name": "Langston Shell",
       "category": "Shield",
       "image": "images/components/langston-shell.png",
-      "image128": "images/components/128/langston-shell.png"
+      "image128": "images/components/128/langston-shell.png",
+      "master": "art/masters/langston-shell.jpg"
     },
     "large-freighter": {
       "kind": "hull",
       "name": "Large Freighter",
       "category": "ShipHull",
       "image": "images/hulls/large-freighter.png",
-      "image128": "images/hulls/128/large-freighter.png"
+      "image128": "images/hulls/128/large-freighter.png",
+      "master": "art/masters/large-freighter.jpg"
     },
     "laser": {
       "kind": "component",
       "name": "Laser",
       "category": "BeamWeapon",
       "image": "images/components/laser.png",
-      "image128": "images/components/128/laser.png"
+      "image128": "images/components/128/laser.png",
+      "master": "art/masters/laser.jpg"
     },
     "laser-battery": {
       "kind": "component",
       "name": "Laser Battery",
       "category": "PlanetaryDefense",
       "image": "images/components/laser-battery.png",
-      "image128": "images/components/128/laser-battery.png"
+      "image128": "images/components/128/laser-battery.png",
+      "master": "art/masters/laser-battery.jpg"
     },
     "lbu-17-bomb": {
       "kind": "component",
       "name": "LBU-17 Bomb",
       "category": "Bomb",
       "image": "images/components/lbu-17-bomb.png",
-      "image128": "images/components/128/lbu-17-bomb.png"
+      "image128": "images/components/128/lbu-17-bomb.png",
+      "master": "art/masters/lbu-17-bomb.jpg"
     },
     "lbu-32-bomb": {
       "kind": "component",
       "name": "LBU-32 Bomb",
       "category": "Bomb",
       "image": "images/components/lbu-32-bomb.png",
-      "image128": "images/components/128/lbu-32-bomb.png"
+      "image128": "images/components/128/lbu-32-bomb.png",
+      "master": "art/masters/lbu-32-bomb.jpg"
     },
     "lbu-74-bomb": {
       "kind": "component",
       "name": "LBU-74 Bomb",
       "category": "Bomb",
       "image": "images/components/lbu-74-bomb.png",
-      "image128": "images/components/128/lbu-74-bomb.png"
+      "image128": "images/components/128/lbu-74-bomb.png",
+      "master": "art/masters/lbu-74-bomb.jpg"
     },
     "leviathan": {
       "kind": "hull",
       "name": "Leviathan",
       "category": "ShipHull",
       "image": "images/hulls/leviathan.png",
-      "image128": "images/hulls/128/leviathan.png"
+      "image128": "images/hulls/128/leviathan.png",
+      "master": "art/masters/leviathan.jpg"
     },
     "long-hump-6": {
       "kind": "component",
       "name": "Long Hump 6",
       "category": "Engine",
       "image": "images/components/long-hump-6.png",
-      "image128": "images/components/128/long-hump-6.png"
+      "image128": "images/components/128/long-hump-6.png",
+      "master": "art/masters/long-hump-6.jpg"
     },
     "longshot-array": {
       "kind": "component",
       "name": "Longshot Array",
       "category": "Scanner",
       "image": "images/components/longshot-array.png",
-      "image128": "images/components/128/longshot-array.png"
+      "image128": "images/components/128/longshot-array.png",
+      "master": "art/masters/longshot-array.jpg"
     },
     "m-70-bomb": {
       "kind": "component",
       "name": "M-70 Bomb",
       "category": "Bomb",
       "image": "images/components/m-70-bomb.png",
-      "image128": "images/components/128/m-70-bomb.png"
+      "image128": "images/components/128/m-70-bomb.png",
+      "master": "art/masters/m-70-bomb.jpg"
     },
     "m-80-bomb": {
       "kind": "component",
       "name": "M-80 Bomb",
       "category": "Bomb",
       "image": "images/components/m-80-bomb.png",
-      "image128": "images/components/128/m-80-bomb.png"
+      "image128": "images/components/128/m-80-bomb.png",
+      "master": "art/masters/m-80-bomb.jpg"
     },
     "maneuvering-jet": {
       "kind": "component",
       "name": "Maneuvering Jet",
       "category": "Mechanical",
       "image": "images/components/maneuvering-jet.png",
-      "image128": "images/components/128/maneuvering-jet.png"
+      "image128": "images/components/128/maneuvering-jet.png",
+      "master": "art/masters/maneuvering-jet.jpg"
     },
     "mark-iv-blaster": {
       "kind": "component",
       "name": "Mark IV Blaster",
       "category": "BeamWeapon",
       "image": "images/components/mark-iv-blaster.png",
-      "image128": "images/components/128/mark-iv-blaster.png"
+      "image128": "images/components/128/mark-iv-blaster.png",
+      "master": "art/masters/mark-iv-blaster.jpg"
     },
     "mass-driver-5": {
       "kind": "component",
       "name": "Mass Driver 5",
       "category": "Orbital",
       "image": "images/components/mass-driver-5.png",
-      "image128": "images/components/128/mass-driver-5.png"
+      "image128": "images/components/128/mass-driver-5.png",
+      "master": "art/masters/mass-driver-5.jpg"
     },
     "mass-driver-6": {
       "kind": "component",
       "name": "Mass Driver 6",
       "category": "Orbital",
       "image": "images/components/mass-driver-6.png",
-      "image128": "images/components/128/mass-driver-6.png"
+      "image128": "images/components/128/mass-driver-6.png",
+      "master": "art/masters/mass-driver-6.jpg"
     },
     "mass-driver-7": {
       "kind": "component",
       "name": "Mass Driver 7",
       "category": "Orbital",
       "image": "images/components/mass-driver-7.png",
-      "image128": "images/components/128/mass-driver-7.png"
+      "image128": "images/components/128/mass-driver-7.png",
+      "master": "art/masters/mass-driver-7.jpg"
     },
     "maxi-miner": {
       "kind": "hull",
       "name": "Maxi-Miner",
       "category": "ShipHull",
       "image": "images/hulls/maxi-miner.png",
-      "image128": "images/hulls/128/maxi-miner.png"
+      "image128": "images/hulls/128/maxi-miner.png",
+      "master": "art/masters/maxi-miner.jpg"
     },
     "medium-freighter": {
       "kind": "hull",
       "name": "Medium Freighter",
       "category": "ShipHull",
       "image": "images/hulls/medium-freighter.png",
-      "image128": "images/hulls/128/medium-freighter.png"
+      "image128": "images/hulls/128/medium-freighter.png",
+      "master": "art/masters/medium-freighter.jpg"
     },
     "mega-disruptor": {
       "kind": "component",
       "name": "Mega Disruptor",
       "category": "BeamWeapon",
       "image": "images/components/mega-disruptor.png",
-      "image128": "images/components/128/mega-disruptor.png"
+      "image128": "images/components/128/mega-disruptor.png",
+      "master": "art/masters/mega-disruptor.jpg"
     },
     "mega-poly-shell": {
       "kind": "component",
       "name": "Mega Poly Shell",
       "category": "Armor",
       "image": "images/components/mega-poly-shell.png",
-      "image128": "images/components/128/mega-poly-shell.png"
+      "image128": "images/components/128/mega-poly-shell.png",
+      "master": "art/masters/mega-poly-shell.jpg"
     },
     "meta-morph": {
       "kind": "hull",
       "name": "Meta Morph",
       "category": "ShipHull",
       "image": "images/hulls/meta-morph.png",
-      "image128": "images/hulls/128/meta-morph.png"
+      "image128": "images/hulls/128/meta-morph.png",
+      "master": "art/masters/meta-morph.jpg"
     },
     "midget-miner": {
       "kind": "hull",
       "name": "Midget Miner",
       "category": "ShipHull",
       "image": "images/hulls/midget-miner.png",
-      "image128": "images/hulls/128/midget-miner.png"
+      "image128": "images/hulls/128/midget-miner.png",
+      "master": "art/masters/midget-miner.jpg"
     },
     "mine-dispenser-130": {
       "kind": "component",
       "name": "Mine Dispenser 130",
       "category": "MineLayer",
       "image": "images/components/mine-dispenser-130.png",
-      "image128": "images/components/128/mine-dispenser-130.png"
+      "image128": "images/components/128/mine-dispenser-130.png",
+      "master": "art/masters/mine-dispenser-130.jpg"
     },
     "mine-dispenser-40": {
       "kind": "component",
       "name": "Mine Dispenser 40",
       "category": "MineLayer",
       "image": "images/components/mine-dispenser-40.png",
-      "image128": "images/components/128/mine-dispenser-40.png"
+      "image128": "images/components/128/mine-dispenser-40.png",
+      "master": "art/masters/mine-dispenser-40.jpg"
     },
     "mine-dispenser-50": {
       "kind": "component",
       "name": "Mine Dispenser 50",
       "category": "MineLayer",
       "image": "images/components/mine-dispenser-50.png",
-      "image128": "images/components/128/mine-dispenser-50.png"
+      "image128": "images/components/128/mine-dispenser-50.png",
+      "master": "art/masters/mine-dispenser-50.jpg"
     },
     "mine-dispenser-80": {
       "kind": "component",
       "name": "Mine Dispenser 80",
       "category": "MineLayer",
       "image": "images/components/mine-dispenser-80.png",
-      "image128": "images/components/128/mine-dispenser-80.png"
+      "image128": "images/components/128/mine-dispenser-80.png",
+      "master": "art/masters/mine-dispenser-80.jpg"
     },
     "miner": {
       "kind": "hull",
       "name": "Miner",
       "category": "ShipHull",
       "image": "images/hulls/miner.png",
-      "image128": "images/hulls/128/miner.png"
+      "image128": "images/hulls/128/miner.png",
+      "master": "art/masters/miner.jpg"
     },
     "mini-blaster": {
       "kind": "component",
       "name": "Mini Blaster",
       "category": "BeamWeapon",
       "image": "images/components/mini-blaster.png",
-      "image128": "images/components/128/mini-blaster.png"
+      "image128": "images/components/128/mini-blaster.png",
+      "master": "art/masters/mini-blaster.jpg"
     },
     "mini-bomber": {
       "kind": "hull",
       "name": "Mini Bomber",
       "category": "ShipHull",
       "image": "images/hulls/mini-bomber.png",
-      "image128": "images/hulls/128/mini-bomber.png"
+      "image128": "images/hulls/128/mini-bomber.png",
+      "master": "art/masters/mini-bomber.jpg"
     },
     "mini-colony-ship": {
       "kind": "hull",
       "name": "Mini-Colony Ship",
       "category": "ShipHull",
       "image": "images/hulls/mini-colony-ship.png",
-      "image128": "images/hulls/128/mini-colony-ship.png"
+      "image128": "images/hulls/128/mini-colony-ship.png",
+      "master": "art/masters/mini-colony-ship.jpg"
     },
     "mini-gun": {
       "kind": "component",
       "name": "Mini Gun",
       "category": "BeamWeapon",
       "image": "images/components/mini-gun.png",
-      "image128": "images/components/128/mini-gun.png"
+      "image128": "images/components/128/mini-gun.png",
+      "master": "art/masters/mini-gun.jpg"
     },
     "mini-mine-layer": {
       "kind": "hull",
       "name": "Mini Mine Layer",
       "category": "ShipHull",
       "image": "images/hulls/mini-mine-layer.png",
-      "image128": "images/hulls/128/mini-mine-layer.png"
+      "image128": "images/hulls/128/mini-mine-layer.png",
+      "master": "art/masters/mini-mine-layer.jpg"
     },
     "mini-miner": {
       "kind": "hull",
       "name": "Mini-Miner",
       "category": "ShipHull",
       "image": "images/hulls/mini-miner.png",
-      "image128": "images/hulls/128/mini-miner.png"
+      "image128": "images/hulls/128/mini-miner.png",
+      "master": "art/masters/mini-miner.jpg"
     },
     "mini-morph": {
       "kind": "hull",
       "name": "Mini Morph",
       "category": "ShipHull",
       "image": "images/hulls/mini-morph.png",
-      "image128": "images/hulls/128/mini-morph.png"
+      "image128": "images/hulls/128/mini-morph.png",
+      "master": "art/masters/mini-morph.jpg"
     },
     "missile-battery": {
       "kind": "component",
       "name": "Missile Battery",
       "category": "PlanetaryDefense",
       "image": "images/components/missile-battery.png",
-      "image128": "images/components/128/missile-battery.png"
+      "image128": "images/components/128/missile-battery.png",
+      "master": "art/masters/missile-battery.jpg"
     },
     "mole-scanner": {
       "kind": "component",
       "name": "Mole Scanner",
       "category": "Scanner",
       "image": "images/components/mole-scanner.png",
-      "image128": "images/components/128/mole-scanner.png"
+      "image128": "images/components/128/mole-scanner.png",
+      "master": "art/masters/mole-scanner.jpg"
     },
     "mole-skin-shield": {
       "kind": "component",
       "name": "Mole-skin Shield",
       "category": "Shield",
       "image": "images/components/mole-skin-shield.png",
-      "image128": "images/components/128/mole-skin-shield.png"
+      "image128": "images/components/128/mole-skin-shield.png",
+      "master": "art/masters/mole-skin-shield.jpg"
     },
     "multi-cargo-pod": {
       "kind": "component",
       "name": "Multi Cargo Pod",
       "category": "Mechanical",
       "image": "images/components/multi-cargo-pod.png",
-      "image128": "images/components/128/multi-cargo-pod.png"
+      "image128": "images/components/128/multi-cargo-pod.png",
+      "master": "art/masters/multi-cargo-pod.jpg"
     },
     "multi-contained-munition": {
       "kind": "component",
       "name": "Multi Contained Munition",
       "category": "BeamWeapon",
       "image": "images/components/multi-contained-munition.png",
-      "image128": "images/components/128/multi-contained-munition.png"
+      "image128": "images/components/128/multi-contained-munition.png",
+      "master": "art/masters/multi-contained-munition.jpg"
     },
     "multi-function-pod": {
       "kind": "component",
       "name": "Multi Function Pod",
       "category": "Electrical",
       "image": "images/components/multi-function-pod.png",
-      "image128": "images/components/128/multi-function-pod.png"
+      "image128": "images/components/128/multi-function-pod.png",
+      "master": "art/masters/multi-function-pod.jpg"
     },
     "myopic-disruptor": {
       "kind": "component",
       "name": "Myopic Disruptor",
       "category": "BeamWeapon",
       "image": "images/components/myopic-disruptor.png",
-      "image128": "images/components/128/myopic-disruptor.png"
+      "image128": "images/components/128/myopic-disruptor.png",
+      "master": "art/masters/myopic-disruptor.jpg"
     },
     "neutron-bomb": {
       "kind": "component",
       "name": "Neutron Bomb",
       "category": "Bomb",
       "image": "images/components/neutron-bomb.png",
-      "image128": "images/components/128/neutron-bomb.png"
+      "image128": "images/components/128/neutron-bomb.png",
+      "master": "art/masters/neutron-bomb.jpg"
     },
     "neutron-shield": {
       "kind": "component",
       "name": "Neutron Shield",
       "category": "PlanetaryDefense",
       "image": "images/components/neutron-shield.png",
-      "image128": "images/components/128/neutron-shield.png"
+      "image128": "images/components/128/neutron-shield.png",
+      "master": "art/masters/neutron-shield.jpg"
     },
     "neutronium": {
       "kind": "component",
       "name": "Neutronium",
       "category": "Armor",
       "image": "images/components/neutronium.png",
-      "image128": "images/components/128/neutronium.png"
+      "image128": "images/components/128/neutronium.png",
+      "master": "art/masters/neutronium.jpg"
     },
     "nova-cutter": {
       "kind": "component",
       "name": "Nova Cutter",
       "category": "BeamWeapon",
       "image": "images/components/nova-cutter.png",
-      "image128": "images/components/128/nova-cutter.png"
+      "image128": "images/components/128/nova-cutter.png",
+      "master": "art/masters/nova-cutter.jpg"
     },
     "nubian": {
       "kind": "hull",
       "name": "Nubian",
       "category": "ShipHull",
       "image": "images/hulls/nubian.png",
-      "image128": "images/hulls/128/nubian.png"
+      "image128": "images/hulls/128/nubian.png",
+      "master": "art/masters/nubian.jpg"
     },
     "omega-torpedo": {
       "kind": "component",
       "name": "Omega Torpedo",
       "category": "Torpedo",
       "image": "images/components/omega-torpedo.png",
-      "image128": "images/components/128/omega-torpedo.png"
+      "image128": "images/components/128/omega-torpedo.png",
+      "master": "art/masters/omega-torpedo.jpg"
     },
     "omniscient-array": {
       "kind": "component",
       "name": "Omniscient Array",
       "category": "Scanner",
       "image": "images/components/omniscient-array.png",
-      "image128": "images/components/128/omniscient-array.png"
+      "image128": "images/components/128/omniscient-array.png",
+      "master": "art/masters/omniscient-array.jpg"
     },
     "oracle-eye-1000x": {
       "kind": "component",
       "name": "Oracle Eye 1000X",
       "category": "PlanetaryScanner",
       "image": "images/components/oracle-eye-1000x.png",
-      "image128": "images/components/128/oracle-eye-1000x.png"
+      "image128": "images/components/128/oracle-eye-1000x.png",
+      "master": "art/masters/oracle-eye-1000x.jpg"
     },
     "oracle-scanner": {
       "kind": "component",
       "name": "Oracle Scanner",
       "category": "Scanner",
       "image": "images/components/oracle-scanner.png",
-      "image128": "images/components/128/oracle-scanner.png"
+      "image128": "images/components/128/oracle-scanner.png",
+      "master": "art/masters/oracle-scanner.jpg"
     },
     "orbital-adjuster": {
       "kind": "component",
       "name": "Orbital Adjuster",
       "category": "MineRobot",
       "image": "images/components/orbital-adjuster.png",
-      "image128": "images/components/128/orbital-adjuster.png"
+      "image128": "images/components/128/orbital-adjuster.png",
+      "master": "art/masters/orbital-adjuster.jpg"
     },
     "orbital-construction-module": {
       "kind": "component",
       "name": "Orbital Construction Module",
       "category": "Mechanical",
       "image": "images/components/orbital-construction-module.png",
-      "image128": "images/components/128/orbital-construction-module.png"
+      "image128": "images/components/128/orbital-construction-module.png",
+      "master": "art/masters/orbital-construction-module.jpg"
     },
     "orbital-fort": {
       "kind": "hull",
       "name": "Orbital Fort",
       "category": "StarbaseHull",
       "image": "images/hulls/orbital-fort.png",
-      "image128": "images/hulls/128/orbital-fort.png"
+      "image128": "images/hulls/128/orbital-fort.png",
+      "master": "art/masters/orbital-fort.jpg"
     },
     "organic-armor": {
       "kind": "component",
       "name": "Organic Armor",
       "category": "Armor",
       "image": "images/components/organic-armor.png",
-      "image128": "images/components/128/organic-armor.png"
+      "image128": "images/components/128/organic-armor.png",
+      "master": "art/masters/organic-armor.jpg"
     },
     "overthruster": {
       "kind": "component",
       "name": "Overthruster",
       "category": "Mechanical",
       "image": "images/components/overthruster.png",
-      "image128": "images/components/128/overthruster.png"
+      "image128": "images/components/128/overthruster.png",
+      "master": "art/masters/overthruster.jpg"
     },
     "pathfinder-drive": {
       "kind": "component",
       "name": "Pathfinder Drive",
       "category": "Engine",
       "image": "images/components/pathfinder-drive.png",
-      "image128": "images/components/128/pathfinder-drive.png"
+      "image128": "images/components/128/pathfinder-drive.png",
+      "master": "art/masters/pathfinder-drive.jpg"
     },
     "peerless-bomb": {
       "kind": "component",
       "name": "Peerless Bomb",
       "category": "Bomb",
       "image": "images/components/peerless-bomb.png",
-      "image128": "images/components/128/peerless-bomb.png"
+      "image128": "images/components/128/peerless-bomb.png",
+      "master": "art/masters/peerless-bomb.jpg"
     },
     "peerless-scanner": {
       "kind": "component",
       "name": "Peerless Scanner",
       "category": "Scanner",
       "image": "images/components/peerless-scanner.png",
-      "image128": "images/components/128/peerless-scanner.png"
+      "image128": "images/components/128/peerless-scanner.png",
+      "master": "art/masters/peerless-scanner.jpg"
     },
     "phantom-suite": {
       "kind": "component",
       "name": "Phantom Suite",
       "category": "Electrical",
       "image": "images/components/phantom-suite.png",
-      "image128": "images/components/128/phantom-suite.png"
+      "image128": "images/components/128/phantom-suite.png",
+      "master": "art/masters/phantom-suite.jpg"
     },
     "phase-drive": {
       "kind": "component",
       "name": "Phase Drive",
       "category": "Engine",
       "image": "images/components/phase-drive.png",
-      "image128": "images/components/128/phase-drive.png"
+      "image128": "images/components/128/phase-drive.png",
+      "master": "art/masters/phase-drive.jpg"
     },
     "phase-veil": {
       "kind": "component",
       "name": "Phase Veil",
       "category": "Shield",
       "image": "images/components/phase-veil.png",
-      "image128": "images/components/128/phase-veil.png"
+      "image128": "images/components/128/phase-veil.png",
+      "master": "art/masters/phase-veil.jpg"
     },
     "phased-sapper": {
       "kind": "component",
       "name": "Phased Sapper",
       "category": "BeamWeapon",
       "image": "images/components/phased-sapper.png",
-      "image128": "images/components/128/phased-sapper.png"
+      "image128": "images/components/128/phased-sapper.png",
+      "master": "art/masters/phased-sapper.jpg"
     },
     "phaser-bazooka": {
       "kind": "component",
       "name": "Phaser Bazooka",
       "category": "BeamWeapon",
       "image": "images/components/phaser-bazooka.png",
-      "image128": "images/components/128/phaser-bazooka.png"
+      "image128": "images/components/128/phaser-bazooka.png",
+      "master": "art/masters/phaser-bazooka.jpg"
     },
     "pick-pocket-scanner": {
       "kind": "component",
       "name": "Pick Pocket Scanner",
       "category": "Scanner",
       "image": "images/components/pick-pocket-scanner.png",
-      "image128": "images/components/128/pick-pocket-scanner.png"
+      "image128": "images/components/128/pick-pocket-scanner.png",
+      "master": "art/masters/pick-pocket-scanner.jpg"
     },
     "plague-bomb": {
       "kind": "component",
       "name": "Plague Bomb",
       "category": "Bomb",
       "image": "images/components/plague-bomb.png",
-      "image128": "images/components/128/plague-bomb.png"
+      "image128": "images/components/128/plague-bomb.png",
+      "master": "art/masters/plague-bomb.jpg"
     },
     "planetary-lance": {
       "kind": "component",
       "name": "Planetary Lance",
       "category": "PlanetaryDefense",
       "image": "images/components/planetary-lance.png",
-      "image128": "images/components/128/planetary-lance.png"
+      "image128": "images/components/128/planetary-lance.png",
+      "master": "art/masters/planetary-lance.jpg"
     },
     "planetary-shield": {
       "kind": "component",
       "name": "Planetary Shield",
       "category": "PlanetaryDefense",
       "image": "images/components/planetary-shield.png",
-      "image128": "images/components/128/planetary-shield.png"
+      "image128": "images/components/128/planetary-shield.png",
+      "master": "art/masters/planetary-shield.jpg"
     },
     "plasma-vector-drive": {
       "kind": "component",
       "name": "Plasma Vector Drive",
       "category": "Engine",
       "image": "images/components/plasma-vector-drive.png",
-      "image128": "images/components/128/plasma-vector-drive.png"
+      "image128": "images/components/128/plasma-vector-drive.png",
+      "master": "art/masters/plasma-vector-drive.jpg"
     },
     "possum-scanner": {
       "kind": "component",
       "name": "Possum Scanner",
       "category": "Scanner",
       "image": "images/components/possum-scanner.png",
-      "image128": "images/components/128/possum-scanner.png"
+      "image128": "images/components/128/possum-scanner.png",
+      "master": "art/masters/possum-scanner.jpg"
     },
     "privateer": {
       "kind": "hull",
       "name": "Privateer",
       "category": "ShipHull",
       "image": "images/hulls/privateer.png",
-      "image128": "images/hulls/128/privateer.png"
+      "image128": "images/hulls/128/privateer.png",
+      "master": "art/masters/privateer.jpg"
     },
     "pulsed-sapper": {
       "kind": "component",
       "name": "Pulsed Sapper",
       "category": "BeamWeapon",
       "image": "images/components/pulsed-sapper.png",
-      "image128": "images/components/128/pulsed-sapper.png"
+      "image128": "images/components/128/pulsed-sapper.png",
+      "master": "art/masters/pulsed-sapper.jpg"
     },
     "quantum-jammer-70": {
       "kind": "component",
       "name": "Quantum Jammer 70",
       "category": "Electrical",
       "image": "images/components/quantum-jammer-70.png",
-      "image128": "images/components/128/quantum-jammer-70.png"
+      "image128": "images/components/128/quantum-jammer-70.png",
+      "master": "art/masters/quantum-jammer-70.jpg"
     },
     "quasar-lance": {
       "kind": "component",
       "name": "Quasar Lance",
       "category": "BeamWeapon",
       "image": "images/components/quasar-lance.png",
-      "image128": "images/components/128/quasar-lance.png"
+      "image128": "images/components/128/quasar-lance.png",
+      "master": "art/masters/quasar-lance.jpg"
     },
     "quick-jump-5": {
       "kind": "component",
       "name": "Quick Jump 5",
       "category": "Engine",
       "image": "images/components/quick-jump-5.png",
-      "image128": "images/components/128/quick-jump-5.png"
+      "image128": "images/components/128/quick-jump-5.png",
+      "master": "art/masters/quick-jump-5.jpg"
     },
     "radiating-hydro-ram-scoop": {
       "kind": "component",
       "name": "Radiating Hydro-Ram Scoop",
       "category": "Engine",
       "image": "images/components/radiating-hydro-ram-scoop.png",
-      "image128": "images/components/128/radiating-hydro-ram-scoop.png"
+      "image128": "images/components/128/radiating-hydro-ram-scoop.png",
+      "master": "art/masters/radiating-hydro-ram-scoop.jpg"
     },
     "radiation-terraform-11": {
       "kind": "component",
       "name": "Radiation Terraform \u00b111",
       "category": "Terraforming",
       "image": "images/components/radiation-terraform-11.png",
-      "image128": "images/components/128/radiation-terraform-11.png"
+      "image128": "images/components/128/radiation-terraform-11.png",
+      "master": "art/masters/radiation-terraform-11.jpg"
     },
     "radiation-terraform-15": {
       "kind": "component",
       "name": "Radiation Terraform \u00b115",
       "category": "Terraforming",
       "image": "images/components/radiation-terraform-15.png",
-      "image128": "images/components/128/radiation-terraform-15.png"
+      "image128": "images/components/128/radiation-terraform-15.png",
+      "master": "art/masters/radiation-terraform-15.jpg"
     },
     "radiation-terraform-3": {
       "kind": "component",
       "name": "Radiation Terraform \u00b13",
       "category": "Terraforming",
       "image": "images/components/radiation-terraform-3.png",
-      "image128": "images/components/128/radiation-terraform-3.png"
+      "image128": "images/components/128/radiation-terraform-3.png",
+      "master": "art/masters/radiation-terraform-3.jpg"
     },
     "radiation-terraform-7": {
       "kind": "component",
       "name": "Radiation Terraform \u00b17",
       "category": "Terraforming",
       "image": "images/components/radiation-terraform-7.png",
-      "image128": "images/components/128/radiation-terraform-7.png"
+      "image128": "images/components/128/radiation-terraform-7.png",
+      "master": "art/masters/radiation-terraform-7.jpg"
     },
     "regenerative-pod": {
       "kind": "component",
       "name": "Regenerative Pod",
       "category": "Mechanical",
       "image": "images/components/regenerative-pod.png",
-      "image128": "images/components/128/regenerative-pod.png"
+      "image128": "images/components/128/regenerative-pod.png",
+      "master": "art/masters/regenerative-pod.jpg"
     },
     "resonance-capacitor": {
       "kind": "component",
       "name": "Resonance Capacitor",
       "category": "Electrical",
       "image": "images/components/resonance-capacitor.png",
-      "image128": "images/components/128/resonance-capacitor.png"
+      "image128": "images/components/128/resonance-capacitor.png",
+      "master": "art/masters/resonance-capacitor.jpg"
     },
     "retro-bomb": {
       "kind": "component",
       "name": "Retro Bomb",
       "category": "Bomb",
       "image": "images/components/retro-bomb.png",
-      "image128": "images/components/128/retro-bomb.png"
+      "image128": "images/components/128/retro-bomb.png",
+      "master": "art/masters/retro-bomb.jpg"
     },
     "rhino-scanner": {
       "kind": "component",
       "name": "Rhino Scanner",
       "category": "Scanner",
       "image": "images/components/rhino-scanner.png",
-      "image128": "images/components/128/rhino-scanner.png"
+      "image128": "images/components/128/rhino-scanner.png",
+      "master": "art/masters/rhino-scanner.jpg"
     },
     "rho-torpedo": {
       "kind": "component",
       "name": "Rho Torpedo",
       "category": "Torpedo",
       "image": "images/components/rho-torpedo.png",
-      "image128": "images/components/128/rho-torpedo.png"
+      "image128": "images/components/128/rho-torpedo.png",
+      "master": "art/masters/rho-torpedo.jpg"
     },
     "rift-drive": {
       "kind": "component",
       "name": "Rift Drive",
       "category": "Engine",
       "image": "images/components/rift-drive.png",
-      "image128": "images/components/128/rift-drive.png"
+      "image128": "images/components/128/rift-drive.png",
+      "master": "art/masters/rift-drive.jpg"
     },
     "rna-scanner": {
       "kind": "component",
       "name": "RNA Scanner",
       "category": "Scanner",
       "image": "images/components/rna-scanner.png",
-      "image128": "images/components/128/rna-scanner.png"
+      "image128": "images/components/128/rna-scanner.png",
+      "master": "art/masters/rna-scanner.jpg"
     },
     "robber-baron-scanner": {
       "kind": "component",
       "name": "Robber Baron Scanner",
       "category": "Scanner",
       "image": "images/components/robber-baron-scanner.png",
-      "image128": "images/components/128/robber-baron-scanner.png"
+      "image128": "images/components/128/robber-baron-scanner.png",
+      "master": "art/masters/robber-baron-scanner.jpg"
     },
     "robo-maxi-miner": {
       "kind": "component",
       "name": "Robo-Maxi-Miner",
       "category": "MineRobot",
       "image": "images/components/robo-maxi-miner.png",
-      "image128": "images/components/128/robo-maxi-miner.png"
+      "image128": "images/components/128/robo-maxi-miner.png",
+      "master": "art/masters/robo-maxi-miner.jpg"
     },
     "robo-midget-miner": {
       "kind": "component",
       "name": "Robo-Midget Miner",
       "category": "MineRobot",
       "image": "images/components/robo-midget-miner.png",
-      "image128": "images/components/128/robo-midget-miner.png"
+      "image128": "images/components/128/robo-midget-miner.png",
+      "master": "art/masters/robo-midget-miner.jpg"
     },
     "robo-miner": {
       "kind": "component",
       "name": "Robo-Miner",
       "category": "MineRobot",
       "image": "images/components/robo-miner.png",
-      "image128": "images/components/128/robo-miner.png"
+      "image128": "images/components/128/robo-miner.png",
+      "master": "art/masters/robo-miner.jpg"
     },
     "robo-mini-miner": {
       "kind": "component",
       "name": "Robo-Mini-Miner",
       "category": "MineRobot",
       "image": "images/components/robo-mini-miner.png",
-      "image128": "images/components/128/robo-mini-miner.png"
+      "image128": "images/components/128/robo-mini-miner.png",
+      "master": "art/masters/robo-mini-miner.jpg"
     },
     "robo-super-miner": {
       "kind": "component",
       "name": "Robo-Super-Miner",
       "category": "MineRobot",
       "image": "images/components/robo-super-miner.png",
-      "image128": "images/components/128/robo-super-miner.png"
+      "image128": "images/components/128/robo-super-miner.png",
+      "master": "art/masters/robo-super-miner.jpg"
     },
     "robo-ultra-miner": {
       "kind": "component",
       "name": "Robo-Ultra-Miner",
       "category": "MineRobot",
       "image": "images/components/robo-ultra-miner.png",
-      "image128": "images/components/128/robo-ultra-miner.png"
+      "image128": "images/components/128/robo-ultra-miner.png",
+      "master": "art/masters/robo-ultra-miner.jpg"
     },
     "rogue": {
       "kind": "hull",
       "name": "Rogue",
       "category": "ShipHull",
       "image": "images/hulls/rogue.png",
-      "image128": "images/hulls/128/rogue.png"
+      "image128": "images/hulls/128/rogue.png",
+      "master": "art/masters/rogue.jpg"
     },
     "scoper-150": {
       "kind": "component",
       "name": "Scoper 150",
       "category": "PlanetaryScanner",
       "image": "images/components/scoper-150.png",
-      "image128": "images/components/128/scoper-150.png"
+      "image128": "images/components/128/scoper-150.png",
+      "master": "art/masters/scoper-150.jpg"
     },
     "scoper-220": {
       "kind": "component",
       "name": "Scoper 220",
       "category": "PlanetaryScanner",
       "image": "images/components/scoper-220.png",
-      "image128": "images/components/128/scoper-220.png"
+      "image128": "images/components/128/scoper-220.png",
+      "master": "art/masters/scoper-220.jpg"
     },
     "scoper-280": {
       "kind": "component",
       "name": "Scoper 280",
       "category": "PlanetaryScanner",
       "image": "images/components/scoper-280.png",
-      "image128": "images/components/128/scoper-280.png"
+      "image128": "images/components/128/scoper-280.png",
+      "master": "art/masters/scoper-280.jpg"
     },
     "scout": {
       "kind": "hull",
       "name": "Scout",
       "category": "ShipHull",
       "image": "images/hulls/scout.png",
-      "image128": "images/hulls/128/scout.png"
+      "image128": "images/hulls/128/scout.png",
+      "master": "art/masters/scout.jpg"
     },
     "scout-suite": {
       "kind": "component",
       "name": "Scout Suite",
       "category": "Scanner",
       "image": "images/components/scout-suite.png",
-      "image128": "images/components/128/scout-suite.png"
+      "image128": "images/components/128/scout-suite.png",
+      "master": "art/masters/scout-suite.jpg"
     },
     "sdi": {
       "kind": "component",
       "name": "SDI",
       "category": "PlanetaryDefense",
       "image": "images/components/sdi.png",
-      "image128": "images/components/128/sdi.png"
+      "image128": "images/components/128/sdi.png",
+      "master": "art/masters/sdi.jpg"
     },
     "settlers-delight": {
       "kind": "component",
       "name": "Settler's Delight",
       "category": "Engine",
       "image": "images/components/settlers-delight.png",
-      "image128": "images/components/128/settlers-delight.png"
+      "image128": "images/components/128/settlers-delight.png",
+      "master": "art/masters/settlers-delight.jpg"
     },
     "shadow-shield": {
       "kind": "component",
       "name": "Shadow Shield",
       "category": "Shield",
       "image": "images/components/shadow-shield.png",
-      "image128": "images/components/128/shadow-shield.png"
+      "image128": "images/components/128/shadow-shield.png",
+      "master": "art/masters/shadow-shield.jpg"
     },
     "singularity-shield": {
       "kind": "component",
       "name": "Singularity Shield",
       "category": "Shield",
       "image": "images/components/singularity-shield.png",
-      "image128": "images/components/128/singularity-shield.png"
+      "image128": "images/components/128/singularity-shield.png",
+      "master": "art/masters/singularity-shield.jpg"
     },
     "singularity-torpedo": {
       "kind": "component",
       "name": "Singularity Torpedo",
       "category": "Torpedo",
       "image": "images/components/singularity-torpedo.png",
-      "image128": "images/components/128/singularity-torpedo.png"
+      "image128": "images/components/128/singularity-torpedo.png",
+      "master": "art/masters/singularity-torpedo.jpg"
     },
     "slipstream-thruster": {
       "kind": "component",
       "name": "Slipstream Thruster",
       "category": "Mechanical",
       "image": "images/components/slipstream-thruster.png",
-      "image128": "images/components/128/slipstream-thruster.png"
+      "image128": "images/components/128/slipstream-thruster.png",
+      "master": "art/masters/slipstream-thruster.jpg"
     },
     "small-freighter": {
       "kind": "hull",
       "name": "Small Freighter",
       "category": "ShipHull",
       "image": "images/hulls/small-freighter.png",
-      "image128": "images/hulls/128/small-freighter.png"
+      "image128": "images/hulls/128/small-freighter.png",
+      "master": "art/masters/small-freighter.jpg"
     },
     "smart-bomb": {
       "kind": "component",
       "name": "Smart Bomb",
       "category": "Bomb",
       "image": "images/components/smart-bomb.png",
-      "image128": "images/components/128/smart-bomb.png"
+      "image128": "images/components/128/smart-bomb.png",
+      "master": "art/masters/smart-bomb.jpg"
     },
     "snooper-320x": {
       "kind": "component",
       "name": "Snooper 320X",
       "category": "PlanetaryScanner",
       "image": "images/components/snooper-320x.png",
-      "image128": "images/components/128/snooper-320x.png"
+      "image128": "images/components/128/snooper-320x.png",
+      "master": "art/masters/snooper-320x.jpg"
     },
     "snooper-400x": {
       "kind": "component",
       "name": "Snooper 400X",
       "category": "PlanetaryScanner",
       "image": "images/components/snooper-400x.png",
-      "image128": "images/components/128/snooper-400x.png"
+      "image128": "images/components/128/snooper-400x.png",
+      "master": "art/masters/snooper-400x.jpg"
     },
     "snooper-500x": {
       "kind": "component",
       "name": "Snooper 500X",
       "category": "PlanetaryScanner",
       "image": "images/components/snooper-500x.png",
-      "image128": "images/components/128/snooper-500x.png"
+      "image128": "images/components/128/snooper-500x.png",
+      "master": "art/masters/snooper-500x.jpg"
     },
     "snooper-620x": {
       "kind": "component",
       "name": "Snooper 620X",
       "category": "PlanetaryScanner",
       "image": "images/components/snooper-620x.png",
-      "image128": "images/components/128/snooper-620x.png"
+      "image128": "images/components/128/snooper-620x.png",
+      "master": "art/masters/snooper-620x.jpg"
     },
     "snooper-800x": {
       "kind": "component",
       "name": "Snooper 800X",
       "category": "PlanetaryScanner",
       "image": "images/components/snooper-800x.png",
-      "image128": "images/components/128/snooper-800x.png"
+      "image128": "images/components/128/snooper-800x.png",
+      "master": "art/masters/snooper-800x.jpg"
     },
     "space-dock": {
       "kind": "hull",
       "name": "Space Dock",
       "category": "StarbaseHull",
       "image": "images/hulls/space-dock.png",
-      "image128": "images/hulls/128/space-dock.png"
+      "image128": "images/hulls/128/space-dock.png",
+      "master": "art/masters/space-dock.jpg"
     },
     "space-station": {
       "kind": "hull",
       "name": "Space Station",
       "category": "StarbaseHull",
       "image": "images/hulls/space-station.png",
-      "image128": "images/hulls/128/space-station.png"
+      "image128": "images/hulls/128/space-station.png",
+      "master": "art/masters/space-station.jpg"
     },
     "speed-trap-20": {
       "kind": "component",
       "name": "Speed Trap 20",
       "category": "MineLayer",
       "image": "images/components/speed-trap-20.png",
-      "image128": "images/components/128/speed-trap-20.png"
+      "image128": "images/components/128/speed-trap-20.png",
+      "master": "art/masters/speed-trap-20.jpg"
     },
     "speed-trap-30": {
       "kind": "component",
       "name": "Speed Trap 30",
       "category": "MineLayer",
       "image": "images/components/speed-trap-30.png",
-      "image128": "images/components/128/speed-trap-30.png"
+      "image128": "images/components/128/speed-trap-30.png",
+      "master": "art/masters/speed-trap-30.jpg"
     },
     "speed-trap-50": {
       "kind": "component",
       "name": "Speed Trap 50",
       "category": "MineLayer",
       "image": "images/components/speed-trap-50.png",
-      "image128": "images/components/128/speed-trap-50.png"
+      "image128": "images/components/128/speed-trap-50.png",
+      "master": "art/masters/speed-trap-50.jpg"
     },
     "stargate-100-250": {
       "kind": "component",
       "name": "Stargate 100/250",
       "category": "Orbital",
       "image": "images/components/stargate-100-250.png",
-      "image128": "images/components/128/stargate-100-250.png"
+      "image128": "images/components/128/stargate-100-250.png",
+      "master": "art/masters/stargate-100-250.jpg"
     },
     "stargate-100-any": {
       "kind": "component",
       "name": "Stargate 100/any",
       "category": "Orbital",
       "image": "images/components/stargate-100-any.png",
-      "image128": "images/components/128/stargate-100-any.png"
+      "image128": "images/components/128/stargate-100-any.png",
+      "master": "art/masters/stargate-100-any.jpg"
     },
     "stargate-150-600": {
       "kind": "component",
       "name": "Stargate 150/600",
       "category": "Orbital",
       "image": "images/components/stargate-150-600.png",
-      "image128": "images/components/128/stargate-150-600.png"
+      "image128": "images/components/128/stargate-150-600.png",
+      "master": "art/masters/stargate-150-600.jpg"
     },
     "stargate-300-500": {
       "kind": "component",
       "name": "Stargate 300/500",
       "category": "Orbital",
       "image": "images/components/stargate-300-500.png",
-      "image128": "images/components/128/stargate-300-500.png"
+      "image128": "images/components/128/stargate-300-500.png",
+      "master": "art/masters/stargate-300-500.jpg"
     },
     "stargate-any-300": {
       "kind": "component",
       "name": "Stargate any/300",
       "category": "Orbital",
       "image": "images/components/stargate-any-300.png",
-      "image128": "images/components/128/stargate-any-300.png"
+      "image128": "images/components/128/stargate-any-300.png",
+      "master": "art/masters/stargate-any-300.jpg"
     },
     "stargate-any-800": {
       "kind": "component",
       "name": "Stargate any/800",
       "category": "Orbital",
       "image": "images/components/stargate-any-800.png",
-      "image128": "images/components/128/stargate-any-800.png"
+      "image128": "images/components/128/stargate-any-800.png",
+      "master": "art/masters/stargate-any-800.jpg"
     },
     "stargate-any-any": {
       "kind": "component",
       "name": "Stargate any/any",
       "category": "Orbital",
       "image": "images/components/stargate-any-any.png",
-      "image128": "images/components/128/stargate-any-any.png"
+      "image128": "images/components/128/stargate-any-any.png",
+      "master": "art/masters/stargate-any-any.jpg"
     },
     "starlance-drive": {
       "kind": "component",
       "name": "Starlance Drive",
       "category": "Engine",
       "image": "images/components/starlance-drive.png",
-      "image128": "images/components/128/starlance-drive.png"
+      "image128": "images/components/128/starlance-drive.png",
+      "master": "art/masters/starlance-drive.jpg"
     },
     "stealth-bomber": {
       "kind": "hull",
       "name": "Stealth Bomber",
       "category": "ShipHull",
       "image": "images/hulls/stealth-bomber.png",
-      "image128": "images/hulls/128/stealth-bomber.png"
+      "image128": "images/hulls/128/stealth-bomber.png",
+      "master": "art/masters/stealth-bomber.jpg"
     },
     "stealth-cloak": {
       "kind": "component",
       "name": "Stealth Cloak",
       "category": "Electrical",
       "image": "images/components/stealth-cloak.png",
-      "image128": "images/components/128/stealth-cloak.png"
+      "image128": "images/components/128/stealth-cloak.png",
+      "master": "art/masters/stealth-cloak.jpg"
     },
     "stealth-screen": {
       "kind": "component",
       "name": "Stealth Screen",
       "category": "Shield",
       "image": "images/components/stealth-screen.png",
-      "image128": "images/components/128/stealth-screen.png"
+      "image128": "images/components/128/stealth-screen.png",
+      "master": "art/masters/stealth-screen.jpg"
     },
     "streaming-pulverizer": {
       "kind": "component",
       "name": "Streaming Pulverizer",
       "category": "BeamWeapon",
       "image": "images/components/streaming-pulverizer.png",
-      "image128": "images/components/128/streaming-pulverizer.png"
+      "image128": "images/components/128/streaming-pulverizer.png",
+      "master": "art/masters/streaming-pulverizer.jpg"
     },
     "strobnium": {
       "kind": "component",
       "name": "Strobnium",
       "category": "Armor",
       "image": "images/components/strobnium.png",
-      "image128": "images/components/128/strobnium.png"
+      "image128": "images/components/128/strobnium.png",
+      "master": "art/masters/strobnium.jpg"
     },
     "sub-galactic-fuel-scoop": {
       "kind": "component",
       "name": "Sub-Galactic Fuel Scoop",
       "category": "Engine",
       "image": "images/components/sub-galactic-fuel-scoop.png",
-      "image128": "images/components/128/sub-galactic-fuel-scoop.png"
+      "image128": "images/components/128/sub-galactic-fuel-scoop.png",
+      "master": "art/masters/sub-galactic-fuel-scoop.jpg"
     },
     "super-cargo-pod": {
       "kind": "component",
       "name": "Super Cargo Pod",
       "category": "Mechanical",
       "image": "images/components/super-cargo-pod.png",
-      "image128": "images/components/128/super-cargo-pod.png"
+      "image128": "images/components/128/super-cargo-pod.png",
+      "master": "art/masters/super-cargo-pod.jpg"
     },
     "super-driver-8": {
       "kind": "component",
       "name": "Super Driver 8",
       "category": "Orbital",
       "image": "images/components/super-driver-8.png",
-      "image128": "images/components/128/super-driver-8.png"
+      "image128": "images/components/128/super-driver-8.png",
+      "master": "art/masters/super-driver-8.jpg"
     },
     "super-driver-9": {
       "kind": "component",
       "name": "Super Driver 9",
       "category": "Orbital",
       "image": "images/components/super-driver-9.png",
-      "image128": "images/components/128/super-driver-9.png"
+      "image128": "images/components/128/super-driver-9.png",
+      "master": "art/masters/super-driver-9.jpg"
     },
     "super-freighter": {
       "kind": "hull",
       "name": "Super Freighter",
       "category": "ShipHull",
       "image": "images/hulls/super-freighter.png",
-      "image128": "images/hulls/128/super-freighter.png"
+      "image128": "images/hulls/128/super-freighter.png",
+      "master": "art/masters/super-freighter.jpg"
     },
     "super-fuel-tank": {
       "kind": "component",
       "name": "Super Fuel Tank",
       "category": "Mechanical",
       "image": "images/components/super-fuel-tank.png",
-      "image128": "images/components/128/super-fuel-tank.png"
+      "image128": "images/components/128/super-fuel-tank.png",
+      "master": "art/masters/super-fuel-tank.jpg"
     },
     "super-fuel-xport": {
       "kind": "hull",
       "name": "Super-Fuel Xport",
       "category": "ShipHull",
       "image": "images/hulls/super-fuel-xport.png",
-      "image128": "images/hulls/128/super-fuel-xport.png"
+      "image128": "images/hulls/128/super-fuel-xport.png",
+      "master": "art/masters/super-fuel-xport.jpg"
     },
     "super-mine-layer": {
       "kind": "hull",
       "name": "Super Mine Layer",
       "category": "ShipHull",
       "image": "images/hulls/super-mine-layer.png",
-      "image128": "images/hulls/128/super-mine-layer.png"
+      "image128": "images/hulls/128/super-mine-layer.png",
+      "master": "art/masters/super-mine-layer.jpg"
     },
     "super-stealth-cloak": {
       "kind": "component",
       "name": "Super-Stealth Cloak",
       "category": "Electrical",
       "image": "images/components/super-stealth-cloak.png",
-      "image128": "images/components/128/super-stealth-cloak.png"
+      "image128": "images/components/128/super-stealth-cloak.png",
+      "master": "art/masters/super-stealth-cloak.jpg"
     },
     "superlatanium": {
       "kind": "component",
       "name": "Superlatanium",
       "category": "Armor",
       "image": "images/components/superlatanium.png",
-      "image128": "images/components/128/superlatanium.png"
+      "image128": "images/components/128/superlatanium.png",
+      "master": "art/masters/superlatanium.jpg"
     },
     "symbiotic-armor": {
       "kind": "component",
       "name": "Symbiotic Armor",
       "category": "Armor",
       "image": "images/components/symbiotic-armor.png",
-      "image128": "images/components/128/symbiotic-armor.png"
+      "image128": "images/components/128/symbiotic-armor.png",
+      "master": "art/masters/symbiotic-armor.jpg"
     },
     "syncro-sapper": {
       "kind": "component",
       "name": "Syncro Sapper",
       "category": "BeamWeapon",
       "image": "images/components/syncro-sapper.png",
-      "image128": "images/components/128/syncro-sapper.png"
+      "image128": "images/components/128/syncro-sapper.png",
+      "master": "art/masters/syncro-sapper.jpg"
     },
     "tachyon-detector": {
       "kind": "component",
       "name": "Tachyon Detector",
       "category": "Electrical",
       "image": "images/components/tachyon-detector.png",
-      "image128": "images/components/128/tachyon-detector.png"
+      "image128": "images/components/128/tachyon-detector.png",
+      "master": "art/masters/tachyon-detector.jpg"
     },
     "temp-terraform-11": {
       "kind": "component",
       "name": "Temp Terraform \u00b111",
       "category": "Terraforming",
       "image": "images/components/temp-terraform-11.png",
-      "image128": "images/components/128/temp-terraform-11.png"
+      "image128": "images/components/128/temp-terraform-11.png",
+      "master": "art/masters/temp-terraform-11.jpg"
     },
     "temp-terraform-15": {
       "kind": "component",
       "name": "Temp Terraform \u00b115",
       "category": "Terraforming",
       "image": "images/components/temp-terraform-15.png",
-      "image128": "images/components/128/temp-terraform-15.png"
+      "image128": "images/components/128/temp-terraform-15.png",
+      "master": "art/masters/temp-terraform-15.jpg"
     },
     "temp-terraform-3": {
       "kind": "component",
       "name": "Temp Terraform \u00b13",
       "category": "Terraforming",
       "image": "images/components/temp-terraform-3.png",
-      "image128": "images/components/128/temp-terraform-3.png"
+      "image128": "images/components/128/temp-terraform-3.png",
+      "master": "art/masters/temp-terraform-3.jpg"
     },
     "temp-terraform-7": {
       "kind": "component",
       "name": "Temp Terraform \u00b17",
       "category": "Terraforming",
       "image": "images/components/temp-terraform-7.png",
-      "image128": "images/components/128/temp-terraform-7.png"
+      "image128": "images/components/128/temp-terraform-7.png",
+      "master": "art/masters/temp-terraform-7.jpg"
     },
     "titan-cargo-pod": {
       "kind": "component",
       "name": "Titan Cargo Pod",
       "category": "Mechanical",
       "image": "images/components/titan-cargo-pod.png",
-      "image128": "images/components/128/titan-cargo-pod.png"
+      "image128": "images/components/128/titan-cargo-pod.png",
+      "master": "art/masters/titan-cargo-pod.jpg"
     },
     "total-terraform-10": {
       "kind": "component",
       "name": "Total Terraform \u00b110",
       "category": "Terraforming",
       "image": "images/components/total-terraform-10.png",
-      "image128": "images/components/128/total-terraform-10.png"
+      "image128": "images/components/128/total-terraform-10.png",
+      "master": "art/masters/total-terraform-10.jpg"
     },
     "total-terraform-15": {
       "kind": "component",
       "name": "Total Terraform \u00b115",
       "category": "Terraforming",
       "image": "images/components/total-terraform-15.png",
-      "image128": "images/components/128/total-terraform-15.png"
+      "image128": "images/components/128/total-terraform-15.png",
+      "master": "art/masters/total-terraform-15.jpg"
     },
     "total-terraform-20": {
       "kind": "component",
       "name": "Total Terraform \u00b120",
       "category": "Terraforming",
       "image": "images/components/total-terraform-20.png",
-      "image128": "images/components/128/total-terraform-20.png"
+      "image128": "images/components/128/total-terraform-20.png",
+      "master": "art/masters/total-terraform-20.jpg"
     },
     "total-terraform-25": {
       "kind": "component",
       "name": "Total Terraform \u00b125",
       "category": "Terraforming",
       "image": "images/components/total-terraform-25.png",
-      "image128": "images/components/128/total-terraform-25.png"
+      "image128": "images/components/128/total-terraform-25.png",
+      "master": "art/masters/total-terraform-25.jpg"
     },
     "total-terraform-3": {
       "kind": "component",
       "name": "Total Terraform \u00b13",
       "category": "Terraforming",
       "image": "images/components/total-terraform-3.png",
-      "image128": "images/components/128/total-terraform-3.png"
+      "image128": "images/components/128/total-terraform-3.png",
+      "master": "art/masters/total-terraform-3.jpg"
     },
     "total-terraform-30": {
       "kind": "component",
       "name": "Total Terraform \u00b130",
       "category": "Terraforming",
       "image": "images/components/total-terraform-30.png",
-      "image128": "images/components/128/total-terraform-30.png"
+      "image128": "images/components/128/total-terraform-30.png",
+      "master": "art/masters/total-terraform-30.jpg"
     },
     "total-terraform-40": {
       "kind": "component",
       "name": "Total Terraform +/-40",
       "category": "Terraforming",
       "image": "images/components/total-terraform-40.png",
-      "image128": "images/components/128/total-terraform-40.png"
+      "image128": "images/components/128/total-terraform-40.png",
+      "master": "art/masters/total-terraform-40.jpg"
     },
     "total-terraform-5": {
       "kind": "component",
       "name": "Total Terraform \u00b15",
       "category": "Terraforming",
       "image": "images/components/total-terraform-5.png",
-      "image128": "images/components/128/total-terraform-5.png"
+      "image128": "images/components/128/total-terraform-5.png",
+      "master": "art/masters/total-terraform-5.jpg"
     },
     "total-terraform-7": {
       "kind": "component",
       "name": "Total Terraform \u00b17",
       "category": "Terraforming",
       "image": "images/components/total-terraform-7.png",
-      "image128": "images/components/128/total-terraform-7.png"
+      "image128": "images/components/128/total-terraform-7.png",
+      "master": "art/masters/total-terraform-7.jpg"
     },
     "trans-galactic-drive": {
       "kind": "component",
       "name": "Trans-Galactic Drive",
       "category": "Engine",
       "image": "images/components/trans-galactic-drive.png",
-      "image128": "images/components/128/trans-galactic-drive.png"
+      "image128": "images/components/128/trans-galactic-drive.png",
+      "master": "art/masters/trans-galactic-drive.jpg"
     },
     "trans-galactic-fuel-scoop": {
       "kind": "component",
       "name": "Trans-Galactic Fuel Scoop",
       "category": "Engine",
       "image": "images/components/trans-galactic-fuel-scoop.png",
-      "image128": "images/components/128/trans-galactic-fuel-scoop.png"
+      "image128": "images/components/128/trans-galactic-fuel-scoop.png",
+      "master": "art/masters/trans-galactic-fuel-scoop.jpg"
     },
     "trans-galactic-mizer-scoop": {
       "kind": "component",
       "name": "Trans-Galactic Mizer Scoop",
       "category": "Engine",
       "image": "images/components/trans-galactic-mizer-scoop.png",
-      "image128": "images/components/128/trans-galactic-mizer-scoop.png"
+      "image128": "images/components/128/trans-galactic-mizer-scoop.png",
+      "master": "art/masters/trans-galactic-mizer-scoop.jpg"
     },
     "trans-galactic-super-scoop": {
       "kind": "component",
       "name": "Trans-Galactic Super Scoop",
       "category": "Engine",
       "image": "images/components/trans-galactic-super-scoop.png",
-      "image128": "images/components/128/trans-galactic-super-scoop.png"
+      "image128": "images/components/128/trans-galactic-super-scoop.png",
+      "master": "art/masters/trans-galactic-super-scoop.jpg"
     },
     "trans-star-10": {
       "kind": "component",
       "name": "Trans-Star 10",
       "category": "Engine",
       "image": "images/components/trans-star-10.png",
-      "image128": "images/components/128/trans-star-10.png"
+      "image128": "images/components/128/trans-star-10.png",
+      "master": "art/masters/trans-star-10.jpg"
     },
     "transport-cloaking": {
       "kind": "component",
       "name": "Transport Cloaking",
       "category": "Electrical",
       "image": "images/components/transport-cloaking.png",
-      "image128": "images/components/128/transport-cloaking.png"
+      "image128": "images/components/128/transport-cloaking.png",
+      "master": "art/masters/transport-cloaking.jpg"
     },
     "tritanium": {
       "kind": "component",
       "name": "Tritanium",
       "category": "Armor",
       "image": "images/components/tritanium.png",
-      "image128": "images/components/128/tritanium.png"
+      "image128": "images/components/128/tritanium.png",
+      "master": "art/masters/tritanium.jpg"
     },
     "ultra-driver-10": {
       "kind": "component",
       "name": "Ultra Driver 10",
       "category": "Orbital",
       "image": "images/components/ultra-driver-10.png",
-      "image128": "images/components/128/ultra-driver-10.png"
+      "image128": "images/components/128/ultra-driver-10.png",
+      "master": "art/masters/ultra-driver-10.jpg"
     },
     "ultra-driver-11": {
       "kind": "component",
       "name": "Ultra Driver 11",
       "category": "Orbital",
       "image": "images/components/ultra-driver-11.png",
-      "image128": "images/components/128/ultra-driver-11.png"
+      "image128": "images/components/128/ultra-driver-11.png",
+      "master": "art/masters/ultra-driver-11.jpg"
     },
     "ultra-driver-12": {
       "kind": "component",
       "name": "Ultra Driver 12",
       "category": "Orbital",
       "image": "images/components/ultra-driver-12.png",
-      "image128": "images/components/128/ultra-driver-12.png"
+      "image128": "images/components/128/ultra-driver-12.png",
+      "master": "art/masters/ultra-driver-12.jpg"
     },
     "ultra-driver-13": {
       "kind": "component",
       "name": "Ultra Driver 13",
       "category": "Orbital",
       "image": "images/components/ultra-driver-13.png",
-      "image128": "images/components/128/ultra-driver-13.png"
+      "image128": "images/components/128/ultra-driver-13.png",
+      "master": "art/masters/ultra-driver-13.jpg"
     },
     "ultra-driver-14": {
       "kind": "component",
       "name": "Ultra Driver 14",
       "category": "Orbital",
       "image": "images/components/ultra-driver-14.png",
-      "image128": "images/components/128/ultra-driver-14.png"
+      "image128": "images/components/128/ultra-driver-14.png",
+      "master": "art/masters/ultra-driver-14.jpg"
     },
     "ultra-miner": {
       "kind": "hull",
       "name": "Ultra-Miner",
       "category": "ShipHull",
       "image": "images/hulls/ultra-miner.png",
-      "image128": "images/hulls/128/ultra-miner.png"
+      "image128": "images/hulls/128/ultra-miner.png",
+      "master": "art/masters/ultra-miner.jpg"
     },
     "ultra-station": {
       "kind": "hull",
       "name": "Ultra Station",
       "category": "StarbaseHull",
       "image": "images/hulls/ultra-station.png",
-      "image128": "images/hulls/128/ultra-station.png"
+      "image128": "images/hulls/128/ultra-station.png",
+      "master": "art/masters/ultra-station.jpg"
     },
     "ultra-stealth-cloak": {
       "kind": "component",
       "name": "Ultra-Stealth Cloak",
       "category": "Electrical",
       "image": "images/components/ultra-stealth-cloak.png",
-      "image128": "images/components/128/ultra-stealth-cloak.png"
+      "image128": "images/components/128/ultra-stealth-cloak.png",
+      "master": "art/masters/ultra-stealth-cloak.jpg"
     },
     "upsilon-torpedo": {
       "kind": "component",
       "name": "Upsilon Torpedo",
       "category": "Torpedo",
       "image": "images/components/upsilon-torpedo.png",
-      "image128": "images/components/128/upsilon-torpedo.png"
+      "image128": "images/components/128/upsilon-torpedo.png",
+      "master": "art/masters/upsilon-torpedo.jpg"
     },
     "valanium": {
       "kind": "component",
       "name": "Valanium",
       "category": "Armor",
       "image": "images/components/valanium.png",
-      "image128": "images/components/128/valanium.png"
+      "image128": "images/components/128/valanium.png",
+      "master": "art/masters/valanium.jpg"
     },
     "vector-thruster": {
       "kind": "component",
       "name": "Vector Thruster",
       "category": "Engine",
       "image": "images/components/vector-thruster.png",
-      "image128": "images/components/128/vector-thruster.png"
+      "image128": "images/components/128/vector-thruster.png",
+      "master": "art/masters/vector-thruster.jpg"
     },
     "viewer-50": {
       "kind": "component",
       "name": "Viewer 50",
       "category": "PlanetaryScanner",
       "image": "images/components/viewer-50.png",
-      "image128": "images/components/128/viewer-50.png"
+      "image128": "images/components/128/viewer-50.png",
+      "master": "art/masters/viewer-50.jpg"
     },
     "viewer-90": {
       "kind": "component",
       "name": "Viewer 90",
       "category": "PlanetaryScanner",
       "image": "images/components/viewer-90.png",
-      "image128": "images/components/128/viewer-90.png"
+      "image128": "images/components/128/viewer-90.png",
+      "master": "art/masters/viewer-90.jpg"
     },
     "void-bomb": {
       "kind": "component",
       "name": "Void Bomb",
       "category": "Bomb",
       "image": "images/components/void-bomb.png",
-      "image128": "images/components/128/void-bomb.png"
+      "image128": "images/components/128/void-bomb.png",
+      "master": "art/masters/void-bomb.jpg"
     },
     "void-cloak": {
       "kind": "component",
       "name": "Void Cloak",
       "category": "Electrical",
       "image": "images/components/void-cloak.png",
-      "image128": "images/components/128/void-cloak.png"
+      "image128": "images/components/128/void-cloak.png",
+      "master": "art/masters/void-cloak.jpg"
     },
     "void-lance": {
       "kind": "component",
       "name": "Void Lance",
       "category": "BeamWeapon",
       "image": "images/components/void-lance.png",
-      "image128": "images/components/128/void-lance.png"
+      "image128": "images/components/128/void-lance.png",
+      "master": "art/masters/void-lance.jpg"
     },
     "void-scoop": {
       "kind": "component",
       "name": "Void Scoop",
       "category": "Engine",
       "image": "images/components/void-scoop.png",
-      "image128": "images/components/128/void-scoop.png"
+      "image128": "images/components/128/void-scoop.png",
+      "master": "art/masters/void-scoop.jpg"
     },
     "warden": {
       "kind": "hull",
       "name": "Warden",
       "category": "ShipHull",
       "image": "images/hulls/warden.png",
-      "image128": "images/hulls/128/warden.png"
+      "image128": "images/hulls/128/warden.png",
+      "master": "art/masters/warden.jpg"
     },
     "wolverine-diffuse-shield": {
       "kind": "component",
       "name": "Wolverine Diffuse Shield",
       "category": "Shield",
       "image": "images/components/wolverine-diffuse-shield.png",
-      "image128": "images/components/128/wolverine-diffuse-shield.png"
+      "image128": "images/components/128/wolverine-diffuse-shield.png",
+      "master": "art/masters/wolverine-diffuse-shield.jpg"
     },
     "x-ray-laser": {
       "kind": "component",
       "name": "X-Ray Laser",
       "category": "BeamWeapon",
       "image": "images/components/x-ray-laser.png",
-      "image128": "images/components/128/x-ray-laser.png"
+      "image128": "images/components/128/x-ray-laser.png",
+      "master": "art/masters/x-ray-laser.jpg"
     },
     "yakimora-light-phaser": {
       "kind": "component",
       "name": "Yakimora Light Phaser",
       "category": "BeamWeapon",
       "image": "images/components/yakimora-light-phaser.png",
-      "image128": "images/components/128/yakimora-light-phaser.png"
+      "image128": "images/components/128/yakimora-light-phaser.png",
+      "master": "art/masters/yakimora-light-phaser.jpg"
     },
     "zero-point-generator": {
       "kind": "component",
       "name": "Zero-Point Generator",
       "category": "Electrical",
       "image": "images/components/zero-point-generator.png",
-      "image128": "images/components/128/zero-point-generator.png"
+      "image128": "images/components/128/zero-point-generator.png",
+      "master": "art/masters/zero-point-generator.jpg"
     }
   }
 }
