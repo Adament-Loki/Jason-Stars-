@@ -4,6 +4,7 @@
   "name": "Ultra-Stealth Cloak",
   "description": "Best cloak: 85% (540 cloak units).",
   "category": "Electrical",
+  "sortNumber": 22,
   "slotType": "Electrical",
   "image": "images/components/ultra-stealth-cloak.png",
   "techLevel": {

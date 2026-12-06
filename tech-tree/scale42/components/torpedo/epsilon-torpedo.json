@@ -4,6 +4,7 @@
   "name": "Epsilon Torpedo",
   "description": "Torpedo: power 48, range 5, accuracy 65%, initiative 2.",
   "category": "Torpedo",
+  "sortNumber": 4,
   "slotType": "Torpedo",
   "image": "images/components/epsilon-torpedo.png",
   "techLevel": {

@@ -378,6 +378,7 @@ function LrtPage({ editor }: { editor: Editor }) {
   const { race, setRace, errors } = editor;
   const duplicate = errorsMatching(errors, "unknown or duplicate LRT");
   const forbidden = errors.filter((error) => error.includes("cannot take"));
+  const grText = useGrSplitText();
   return (
     <>
       {duplicate.map((error) => (
@@ -391,7 +392,8 @@ function LrtPage({ editor }: { editor: Editor }) {
           const blocked = race.prt === "WM" && lrt.id === "AdvancedMinefields";
           const reasonId = blocked ? "wm-minefields" : undefined;
           return (
-            <label key={lrt.id} className="lrt-check">
+            <div key={lrt.id}>
+            <label className="lrt-check">
               <input
                 type="checkbox"
                 checked={checked}
@@ -418,11 +420,36 @@ function LrtPage({ editor }: { editor: Editor }) {
                   </p>
                 ))}
             </label>
+            {lrt.id === "GeneralizedResearch" ? <p className="hint">{grText}</p> : null}
+            </div>
           );
         })}
       </div>
     </>
   );
+}
+
+function useGrSplitText(): string {
+  const [text, setText] = useState("The field split is read from the research config.");
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/research/config")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: unknown) => {
+        if (cancelled || !body || typeof body !== "object") return;
+        const weights = (body as { generalizedResearch?: { primaryLabel?: unknown; otherLabel?: unknown } }).generalizedResearch;
+        const primary = weights?.primaryLabel;
+        const other = weights?.otherLabel;
+        if (typeof primary === "string" && typeof other === "string") {
+          setText(`${primary} of the research pool goes to the primary field and ${other} to each of the other seven fields.`);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return text;
 }
 
 function HabPage({ editor }: { editor: Editor }) {
@@ -665,6 +692,7 @@ function ResearchPage({ editor }: { editor: Editor }) {
   return (
     <>
       <p className="hint">Cheap is a 50% discount. Expensive is a 75% surcharge.</p>
+      <p className="hint">Miniaturization and Planetary/Orbital start at 0 with the Normal cost factor. They are not priced on this step.</p>
       <div className="research-list">
         {TECH_FIELDS.map((field, index) => {
           const base = baseline[index] ?? 0;

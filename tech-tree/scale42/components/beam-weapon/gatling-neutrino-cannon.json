@@ -4,6 +4,7 @@
   "name": "Gatling Neutrino Cannon",
   "description": "Gatling beam: hits all targets in range.",
   "category": "BeamWeapon",
+  "sortNumber": 11,
   "slotType": "Beam",
   "image": "images/components/gatling-neutrino-cannon.png",
   "techLevel": {
@@ -11,7 +12,7 @@
     "weapons": 24,
     "propulsion": 0,
     "construction": 0,
-    "electronics": 0,
+    "electronics": 18,
     "biotechnology": 0,
     "miniaturization": 0,
     "planetary": 0

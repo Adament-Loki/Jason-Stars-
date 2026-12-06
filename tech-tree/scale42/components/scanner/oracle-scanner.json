@@ -4,6 +4,7 @@
   "name": "Oracle Scanner",
   "description": "Deep-space scanner with excellent penetration.",
   "category": "Scanner",
+  "sortNumber": 19,
   "slotType": "Scanner",
   "image": "images/components/oracle-scanner.png",
   "techLevel": {

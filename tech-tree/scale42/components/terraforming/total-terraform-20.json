@@ -4,6 +4,7 @@
   "name": "Total Terraform ±20",
   "description": "Terraforming: shifts all three environment values by up to 20 clicks toward ideal.",
   "category": "Terraforming",
+  "sortNumber": 18,
   "slotType": "None",
   "image": "images/components/total-terraform-20.png",
   "techLevel": {

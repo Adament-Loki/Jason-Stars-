@@ -4,6 +4,7 @@
   "name": "Scoper 150",
   "description": "Planetary scanner: 150 ly range.",
   "category": "PlanetaryScanner",
+  "sortNumber": 3,
   "slotType": "None",
   "image": "images/components/scoper-150.png",
   "techLevel": {

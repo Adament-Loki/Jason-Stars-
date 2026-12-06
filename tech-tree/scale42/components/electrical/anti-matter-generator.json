@@ -4,6 +4,7 @@
   "name": "Anti-matter Generator",
   "description": "200 mg fuel tank that also generates 50 mg of fuel per year.",
   "category": "Electrical",
+  "sortNumber": 2,
   "slotType": "Electrical",
   "image": "images/components/anti-matter-generator.png",
   "techLevel": {

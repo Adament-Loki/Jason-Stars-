@@ -4,6 +4,7 @@
   "name": "Vector Thruster",
   "description": "Maneuvering engine for capital hulls: +1 battle speed and no initiative bonus. Does not move the ship between stars.",
   "category": "Engine",
+  "sortNumber": 1,
   "slotType": "ManeuverEngine",
   "image": "images/components/vector-thruster.png",
   "techLevel": {

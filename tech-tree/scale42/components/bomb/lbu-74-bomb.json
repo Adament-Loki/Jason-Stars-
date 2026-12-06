@@ -4,6 +4,7 @@
   "name": "LBU-74 Bomb",
   "description": "Installation-buster bomb (LBU): destroys 45 installations per bomb, kills 0.4% of colonists.",
   "category": "Bomb",
+  "sortNumber": 4,
   "slotType": "Bomb",
   "image": "images/components/lbu-74-bomb.png",
   "techLevel": {

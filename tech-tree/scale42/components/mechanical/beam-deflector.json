@@ -4,6 +4,7 @@
   "name": "Beam Deflector",
   "description": "Reduces damage taken from beam weapons by 10%.",
   "category": "Mechanical",
+  "sortNumber": 7,
   "slotType": "Mechanical",
   "image": "images/components/beam-deflector.png",
   "techLevel": {

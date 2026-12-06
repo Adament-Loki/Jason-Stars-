@@ -4,6 +4,7 @@
   "name": "Robber Baron Scanner",
   "description": "Scanner 220/120 ly that can steal cargo from fleets and planets.",
   "category": "Scanner",
+  "sortNumber": 11,
   "slotType": "Scanner",
   "image": "images/components/robber-baron-scanner.png",
   "techLevel": {

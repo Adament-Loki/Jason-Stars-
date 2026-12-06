@@ -7,10 +7,14 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  define: {
+    __FEATURE_TECH_EDITOR__: JSON.stringify(process.env.FEATURE_TECH_EDITOR === "true"),
+  },
   resolve: {
     alias: {
       "@jason-stars/contracts": path.join(here, "../contracts/src/index.ts"),
       "@jason-stars/engine/race": path.join(here, "../engine/src/race/index.ts"),
+      "@jason-stars/engine/research/client": path.join(here, "../engine/src/research/client.ts"),
     },
   },
   server: {

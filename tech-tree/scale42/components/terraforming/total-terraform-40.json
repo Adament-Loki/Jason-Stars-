@@ -4,6 +4,7 @@
   "name": "Total Terraform +/-40",
   "description": "Terraforms all three environment variables by up to 40 steps each.",
   "category": "Terraforming",
+  "sortNumber": 21,
   "slotType": "None",
   "image": "images/components/total-terraform-40.png",
   "techLevel": {

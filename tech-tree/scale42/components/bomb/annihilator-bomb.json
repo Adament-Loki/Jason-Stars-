@@ -4,6 +4,7 @@
   "name": "Annihilator Bomb",
   "description": "Smart bomb: kills 7% of colonists per bomb and ignores planetary defenses.",
   "category": "Bomb",
+  "sortNumber": 16,
   "slotType": "Bomb",
   "image": "images/components/annihilator-bomb.png",
   "techLevel": {

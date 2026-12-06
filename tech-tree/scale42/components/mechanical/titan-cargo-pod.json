@@ -4,6 +4,7 @@
   "name": "Titan Cargo Pod",
   "description": "Huge cargo pod for freighters and hulls with spare General slots.",
   "category": "Mechanical",
+  "sortNumber": 14,
   "slotType": "Mechanical",
   "image": "images/components/titan-cargo-pod.png",
   "techLevel": {

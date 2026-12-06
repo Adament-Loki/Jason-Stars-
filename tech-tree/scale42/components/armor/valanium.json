@@ -4,6 +4,7 @@
   "name": "Valanium",
   "description": "Armor plating: 500 damage points at 40 kT.",
   "category": "Armor",
+  "sortNumber": 12,
   "slotType": "Armor",
   "image": "images/components/valanium.png",
   "techLevel": {

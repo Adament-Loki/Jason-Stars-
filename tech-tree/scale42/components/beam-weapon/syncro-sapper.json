@@ -4,6 +4,7 @@
   "name": "Syncro Sapper",
   "description": "Shield sapper (damages shields only): power 541, range 3, initiative 14.",
   "category": "BeamWeapon",
+  "sortNumber": 23,
   "slotType": "Beam",
   "image": "images/components/syncro-sapper.png",
   "techLevel": {

@@ -60,6 +60,12 @@ h1 {
   font-weight: 650;
 }
 
+.view-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 form {
   display: flex;
   flex-wrap: wrap;
@@ -97,6 +103,13 @@ select {
 
 input {
   width: 11rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.1rem;
+  min-height: 1.1rem;
+  padding: 0;
 }
 
 button {
@@ -343,6 +356,11 @@ canvas:active {
 @media (max-width: 720px) {
   .top {
     align-items: stretch;
+  }
+
+  .top > button {
+    align-self: flex-start;
+    width: auto;
   }
 
   form,

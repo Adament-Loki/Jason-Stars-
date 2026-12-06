@@ -4,6 +4,7 @@
   "name": "Aegis Lattice",
   "description": "Woven energy lattice shield for ships that expect to be shot at for a long time.",
   "category": "Shield",
+  "sortNumber": 15,
   "slotType": "Shield",
   "image": "images/components/aegis-lattice.png",
   "techLevel": {

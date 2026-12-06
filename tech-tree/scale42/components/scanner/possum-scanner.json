@@ -4,6 +4,7 @@
   "name": "Possum Scanner",
   "description": "Scanner: 150 ly range.",
   "category": "Scanner",
+  "sortNumber": 7,
   "slotType": "Scanner",
   "image": "images/components/possum-scanner.png",
   "techLevel": {

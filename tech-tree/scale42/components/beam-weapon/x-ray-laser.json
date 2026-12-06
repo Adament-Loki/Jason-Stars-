@@ -4,6 +4,7 @@
   "name": "X-Ray Laser",
   "description": "Beam weapon: power 16, range 1, initiative 9.",
   "category": "BeamWeapon",
+  "sortNumber": 3,
   "slotType": "Beam",
   "image": "images/components/x-ray-laser.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Juggernaut Missile",
   "description": "Capital-ship missile: power 150, range 5, accuracy 20%, initiative 1.",
   "category": "Torpedo",
+  "sortNumber": 8,
   "slotType": "Torpedo",
   "image": "images/components/juggernaut-missile.png",
   "techLevel": {

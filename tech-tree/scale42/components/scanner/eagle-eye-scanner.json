@@ -4,6 +4,7 @@
   "name": "Eagle Eye Scanner",
   "description": "Scanner: 335 ly range.",
   "category": "Scanner",
+  "sortNumber": 16,
   "slotType": "Scanner",
   "image": "images/components/eagle-eye-scanner.png",
   "techLevel": {

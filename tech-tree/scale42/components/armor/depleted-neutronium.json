@@ -4,6 +4,7 @@
   "name": "Depleted Neutronium",
   "description": "An example of the power of miniaturization, a 200 armor with a built-in 25% cloak.",
   "category": "Armor",
+  "sortNumber": 8,
   "slotType": "Armor",
   "image": "images/components/depleted-neutronium.png",
   "techLevel": {

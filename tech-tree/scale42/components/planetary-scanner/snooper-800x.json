@@ -4,6 +4,7 @@
   "name": "Snooper 800X",
   "description": "Planetary scanner: 800 ly range, 400 ly penetrating.",
   "category": "PlanetaryScanner",
+  "sortNumber": 10,
   "slotType": "None",
   "image": "images/components/snooper-800x.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Stargate 100/any",
   "description": "Starbase stargate: safe up to 100 kT over any.",
   "category": "Orbital",
+  "sortNumber": 7,
   "slotType": "Orbital",
   "image": "images/components/stargate-100-any.png",
   "techLevel": {

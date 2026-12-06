@@ -4,6 +4,7 @@
   "name": "Jump Gate",
   "description": "Mystery Trader part that gives the ship a stargate-like jump ability.",
   "category": "Mechanical",
+  "sortNumber": 2,
   "slotType": "Mechanical",
   "image": "images/components/jump-gate.png",
   "techLevel": {

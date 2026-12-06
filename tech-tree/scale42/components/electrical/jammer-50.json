@@ -4,6 +4,7 @@
   "name": "Jammer 50",
   "description": "Deflects 50% of incoming torpedoes.",
   "category": "Electrical",
+  "sortNumber": 15,
   "slotType": "Electrical",
   "image": "images/components/jammer-50.png",
   "techLevel": {

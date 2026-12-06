@@ -4,6 +4,7 @@
   "name": "Mole Scanner",
   "description": "Scanner: 100 ly range.",
   "category": "Scanner",
+  "sortNumber": 5,
   "slotType": "Scanner",
   "image": "images/components/mole-scanner.png",
   "techLevel": {

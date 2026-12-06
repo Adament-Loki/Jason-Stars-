@@ -4,6 +4,7 @@
   "name": "Enriched Neutron Bomb",
   "description": "Smart bomb: kills 3.5% of colonists per bomb and ignores planetary defenses.",
   "category": "Bomb",
+  "sortNumber": 13,
   "slotType": "Bomb",
   "image": "images/components/enriched-neutron-bomb.png",
   "techLevel": {

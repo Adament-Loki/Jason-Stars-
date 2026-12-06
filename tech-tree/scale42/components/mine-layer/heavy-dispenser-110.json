@@ -4,6 +4,7 @@
   "name": "Heavy Dispenser 110",
   "description": "Heavy mine dispenser (heavy mines): lays 110 mines per year.",
   "category": "MineLayer",
+  "sortNumber": 8,
   "slotType": "MineLayer",
   "image": "images/components/heavy-dispenser-110.png",
   "techLevel": {

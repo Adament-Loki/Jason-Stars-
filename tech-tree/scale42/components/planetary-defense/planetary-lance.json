@@ -4,6 +4,7 @@
   "name": "Planetary Lance",
   "description": "Planetary defense: each unit adds 5.6 coverage against attackers.",
   "category": "PlanetaryDefense",
+  "sortNumber": 7,
   "slotType": "None",
   "image": "images/components/planetary-lance.png",
   "techLevel": {

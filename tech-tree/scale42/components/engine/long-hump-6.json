@@ -4,6 +4,7 @@
   "name": "Long Hump 6",
   "description": "Engine: best at warp 6, free to warp 1, no breakdown risk to warp 9.",
   "category": "Engine",
+  "sortNumber": 9,
   "slotType": "Engine",
   "image": "images/components/long-hump-6.png",
   "techLevel": {

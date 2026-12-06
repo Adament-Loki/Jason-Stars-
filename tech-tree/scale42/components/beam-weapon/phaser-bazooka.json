@@ -4,10 +4,11 @@
   "name": "Phaser Bazooka",
   "description": "Beam weapon: power 26, range 2, initiative 7.",
   "category": "BeamWeapon",
+  "sortNumber": 5,
   "slotType": "Beam",
   "image": "images/components/phaser-bazooka.png",
   "techLevel": {
-    "energy": 0,
+    "energy": 3,
     "weapons": 9,
     "propulsion": 0,
     "construction": 0,

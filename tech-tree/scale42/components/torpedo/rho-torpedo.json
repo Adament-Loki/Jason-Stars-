@@ -4,6 +4,7 @@
   "name": "Rho Torpedo",
   "description": "Torpedo: power 90, range 5, accuracy 75%, initiative 2.",
   "category": "Torpedo",
+  "sortNumber": 7,
   "slotType": "Torpedo",
   "image": "images/components/rho-torpedo.png",
   "techLevel": {

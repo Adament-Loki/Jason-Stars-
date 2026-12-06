@@ -4,6 +4,7 @@
   "name": "Temp Terraform ±15",
   "description": "Terraforming: shifts temperature by up to 15 clicks toward ideal.",
   "category": "Terraforming",
+  "sortNumber": 16,
   "slotType": "None",
   "image": "images/components/temp-terraform-15.png",
   "techLevel": {

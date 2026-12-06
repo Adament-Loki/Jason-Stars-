@@ -4,6 +4,7 @@
   "name": "Stargate any/800",
   "description": "Starbase stargate: safe up to any over 800 ly.",
   "category": "Orbital",
+  "sortNumber": 6,
   "slotType": "Orbital",
   "image": "images/components/stargate-any-800.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Super Fuel Tank",
   "description": "Adds 500 mg of fuel capacity.",
   "category": "Mechanical",
+  "sortNumber": 10,
   "slotType": "Mechanical",
   "image": "images/components/super-fuel-tank.png",
   "techLevel": {

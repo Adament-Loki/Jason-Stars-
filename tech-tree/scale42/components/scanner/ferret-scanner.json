@@ -4,6 +4,7 @@
   "name": "Ferret Scanner",
   "description": "Penetrating scanner: 185 ly normal range, 50 ly planet-penetrating range.",
   "category": "Scanner",
+  "sortNumber": 9,
   "slotType": "Scanner",
   "image": "images/components/ferret-scanner.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Crobmnium",
   "description": "Armor plating: 75 damage points at 56 kT.",
   "category": "Armor",
+  "sortNumber": 2,
   "slotType": "Armor",
   "image": "images/components/crobmnium.png",
   "techLevel": {

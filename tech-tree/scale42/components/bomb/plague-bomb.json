@@ -4,6 +4,7 @@
   "name": "Plague Bomb",
   "description": "Engineered pathogen bomb: deadly to colonists, harmless to buildings.",
   "category": "Bomb",
+  "sortNumber": 17,
   "slotType": "Bomb",
   "image": "images/components/plague-bomb.png",
   "techLevel": {

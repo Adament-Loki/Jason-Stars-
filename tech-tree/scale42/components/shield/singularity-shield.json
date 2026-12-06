@@ -4,16 +4,17 @@
   "name": "Singularity Shield",
   "description": "Bends incoming fire around a micro-singularity. The best shield in the game.",
   "category": "Shield",
+  "sortNumber": 16,
   "slotType": "Shield",
   "image": "images/components/singularity-shield.png",
   "techLevel": {
-    "energy": 39,
+    "energy": 40,
     "weapons": 0,
     "propulsion": 0,
     "construction": 0,
-    "electronics": 18,
+    "electronics": 20,
     "biotechnology": 0,
-    "miniaturization": 0,
+    "miniaturization": 15,
     "planetary": 0
   },
   "requiresPRT": [],
@@ -22,8 +23,8 @@
   "bannedLRT": [],
   "cost": {
     "resources": 90,
-    "ironium": 12,
-    "boranium": 2,
+    "ironium": 10,
+    "boranium": 25,
     "germanium": 60
   },
   "mass": 8,

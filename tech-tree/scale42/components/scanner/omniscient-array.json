@@ -4,6 +4,7 @@
   "name": "Omniscient Array",
   "description": "Sees nearly everything within reach. The best ship scanner.",
   "category": "Scanner",
+  "sortNumber": 20,
   "slotType": "Scanner",
   "image": "images/components/omniscient-array.png",
   "techLevel": {

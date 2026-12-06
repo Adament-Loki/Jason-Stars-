@@ -4,6 +4,7 @@
   "name": "Cheetah Scanner",
   "description": "Scanner: 275 ly range.",
   "category": "Scanner",
+  "sortNumber": 14,
   "slotType": "Scanner",
   "image": "images/components/cheetah-scanner.png",
   "techLevel": {

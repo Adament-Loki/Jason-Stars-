@@ -4,6 +4,7 @@
   "name": "Void Bomb",
   "description": "Smart bomb that collapses a pocket of vacuum over the target. Ignores planetary defenses.",
   "category": "Bomb",
+  "sortNumber": 15,
   "slotType": "Bomb",
   "image": "images/components/void-bomb.png",
   "techLevel": {

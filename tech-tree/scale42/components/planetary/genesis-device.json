@@ -4,6 +4,7 @@
   "name": "Genesis Device",
   "description": "Mystery Trader planetary device: wipes a planet and resets its environment and installations.",
   "category": "Planetary",
+  "sortNumber": 1,
   "slotType": "None",
   "image": "images/components/genesis-device.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Stargate 100/250",
   "description": "Starbase stargate: safe for ships up to 100 kT over up to 250 ly.",
   "category": "Orbital",
+  "sortNumber": 2,
   "slotType": "Orbital",
   "image": "images/components/stargate-100-250.png",
   "techLevel": {

@@ -4,6 +4,7 @@
   "name": "Dark Matter Lattice",
   "description": "Miniaturized dark-matter armor lattice. Far lighter than plate for its strength.",
   "category": "Armor",
+  "sortNumber": 15,
   "slotType": "Armor",
   "image": "images/components/dark-matter-lattice.png",
   "techLevel": {
@@ -22,13 +23,13 @@
   "bannedLRT": [],
   "cost": {
     "resources": 120,
-    "ironium": 20,
-    "boranium": 5,
+    "ironium": 40,
+    "boranium": 15,
     "germanium": 30
   },
   "mass": 45,
   "stats": {
-    "armor": 3000
+    "armor": 3200
   },
   "acquisition": "research",
   "mtOnly": false,

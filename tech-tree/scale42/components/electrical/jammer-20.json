@@ -4,6 +4,7 @@
   "name": "Jammer 20",
   "description": "Deflects 20% of incoming torpedoes.",
   "category": "Electrical",
+  "sortNumber": 13,
   "slotType": "Electrical",
   "image": "images/components/jammer-20.png",
   "techLevel": {

@@ -4,10 +4,11 @@
   "name": "Complete Phase Shield",
   "description": "Shield: absorbs 500 damage points.",
   "category": "Shield",
+  "sortNumber": 13,
   "slotType": "Shield",
   "image": "images/components/complete-phase-shield.png",
   "techLevel": {
-    "energy": 32,
+    "energy": 35,
     "weapons": 0,
     "propulsion": 0,
     "construction": 0,

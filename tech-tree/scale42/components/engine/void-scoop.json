@@ -4,6 +4,7 @@
   "name": "Void Scoop",
   "description": "Late ram scoop that harvests fuel from the void itself above warp 9. Cruiser-size and larger hulls only.",
   "category": "Engine",
+  "sortNumber": 25,
   "slotType": "Engine",
   "image": "images/components/void-scoop.png",
   "techLevel": {

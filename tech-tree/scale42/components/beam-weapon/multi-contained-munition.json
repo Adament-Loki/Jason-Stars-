@@ -4,6 +4,7 @@
   "name": "Multi Contained Munition",
   "description": "Mystery Trader weapon: beam (power 140, range 3) that also scans, cloaks and lays mines.",
   "category": "BeamWeapon",
+  "sortNumber": 14,
   "slotType": "Beam",
   "image": "images/components/multi-contained-munition.png",
   "techLevel": {

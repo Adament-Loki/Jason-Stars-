@@ -4,6 +4,7 @@
   "name": "Multi Cargo Pod",
   "description": "Mystery Trader pod: +250 kT cargo with some armor and a little cloaking.",
   "category": "Mechanical",
+  "sortNumber": 13,
   "slotType": "Mechanical",
   "image": "images/components/multi-cargo-pod.png",
   "techLevel": {

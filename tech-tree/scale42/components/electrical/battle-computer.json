@@ -4,6 +4,7 @@
   "name": "Battle Computer",
   "description": "Boosts torpedo accuracy by 20% and initiative by +1.",
   "category": "Electrical",
+  "sortNumber": 8,
   "slotType": "Electrical",
   "image": "images/components/battle-computer.png",
   "techLevel": {
