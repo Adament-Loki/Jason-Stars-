@@ -186,6 +186,8 @@ export function parseUniverseRequest(
 }
 
 export { BATTLE_SCHEMA_VERSION } from "./battle.js";
+export { foldRecord, lastSeq } from "./battle-fold.js";
+export type { FoldedBattle, FoldedToken } from "./battle-fold.js";
 export type {
   ArmorPrecision,
   AttackWho,

@@ -1,0 +1,12 @@
+export { defaultBattleConfig, parityBattleConfig, resolveConfig } from "./config.js";
+export { buildDesign, starsMq } from "./design-stats.js";
+export type { BuiltDesign, CatalogPart, DesignCatalog } from "./design-stats.js";
+export { attacksPlayer, buildHostility, relationBetween } from "./hostility.js";
+export { applyArmorDamage, attractiveness, beamDamageAtDistance, chebyshev, getMovesForRound, torpedoAccuracy } from "./math.js";
+export { fromLegacy, matchesTarget, resolveTokenPlan, tacticOf, toLegacy, validatePlan } from "./plans.js";
+export type { LegacyPlan, TokenProfile } from "./plans.js";
+export { runBattle, wouldFight } from "./run.js";
+export { canonicalJson, hash32 } from "./seed.js";
+export { equalCostMatch, simulateMany, summarize } from "./simulate.js";
+export type { BattleSummary } from "./simulate.js";
+export { anchorsFor } from "./start-positions.js";

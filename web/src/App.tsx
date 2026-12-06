@@ -5,6 +5,8 @@ import { MapCanvas } from "./MapCanvas";
 import { PlanetSummary } from "./PlanetSummary";
 import { RaceWizard } from "./race/Wizard";
 import { ResearchScreen } from "./research/ResearchScreen";
+import { BattleLab } from "./battle/BattleLab";
+import { BattlePage } from "./battle/BattlePage";
 import { TechEditorGate, TechEditorWindow } from "./editor/gate";
 import { TechTreeWindow } from "./research/TechTree";
 
@@ -33,7 +35,22 @@ function GameApp() {
   const [generating, setGenerating] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
-  const [view, setView] = useState<"universe" | "research">("universe");
+  const [view, setView] = useState<"universe" | "research" | "battle" | "lab">("universe");
+  const [battleLab, setBattleLab] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/battle/meta")
+      .then(async (response) => {
+        if (!response.ok) return;
+        const body = (await response.json()) as { battleLab?: boolean };
+        if (!cancelled) setBattleLab(body.battleLab === true);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -101,7 +118,7 @@ function GameApp() {
       <header className="top">
         <div>
           <p className="eyebrow">Jason Stars</p>
-          <h1>{view === "research" ? "Research" : "Universe"}</h1>
+          <h1>{view === "research" ? "Research" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
           <nav className="view-nav" aria-label="Main">
             <button type="button" aria-current={view === "universe" ? "page" : undefined} onClick={() => setView("universe")}>
               Universe
@@ -109,6 +126,14 @@ function GameApp() {
             <button type="button" aria-current={view === "research" ? "page" : undefined} onClick={() => setView("research")}>
               Research
             </button>
+            <button type="button" aria-current={view === "battle" ? "page" : undefined} onClick={() => setView("battle")}>
+              Battle
+            </button>
+            {battleLab ? (
+              <button type="button" aria-current={view === "lab" ? "page" : undefined} onClick={() => setView("lab")}>
+                Battle lab
+              </button>
+            ) : null}
           </nav>
         </div>
         {view === "universe" ? <form onSubmit={onSubmit}>
@@ -160,6 +185,8 @@ function GameApp() {
       ) : null}
 
       {view === "research" ? <ResearchScreen /> : null}
+      {view === "battle" ? <BattlePage /> : null}
+      {view === "lab" && battleLab ? <BattleLab /> : null}
 
       {view === "universe" ? <section className="map-panel" aria-label="Universe map">
         {universe ? (
