@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "longshot-array",
+  "name": "Longshot Array",
+  "description": "Peerless Scanner, Super Fuel Tank and Stealth Cloak in one Scanner slot.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/longshot-array.png",
+  "techLevel": {
+    "energy": 35,
+    "weapons": 0,
+    "propulsion": 17,
+    "construction": 19,
+    "electronics": 42,
+    "biotechnology": 0,
+    "miniaturization": 39,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 129,
+    "ironium": 17,
+    "boranium": 3,
+    "germanium": 40
+  },
+  "mass": 14,
+  "stats": {
+    "scanRange": 500,
+    "fuelBonus": 500,
+    "cloakUnits": 70,
+    "cloakPercent": 35
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented combined part: stats summed from constituents, cost 1.25x"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "constituents": [
+    "peerless-scanner",
+    "super-fuel-tank",
+    "stealth-cloak"
+  ],
+  "combination": {
+    "costPremium": 1.25,
+    "cloakCap": 0.9,
+    "jammerCap": 0.95
+  },
+  "techSource": "invented"
+}

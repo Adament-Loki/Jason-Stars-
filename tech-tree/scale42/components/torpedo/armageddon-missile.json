@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "armageddon-missile",
+  "name": "Armageddon Missile",
+  "description": "Capital-ship missile: power 525, range 6, accuracy 30%, initiative 3.",
+  "category": "Torpedo",
+  "slotType": "Torpedo",
+  "image": "images/components/armageddon-missile.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 32,
+    "propulsion": 16,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 18,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 24,
+    "ironium": 67,
+    "boranium": 23,
+    "germanium": 16
+  },
+  "mass": 35,
+  "stats": {
+    "power": 525,
+    "range": 6,
+    "initiative": 3,
+    "accuracy": 30,
+    "capitalShipMissile": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgtorp",
+    "index": 11,
+    "bitmapIndex": 203
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

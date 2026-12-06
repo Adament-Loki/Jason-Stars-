@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "phase-drive",
+  "name": "Phase Drive",
+  "description": "Phase-shifting travel engine: free to warp 5 and safe at warp 10.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/phase-drive.png",
+  "techLevel": {
+    "energy": 26,
+    "weapons": 0,
+    "propulsion": 37,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 70,
+    "ironium": 15,
+    "boranium": 20,
+    "germanium": 12
+  },
+  "mass": 24,
+  "stats": {
+    "idealSpeed": 10,
+    "freeSpeed": 5,
+    "maxSafeSpeed": 10,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      40,
+      55,
+      70,
+      85
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "techSource": "invented"
+}

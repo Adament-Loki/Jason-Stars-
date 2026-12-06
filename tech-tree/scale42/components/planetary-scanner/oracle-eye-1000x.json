@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "oracle-eye-1000x",
+  "name": "Oracle Eye 1000X",
+  "description": "Planetary scanner: 1000 ly range, 500 ly penetrating.",
+  "category": "PlanetaryScanner",
+  "slotType": "None",
+  "image": "images/components/oracle-eye-1000x.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 38,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 42
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 170,
+    "ironium": 14,
+    "boranium": 14,
+    "germanium": 120
+  },
+  "mass": 0,
+  "stats": {
+    "scanRange": 1000,
+    "scanRangePen": 500
+  },
+  "acquisition": "research",
+  "verified": false,
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "invented",
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "techSource": "invented"
+}

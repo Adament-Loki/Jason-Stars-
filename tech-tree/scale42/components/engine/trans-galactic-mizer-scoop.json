@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "trans-galactic-mizer-scoop",
+  "name": "Trans-Galactic Mizer Scoop",
+  "description": "Engine: best at warp 10, free to warp 8, no breakdown risk to warp 10. Ram scoop: makes fuel at speed.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/trans-galactic-mizer-scoop.png",
+  "techLevel": {
+    "energy": 11,
+    "weapons": 0,
+    "propulsion": 20,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NRSE"
+  ],
+  "cost": {
+    "resources": 20,
+    "ironium": 5,
+    "boranium": 2,
+    "germanium": 13
+  },
+  "mass": 11,
+  "stats": {
+    "idealSpeed": 10,
+    "freeSpeed": 8,
+    "maxSafeSpeed": 10,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      70,
+      84
+    ],
+    "ramScoop": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "IFE gate: decompile lists index 14 but Technical Reference Guide (TRG) p11 and wiki give IFE only for Fuel Mizer and Galaxy Scoop",
+    "scale42: ram scoops mount only on Cruiser-size and larger hulls (sizeRank >= 3)."
+  ],
+  "legacy": {
+    "table": "rgengine",
+    "index": 14,
+    "bitmapIndex": 11
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "minHullSizeRank": 3,
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "snooper-800x",
+  "name": "Snooper 800X",
+  "description": "Planetary scanner: 800 ly range, 400 ly penetrating.",
+  "category": "PlanetaryScanner",
+  "slotType": "None",
+  "image": "images/components/snooper-800x.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 30,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 36
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 130,
+    "ironium": 12,
+    "boranium": 12,
+    "germanium": 90
+  },
+  "mass": 0,
+  "stats": {
+    "scanRange": 800,
+    "scanRangePen": 400
+  },
+  "acquisition": "research",
+  "verified": false,
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "invented",
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "techSource": "invented"
+}

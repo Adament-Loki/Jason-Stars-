@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "alien-miner",
+  "name": "Alien Miner",
+  "description": "Mystery Trader mining robot (10 kT/yr) with 30% cloak, torpedo jamming and +1/2 battle movement.",
+  "category": "MineRobot",
+  "slotType": "Mining",
+  "image": "images/components/alien-miner.png",
+  "techLevel": {
+    "energy": 13,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 13,
+    "electronics": 10,
+    "biotechnology": 8,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 8,
+    "boranium": 0,
+    "germanium": 2
+  },
+  "mass": 20,
+  "stats": {
+    "miningRate": 10,
+    "cloakUnits": 60,
+    "torpedoJamming": 0.3,
+    "movementBonus": 0.5,
+    "cloakPercent": 30
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgmining",
+    "index": 6,
+    "bitmapIndex": 181
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

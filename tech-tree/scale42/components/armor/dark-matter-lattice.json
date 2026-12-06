@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "dark-matter-lattice",
+  "name": "Dark Matter Lattice",
+  "description": "Miniaturized dark-matter armor lattice. Far lighter than plate for its strength.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/dark-matter-lattice.png",
+  "techLevel": {
+    "energy": 30,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 41,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 30,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 120,
+    "ironium": 20,
+    "boranium": 5,
+    "germanium": 30
+  },
+  "mass": 45,
+  "stats": {
+    "armor": 3000
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

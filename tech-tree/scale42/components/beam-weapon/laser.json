@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "laser",
+  "name": "Laser",
+  "description": "Beam weapon: power 10, range 1, initiative 9.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/laser.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 1,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 5,
+    "ironium": 0,
+    "boranium": 6,
+    "germanium": 0
+  },
+  "mass": 1,
+  "stats": {
+    "power": 10,
+    "range": 1,
+    "initiative": 9
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 0,
+    "bitmapIndex": 28
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

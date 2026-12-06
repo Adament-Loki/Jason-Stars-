@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "gatling-neutrino-cannon",
+  "name": "Gatling Neutrino Cannon",
+  "description": "Gatling beam: hits all targets in range.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/gatling-neutrino-cannon.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 24,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 17,
+    "ironium": 0,
+    "boranium": 28,
+    "germanium": 0
+  },
+  "mass": 3,
+  "stats": {
+    "power": 80,
+    "range": 2,
+    "initiative": 13,
+    "gatling": true,
+    "hitsAllTargets": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 14,
+    "bitmapIndex": 30
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['WM']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

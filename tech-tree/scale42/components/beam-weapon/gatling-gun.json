@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "gatling-gun",
+  "name": "Gatling Gun",
+  "description": "Gatling beam (hits all targets in range): power 31, range 2, initiative 12.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/gatling-gun.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 14,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 13,
+    "ironium": 0,
+    "boranium": 20,
+    "germanium": 0
+  },
+  "mass": 3,
+  "stats": {
+    "power": 31,
+    "range": 2,
+    "initiative": 12,
+    "gatling": true,
+    "hitsAllTargets": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 8,
+    "bitmapIndex": 26
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

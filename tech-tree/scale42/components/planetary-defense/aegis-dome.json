@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "aegis-dome",
+  "name": "Aegis Dome",
+  "description": "Planetary defense: each unit adds 4.6 coverage against attackers.",
+  "category": "PlanetaryDefense",
+  "slotType": "None",
+  "image": "images/components/aegis-dome.png",
+  "techLevel": {
+    "energy": 31,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 34
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 22,
+    "ironium": 6,
+    "boranium": 6,
+    "germanium": 8
+  },
+  "mass": 0,
+  "stats": {
+    "defenseCoverage": 4.6
+  },
+  "acquisition": "research",
+  "verified": false,
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "invented",
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "techSource": "invented"
+}

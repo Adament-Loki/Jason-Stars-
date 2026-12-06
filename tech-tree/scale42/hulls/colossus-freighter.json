@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "colossus-freighter",
+  "name": "Colossus Freighter",
+  "description": "The largest freighter: 6000 kT of cargo for a fleet of one.",
+  "category": "ShipHull",
+  "hullType": "Freighter",
+  "image": "images/hulls/colossus-freighter.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 36,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 180,
+    "ironium": 70,
+    "boranium": 0,
+    "germanium": 30
+  },
+  "mass": 260,
+  "stats": {
+    "armor": 900,
+    "fuelCapacity": 12000,
+    "cargoCapacity": 6000,
+    "initiative": 0,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 4
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 3
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 6
+    },
+    {
+      "type": "Electrical",
+      "count": 2
+    },
+    {
+      "type": "Mechanical",
+      "count": 4
+    }
+  ],
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented hull: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "shipClass": "Freighter",
+  "sizeClass": "large",
+  "sizeRank": 4,
+  "maneuverEngineSlot": false,
+  "techSource": "invented"
+}

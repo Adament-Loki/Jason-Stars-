@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "ultra-driver-13",
+  "name": "Ultra Driver 13",
+  "description": "Mass driver: flings mineral packets at warp 13.",
+  "category": "Orbital",
+  "slotType": "Orbital",
+  "image": "images/components/ultra-driver-13.png",
+  "techLevel": {
+    "energy": 42,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 41
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 676,
+    "ironium": 24,
+    "boranium": 20,
+    "germanium": 20
+  },
+  "mass": 0,
+  "stats": {
+    "packetSpeed": 13
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "Starbase-part costs in the decompile tables are stored doubled; values here match TRG p13 and craig-stars.",
+    "Scale50: gained Planetary/Orbital requirement 46 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['PP']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rgspecialSB",
+    "index": 15,
+    "bitmapIndex": 159
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

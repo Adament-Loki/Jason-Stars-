@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "mine-dispenser-80",
+  "name": "Mine Dispenser 80",
+  "description": "Mine dispenser (standard mines): lays 80 mines per year.",
+  "category": "MineLayer",
+  "slotType": "MineLayer",
+  "image": "images/components/mine-dispenser-80.png",
+  "techLevel": {
+    "energy": 5,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 10,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 65,
+    "ironium": 2,
+    "boranium": 14,
+    "germanium": 10
+  },
+  "mass": 30,
+  "stats": {
+    "mineLayingRate": 80,
+    "minefieldType": "Standard"
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgmines",
+    "index": 2,
+    "bitmapIndex": 130
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SD']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "ultra-driver-14",
+  "name": "Ultra Driver 14",
+  "description": "Mass driver: flings mineral packets at warp 14.",
+  "category": "Orbital",
+  "slotType": "Orbital",
+  "image": "images/components/ultra-driver-14.png",
+  "techLevel": {
+    "energy": 33,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 42
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 800,
+    "ironium": 28,
+    "boranium": 24,
+    "germanium": 24
+  },
+  "mass": 0,
+  "stats": {
+    "packetSpeed": 14
+  },
+  "acquisition": "research",
+  "verified": false,
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "invented",
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "techSource": "invented"
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "citadel-station",
+  "name": "Citadel Station",
+  "description": "Fortress starbase. Alternate Reality races reach it sooner.",
+  "category": "StarbaseHull",
+  "hullType": "Starbase",
+  "image": "images/hulls/citadel-station.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 39,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 38
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 900,
+    "ironium": 140,
+    "boranium": 100,
+    "germanium": 380
+  },
+  "mass": 0,
+  "stats": {
+    "armor": 3200,
+    "fuelCapacity": 0,
+    "initiative": 20,
+    "dockCapacity": -1,
+    "repairBonus": 0.2,
+    "rangeBonus": 1,
+    "maxPopulation": 4000000,
+    "innateScanRangePenFactor": 0.5
+  },
+  "slots": [
+    {
+      "type": "OrbitalElectrical",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 28
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "Shield",
+      "count": 32
+    },
+    {
+      "type": "Shield",
+      "count": 32
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "Weapon",
+      "count": 28
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 24
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 24
+    },
+    {
+      "type": "OrbitalElectrical",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 28
+    }
+  ],
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented hull: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techByPRT": {
+    "AR": {
+      "planetary": 30
+    }
+  },
+  "techSource": "invented"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "jammer-20",
+  "name": "Jammer 20",
+  "description": "Deflects 20% of incoming torpedoes.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/jammer-20.png",
+  "techLevel": {
+    "energy": 8,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 17,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 1,
+    "boranium": 0,
+    "germanium": 5
+  },
+  "mass": 1,
+  "stats": {
+    "torpedoJamming": 0.2
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 9,
+    "bitmapIndex": 121
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

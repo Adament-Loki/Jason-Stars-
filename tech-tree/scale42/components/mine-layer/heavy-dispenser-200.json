@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "heavy-dispenser-200",
+  "name": "Heavy Dispenser 200",
+  "description": "Heavy mine dispenser (heavy mines): lays 200 mines per year.",
+  "category": "MineLayer",
+  "slotType": "MineLayer",
+  "image": "images/components/heavy-dispenser-200.png",
+  "techLevel": {
+    "energy": 24,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 12,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 90,
+    "ironium": 2,
+    "boranium": 45,
+    "germanium": 5
+  },
+  "mass": 20,
+  "stats": {
+    "mineLayingRate": 200,
+    "minefieldType": "Heavy"
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgmines",
+    "index": 6,
+    "bitmapIndex": 137
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SD']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "miner",
+  "name": "Miner",
+  "description": "Remote-mining hull. Requires ARM; not for OBRM.",
+  "category": "ShipHull",
+  "hullType": "Miner",
+  "shipClass": "Miner",
+  "image": "images/hulls/miner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 7,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "ARM"
+  ],
+  "bannedLRT": [
+    "OBRM"
+  ],
+  "cost": {
+    "resources": 110,
+    "ironium": 32,
+    "boranium": 0,
+    "germanium": 6
+  },
+  "mass": 110,
+  "stats": {
+    "armor": 475,
+    "fuelCapacity": 500,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 2
+    },
+    {
+      "type": "ScannerArmorElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "Mining",
+      "count": 2
+    },
+    {
+      "type": "Mining",
+      "count": 1
+    },
+    {
+      "type": "Mining",
+      "count": 2
+    },
+    {
+      "type": "Mining",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 22,
+    "bitmapIndex": 88
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "cruiser",
+  "sizeRank": 3,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

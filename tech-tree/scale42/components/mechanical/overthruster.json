@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "overthruster",
+  "name": "Overthruster",
+  "description": "+2 squares of movement in battle.",
+  "category": "Mechanical",
+  "slotType": "Mechanical",
+  "image": "images/components/overthruster.png",
+  "techLevel": {
+    "energy": 10,
+    "weapons": 0,
+    "propulsion": 15,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 10,
+    "boranium": 0,
+    "germanium": 8
+  },
+  "mass": 5,
+  "stats": {
+    "movementBonus": 2
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialM",
+    "index": 8,
+    "bitmapIndex": 103
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

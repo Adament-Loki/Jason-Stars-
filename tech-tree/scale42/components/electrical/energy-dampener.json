@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "energy-dampener",
+  "name": "Energy Dampener",
+  "description": "Slows enemy ships in battle by one square of movement.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/energy-dampener.png",
+  "techLevel": {
+    "energy": 25,
+    "weapons": 0,
+    "propulsion": 11,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 5,
+    "boranium": 10,
+    "germanium": 0
+  },
+  "mass": 2,
+  "stats": {
+    "reduceMovement": 4
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 14,
+    "bitmapIndex": 124
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SD']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

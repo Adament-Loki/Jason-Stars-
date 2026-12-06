@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "ultra-driver-10",
+  "name": "Ultra Driver 10",
+  "description": "Mass driver: flings mineral packets at warp 10.",
+  "category": "Orbital",
+  "slotType": "Orbital",
+  "image": "images/components/ultra-driver-10.png",
+  "techLevel": {
+    "energy": 26,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 25
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 968,
+    "ironium": 100,
+    "boranium": 100,
+    "germanium": 100
+  },
+  "mass": 0,
+  "stats": {
+    "packetSpeed": 10
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "no PP gate: TRG p13 lists Ultra Driver 10 as unrestricted; decompile rule is off by one",
+    "Starbase-part costs in the decompile tables are stored doubled; values here match TRG p13 and craig-stars.",
+    "Scale50: gained Planetary/Orbital requirement 28 (this item had no such field in Stars!)."
+  ],
+  "legacy": {
+    "table": "rgspecialSB",
+    "index": 12,
+    "bitmapIndex": 156
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "smart-bomb",
+  "name": "Smart Bomb",
+  "description": "Smart bomb: kills 1.3% of colonists per bomb and ignores planetary defenses.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/smart-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 6,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 11,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 27,
+    "ironium": 1,
+    "boranium": 22,
+    "germanium": 0
+  },
+  "mass": 50,
+  "stats": {
+    "killRate": 1.3,
+    "structureDestroyRate": 0,
+    "smart": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 10,
+    "bitmapIndex": 112
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['IS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "neutron-shield",
+  "name": "Neutron Shield",
+  "description": "Planetary defense: each unit adds 3.79 coverage against attackers.",
+  "category": "PlanetaryDefense",
+  "slotType": "None",
+  "image": "images/components/neutron-shield.png",
+  "techLevel": {
+    "energy": 36,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 39
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 5,
+    "boranium": 5,
+    "germanium": 5
+  },
+  "mass": 0,
+  "stats": {
+    "defenseCoverage": 3.79
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "bannedPRT WM: see Laser Battery",
+    "Scale50: gained Planetary/Orbital requirement 44 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['AR', 'WM']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rgplanetary",
+    "index": 13,
+    "bitmapIndex": 76
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "ultra-station",
+  "name": "Ultra Station",
+  "description": "Larger starbase, needs Improved Starbases (ISB).",
+  "category": "StarbaseHull",
+  "hullType": "Starbase",
+  "image": "images/hulls/ultra-station.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 15,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 19
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "ISB"
+  ],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 600,
+    "ironium": 120,
+    "boranium": 80,
+    "germanium": 300
+  },
+  "mass": 0,
+  "stats": {
+    "armor": 1000,
+    "fuelCapacity": 0,
+    "initiative": 16,
+    "dockCapacity": -1,
+    "repairBonus": 0.15,
+    "rangeBonus": 1,
+    "maxPopulation": 2000000,
+    "innateScanRangePenFactor": 0.5
+  },
+  "slots": [
+    {
+      "type": "OrbitalElectrical",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    },
+    {
+      "type": "Electrical",
+      "count": 3
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    },
+    {
+      "type": "Shield",
+      "count": 20
+    },
+    {
+      "type": "Shield",
+      "count": 20
+    },
+    {
+      "type": "Electrical",
+      "count": 3
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    },
+    {
+      "type": "Electrical",
+      "count": 3
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    },
+    {
+      "type": "OrbitalElectrical",
+      "count": 1
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 20
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 20
+    },
+    {
+      "type": "Electrical",
+      "count": 3
+    },
+    {
+      "type": "Weapon",
+      "count": 16
+    }
+  ],
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats.rangeBonus",
+    "stats.innateScanRangePenFactor",
+    "stats.repairBonus"
+  ],
+  "notes": [
+    "Decompile table stores starbase hull costs doubled; values here match TRG p24-25 and craig-stars.",
+    "Starbase hulls have no engine; slot counts and positions follow the original hull table. dockCapacity: -1 = builds any ship, 0 = cannot build ships.",
+    "Scale50: gained Planetary/Orbital requirement 22 (this item had no such field in Stars!)."
+  ],
+  "legacy": {
+    "table": "rghuldefSB",
+    "index": 3,
+    "bitmapIndex": 140
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "kelarium",
+  "name": "Kelarium",
+  "description": "Armor plating: 180 damage points at 50 kT.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/kelarium.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 11,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 25,
+    "ironium": 9,
+    "boranium": 1,
+    "germanium": 0
+  },
+  "mass": 50,
+  "stats": {
+    "armor": 180
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgarmor",
+    "index": 5,
+    "bitmapIndex": 67
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "orbital-construction-module",
+  "name": "Orbital Construction Module",
+  "description": "Orbital colonizing module: lets a ship found an orbital colony instead of landing colonists.",
+  "category": "Mechanical",
+  "slotType": "Mechanical",
+  "image": "images/components/orbital-construction-module.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "allowedHulls": [
+    "colony-ship"
+  ],
+  "cost": {
+    "resources": 20,
+    "ironium": 20,
+    "boranium": 15,
+    "germanium": 15
+  },
+  "mass": 50,
+  "stats": {
+    "minKillRate": 2000,
+    "orbitalConstructionModule": true
+  },
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "allowedHulls"
+  ],
+  "legacy": {
+    "table": "rgspecialM",
+    "index": 1,
+    "bitmapIndex": 107
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['AR']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

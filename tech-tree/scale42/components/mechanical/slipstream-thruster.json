@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "slipstream-thruster",
+  "name": "Slipstream Thruster",
+  "description": "Mechanical thruster pod: adds +1 warp to the ship it is mounted on (like Overthruster, but safe on large hulls).",
+  "category": "Mechanical",
+  "slotType": "Mechanical",
+  "image": "images/components/slipstream-thruster.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 30,
+    "construction": 20,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 40,
+    "ironium": 12,
+    "boranium": 8,
+    "germanium": 10
+  },
+  "mass": 6,
+  "stats": {
+    "movementBonus": 1
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

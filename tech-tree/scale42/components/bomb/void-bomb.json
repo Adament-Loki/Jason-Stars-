@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "void-bomb",
+  "name": "Void Bomb",
+  "description": "Smart bomb that collapses a pocket of vacuum over the target. Ignores planetary defenses.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/void-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 37,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 40,
+    "ironium": 1,
+    "boranium": 40,
+    "germanium": 0
+  },
+  "mass": 60,
+  "stats": {
+    "killRate": 6.5,
+    "structureDestroyRate": 0,
+    "smart": true
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

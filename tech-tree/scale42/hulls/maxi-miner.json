@@ -1,0 +1,85 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "maxi-miner",
+  "name": "Maxi-Miner",
+  "description": "Large remote-mining hull; not for OBRM.",
+  "category": "ShipHull",
+  "hullType": "Miner",
+  "shipClass": "Miner",
+  "image": "images/hulls/maxi-miner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 14,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "OBRM"
+  ],
+  "cost": {
+    "resources": 140,
+    "ironium": 32,
+    "boranium": 0,
+    "germanium": 6
+  },
+  "mass": 110,
+  "stats": {
+    "armor": 1400,
+    "fuelCapacity": 850,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "battleSpeedBase": 2
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 3
+    },
+    {
+      "type": "ScannerArmorElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "Mining",
+      "count": 4
+    },
+    {
+      "type": "Mining",
+      "count": 1
+    },
+    {
+      "type": "Mining",
+      "count": 4
+    },
+    {
+      "type": "Mining",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 23,
+    "bitmapIndex": 92
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "cruiser",
+  "sizeRank": 3,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

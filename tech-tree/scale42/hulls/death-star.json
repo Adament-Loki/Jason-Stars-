@@ -1,0 +1,133 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "death-star",
+  "name": "Death Star",
+  "description": "Biggest starbase.",
+  "category": "StarbaseHull",
+  "hullType": "Starbase",
+  "image": "images/hulls/death-star.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 22,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 28
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 750,
+    "ironium": 120,
+    "boranium": 80,
+    "germanium": 350
+  },
+  "mass": 0,
+  "stats": {
+    "armor": 1500,
+    "fuelCapacity": 0,
+    "initiative": 18,
+    "dockCapacity": -1,
+    "repairBonus": 0.15,
+    "rangeBonus": 1,
+    "maxPopulation": 3000000,
+    "innateScanRangePenFactor": 0.5
+  },
+  "slots": [
+    {
+      "type": "OrbitalElectrical",
+      "count": 1
+    },
+    {
+      "type": "Weapon",
+      "count": 32
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "Shield",
+      "count": 30
+    },
+    {
+      "type": "Shield",
+      "count": 30
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "Weapon",
+      "count": 32
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "Weapon",
+      "count": 32
+    },
+    {
+      "type": "OrbitalElectrical",
+      "count": 1
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 20
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 20
+    },
+    {
+      "type": "Electrical",
+      "count": 4
+    },
+    {
+      "type": "Weapon",
+      "count": 32
+    }
+  ],
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats.rangeBonus",
+    "stats.innateScanRangePenFactor",
+    "stats.repairBonus"
+  ],
+  "notes": [
+    "Decompile table stores starbase hull costs doubled; values here match TRG p24-25 and craig-stars.",
+    "Starbase hulls have no engine; slot counts and positions follow the original hull table. dockCapacity: -1 = builds any ship, 0 = cannot build ships.",
+    "Scale50: gained Planetary/Orbital requirement 32 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['AR']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rghuldefSB",
+    "index": 4,
+    "bitmapIndex": 144
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

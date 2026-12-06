@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "cargo-pod",
+  "name": "Cargo Pod",
+  "description": "Adds 50 kT of cargo capacity.",
+  "category": "Mechanical",
+  "slotType": "Mechanical",
+  "image": "images/components/cargo-pod.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 3,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 10,
+    "ironium": 5,
+    "boranium": 0,
+    "germanium": 2
+  },
+  "mass": 5,
+  "stats": {
+    "cargoBonus": 50
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialM",
+    "index": 2,
+    "bitmapIndex": 96
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

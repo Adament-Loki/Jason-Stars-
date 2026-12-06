@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "pick-pocket-scanner",
+  "name": "Pick Pocket Scanner",
+  "description": "Scanner (80 ly) that can steal cargo from fleets at the same location.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/pick-pocket-scanner.png",
+  "techLevel": {
+    "energy": 7,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 9,
+    "biotechnology": 6,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 35,
+    "ironium": 8,
+    "boranium": 10,
+    "germanium": 6
+  },
+  "mass": 15,
+  "stats": {
+    "scanRange": 80,
+    "canStealFleetCargo": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 5,
+    "bitmapIndex": 56
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

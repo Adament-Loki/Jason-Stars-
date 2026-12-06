@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "shadow-shield",
+  "name": "Shadow Shield",
+  "description": "Shield: 75 shield with a built-in 35% cloak.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/shadow-shield.png",
+  "techLevel": {
+    "energy": 16,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 5,
+    "biotechnology": 0,
+    "miniaturization": 6,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 7,
+    "ironium": 3,
+    "boranium": 0,
+    "germanium": 3
+  },
+  "mass": 2,
+  "stats": {
+    "shield": 75,
+    "cloakUnits": 70,
+    "cloakPercent": 35
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgshield",
+    "index": 4,
+    "bitmapIndex": 41
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT requirement removed by Jason's edit of the Technology Browser doc."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc",
+  "needsReview": [
+    "Electronics was '?' or left unedited in Jason's cell; used the fitted curve on the scale50 value 6"
+  ]
+}

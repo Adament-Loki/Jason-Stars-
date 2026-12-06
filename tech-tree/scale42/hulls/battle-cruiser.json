@@ -1,0 +1,95 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "battle-cruiser",
+  "name": "Battle Cruiser",
+  "description": "Heavy fighter hull.",
+  "category": "ShipHull",
+  "hullType": "Fighter",
+  "shipClass": "Warship",
+  "image": "images/hulls/battle-cruiser.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 12,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 120,
+    "ironium": 55,
+    "boranium": 8,
+    "germanium": 12
+  },
+  "mass": 120,
+  "stats": {
+    "armor": 1000,
+    "fuelCapacity": 1400,
+    "cargoCapacity": 0,
+    "initiative": 5,
+    "battleSpeedBase": 1
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "ManeuverEngine",
+      "count": 1
+    },
+    {
+      "type": "ShieldElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "ShieldElectricalMechanical",
+      "count": 2
+    },
+    {
+      "type": "Weapon",
+      "count": 3
+    },
+    {
+      "type": "Weapon",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "ShieldArmor",
+      "count": 4
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 8,
+    "bitmapIndex": 32
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "capital",
+  "sizeRank": 5,
+  "notes": [
+    "scale42: PRT gate removed (was requires ['WM']); use techByPRT or a race rule to re-introduce it.",
+    "scale42: capital-size warship; one travel Engine slot was converted to a ManeuverEngine (battle) slot (sets battle speed/initiative). A ship may leave the maneuver slot empty."
+  ],
+  "mtOnly": false,
+  "maneuverEngineSlot": true,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

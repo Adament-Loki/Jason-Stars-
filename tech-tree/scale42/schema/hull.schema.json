@@ -1,0 +1,1722 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/scale42/hull.schema.json",
+  "title": "One hull (levels 0-42, 8 fields)",
+  "$ref": "#/$defs/hull",
+  "$defs": {
+    "prt": {
+      "enum": [
+        "HE",
+        "AR",
+        "JoAT",
+        "IL",
+        "WM"
+      ],
+      "description": "Primary Racial Trait codes of THIS game: HE, AR, JoAT, IL, WM. (Use a traitMap in config if your internal ids differ.)"
+    },
+    "lrt": {
+      "enum": [
+        "IFE",
+        "TT",
+        "ARM",
+        "ISB",
+        "GR",
+        "UR",
+        "MA",
+        "NRSE",
+        "CE",
+        "OBRM",
+        "NAS",
+        "LSP",
+        "BET",
+        "RS"
+      ],
+      "description": "Lesser Racial Trait codes: IFE=Improved Fuel Efficiency; TT=Total Terraforming; ARM=Advanced Remote Mining; ISB=Improved Starbases; GR=Generalized Research; UR=Ultimate Recycling; MA=Mineral Alchemy; NRSE=No Ram Scoop Engines; CE=Cheap Engines; OBRM=Only Basic Remote Mining; NAS=No Advanced Scanners; LSP=Low Starting Population; BET=Bleeding Edge Technology; RS=Regenerating Shields",
+      "x-codes": {
+        "IFE": "Improved Fuel Efficiency",
+        "TT": "Total Terraforming",
+        "ARM": "Advanced Remote Mining",
+        "ISB": "Improved Starbases",
+        "GR": "Generalized Research",
+        "UR": "Ultimate Recycling",
+        "MA": "Mineral Alchemy",
+        "NRSE": "No Ram Scoop Engines",
+        "CE": "Cheap Engines",
+        "OBRM": "Only Basic Remote Mining",
+        "NAS": "No Advanced Scanners",
+        "LSP": "Low Starting Population",
+        "BET": "Bleeding Edge Technology",
+        "RS": "Regenerating Shields"
+      }
+    },
+    "techLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "energy",
+        "weapons",
+        "propulsion",
+        "construction",
+        "electronics",
+        "biotechnology",
+        "miniaturization",
+        "planetary"
+      ],
+      "properties": {
+        "energy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "weapons": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "propulsion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "construction": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "electronics": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "biotechnology": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "miniaturization": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42,
+          "description": "Miniaturization: combined/composite parts, and the field that now drives part cost reduction."
+        },
+        "planetary": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42,
+          "description": "Planetary/Orbital: prerequisite for stargates, mass drivers, terraforming, planetary scanners/defenses, starbase hulls and orbital items."
+        }
+      },
+      "description": "Minimum research level needed in each of the 8 fields (0 = none). Range 0-42."
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resources",
+        "ironium",
+        "boranium",
+        "germanium"
+      ],
+      "properties": {
+        "resources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ironium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "boranium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "germanium": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "count"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Engine",
+            "Scanner",
+            "Shield",
+            "Armor",
+            "Weapon",
+            "Bomb",
+            "Mining",
+            "MineLayer",
+            "Electrical",
+            "Mechanical",
+            "ElectricalMechanical",
+            "ShieldArmor",
+            "ShieldElectricalMechanical",
+            "ScannerElectricalMechanical",
+            "ScannerArmorElectricalMechanical",
+            "MineLayerElectricalMechanical",
+            "WeaponShield",
+            "General",
+            "OrbitalElectrical",
+            "ManeuverEngine"
+          ],
+          "description": "Named slot type; hulls.json \"slotTypes\" maps each name to the component slotTypes it accepts."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many components fit in this slot group."
+        },
+        "required": {
+          "type": "boolean",
+          "default": false,
+          "description": "Optional: slot must be filled."
+        },
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "description": "Optional: layout position of the slot on the hull image."
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "slotType",
+        "image",
+        "techLevel",
+        "requiresPRT",
+        "bannedPRT",
+        "requiresLRT",
+        "bannedLRT",
+        "cost",
+        "mass",
+        "stats"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Unique kebab-case id. Used for image paths and cross references."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "description": "Relative path to the icon/art file, e.g. images/components/<id>.png. Files need not exist yet."
+        },
+        "techLevel": {
+          "$ref": "#/$defs/techLevel"
+        },
+        "requiresPRT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/prt"
+          },
+          "default": [],
+          "description": "Usable only by a race with ONE of these PRTs. Policy: only engines carry PRT gates (currently Settler's Delight = HE)."
+        },
+        "bannedPRT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/prt"
+          },
+          "default": [],
+          "description": "NOT usable by a race with any of these PRTs."
+        },
+        "requiresLRT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lrt"
+          },
+          "default": [],
+          "description": "Usable only by a race that has ONE of these LRTs (any-of). Empty = none required."
+        },
+        "bannedLRT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lrt"
+          },
+          "default": [],
+          "description": "NOT usable by a race that has any of these LRTs."
+        },
+        "cost": {
+          "$ref": "#/$defs/cost"
+        },
+        "mass": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Mass in kT."
+        },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "idealSpeed": {
+              "type": "integer",
+              "description": "Engine: warp with the best fuel efficiency."
+            },
+            "freeSpeed": {
+              "type": "integer",
+              "description": "Engine: highest warp that uses no fuel."
+            },
+            "maxSafeSpeed": {
+              "type": "integer",
+              "description": "Engine: highest warp with no risk of engine failure."
+            },
+            "fuelUsage": {
+              "type": "array",
+              "minItems": 11,
+              "maxItems": 11,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "description": "Engine: raw Stars! fuel-use coefficient for warp 0..10 (index = warp). Fuel burned = f(ship mass, distance, coefficient); the formula is game-engine specific."
+            },
+            "ramScoop": {
+              "type": "boolean",
+              "description": "Engine: ram-scoop engine (generates fuel at speed); equivalent to bannedLRT containing NRSE."
+            },
+            "radiating": {
+              "type": "boolean",
+              "description": "Engine: carries the Stars! radiation (\"HR\") warning."
+            },
+            "power": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Beam/torpedo: damage per hit."
+            },
+            "range": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Beam/torpedo: weapon range in battle squares."
+            },
+            "initiative": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Weapon/hull initiative (battle move order)."
+            },
+            "accuracy": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Torpedo/missile: base hit chance %."
+            },
+            "gatling": {
+              "type": "boolean",
+              "description": "Beam: gatling (hits all targets in range)."
+            },
+            "hitsAllTargets": {
+              "type": "boolean",
+              "description": "Beam: hits every enemy in range."
+            },
+            "damageShieldsOnly": {
+              "type": "boolean",
+              "description": "Beam: shield sapper (damages shields only)."
+            },
+            "capitalShipMissile": {
+              "type": "boolean",
+              "description": "Torpedo slot item that is a capital-ship missile."
+            },
+            "armor": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Armor component: damage points. Hull: hull armor (dp). Also present on a few shield/trader parts as bonus armor."
+            },
+            "shield": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Shield strength (dp absorbed)."
+            },
+            "scanRange": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Scanner: normal range in light years."
+            },
+            "scanRangePen": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Scanner: planet-penetrating range in light years."
+            },
+            "canStealFleetCargo": {
+              "type": "boolean"
+            },
+            "canStealPlanetCargo": {
+              "type": "boolean"
+            },
+            "cloakUnits": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Cloak points (Stars! \"cloak units\"); see cloakPercent for the % effect of this part alone."
+            },
+            "cloakPercent": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 98,
+              "description": "Cloak % this part gives on its own (derived from cloakUnits using the Stars! piecewise rule)."
+            },
+            "cloakUnarmedOnly": {
+              "type": "boolean",
+              "description": "Cloak works only on ships with no weapons."
+            },
+            "torpedoBonus": {
+              "type": "number",
+              "description": "Torpedo accuracy bonus fraction (0.2 = +20%)."
+            },
+            "initiativeBonus": {
+              "type": "integer",
+              "description": "Initiative bonus."
+            },
+            "beamBonus": {
+              "type": "number",
+              "description": "Beam damage bonus fraction (0.1 = +10%)."
+            },
+            "beamDefense": {
+              "type": "number",
+              "description": "Beam damage reduction fraction (0.1 = -10%)."
+            },
+            "torpedoJamming": {
+              "type": "number",
+              "description": "Fraction of incoming torpedoes deflected (0.1 = 10%)."
+            },
+            "reduceMovement": {
+              "type": "integer",
+              "description": "Energy dampener: battle movement removed from enemies."
+            },
+            "reduceCloaking": {
+              "type": "boolean",
+              "description": "Tachyon detector: reduces enemy cloaking."
+            },
+            "movementBonus": {
+              "type": "number",
+              "description": "Battle movement bonus in squares."
+            },
+            "cargoBonus": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Cargo pod: extra kT of cargo."
+            },
+            "fuelBonus": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Fuel tank: extra mg of fuel capacity."
+            },
+            "fuelGeneration": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "mg of fuel generated per year (anti-matter generator, fuel transports)."
+            },
+            "colonizationModule": {
+              "type": "boolean"
+            },
+            "orbitalConstructionModule": {
+              "type": "boolean"
+            },
+            "canJump": {
+              "type": "boolean"
+            },
+            "miningRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Mining robot: kT per mineral per year."
+            },
+            "terraformRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Orbital adjuster: environment change rate."
+            },
+            "mineLayingRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Mine layer: mines laid per year."
+            },
+            "minefieldType": {
+              "enum": [
+                "Standard",
+                "Heavy",
+                "SpeedBump"
+              ],
+              "description": "Mine layer: field type."
+            },
+            "killRate": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Bomb: % of colonists killed per bomb."
+            },
+            "minKillRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Bomb: minimum colonists killed per bomb."
+            },
+            "structureDestroyRate": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Bomb: installations destroyed per bomb."
+            },
+            "unterraformRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Retro bomb: environment reset rate."
+            },
+            "smart": {
+              "type": "boolean",
+              "description": "Bomb: smart bomb (ignores planetary defense)."
+            },
+            "packetSpeed": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Mass driver: packet warp speed."
+            },
+            "safeHullMass": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Stargate: safe hull mass in kT (-1 = unlimited)."
+            },
+            "safeRange": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Stargate: safe range in ly (-1 = unlimited)."
+            },
+            "maxHullMass": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Stargate: absolute hull-mass limit (-1 = unlimited)."
+            },
+            "maxRange": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Stargate: absolute range limit (-1 = unlimited)."
+            },
+            "ability": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Terraforming: maximum clicks of change."
+            },
+            "habType": {
+              "enum": [
+                "All",
+                "Grav",
+                "Temp",
+                "Rad"
+              ],
+              "description": "Terraforming: which environment value(s)."
+            },
+            "defenseCoverage": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Planetary defense: coverage factor per unit."
+            },
+            "resetPlanet": {
+              "type": "boolean",
+              "description": "Genesis device."
+            },
+            "cargoCapacity": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Hull: cargo kT."
+            },
+            "fuelCapacity": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Hull: fuel mg."
+            },
+            "dockCapacity": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Starbase hull: max mass (kT) of ships it can build; -1 = any, 0 = none."
+            },
+            "repairBonus": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Hull: extra repair fraction (fuel transports: fleet heal bonus; starbases: repair rate)."
+            },
+            "rangeBonus": {
+              "type": "integer",
+              "description": "Starbase hull: bonus range."
+            },
+            "mineLayingBonus": {
+              "type": "number",
+              "description": "Mine-layer hull: multiplier bonus to mines laid."
+            },
+            "immuneToOwnDetonation": {
+              "type": "boolean"
+            },
+            "builtInScanner": {
+              "type": "boolean",
+              "description": "Hull has a built-in scanner."
+            },
+            "maxPopulation": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Starbase hull: Alternate Reality max population."
+            },
+            "innateScanRangePenFactor": {
+              "type": "number",
+              "description": "Starbase hull: innate penetrating scan factor."
+            },
+            "orbitalConstructionHull": {
+              "type": "boolean"
+            },
+            "battleSpeedBonus": {
+              "type": "number",
+              "description": "Maneuver engine: added to the hull's battle speed."
+            },
+            "interdictRange": {
+              "type": "number",
+              "description": "Orbital interdictor: radius (ly) in which enemy stargates cannot deliver ships."
+            },
+            "shipRepair": {
+              "type": "number",
+              "description": "Fraction of a fleet's armor repaired per year in friendly orbit (mechanical pods)."
+            },
+            "regenPerYear": {
+              "type": "number",
+              "description": "Armor that regenerates itself per year, as a fraction of its value."
+            }
+          },
+          "additionalProperties": true,
+          "description": "Type-specific stats. Known keys are documented here; extra keys are allowed for new game-specific mechanics."
+        },
+        "acquisition": {
+          "enum": [
+            "research",
+            "mysteryTrader"
+          ],
+          "default": "research",
+          "description": "research = normal part; mysteryTrader = part that comes from the Mystery Trader (researchable unless mtOnly=true or config.mysteryTraderOnly=true)."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true = core fields (tech, cost, mass, primary stats, slots, PRT/LRT) cross-checked against 2+ independent sources. false = at least one field in unverifiedFields could not be verified."
+        },
+        "unverifiedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields that could not be independently verified."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Free-text notes (source disagreements, restrictions, \u2026)."
+        },
+        "legacy": {
+          "type": "object",
+          "description": "Back-references into the original Stars! tables.",
+          "properties": {
+            "table": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bitmapIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Index of the original Stars! bitmap."
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "enum": [
+            "Engine",
+            "BeamWeapon",
+            "Torpedo",
+            "Bomb",
+            "Armor",
+            "Shield",
+            "Scanner",
+            "Electrical",
+            "Mechanical",
+            "MineRobot",
+            "MineLayer",
+            "Orbital",
+            "PlanetaryScanner",
+            "PlanetaryDefense",
+            "Planetary",
+            "Terraforming"
+          ],
+          "description": "Component category (matches the Stars! tech browser groups)."
+        },
+        "slotType": {
+          "enum": [
+            "Engine",
+            "Scanner",
+            "Shield",
+            "Armor",
+            "Beam",
+            "Torpedo",
+            "Bomb",
+            "Mining",
+            "MineLayer",
+            "Orbital",
+            "Electrical",
+            "Mechanical",
+            "None",
+            "ManeuverEngine"
+          ],
+          "description": "The base slot type this component occupies on a hull. None = not hull-mounted (planetary/terraforming). A hull slot accepts it if the hull slot type (see hulls.json slotTypes) lists this value."
+        },
+        "allowedHulls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional: can only be fitted to these hull ids."
+        },
+        "bannedHulls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional: cannot be fitted to these hull ids."
+        },
+        "constituents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "For a combined part: ids of the constituent components. The race must also satisfy each constituent's PRT/LRT gates."
+        },
+        "combination": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "costPremium": {
+              "type": "number",
+              "minimum": 1,
+              "description": "Cost multiplier versus the sum of constituents. Combined parts save slots, not resources."
+            },
+            "cloakCap": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Game-wide cloak cap applied to this part (default 0.90)."
+            },
+            "jammerCap": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Game-wide jammer cap applied to this part (default 0.95)."
+            }
+          },
+          "description": "Present on Miniaturization combined parts."
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "techSource": {
+          "enum": [
+            "edited-doc",
+            "extrapolated",
+            "new-engine-rework",
+            "invented",
+            "manual"
+          ],
+          "description": "Where the levels came from: Jason's edited doc, extrapolated from his edits, new engine rework, invented to fill late-game gaps, or set by hand in the editor."
+        },
+        "origin": {
+          "enum": [
+            "stars-derived",
+            "invented"
+          ],
+          "description": "stars-derived = adapted from the original tech tree; invented = new part added for this game (always verified=false until reviewed)."
+        },
+        "mtOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true the part is NOT researchable (only obtainable via the Mystery Trader) but keeps its tech requirements. Default false. Config research.config.json mysteryTraderOnly=true applies this to every part with acquisition=mysteryTrader."
+        },
+        "techByPRT": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "propertyNames": {
+            "$ref": "#/$defs/prt"
+          },
+          "patternProperties": {
+            "^(HE|AR|JoAT|IL|WM)$": {
+              "$ref": "#/$defs/techLevelOverride"
+            }
+          },
+          "description": "Per-PRT tech requirement overrides. techLevel is the default requirement; for a race with PRT P, any field listed in techByPRT[P] REPLACES the default for that field (other fields keep the default). Example: techLevel.propulsion 7 + techByPRT {\"HE\": {\"propulsion\": 5}} = tech 5 for HE, 7 for everyone else. A field listed here should also be > 0 in techLevel."
+        },
+        "needsReview": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Open data questions on this item, shown as a warning in the editor."
+        },
+        "engineRole": {
+          "enum": [
+            "travel",
+            "maneuver"
+          ],
+          "description": "Engines only. travel = sets warp speed (slot type Engine); maneuver = sets battle speed/initiative (slot type ManeuverEngine, capital hulls only)."
+        },
+        "minHullSizeRank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Mountable only on ship hulls whose sizeRank is at least this (ram scoops: 3 = Cruiser-size and up)."
+        },
+        "maxHullSizeRank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Mountable only on ship hulls whose sizeRank is at most this (Pathfinder Drive: 2 = small and medium)."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "BeamWeapon"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "power",
+                  "range",
+                  "initiative"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "Torpedo"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "power",
+                  "range",
+                  "initiative",
+                  "accuracy"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "Armor"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "armor"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "Shield"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "shield"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "Scanner",
+                  "PlanetaryScanner"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "scanRange"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "Bomb"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "killRate",
+                  "structureDestroyRate"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "MineLayer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "mineLayingRate",
+                  "minefieldType"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "MineRobot"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "miningRate"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "Terraforming"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "ability",
+                  "habType"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "PlanetaryDefense"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "defenseCoverage"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "Orbital"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "packetSpeed"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "safeHullMass",
+                      "safeRange"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "interdictRange"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "Engine"
+              },
+              "engineRole": {
+                "const": "maneuver"
+              }
+            },
+            "required": [
+              "category",
+              "engineRole"
+            ]
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "battleSpeedBonus",
+                  "initiativeBonus"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "Engine"
+              }
+            },
+            "required": [
+              "category"
+            ],
+            "not": {
+              "properties": {
+                "engineRole": {
+                  "const": "maneuver"
+                }
+              },
+              "required": [
+                "engineRole"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "stats": {
+                "required": [
+                  "idealSpeed",
+                  "freeSpeed",
+                  "maxSafeSpeed",
+                  "fuelUsage"
+                ]
+              }
+            },
+            "required": [
+              "engineRole"
+            ]
+          }
+        }
+      ]
+    },
+    "hull": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "hullType",
+        "image",
+        "techLevel",
+        "requiresPRT",
+        "bannedPRT",
+        "requiresLRT",
+        "bannedLRT",
+        "cost",
+        "mass",
+        "stats",
+        "slots"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Unique kebab-case id. Used for image paths and cross references."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "description": "Relative path to the icon/art file, e.g. images/components/<id>.png. Files need not exist yet."
+        },
+        "techLevel": {
+          "$ref": "#/$defs/techLevel"
+        },
+        "requiresPRT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/prt"
+          },
+          "default": [],
+          "description": "Usable only by a race with ONE of these PRTs (any-of). Empty = no PRT requirement."
+        },
+        "bannedPRT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/prt"
+          },
+          "default": [],
+          "description": "NOT usable by a race with any of these PRTs."
+        },
+        "requiresLRT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lrt"
+          },
+          "default": [],
+          "description": "Usable only by a race that has ONE of these LRTs (any-of). Empty = none required."
+        },
+        "bannedLRT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lrt"
+          },
+          "default": [],
+          "description": "NOT usable by a race that has any of these LRTs."
+        },
+        "cost": {
+          "$ref": "#/$defs/cost"
+        },
+        "mass": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Mass in kT."
+        },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "idealSpeed": {
+              "type": "integer",
+              "description": "Engine: warp with the best fuel efficiency."
+            },
+            "freeSpeed": {
+              "type": "integer",
+              "description": "Engine: highest warp that uses no fuel."
+            },
+            "maxSafeSpeed": {
+              "type": "integer",
+              "description": "Engine: highest warp with no risk of engine failure."
+            },
+            "fuelUsage": {
+              "type": "array",
+              "minItems": 11,
+              "maxItems": 11,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "description": "Engine: raw Stars! fuel-use coefficient for warp 0..10 (index = warp). Fuel burned = f(ship mass, distance, coefficient); the formula is game-engine specific."
+            },
+            "ramScoop": {
+              "type": "boolean",
+              "description": "Engine: ram-scoop engine (generates fuel at speed); equivalent to bannedLRT containing NRSE."
+            },
+            "radiating": {
+              "type": "boolean",
+              "description": "Engine: carries the Stars! radiation (\"HR\") warning."
+            },
+            "power": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Beam/torpedo: damage per hit."
+            },
+            "range": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Beam/torpedo: weapon range in battle squares."
+            },
+            "initiative": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Weapon/hull initiative (battle move order)."
+            },
+            "accuracy": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Torpedo/missile: base hit chance %."
+            },
+            "gatling": {
+              "type": "boolean",
+              "description": "Beam: gatling (hits all targets in range)."
+            },
+            "hitsAllTargets": {
+              "type": "boolean",
+              "description": "Beam: hits every enemy in range."
+            },
+            "damageShieldsOnly": {
+              "type": "boolean",
+              "description": "Beam: shield sapper (damages shields only)."
+            },
+            "capitalShipMissile": {
+              "type": "boolean",
+              "description": "Torpedo slot item that is a capital-ship missile."
+            },
+            "armor": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Armor component: damage points. Hull: hull armor (dp). Also present on a few shield/trader parts as bonus armor."
+            },
+            "shield": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Shield strength (dp absorbed)."
+            },
+            "scanRange": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Scanner: normal range in light years."
+            },
+            "scanRangePen": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Scanner: planet-penetrating range in light years."
+            },
+            "canStealFleetCargo": {
+              "type": "boolean"
+            },
+            "canStealPlanetCargo": {
+              "type": "boolean"
+            },
+            "cloakUnits": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Cloak points (Stars! \"cloak units\"); see cloakPercent for the % effect of this part alone."
+            },
+            "cloakPercent": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 98,
+              "description": "Cloak % this part gives on its own (derived from cloakUnits using the Stars! piecewise rule)."
+            },
+            "cloakUnarmedOnly": {
+              "type": "boolean",
+              "description": "Cloak works only on ships with no weapons."
+            },
+            "torpedoBonus": {
+              "type": "number",
+              "description": "Torpedo accuracy bonus fraction (0.2 = +20%)."
+            },
+            "initiativeBonus": {
+              "type": "integer",
+              "description": "Initiative bonus."
+            },
+            "beamBonus": {
+              "type": "number",
+              "description": "Beam damage bonus fraction (0.1 = +10%)."
+            },
+            "beamDefense": {
+              "type": "number",
+              "description": "Beam damage reduction fraction (0.1 = -10%)."
+            },
+            "torpedoJamming": {
+              "type": "number",
+              "description": "Fraction of incoming torpedoes deflected (0.1 = 10%)."
+            },
+            "reduceMovement": {
+              "type": "integer",
+              "description": "Energy dampener: battle movement removed from enemies."
+            },
+            "reduceCloaking": {
+              "type": "boolean",
+              "description": "Tachyon detector: reduces enemy cloaking."
+            },
+            "movementBonus": {
+              "type": "number",
+              "description": "Battle movement bonus in squares."
+            },
+            "cargoBonus": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Cargo pod: extra kT of cargo."
+            },
+            "fuelBonus": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Fuel tank: extra mg of fuel capacity."
+            },
+            "fuelGeneration": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "mg of fuel generated per year (anti-matter generator, fuel transports)."
+            },
+            "colonizationModule": {
+              "type": "boolean"
+            },
+            "orbitalConstructionModule": {
+              "type": "boolean"
+            },
+            "canJump": {
+              "type": "boolean"
+            },
+            "miningRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Mining robot: kT per mineral per year."
+            },
+            "terraformRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Orbital adjuster: environment change rate."
+            },
+            "mineLayingRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Mine layer: mines laid per year."
+            },
+            "minefieldType": {
+              "enum": [
+                "Standard",
+                "Heavy",
+                "SpeedBump"
+              ],
+              "description": "Mine layer: field type."
+            },
+            "killRate": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Bomb: % of colonists killed per bomb."
+            },
+            "minKillRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Bomb: minimum colonists killed per bomb."
+            },
+            "structureDestroyRate": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Bomb: installations destroyed per bomb."
+            },
+            "unterraformRate": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Retro bomb: environment reset rate."
+            },
+            "smart": {
+              "type": "boolean",
+              "description": "Bomb: smart bomb (ignores planetary defense)."
+            },
+            "packetSpeed": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Mass driver: packet warp speed."
+            },
+            "safeHullMass": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Stargate: safe hull mass in kT (-1 = unlimited)."
+            },
+            "safeRange": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Stargate: safe range in ly (-1 = unlimited)."
+            },
+            "maxHullMass": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Stargate: absolute hull-mass limit (-1 = unlimited)."
+            },
+            "maxRange": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Stargate: absolute range limit (-1 = unlimited)."
+            },
+            "ability": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Terraforming: maximum clicks of change."
+            },
+            "habType": {
+              "enum": [
+                "All",
+                "Grav",
+                "Temp",
+                "Rad"
+              ],
+              "description": "Terraforming: which environment value(s)."
+            },
+            "defenseCoverage": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Planetary defense: coverage factor per unit."
+            },
+            "resetPlanet": {
+              "type": "boolean",
+              "description": "Genesis device."
+            },
+            "cargoCapacity": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Hull: cargo kT."
+            },
+            "fuelCapacity": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Hull: fuel mg."
+            },
+            "dockCapacity": {
+              "type": "integer",
+              "minimum": -1,
+              "description": "Starbase hull: max mass (kT) of ships it can build; -1 = any, 0 = none."
+            },
+            "repairBonus": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Hull: extra repair fraction (fuel transports: fleet heal bonus; starbases: repair rate)."
+            },
+            "rangeBonus": {
+              "type": "integer",
+              "description": "Starbase hull: bonus range."
+            },
+            "mineLayingBonus": {
+              "type": "number",
+              "description": "Mine-layer hull: multiplier bonus to mines laid."
+            },
+            "immuneToOwnDetonation": {
+              "type": "boolean"
+            },
+            "builtInScanner": {
+              "type": "boolean",
+              "description": "Hull has a built-in scanner."
+            },
+            "maxPopulation": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Starbase hull: Alternate Reality max population."
+            },
+            "innateScanRangePenFactor": {
+              "type": "number",
+              "description": "Starbase hull: innate penetrating scan factor."
+            },
+            "orbitalConstructionHull": {
+              "type": "boolean"
+            },
+            "battleSpeedBase": {
+              "type": "number",
+              "description": "Ship hulls: base battle speed before maneuver engines and parts."
+            }
+          },
+          "additionalProperties": true,
+          "description": "Type-specific stats. Known keys are documented here; extra keys are allowed for new game-specific mechanics."
+        },
+        "acquisition": {
+          "enum": [
+            "research",
+            "mysteryTrader"
+          ],
+          "default": "research",
+          "description": "research = normal part; mysteryTrader = part that comes from the Mystery Trader (researchable unless mtOnly=true or config.mysteryTraderOnly=true)."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true = core fields (tech, cost, mass, primary stats, slots, PRT/LRT) cross-checked against 2+ independent sources. false = at least one field in unverifiedFields could not be verified."
+        },
+        "unverifiedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields that could not be independently verified."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Free-text notes (source disagreements, restrictions, \u2026)."
+        },
+        "legacy": {
+          "type": "object",
+          "description": "Back-references into the original Stars! tables.",
+          "properties": {
+            "table": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bitmapIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Index of the original Stars! bitmap."
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "enum": [
+            "ShipHull",
+            "StarbaseHull"
+          ]
+        },
+        "hullType": {
+          "enum": [
+            "Bomber",
+            "Colonizer",
+            "CapitalShip",
+            "Fighter",
+            "Freighter",
+            "FuelTransport",
+            "Miner",
+            "MineLayer",
+            "MultiPurposeFreighter",
+            "OrbitalFort",
+            "Scout",
+            "Starbase"
+          ],
+          "description": "Role of the hull."
+        },
+        "shipClass": {
+          "enum": [
+            "Colony",
+            "Freighter",
+            "Scout",
+            "Warship",
+            "Utility",
+            "Bomber",
+            "Miner",
+            "FuelTransport"
+          ],
+          "description": "Broad scanner class (ship hulls only)."
+        },
+        "slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/slot"
+          },
+          "description": "Slot groups in hull order."
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "techSource": {
+          "enum": [
+            "edited-doc",
+            "extrapolated",
+            "new-engine-rework",
+            "invented",
+            "manual"
+          ],
+          "description": "Where the levels came from: Jason's edited doc, extrapolated from his edits, new engine rework, invented to fill late-game gaps, or set by hand in the editor."
+        },
+        "origin": {
+          "enum": [
+            "stars-derived",
+            "invented"
+          ],
+          "description": "stars-derived = adapted from the original tech tree; invented = new part added for this game (always verified=false until reviewed)."
+        },
+        "mtOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true the part is NOT researchable (only obtainable via the Mystery Trader) but keeps its tech requirements. Default false. Config research.config.json mysteryTraderOnly=true applies this to every part with acquisition=mysteryTrader."
+        },
+        "techByPRT": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "propertyNames": {
+            "$ref": "#/$defs/prt"
+          },
+          "patternProperties": {
+            "^(HE|AR|JoAT|IL|WM)$": {
+              "$ref": "#/$defs/techLevelOverride"
+            }
+          },
+          "description": "Per-PRT tech requirement overrides. techLevel is the default requirement; for a race with PRT P, any field listed in techByPRT[P] REPLACES the default for that field (other fields keep the default). Example: techLevel.propulsion 7 + techByPRT {\"HE\": {\"propulsion\": 5}} = tech 5 for HE, 7 for everyone else. A field listed here should also be > 0 in techLevel."
+        },
+        "needsReview": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Open data questions on this item, shown as a warning in the editor."
+        },
+        "sizeClass": {
+          "enum": [
+            "small",
+            "medium",
+            "cruiser",
+            "large",
+            "capital"
+          ],
+          "description": "Ship hulls: coarse size class used by engine rules."
+        },
+        "sizeRank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1 small, 2 medium, 3 cruiser, 4 large, 5 capital. Physical size for ram scoops and Pathfinder; not the only trigger for a maneuver slot."
+        },
+        "maneuverEngineSlot": {
+          "type": "boolean",
+          "description": "If true this ship hull has exactly one ManeuverEngine (battle) slot plus its travel Engine slots. True for capital-size warships and owner-named capital ships (Meta Morph, Galleon). False for freighters, miners, utility, bombers, and mid-size warships."
+        }
+      }
+    },
+    "techLevelOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "energy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "weapons": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "propulsion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "construction": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "electronics": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "biotechnology": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "miniaturization": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42,
+          "description": "Miniaturization: combined/composite parts, and the field that now drives part cost reduction."
+        },
+        "planetary": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42,
+          "description": "Planetary/Orbital: prerequisite for stargates, mass drivers, terraforming, planetary scanners/defenses, starbase hulls and orbital items."
+        }
+      },
+      "description": "Partial techLevel: only the fields that change for this PRT."
+    }
+  }
+}

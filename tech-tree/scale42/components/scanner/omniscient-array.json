@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "omniscient-array",
+  "name": "Omniscient Array",
+  "description": "Sees nearly everything within reach. The best ship scanner.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/omniscient-array.png",
+  "techLevel": {
+    "energy": 32,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 41,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 90,
+    "ironium": 0,
+    "boranium": 10,
+    "germanium": 30
+  },
+  "mass": 18,
+  "stats": {
+    "scanRange": 800,
+    "scanRangePen": 400
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

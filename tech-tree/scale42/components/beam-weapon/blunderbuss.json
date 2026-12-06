@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "blunderbuss",
+  "name": "Blunderbuss",
+  "description": "Beam: power 592, range 0, initiative 11.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/blunderbuss.png",
+  "techLevel": {
+    "energy": 20,
+    "weapons": 29,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 13,
+    "ironium": 0,
+    "boranium": 30,
+    "germanium": 0
+  },
+  "mass": 10,
+  "stats": {
+    "power": 592,
+    "range": 0,
+    "initiative": 11
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 16,
+    "bitmapIndex": 13
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['WM']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

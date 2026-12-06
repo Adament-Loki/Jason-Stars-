@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "long-hump-6",
+  "name": "Long Hump 6",
+  "description": "Engine: best at warp 6, free to warp 1, no breakdown risk to warp 9.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/long-hump-6.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 4,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 6,
+    "ironium": 5,
+    "boranium": 0,
+    "germanium": 1
+  },
+  "mass": 9,
+  "stats": {
+    "idealSpeed": 6,
+    "freeSpeed": 1,
+    "maxSafeSpeed": 9,
+    "fuelUsage": [
+      0,
+      0,
+      20,
+      60,
+      100,
+      100,
+      105,
+      450,
+      750,
+      900,
+      1080
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgengine",
+    "index": 3,
+    "bitmapIndex": 1
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

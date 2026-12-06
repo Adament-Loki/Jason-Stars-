@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "transport-cloaking",
+  "name": "Transport Cloaking",
+  "description": "Cloaks unarmed ships by 75%. Has no effect on ships carrying weapons.",
+  "category": "Electrical",
+  "slotType": "Electrical",
+  "image": "images/components/transport-cloaking.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 3,
+    "ironium": 2,
+    "boranium": 0,
+    "germanium": 2
+  },
+  "mass": 1,
+  "stats": {
+    "cloakUnits": 300,
+    "cloakUnarmedOnly": true,
+    "cloakPercent": 75
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgspecialE",
+    "index": 0,
+    "bitmapIndex": 98
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

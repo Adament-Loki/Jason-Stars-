@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "orbital-adjuster",
+  "name": "Orbital Adjuster",
+  "description": "Part that occupies a mining slot but alters a planet's environment instead of mining.",
+  "category": "MineRobot",
+  "slotType": "Mining",
+  "image": "images/components/orbital-adjuster.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 9,
+    "miniaturization": 0,
+    "planetary": 8
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 25,
+    "boranium": 25,
+    "germanium": 25
+  },
+  "mass": 80,
+  "stats": {
+    "miningRate": 0,
+    "cloakUnits": 50,
+    "terraformRate": 1,
+    "cloakPercent": 25
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgmining",
+    "index": 7,
+    "bitmapIndex": 173
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "Scale50: gained Planetary/Orbital requirement 10 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['CA']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

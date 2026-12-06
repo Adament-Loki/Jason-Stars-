@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "mega-disruptor",
+  "name": "Mega Disruptor",
+  "description": "Beam weapon: power 169, range 3, initiative 6.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/mega-disruptor.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 31,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 33,
+    "ironium": 0,
+    "boranium": 30,
+    "germanium": 0
+  },
+  "mass": 2,
+  "stats": {
+    "power": 169,
+    "range": 3,
+    "initiative": 6
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 20,
+    "bitmapIndex": 195
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

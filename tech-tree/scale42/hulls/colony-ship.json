@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "colony-ship",
+  "name": "Colony Ship",
+  "description": "Standard colony ship (25 kT colonists).",
+  "category": "ShipHull",
+  "hullType": "Colonizer",
+  "shipClass": "Colony",
+  "image": "images/hulls/colony-ship.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 10,
+    "boranium": 0,
+    "germanium": 15
+  },
+  "mass": 20,
+  "stats": {
+    "armor": 20,
+    "fuelCapacity": 200,
+    "cargoCapacity": 25,
+    "initiative": 0,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "Mechanical",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 15,
+    "bitmapIndex": 60
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "small",
+  "sizeRank": 1,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

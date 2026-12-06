@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "possum-scanner",
+  "name": "Possum Scanner",
+  "description": "Scanner: 150 ly range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/possum-scanner.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 8,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 18,
+    "ironium": 3,
+    "boranium": 0,
+    "germanium": 3
+  },
+  "mass": 3,
+  "stats": {
+    "scanRange": 150
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 4,
+    "bitmapIndex": 61
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

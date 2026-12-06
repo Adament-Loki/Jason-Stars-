@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "scout",
+  "name": "Scout",
+  "description": "Smallest ship; cheap explorer with a built-in scanner.",
+  "category": "ShipHull",
+  "hullType": "Scout",
+  "shipClass": "Scout",
+  "image": "images/hulls/scout.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 10,
+    "ironium": 4,
+    "boranium": 2,
+    "germanium": 4
+  },
+  "mass": 8,
+  "stats": {
+    "armor": 20,
+    "fuelCapacity": 50,
+    "cargoCapacity": 0,
+    "initiative": 1,
+    "builtInScanner": true,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "Scanner",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 4,
+    "bitmapIndex": 16
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "small",
+  "sizeRank": 1,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

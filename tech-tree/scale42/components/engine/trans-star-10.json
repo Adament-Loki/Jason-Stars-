@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "trans-star-10",
+  "name": "Trans-Star 10",
+  "description": "Engine: best at warp 10, free to warp 1, no breakdown risk to warp 10.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/trans-star-10.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 35,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 10,
+    "ironium": 3,
+    "boranium": 0,
+    "germanium": 3
+  },
+  "mass": 5,
+  "stats": {
+    "idealSpeed": 10,
+    "freeSpeed": 1,
+    "maxSafeSpeed": 10,
+    "fuelUsage": [
+      0,
+      0,
+      5,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgengine",
+    "index": 9,
+    "bitmapIndex": 117
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

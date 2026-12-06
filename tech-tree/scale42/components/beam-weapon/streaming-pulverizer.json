@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "streaming-pulverizer",
+  "name": "Streaming Pulverizer",
+  "description": "Beam weapon: power 433, range 1, initiative 9.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/streaming-pulverizer.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 35,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 16,
+    "ironium": 0,
+    "boranium": 20,
+    "germanium": 0
+  },
+  "mass": 1,
+  "stats": {
+    "power": 433,
+    "range": 1,
+    "initiative": 9
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 22,
+    "bitmapIndex": 22
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

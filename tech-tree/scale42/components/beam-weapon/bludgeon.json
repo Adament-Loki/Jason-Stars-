@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "bludgeon",
+  "name": "Bludgeon",
+  "description": "Beam weapon: power 231, range 0, initiative 10.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/bludgeon.png",
+  "techLevel": {
+    "energy": 17,
+    "weapons": 18,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 9,
+    "ironium": 0,
+    "boranium": 22,
+    "germanium": 0
+  },
+  "mass": 10,
+  "stats": {
+    "power": 231,
+    "range": 0,
+    "initiative": 10
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 10,
+    "bitmapIndex": 15
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

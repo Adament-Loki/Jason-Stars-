@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "planetary-lance",
+  "name": "Planetary Lance",
+  "description": "Planetary defense: each unit adds 5.6 coverage against attackers.",
+  "category": "PlanetaryDefense",
+  "slotType": "None",
+  "image": "images/components/planetary-lance.png",
+  "techLevel": {
+    "energy": 34,
+    "weapons": 30,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 40
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 30,
+    "ironium": 8,
+    "boranium": 10,
+    "germanium": 8
+  },
+  "mass": 0,
+  "stats": {
+    "defenseCoverage": 5.6
+  },
+  "acquisition": "research",
+  "verified": false,
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "invented",
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "techByPRT": {
+    "JoAT": {
+      "planetary": 36
+    }
+  },
+  "techSource": "invented"
+}

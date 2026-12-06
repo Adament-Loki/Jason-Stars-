@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "cherry-bomb",
+  "name": "Cherry Bomb",
+  "description": "Conventional bomb: kills 2.5% of colonists (min 300) and destroys 10 installations per bomb.",
+  "category": "Bomb",
+  "slotType": "Bomb",
+  "image": "images/components/cherry-bomb.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 16,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 11,
+    "ironium": 1,
+    "boranium": 25,
+    "germanium": 0
+  },
+  "mass": 52,
+  "stats": {
+    "killRate": 2.5,
+    "structureDestroyRate": 10,
+    "minKillRate": 300
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbomb",
+    "index": 4,
+    "bitmapIndex": 39
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

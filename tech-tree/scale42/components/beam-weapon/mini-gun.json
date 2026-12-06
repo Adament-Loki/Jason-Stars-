@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "mini-gun",
+  "name": "Mini Gun",
+  "description": "Gatling beam: hits all targets in range.",
+  "category": "BeamWeapon",
+  "slotType": "Beam",
+  "image": "images/components/mini-gun.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 5,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 10,
+    "ironium": 0,
+    "boranium": 16,
+    "germanium": 0
+  },
+  "mass": 3,
+  "stats": {
+    "power": 13,
+    "range": 2,
+    "initiative": 12,
+    "gatling": true,
+    "hitsAllTargets": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgbeam",
+    "index": 2,
+    "bitmapIndex": 20
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT requirement removed by Jason's edit of the Technology Browser doc."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

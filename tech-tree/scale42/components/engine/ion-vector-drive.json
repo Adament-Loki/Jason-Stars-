@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "ion-vector-drive",
+  "name": "Ion Vector Drive",
+  "description": "Maneuvering engine for capital hulls: +2 battle speed and +1 initiative.",
+  "category": "Engine",
+  "slotType": "ManeuverEngine",
+  "image": "images/components/ion-vector-drive.png",
+  "techLevel": {
+    "energy": 21,
+    "weapons": 0,
+    "propulsion": 16,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 22,
+    "ironium": 10,
+    "boranium": 2,
+    "germanium": 4
+  },
+  "mass": 14,
+  "stats": {
+    "battleSpeedBonus": 2,
+    "initiativeBonus": 1
+  },
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "design: scale42 engine rework (balance placeholder)"
+  ],
+  "sources": [
+    "scale42-engine-rework",
+    "scale42"
+  ],
+  "engineRole": "maneuver",
+  "mtOnly": false,
+  "origin": "invented",
+  "techSource": "new-engine-rework"
+}

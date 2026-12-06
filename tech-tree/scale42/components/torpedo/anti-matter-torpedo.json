@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "anti-matter-torpedo",
+  "name": "Anti Matter Torpedo",
+  "description": "Mystery Trader torpedo: power 60, range 6, 85% accuracy.",
+  "category": "Torpedo",
+  "slotType": "Torpedo",
+  "image": "images/components/anti-matter-torpedo.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 15,
+    "propulsion": 17,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 34,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 50,
+    "ironium": 3,
+    "boranium": 8,
+    "germanium": 1
+  },
+  "mass": 8,
+  "stats": {
+    "power": 60,
+    "range": 6,
+    "initiative": 0,
+    "accuracy": 85
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgtorp",
+    "index": 7,
+    "bitmapIndex": 108
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

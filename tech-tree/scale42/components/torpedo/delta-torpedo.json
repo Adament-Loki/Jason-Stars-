@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "delta-torpedo",
+  "name": "Delta Torpedo",
+  "description": "Torpedo: power 26, range 4, accuracy 60%, initiative 1.",
+  "category": "Torpedo",
+  "slotType": "Torpedo",
+  "image": "images/components/delta-torpedo.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 10,
+    "propulsion": 3,
+    "construction": 0,
+    "electronics": 3,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 8,
+    "ironium": 22,
+    "boranium": 8,
+    "germanium": 5
+  },
+  "mass": 25,
+  "stats": {
+    "power": 26,
+    "range": 4,
+    "initiative": 1,
+    "accuracy": 60
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgtorp",
+    "index": 2,
+    "bitmapIndex": 89
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

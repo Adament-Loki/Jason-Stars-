@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "crobmnium",
+  "name": "Crobmnium",
+  "description": "Armor plating: 75 damage points at 56 kT.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/crobmnium.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 3,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 13,
+    "ironium": 6,
+    "boranium": 0,
+    "germanium": 0
+  },
+  "mass": 56,
+  "stats": {
+    "armor": 75
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgarmor",
+    "index": 1,
+    "bitmapIndex": 65
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

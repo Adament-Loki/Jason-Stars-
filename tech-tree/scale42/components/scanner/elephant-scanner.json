@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "elephant-scanner",
+  "name": "Elephant Scanner",
+  "description": "Penetrating scanner: 300 ly normal range, 200 ly planet-penetrating range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/elephant-scanner.png",
+  "techLevel": {
+    "energy": 15,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 28,
+    "biotechnology": 13,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [
+    "NAS"
+  ],
+  "cost": {
+    "resources": 70,
+    "ironium": 8,
+    "boranium": 5,
+    "germanium": 14
+  },
+  "mass": 6,
+  "stats": {
+    "scanRange": 300,
+    "scanRangePen": 200
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "NAS ban: see RNA Scanner"
+  ],
+  "legacy": {
+    "table": "rgscanner",
+    "index": 12,
+    "bitmapIndex": 55
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

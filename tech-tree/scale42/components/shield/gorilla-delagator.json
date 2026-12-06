@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "gorilla-delagator",
+  "name": "Gorilla Delagator",
+  "description": "Shield: absorbs 175 damage points.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/gorilla-delagator.png",
+  "techLevel": {
+    "energy": 24,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 11,
+    "ironium": 5,
+    "boranium": 0,
+    "germanium": 6
+  },
+  "mass": 1,
+  "stats": {
+    "shield": 175
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgshield",
+    "index": 7,
+    "bitmapIndex": 46
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

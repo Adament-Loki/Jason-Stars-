@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "singularity-torpedo",
+  "name": "Singularity Torpedo",
+  "description": "Long-range torpedo with a micro-singularity warhead.",
+  "category": "Torpedo",
+  "slotType": "Torpedo",
+  "image": "images/components/singularity-torpedo.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 40,
+    "propulsion": 24,
+    "construction": 0,
+    "electronics": 22,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 32,
+    "ironium": 50,
+    "boranium": 22,
+    "germanium": 16
+  },
+  "mass": 30,
+  "stats": {
+    "power": 700,
+    "range": 6,
+    "initiative": 5,
+    "accuracy": 90
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

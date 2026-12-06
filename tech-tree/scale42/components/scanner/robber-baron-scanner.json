@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "robber-baron-scanner",
+  "name": "Robber Baron Scanner",
+  "description": "Scanner 220/120 ly that can steal cargo from fleets and planets.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/robber-baron-scanner.png",
+  "techLevel": {
+    "energy": 22,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 25,
+    "biotechnology": 16,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 90,
+    "ironium": 10,
+    "boranium": 10,
+    "germanium": 10
+  },
+  "mass": 20,
+  "stats": {
+    "scanRange": 220,
+    "scanRangePen": 120,
+    "canStealFleetCargo": true,
+    "canStealPlanetCargo": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 14,
+    "bitmapIndex": 57
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "scale42: PRT gate removed (was requires ['SS']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

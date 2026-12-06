@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "peerless-scanner",
+  "name": "Peerless Scanner",
+  "description": "Scanner: 500 ly range.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/peerless-scanner.png",
+  "techLevel": {
+    "energy": 17,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 42,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 90,
+    "ironium": 3,
+    "boranium": 2,
+    "germanium": 30
+  },
+  "mass": 4,
+  "stats": {
+    "scanRange": 500
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgscanner",
+    "index": 15,
+    "bitmapIndex": 58
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

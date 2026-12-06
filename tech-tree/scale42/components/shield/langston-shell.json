@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "langston-shell",
+  "name": "Langston Shell",
+  "description": "Mystery Trader shield: 125 shield, 65 armor, with built-in scanner, cloak and torpedo jamming.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/langston-shell.png",
+  "techLevel": {
+    "energy": 23,
+    "weapons": 0,
+    "propulsion": 12,
+    "construction": 0,
+    "electronics": 16,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 20,
+    "ironium": 10,
+    "boranium": 2,
+    "germanium": 6
+  },
+  "mass": 10,
+  "stats": {
+    "shield": 125,
+    "scanRange": 50,
+    "scanRangePen": 25,
+    "cloakUnits": 20,
+    "armor": 65,
+    "torpedoJamming": 0.05,
+    "cloakPercent": 10
+  },
+  "acquisition": "mysteryTrader",
+  "verified": false,
+  "unverifiedFields": [
+    "stats(all special abilities: Mystery Trader parts are only documented in craig-stars/decompile core fields)"
+  ],
+  "notes": [
+    "Mystery Trader part. Researchable for now (mtOnly=false). Set mtOnly=true, or config.mysteryTraderOnly=true, to make it non-researchable while keeping its tech requirements."
+  ],
+  "legacy": {
+    "table": "rgshield",
+    "index": 6,
+    "bitmapIndex": 183
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc",
+  "needsReview": [
+    "Propulsion was '?' or left unedited in Jason's cell; used the fitted curve on the scale50 value 19",
+    "Electronics was '?' or left unedited in Jason's cell; used the fitted curve on the scale50 value 19"
+  ]
+}

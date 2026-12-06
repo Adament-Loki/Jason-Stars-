@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "cinder-drive",
+  "name": "Cinder Drive",
+  "description": "Basic starter engine. Acceptable to warp 4; above that it burns fuel very fast and risks breakdown past warp 6.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/cinder-drive.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 3,
+    "ironium": 3,
+    "boranium": 0,
+    "germanium": 1
+  },
+  "mass": 6,
+  "stats": {
+    "idealSpeed": 4,
+    "freeSpeed": 1,
+    "maxSafeSpeed": 6,
+    "fuelUsage": [
+      0,
+      0,
+      30,
+      120,
+      170,
+      420,
+      700,
+      1100,
+      1500,
+      1900,
+      2300
+    ],
+    "ramScoop": false
+  },
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "design: scale42 engine rework (balance placeholder)"
+  ],
+  "sources": [
+    "scale42-engine-rework",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "notes": [
+    "Starting engine for every race. Deliberately far worse than Quick Jump 5 at every warp above 2."
+  ],
+  "mtOnly": false,
+  "origin": "invented",
+  "techSource": "new-engine-rework"
+}

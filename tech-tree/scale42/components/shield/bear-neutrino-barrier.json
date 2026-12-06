@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "bear-neutrino-barrier",
+  "name": "Bear Neutrino Barrier",
+  "description": "Shield: absorbs 100 damage points.",
+  "category": "Shield",
+  "slotType": "Shield",
+  "image": "images/components/bear-neutrino-barrier.png",
+  "techLevel": {
+    "energy": 19,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 8,
+    "ironium": 4,
+    "boranium": 0,
+    "germanium": 4
+  },
+  "mass": 1,
+  "stats": {
+    "shield": 100
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgshield",
+    "index": 5,
+    "bitmapIndex": 45
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "edited-doc"
+}

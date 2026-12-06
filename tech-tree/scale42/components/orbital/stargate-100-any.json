@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "stargate-100-any",
+  "name": "Stargate 100/any",
+  "description": "Starbase stargate: safe up to 100 kT over any.",
+  "category": "Orbital",
+  "slotType": "Orbital",
+  "image": "images/components/stargate-100-any.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 23,
+    "construction": 16,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 27
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 700,
+    "ironium": 50,
+    "boranium": 20,
+    "germanium": 20
+  },
+  "mass": 0,
+  "stats": {
+    "safeHullMass": 100,
+    "safeRange": -1,
+    "maxHullMass": 500,
+    "maxRange": -1
+  },
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats.maxHullMass",
+    "stats.maxRange"
+  ],
+  "notes": [
+    "Starbase-part costs in the decompile tables are stored doubled; values here match TRG p13 and craig-stars.",
+    "Scale50: gained Planetary/Orbital requirement 31 (this item had no such field in Stars!).",
+    "scale42: PRT gate removed (was requires ['IT', 'HE']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "legacy": {
+    "table": "rgspecialSB",
+    "index": 4,
+    "bitmapIndex": 148
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

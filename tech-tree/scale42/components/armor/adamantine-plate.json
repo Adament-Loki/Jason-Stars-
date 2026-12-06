@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "adamantine-plate",
+  "name": "Adamantine Plate",
+  "description": "Dense late-game armor plate: heavy but cheap per point of armor.",
+  "category": "Armor",
+  "slotType": "Armor",
+  "image": "images/components/adamantine-plate.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 37,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 55,
+    "ironium": 30,
+    "boranium": 0,
+    "germanium": 10
+  },
+  "mass": 80,
+  "stats": {
+    "armor": 2200
+  },
+  "acquisition": "research",
+  "mtOnly": false,
+  "origin": "invented",
+  "verified": false,
+  "unverifiedFields": [
+    "invented part: all stats, costs and levels are balance placeholders"
+  ],
+  "sources": [
+    "scale42-invented",
+    "scale42"
+  ],
+  "techSource": "invented"
+}

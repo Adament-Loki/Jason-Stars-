@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "galaxy-scoop",
+  "name": "Galaxy Scoop",
+  "description": "Top-tier ram scoop (Improved Fuel Efficiency only): generates fuel from warp 9.",
+  "category": "Engine",
+  "slotType": "Engine",
+  "image": "images/components/galaxy-scoop.png",
+  "techLevel": {
+    "energy": 12,
+    "weapons": 0,
+    "propulsion": 28,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "IFE"
+  ],
+  "bannedLRT": [
+    "NRSE"
+  ],
+  "cost": {
+    "resources": 12,
+    "ironium": 4,
+    "boranium": 2,
+    "germanium": 9
+  },
+  "mass": 8,
+  "stats": {
+    "idealSpeed": 10,
+    "freeSpeed": 9,
+    "maxSafeSpeed": 10,
+    "fuelUsage": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60
+    ],
+    "ramScoop": true
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "IFE gate: see Trans-Galactic Mizer Scoop",
+    "scale42: ram scoops mount only on Cruiser-size and larger hulls (sizeRank >= 3)."
+  ],
+  "legacy": {
+    "table": "rgengine",
+    "index": 15,
+    "bitmapIndex": 191
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "stars-tech-reference-guide",
+    "scale50",
+    "scale42"
+  ],
+  "engineRole": "travel",
+  "minHullSizeRank": 3,
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

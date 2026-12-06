@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "mini-colony-ship",
+  "name": "Mini-Colony Ship",
+  "description": "Tiny colony ship (10 kT colonists).",
+  "category": "ShipHull",
+  "hullType": "Colonizer",
+  "shipClass": "Colony",
+  "image": "images/hulls/mini-colony-ship.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 3,
+    "ironium": 2,
+    "boranium": 0,
+    "germanium": 2
+  },
+  "mass": 8,
+  "stats": {
+    "armor": 10,
+    "fuelCapacity": 150,
+    "cargoCapacity": 10,
+    "initiative": 0,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 1
+    },
+    {
+      "type": "Mechanical",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 14,
+    "bitmapIndex": 56
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "small",
+  "sizeRank": 1,
+  "notes": [
+    "scale42: PRT gate removed (was requires ['HE']); use techByPRT or a race rule to re-introduce it."
+  ],
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

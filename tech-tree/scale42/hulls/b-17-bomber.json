@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "b-17-bomber",
+  "name": "B-17 Bomber",
+  "description": "Medium bomber hull.",
+  "category": "ShipHull",
+  "hullType": "Bomber",
+  "shipClass": "Bomber",
+  "image": "images/hulls/b-17-bomber.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 7,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 150,
+    "ironium": 55,
+    "boranium": 10,
+    "germanium": 10
+  },
+  "mass": 69,
+  "stats": {
+    "armor": 175,
+    "fuelCapacity": 400,
+    "cargoCapacity": 0,
+    "initiative": 0,
+    "battleSpeedBase": 3
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 2
+    },
+    {
+      "type": "Bomb",
+      "count": 4
+    },
+    {
+      "type": "Bomb",
+      "count": 4
+    },
+    {
+      "type": "ScannerElectricalMechanical",
+      "count": 1
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 17,
+    "bitmapIndex": 68
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "medium",
+  "sizeRank": 2,
+  "mtOnly": false,
+  "maneuverEngineSlot": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

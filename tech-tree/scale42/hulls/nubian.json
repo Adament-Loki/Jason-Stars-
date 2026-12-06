@@ -1,0 +1,118 @@
+{
+  "$schema": "../schema/hull.schema.json",
+  "id": "nubian",
+  "name": "Nubian",
+  "description": "Giant general-purpose hull with huge armor.",
+  "category": "ShipHull",
+  "hullType": "CapitalShip",
+  "shipClass": "Utility",
+  "image": "images/hulls/nubian.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 42,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 150,
+    "ironium": 75,
+    "boranium": 12,
+    "germanium": 12
+  },
+  "mass": 100,
+  "stats": {
+    "armor": 5000,
+    "fuelCapacity": 5000,
+    "cargoCapacity": 0,
+    "initiative": 2,
+    "battleSpeedBase": 1
+  },
+  "slots": [
+    {
+      "type": "Engine",
+      "count": 2
+    },
+    {
+      "type": "ManeuverEngine",
+      "count": 1
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    },
+    {
+      "type": "General",
+      "count": 3
+    }
+  ],
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rghuldef",
+    "index": 29,
+    "bitmapIndex": 124
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "sizeClass": "capital",
+  "sizeRank": 5,
+  "mtOnly": false,
+  "notes": [
+    "scale42: capital-size warship; one travel Engine slot was converted to a ManeuverEngine (battle) slot (sets battle speed/initiative). A ship may leave the maneuver slot empty."
+  ],
+  "maneuverEngineSlot": true,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

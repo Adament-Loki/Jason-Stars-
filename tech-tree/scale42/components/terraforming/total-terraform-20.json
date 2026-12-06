@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "total-terraform-20",
+  "name": "Total Terraform ±20",
+  "description": "Terraforming: shifts all three environment values by up to 20 clicks toward ideal.",
+  "category": "Terraforming",
+  "slotType": "None",
+  "image": "images/components/total-terraform-20.png",
+  "techLevel": {
+    "energy": 0,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 25,
+    "miniaturization": 0,
+    "planetary": 28
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [
+    "TT"
+  ],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 70,
+    "ironium": 0,
+    "boranium": 0,
+    "germanium": 0
+  },
+  "mass": 0,
+  "stats": {
+    "ability": 20,
+    "habType": "All"
+  },
+  "acquisition": "research",
+  "verified": true,
+  "legacy": {
+    "table": "rgterra",
+    "index": 5,
+    "bitmapIndex": 180
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "notes": [
+    "Scale50: gained Planetary/Orbital requirement 32 (this item had no such field in Stars!)."
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

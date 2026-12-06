@@ -1,0 +1,30 @@
+components: 250   hulls: 41   files: 291
+  components/armor              15
+  components/beam-weapon        27
+  components/bomb               17
+  components/combined           9
+  components/electrical         22
+  components/engine             26
+  components/mechanical         14
+  components/mine-layer         10
+  components/mine-robot         9
+  components/orbital            18
+  components/planetary          1
+  components/planetary-defense  7
+  components/planetary-scanner  11
+  components/scanner            18
+  components/shield             12
+  components/terraforming       21
+  components/torpedo            13
+  hulls/ ship 35, starbase 6
+techSource: {'invented': 43, 'edited-doc': 58, 'extrapolated': 185, 'new-engine-rework': 5}
+verified: 211 / 291; verified=false: 80
+needsReview: ['mega-poly-shell', 'langston-shell', 'shadow-shield']
+PRT gates kept: 1 {'settlers-delight': (['HE'], [])}; techByPRT overrides: 5; mtOnly=true: 0; mysteryTrader parts: 12
+origin: {'invented': 48, 'stars-derived': 243}
+unlock levels >= 30 per field: {'energy': 13, 'weapons': 11, 'propulsion': 6, 'construction': 8, 'electronics': 9, 'biotechnology': 7, 'miniaturization': 6, 'planetary': 10}
+max unlocks per field level: {'energy': 3, 'weapons': 3, 'propulsion': 3, 'construction': 3, 'electronics': 3, 'biotechnology': 3, 'miniaturization': 2, 'planetary': 3}
+highest level used: {'energy': 42, 'weapons': 42, 'propulsion': 42, 'construction': 42, 'electronics': 42, 'biotechnology': 42, 'miniaturization': 42, 'planetary': 42}
+cost table: levels 1-42 base sum 1,185,430 vs target 1,185,432.5 (Stars 1-26 sum 677,390); ratio 1.749996; with +10 fee one field 1,194,040 / 680,640 = 1.754290
+
+OK: scale42 library valid.

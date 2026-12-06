@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "scout-suite",
+  "name": "Scout Suite",
+  "description": "Combined Rhino Scanner, Fuel Tank and Stealth Cloak. One Scanner slot instead of three; costs more than the parts alone.",
+  "category": "Scanner",
+  "slotType": "Scanner",
+  "image": "images/components/scout-suite.png",
+  "techLevel": {
+    "energy": 34,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 12,
+    "biotechnology": 0,
+    "miniaturization": 7,
+    "planetary": 0
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 15,
+    "ironium": 14,
+    "boranium": 0,
+    "germanium": 5
+  },
+  "mass": 10,
+  "stats": {
+    "scanRange": 50,
+    "fuelBonus": 250,
+    "cloakUnits": 70,
+    "cloakPercent": 35
+  },
+  "constituents": [
+    "rhino-scanner",
+    "fuel-tank",
+    "stealth-cloak"
+  ],
+  "combination": {
+    "costPremium": 1.25,
+    "cloakCap": 0.9,
+    "jammerCap": 0.95
+  },
+  "acquisition": "research",
+  "verified": false,
+  "unverifiedFields": [
+    "stats (summed from constituents)",
+    "cost (1.25× sum, designed not from Stars!)"
+  ],
+  "notes": [
+    "Sample combined part for the Miniaturization field. Costs 1.25× the sum of its constituents (saves slots, not resources).",
+    "Ship-wide cloak is capped at 90% and jammer at 95% (game rule)."
+  ],
+  "sources": [
+    "scale50-combined-sample",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}

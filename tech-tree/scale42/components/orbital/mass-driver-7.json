@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "mass-driver-7",
+  "name": "Mass Driver 7",
+  "description": "Mass driver: flings mineral packets at warp 7.",
+  "category": "Orbital",
+  "slotType": "Orbital",
+  "image": "images/components/mass-driver-7.png",
+  "techLevel": {
+    "energy": 20,
+    "weapons": 0,
+    "propulsion": 0,
+    "construction": 0,
+    "electronics": 0,
+    "biotechnology": 0,
+    "miniaturization": 0,
+    "planetary": 14
+  },
+  "requiresPRT": [],
+  "bannedPRT": [],
+  "requiresLRT": [],
+  "bannedLRT": [],
+  "cost": {
+    "resources": 512,
+    "ironium": 100,
+    "boranium": 100,
+    "germanium": 100
+  },
+  "mass": 0,
+  "stats": {
+    "packetSpeed": 7
+  },
+  "acquisition": "research",
+  "verified": true,
+  "notes": [
+    "Starbase-part costs in the decompile tables are stored doubled; values here match TRG p13 and craig-stars.",
+    "Scale50: gained Planetary/Orbital requirement 16 (this item had no such field in Stars!)."
+  ],
+  "legacy": {
+    "table": "rgspecialSB",
+    "index": 9,
+    "bitmapIndex": 153
+  },
+  "sources": [
+    "craig-stars",
+    "stars-decompile",
+    "scale50",
+    "scale42"
+  ],
+  "mtOnly": false,
+  "origin": "stars-derived",
+  "techSource": "extrapolated"
+}
