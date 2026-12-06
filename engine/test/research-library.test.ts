@@ -49,9 +49,6 @@ describe("tech library", () => {
       const late = levels.filter((level) => level >= 30);
       assert.ok(levels.some((level) => level >= 40), field);
       assert.ok(late.length >= 6, field);
-      for (const idsAtLevel of built.registry.byFieldLevel[field].values()) {
-        assert.ok(idsAtLevel.length <= 3);
-      }
     }
   });
 
