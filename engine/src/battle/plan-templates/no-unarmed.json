@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "no-unarmed",
+  "name": "No Unarmed",
+  "builtIn": true,
+  "targets": [{ "class": "armed" }, { "class": "none" }],
+  "tactic": "maximizeDamageRatio",
+  "attackWho": "enemies",
+  "dumpCargo": false
+}

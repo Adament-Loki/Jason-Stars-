@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "featureFlags": { "battleLab": false },
+  "board": { "width": 10, "height": 10, "startGap": 7 },
+  "scale": { "range": 1, "movement": 1, "pointBlankRange": 0 },
+  "rounds": { "max": 16 },
+  "tokens": { "max": 256 },
+  "movement": { "massVariance": 0.15, "disengageMovesS": 7 },
+  "speed": { "minMq": 2, "maxMq": 10, "cargoDumpPenaltyMq": 1 },
+  "beam": { "rangeDropoff": 0.1 },
+  "torpedo": {
+    "missSplash": 0.125,
+    "expectedValueAbove": 200,
+    "minAccuracy": 0.01,
+    "capitalMissileMultiplier": 2
+  },
+  "jammer": { "cap": 0.95, "starbaseMultiplier": 0.75 },
+  "starbase": {
+    "rangeBonusS": 1,
+    "canInitiate": false,
+    "adoptOwnerFleetPlan": true,
+    "adoptAlliedFleetPlan": false
+  },
+  "initiative": { "max": 63 },
+  "exploits": {
+    "armorPrecision": 512,
+    "respectStarbaseRangeBonus": false,
+    "tokenAdmission": "fleetNumber",
+    "deflectorIntegerRounding": false,
+    "accountForTorpedoKillCap": false
+  },
+  "plans": {
+    "maxPerPlayer": 32,
+    "maxTargets": 8,
+    "screenCostFraction": 0.15,
+    "outnumberedDefaultRatio": 3
+  },
+  "salvage": { "fraction": 0.3333333333 },
+  "race": {
+    "RegeneratingShields": { "shieldBonus": 0.5, "armorPenalty": 0.5, "regenPerRound": 0.15 },
+    "AdvancedCapitalShips": {
+      "armorBonus": 0.25,
+      "hulls": ["cruiser", "battleship", "dreadnought"]
+    },
+    "NoCapitalShipMissiles": { "beamBonus": 0.2 }
+  },
+  "sandbox": { "defaultSeeds": 25, "maxSeeds": 500 },
+  "viewer": { "msPerPhase": 400, "roundTicks": 16 }
+}

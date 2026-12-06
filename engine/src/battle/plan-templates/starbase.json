@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "starbase",
+  "name": "Starbase",
+  "builtIn": true,
+  "targets": [{ "class": "armed" }, { "class": "any" }],
+  "tactic": "maximizeDamage",
+  "attackWho": "enemies",
+  "dumpCargo": false
+}

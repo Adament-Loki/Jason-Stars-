@@ -185,6 +185,53 @@ export function parseUniverseRequest(
   };
 }
 
+export { BATTLE_SCHEMA_VERSION } from "./battle.js";
+export type {
+  ArmorPrecision,
+  AttackWho,
+  AvoidRule,
+  BattleConfig,
+  BattleEndReason,
+  BattleEvent,
+  BattlePlan,
+  BattleRecord,
+  BattleSetup,
+  BattleSetupDesign,
+  BattleSetupFleet,
+  BattleSetupPlayer,
+  Cargo,
+  DerivedRole,
+  Escort,
+  FireMode,
+  Formation,
+  HasTrait,
+  HoldFire,
+  Minerals,
+  OwnSelector,
+  PlanCondition,
+  PlanPatch,
+  PlanRule,
+  PlayerBattleResult,
+  Point,
+  RangeOrder,
+  RangeStance,
+  RecordToken,
+  RecordWeapon,
+  RelationStatus,
+  ResolvedPlan,
+  Retreat,
+  RetreatCondition,
+  SlotRule,
+  StarbaseEngage,
+  TargetAfter,
+  TargetClass,
+  TargetSelector,
+  Tactic,
+  TokenAdmission,
+  TokenOverride,
+  TokenRole,
+} from "./battle.js";
+
 export function isSeed(value: unknown): value is number {
   return (
     typeof value === "number" &&

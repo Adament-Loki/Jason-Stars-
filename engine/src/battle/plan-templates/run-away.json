@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "run-away",
+  "name": "Run Away",
+  "builtIn": true,
+  "targets": [{ "class": "none" }],
+  "tactic": "disengage",
+  "attackWho": "nobody",
+  "dumpCargo": false
+}

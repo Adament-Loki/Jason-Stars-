@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "battle-setup.schema.json",
+  "title": "BattleSetup",
+  "description": "Input to runBattle. Plans reference battle-plan.schema.json by $id. Load that schema into the same Ajv instance before compiling this one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "seed", "location", "players", "designs", "fleets", "plans"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "location": { "$ref": "#/$defs/location" },
+    "players": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/player" }
+    },
+    "relations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relation" }
+    },
+    "designs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/design" }
+    },
+    "fleets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fleet" }
+    },
+    "starbase": { "$ref": "#/$defs/starbase" },
+    "plans": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ownedPlan" }
+    },
+    "options": { "$ref": "#/$defs/options" }
+  },
+  "$defs": {
+    "location": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "planetId"],
+          "properties": {
+            "kind": { "const": "planet" },
+            "planetId": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "deepSpace" },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "name", "race"],
+      "properties": {
+        "num": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "race": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["prt", "lrts"],
+          "properties": {
+            "prt": { "type": "string", "minLength": 1 },
+            "lrts": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "color": { "type": "string", "minLength": 1 }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a", "b", "status"],
+      "properties": {
+        "a": { "type": "integer", "minimum": 1 },
+        "b": { "type": "integer", "minimum": 1 },
+        "status": { "enum": ["enemy", "neutral", "friend"] }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "owner", "name", "hullId", "slots"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "owner": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "hullId": { "type": "string", "minLength": 1 },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slotIndex", "componentId", "count"],
+            "properties": {
+              "slotIndex": { "type": "integer", "minimum": 0 },
+              "componentId": { "type": "string", "minLength": 1 },
+              "count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "fleet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "owner", "fleetNum", "planId", "cargo", "tokens"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "owner": { "type": "integer", "minimum": 1 },
+        "fleetNum": { "type": "integer", "minimum": 1 },
+        "planId": { "type": "string", "minLength": 1 },
+        "cargo": { "$ref": "#/$defs/cargo" },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/setupToken" }
+        }
+      }
+    },
+    "cargo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ironium", "boranium", "germanium", "colonists"],
+      "properties": {
+        "ironium": { "type": "number", "minimum": 0 },
+        "boranium": { "type": "number", "minimum": 0 },
+        "germanium": { "type": "number", "minimum": 0 },
+        "colonists": { "type": "number", "minimum": 0 }
+      }
+    },
+    "setupToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["designId", "quantity", "quantityDamaged", "damagePerShip"],
+      "properties": {
+        "designId": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "quantityDamaged": { "type": "integer", "minimum": 0 },
+        "damagePerShip": { "type": "number", "minimum": 0 }
+      }
+    },
+    "starbase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "designId"],
+      "properties": {
+        "owner": { "type": "integer", "minimum": 1 },
+        "designId": { "type": "string", "minLength": 1 },
+        "planId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ownedPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "plan"],
+      "properties": {
+        "owner": { "type": "integer", "minimum": 1 },
+        "plan": { "$ref": "battle-plan.schema.json" }
+      }
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recordDecisions": { "type": "boolean" }
+      }
+    }
+  }
+}

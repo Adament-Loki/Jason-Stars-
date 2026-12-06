@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "chicken",
+  "name": "Chicken",
+  "builtIn": true,
+  "targets": [{ "class": "armed" }, { "class": "any" }],
+  "tactic": "disengageIfChallenged",
+  "attackWho": "enemies",
+  "dumpCargo": false
+}

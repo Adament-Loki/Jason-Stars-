@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "battle-config.schema.json",
+  "title": "BattleConfig",
+  "description": "Balance placeholders from battle spec section 12 and appendix C. The parity preset is the same document with Stars! board, clock, speed cap, and exploit flags.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "featureFlags",
+    "board",
+    "scale",
+    "rounds",
+    "tokens",
+    "movement",
+    "speed",
+    "beam",
+    "torpedo",
+    "jammer",
+    "starbase",
+    "initiative",
+    "exploits",
+    "plans",
+    "salvage",
+    "race",
+    "sandbox",
+    "viewer"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "featureFlags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["battleLab"],
+      "properties": {
+        "battleLab": { "type": "boolean" }
+      }
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "startGap"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "startGap": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["range", "movement", "pointBlankRange"],
+      "properties": {
+        "range": { "type": "number", "minimum": 0 },
+        "movement": { "type": "number", "minimum": 0 },
+        "pointBlankRange": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "rounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max"],
+      "properties": {
+        "max": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max"],
+      "properties": {
+        "max": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "movement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["massVariance", "disengageMovesS"],
+      "properties": {
+        "massVariance": { "type": "number", "minimum": 0 },
+        "disengageMovesS": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "speed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minMq", "maxMq", "cargoDumpPenaltyMq"],
+      "properties": {
+        "minMq": { "type": "integer", "minimum": 0 },
+        "maxMq": { "type": "integer", "minimum": 0 },
+        "cargoDumpPenaltyMq": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "beam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rangeDropoff"],
+      "properties": {
+        "rangeDropoff": { "type": "number", "minimum": 0 }
+      }
+    },
+    "torpedo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["missSplash", "expectedValueAbove", "minAccuracy", "capitalMissileMultiplier"],
+      "properties": {
+        "missSplash": { "type": "number", "minimum": 0 },
+        "expectedValueAbove": { "type": "integer", "minimum": 0 },
+        "minAccuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "capitalMissileMultiplier": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "jammer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cap", "starbaseMultiplier"],
+      "properties": {
+        "cap": { "type": "number", "minimum": 0, "maximum": 1 },
+        "starbaseMultiplier": { "type": "number", "minimum": 0 }
+      }
+    },
+    "starbase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rangeBonusS", "canInitiate", "adoptOwnerFleetPlan", "adoptAlliedFleetPlan"],
+      "properties": {
+        "rangeBonusS": { "type": "integer", "minimum": 0 },
+        "canInitiate": { "type": "boolean" },
+        "adoptOwnerFleetPlan": { "type": "boolean" },
+        "adoptAlliedFleetPlan": { "type": "boolean" }
+      }
+    },
+    "initiative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max"],
+      "properties": {
+        "max": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "exploits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "armorPrecision",
+        "respectStarbaseRangeBonus",
+        "tokenAdmission",
+        "deflectorIntegerRounding",
+        "accountForTorpedoKillCap"
+      ],
+      "properties": {
+        "armorPrecision": {
+          "oneOf": [{ "const": "exact" }, { "const": 512 }]
+        },
+        "respectStarbaseRangeBonus": { "type": "boolean" },
+        "tokenAdmission": { "enum": ["armedThenCost", "fleetNumber"] },
+        "deflectorIntegerRounding": { "type": "boolean" },
+        "accountForTorpedoKillCap": { "type": "boolean" }
+      }
+    },
+    "plans": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxPerPlayer", "maxTargets", "screenCostFraction", "outnumberedDefaultRatio"],
+      "properties": {
+        "maxPerPlayer": { "type": "integer", "minimum": 1 },
+        "maxTargets": { "type": "integer", "minimum": 1 },
+        "screenCostFraction": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "outnumberedDefaultRatio": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "salvage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fraction"],
+      "properties": {
+        "fraction": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "race": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["RegeneratingShields", "AdvancedCapitalShips", "NoCapitalShipMissiles"],
+      "properties": {
+        "RegeneratingShields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["shieldBonus", "armorPenalty", "regenPerRound"],
+          "properties": {
+            "shieldBonus": { "type": "number" },
+            "armorPenalty": { "type": "number" },
+            "regenPerRound": { "type": "number", "minimum": 0 }
+          }
+        },
+        "AdvancedCapitalShips": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["armorBonus", "hulls"],
+          "properties": {
+            "armorBonus": { "type": "number" },
+            "hulls": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "NoCapitalShipMissiles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["beamBonus"],
+          "properties": {
+            "beamBonus": { "type": "number" }
+          }
+        }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaultSeeds", "maxSeeds"],
+      "properties": {
+        "defaultSeeds": { "type": "integer", "minimum": 1 },
+        "maxSeeds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "viewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["msPerPhase", "roundTicks"],
+      "properties": {
+        "msPerPhase": { "type": "integer", "minimum": 1 },
+        "roundTicks": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}
