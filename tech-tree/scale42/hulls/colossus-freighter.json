@@ -37,7 +37,8 @@
   "slots": [
     {
       "type": "Engine",
-      "count": 4
+      "count": 4,
+      "required": true
     },
     {
       "type": "ScannerElectricalMechanical",
@@ -71,5 +72,37 @@
   "sizeClass": "large",
   "sizeRank": 4,
   "maneuverEngineSlot": false,
-  "techSource": "invented"
+  "techSource": "invented",
+  "layout": {
+    "unit": "cell",
+    "slotPositions": [
+      {
+        "x": -2,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": -0.5
+      },
+      {
+        "x": 1,
+        "y": 0.5
+      },
+      {
+        "x": -0.5,
+        "y": -1.5
+      },
+      {
+        "x": -0.5,
+        "y": 1.5
+      }
+    ],
+    "source": "invented",
+    "cargo": {
+      "x": -1,
+      "y": -0.5,
+      "w": 2,
+      "h": 2
+    }
+  }
 }

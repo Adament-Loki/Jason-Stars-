@@ -43,6 +43,7 @@ export function readLibraryFiles(root: string): { files: LibraryFile[]; problems
     join(root, "slot-types.json"),
     join(root, "research-costs.json"),
     join(root, "research.config.json"),
+    join(root, "design.config.json"),
     join(root, "trait-map.json"),
     join(root, "schema", "component.schema.json"),
     join(root, "schema", "hull.schema.json"),

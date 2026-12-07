@@ -38,7 +38,8 @@
   "slots": [
     {
       "type": "Engine",
-      "count": 2
+      "count": 2,
+      "required": true
     },
     {
       "type": "ShieldElectricalMechanical",
@@ -83,5 +84,39 @@
   "mtOnly": false,
   "maneuverEngineSlot": false,
   "origin": "stars-derived",
-  "techSource": "extrapolated"
+  "techSource": "extrapolated",
+  "layout": {
+    "unit": "cell",
+    "slotPositions": [
+      {
+        "x": -1.5,
+        "y": 0.0
+      },
+      {
+        "x": -0.5,
+        "y": -0.5
+      },
+      {
+        "x": -0.5,
+        "y": 0.5
+      },
+      {
+        "x": 0.5,
+        "y": -1.0
+      },
+      {
+        "x": 0.5,
+        "y": 1.0
+      },
+      {
+        "x": 1.5,
+        "y": 0.0
+      },
+      {
+        "x": 0.5,
+        "y": 0.0
+      }
+    ],
+    "source": "craig-stars"
+  }
 }

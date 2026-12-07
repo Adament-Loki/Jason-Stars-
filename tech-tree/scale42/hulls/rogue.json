@@ -38,7 +38,8 @@
   "slots": [
     {
       "type": "Engine",
-      "count": 2
+      "count": 2,
+      "required": true
     },
     {
       "type": "ShieldArmor",
@@ -94,5 +95,53 @@
   "mtOnly": false,
   "maneuverEngineSlot": false,
   "origin": "stars-derived",
-  "techSource": "extrapolated"
+  "techSource": "extrapolated",
+  "layout": {
+    "unit": "cell",
+    "slotPositions": [
+      {
+        "x": -1.75,
+        "y": 0.0
+      },
+      {
+        "x": 0.75,
+        "y": 0.0
+      },
+      {
+        "x": 0.75,
+        "y": -1.0
+      },
+      {
+        "x": 1.75,
+        "y": 0.0
+      },
+      {
+        "x": -0.25,
+        "y": -1.5
+      },
+      {
+        "x": -0.25,
+        "y": 1.5
+      },
+      {
+        "x": 0.75,
+        "y": 1.0
+      },
+      {
+        "x": -1.25,
+        "y": -1.5
+      },
+      {
+        "x": -1.25,
+        "y": 1.5
+      }
+    ],
+    "source": "craig-stars",
+    "cargo": {
+      "x": -0.75,
+      "y": -0.5,
+      "w": 1.525,
+      "h": 2.0
+    }
+  }
 }

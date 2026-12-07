@@ -14,6 +14,89 @@ CATEGORY_DIR = {"Armor": "armor", "Shield": "shield", "BeamWeapon": "beam-weapon
                 "PlanetaryDefense": "planetary-defense", "PlanetaryScanner": "planetary-scanner",
                 "Terraforming": "terraforming", "Planetary": "planetary"}
 problems, warnings = [], []
+LAYOUT_TOLERANCE = 0.03
+
+def boxes_overlap(a, b, tol=LAYOUT_TOLERANCE):
+    """True when two centre-anchored rectangles overlap by more than tol cells."""
+    dx = (a[2] + b[2]) / 2 - abs(a[0] - b[0])
+    dy = (a[3] + b[3]) / 2 - abs(a[1] - b[1])
+    return dx > tol and dy > tol
+
+def circle_overlaps_tile(cx, cy, radius, sx, sy, tol=LAYOUT_TOLERANCE):
+    nearest_x = min(max(cx, sx - 0.5), sx + 0.5)
+    nearest_y = min(max(cy, sy - 0.5), sy + 0.5)
+    limit = radius - tol
+    if limit <= 0:
+        return False
+    dx = cx - nearest_x
+    dy = cy - nearest_y
+    return dx * dx + dy * dy < limit * limit
+
+def check_layout(hull, problems):
+    layout = hull.get("layout")
+    slots = hull.get("slots") or []
+    if not isinstance(layout, dict):
+        problems.append(f"{hull['id']}: missing layout")
+        return
+    positions = layout.get("slotPositions")
+    if not isinstance(positions, list) or len(positions) != len(slots):
+        problems.append(f"{hull['id']}: layout.slotPositions must match slots ({len(slots)})")
+        return
+    tiles = []
+    for index, (slot, point) in enumerate(zip(slots, positions)):
+        if slot.get("type") == "Engine" and slot.get("required") is not True:
+            problems.append(f"{hull['id']}: Engine slot {index} must be required")
+        if slot.get("type") == "ManeuverEngine" and slot.get("required") is True:
+            problems.append(f"{hull['id']}: ManeuverEngine slot {index} must stay optional")
+        tiles.append((point["x"], point["y"], 1, 1))
+    for i, a in enumerate(tiles):
+        for b in tiles[i + 1:]:
+            if boxes_overlap(a, b):
+                problems.append(f"{hull['id']}: slot tiles overlap ({a[0]},{a[1]}) and ({b[0]},{b[1]})")
+    for key in ("cargo", "spaceDock"):
+        rect = layout.get(key)
+        if not isinstance(rect, dict):
+            continue
+        # Cargo and dock graphics are centred on their point, same as a slot tile.
+        # They may touch a tile edge. They fail when a slot centre sits inside them.
+        if rect.get("round") is True and key == "spaceDock":
+            radius = min(rect["w"], rect["h"]) / 2 - LAYOUT_TOLERANCE
+            for point in tiles:
+                dx = point[0] - rect["x"]
+                dy = point[1] - rect["y"]
+                if radius > 0 and dx * dx + dy * dy < radius * radius:
+                    problems.append(f"{hull['id']}: space dock covers a slot")
+                    break
+            continue
+        half_w = rect["w"] / 2 - LAYOUT_TOLERANCE
+        half_h = rect["h"] / 2 - LAYOUT_TOLERANCE
+        for point in tiles:
+            if abs(point[0] - rect["x"]) < half_w and abs(point[1] - rect["y"]) < half_h:
+                problems.append(f"{hull['id']}: {key} covers a slot")
+                break
+
+def check_design_config(root, problems):
+    path = root / "design.config.json"
+    if not path.exists():
+        problems.append("design.config.json missing")
+        return
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    required = [
+        "maxShipDesigns", "maxStarbaseDesigns", "nameMaxLength", "deleteDestroysShips",
+        "starbaseComponentCostFactor", "movementModel", "movement", "beamBonusCap",
+        "jammerCap", "jammerMulti", "cloakModel", "tachyon", "ratingMovementNeutral",
+        "sandbox", "featureFlags", "raceModifiers",
+    ]
+    for key in required:
+        if key not in doc:
+            problems.append(f"design.config.json: missing {key}")
+    if doc.get("movementModel") not in ("repo", "stars"):
+        problems.append("design.config.json: movementModel must be repo or stars")
+    if doc.get("cloakModel") not in ("units", "percentSum"):
+        problems.append("design.config.json: cloakModel must be units or percentSum")
+    if doc.get("featureFlags", {}).get("FEATURE_BALANCE_SANDBOX") is not False:
+        problems.append("design.config.json: FEATURE_BALANCE_SANDBOX must default false")
+
 cs = json.loads((root / "schema/component.schema.json").read_text())
 hs = json.loads((root / "schema/hull.schema.json").read_text())
 cv, hv = Draft202012Validator(cs), Draft202012Validator(hs)
@@ -78,6 +161,7 @@ for h in hulls.values():
             if not any(s["type"] == "Engine" for s in h["slots"]): problems.append(f"{h['id']}: hull with a battle engine slot lost its travel Engine slots")
         elif n_man:
             problems.append(f"{h['id']}: ManeuverEngine slot on a hull that is not a capital / battle-engine ship")
+    check_layout(h, problems)
 
 # ---- PRT policy, techByPRT, MT, invented ----
 GAME_PRTS = ["HE", "AR", "JoAT", "IL", "WM"]
@@ -113,6 +197,7 @@ else:
     if cfg["featureFlags"].get("FEATURE_TECH_EDITOR") is not False: problems.append("FEATURE_TECH_EDITOR must default to false")
     if cfg["propulsion"]["heFreePropulsion"] != 0: problems.append("HE free propulsion must be 0")
     if cfg["propulsion"]["startingEngineId"] not in comps: problems.append("starting engine id unknown")
+check_design_config(root, problems)
 
 # ---- per-field per-level unlock counts ----
 items = {**comps, **hulls}

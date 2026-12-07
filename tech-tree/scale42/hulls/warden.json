@@ -37,7 +37,8 @@
   "slots": [
     {
       "type": "Engine",
-      "count": 2
+      "count": 2,
+      "required": true
     },
     {
       "type": "Weapon",
@@ -79,5 +80,39 @@
   "sizeClass": "cruiser",
   "sizeRank": 3,
   "maneuverEngineSlot": false,
-  "techSource": "invented"
+  "techSource": "invented",
+  "layout": {
+    "unit": "cell",
+    "slotPositions": [
+      {
+        "x": -1.5,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": -0.5
+      },
+      {
+        "x": 1,
+        "y": 0.5
+      },
+      {
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "source": "invented"
+  }
 }
