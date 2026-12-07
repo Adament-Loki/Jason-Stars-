@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FIELDS, FIELD_LABEL, contentHash, openEditor, redoEdit, replaceFile, undoEdit, type EditorSession } from "@jason-stars/engine/research/client";
 import { PartIcon } from "../research/icon";
+import { HullLayout } from "./HullLayout";
 import { currentSelection, pathForPart, subscribeSelection } from "./selection";
 
 type EditorFile = { path: string; text: string; hash: string };
@@ -160,6 +161,7 @@ export function TechEditor({ onClose }: { onClose: () => void }) {
               ))}
             </div>
           ) : <p>This file is not a part, or its JSON is invalid.</p>}
+          <HullLayout text={text} onChange={update} />
           <textarea aria-label="Part JSON" value={text} spellCheck={false} onChange={(event) => update(event.target.value)} />
         </div>
       )}

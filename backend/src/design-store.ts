@@ -5,6 +5,7 @@ import {
   NEUTRAL_MODIFIERS,
   computeDesignSpec,
   discountFactor,
+  upgradeCost,
   isAvailable,
   libraryVersion,
   starterDesigns,
@@ -21,6 +22,7 @@ export type DesignStore = {
   hulls(): { ok: true; hulls: unknown[] } | Failure;
   parts(hullId: string, slotIndex: number | null, showLocked: boolean): { ok: true; parts: unknown[] } | Failure;
   preview(body: unknown): { ok: true; spec: DesignSummary["spec"]; messages: DesignSummary["messages"] } | Failure;
+  upgrade(body: unknown): { ok: true; cost: DesignSummary["spec"]["cost"] } | Failure;
   create(body: unknown): { ok: true; design: DesignSummary } | Failure;
   update(id: string, body: unknown): { ok: true; design: DesignSummary } | Failure;
   copy(id: string, body: unknown): { ok: true; design: DesignSummary } | Failure;
@@ -140,6 +142,19 @@ export function createDesignStore(tech: TechLibrary): DesignStore {
         spec: computeDesignSpec(design.value, current.registry, current.ctx, current.config),
         messages: validateDesignFull(design.value, current.registry, current.ctx, current.config),
       };
+    },
+    upgrade(body) {
+      const current = ready();
+      if (!current.ok) return current;
+      if (!body || typeof body !== "object") return { ok: false, status: 400, message: "Upgrade body must be an object." };
+      const source = body as Record<string, unknown>;
+      const previous = readDesign(source.old, "old");
+      const next = readDesign(source.next, "next");
+      if (!previous.ok) return previous;
+      if (!next.ok) return next;
+      const priced = upgradeCost(previous.value, next.value, current.registry, current.ctx, current.config);
+      if (!priced.ok) return { ok: false, status: 400, message: priced.message };
+      return { ok: true, cost: priced.cost };
     },
     create(body) {
       const current = ready();

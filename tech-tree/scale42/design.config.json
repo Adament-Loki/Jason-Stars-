@@ -4,6 +4,7 @@
   "nameMaxLength": 32,
   "deleteDestroysShips": true,
   "starbaseComponentCostFactor": 0.5,
+  "starbaseHullRefundFactor": 0.5,
   "movementModel": "repo",
   "movement": { "min": 2, "max": 10, "massPerEngine": 70 },
   "beamBonusCap": 2.55,

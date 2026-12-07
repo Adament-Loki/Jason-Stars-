@@ -96,6 +96,9 @@ export type DesignSpec = {
     maxPopulation: number;
     repairBonus: number;
     rangeBonus: number;
+    stargateSafeMass: number | null;
+    stargateSafeRange: number | null;
+    massDriverSpeed: number | null;
   };
 };
 
