@@ -17,8 +17,11 @@ import { demoSetup } from "./battle-demo.js";
 import { handleBattle, stamp } from "./battle-http.js";
 import { BattleStore, loadPlanTemplates } from "./battle-store.js";
 import { sendJson } from "./http.js";
+import { createDesignStore, type DesignStore } from "./design-store.js";
+import { handleDesigns } from "./design-http.js";
 import { createResearchEmpire, type ResearchEmpire } from "./research-empire.js";
 import { handleResearch } from "./research-http.js";
+import { handleSandbox, resolveSandboxFlag } from "./sandbox-http.js";
 import { createEditorToken, handleTechEditor } from "./tech-editor-http.js";
 import { UniverseStore } from "./store.js";
 import { defaultTechRoot, openTechLibrary, resolveTechEditorFlag, type TechLibrary } from "./tech-library.js";
@@ -47,6 +50,7 @@ export function createUniverseServer(
     watchTech?: boolean;
     techEditorEnv?: NodeJS.ProcessEnv;
     battleLab?: boolean;
+    sandboxEnv?: NodeJS.ProcessEnv;
   } = {},
 ) {
   const store = options.store ?? new UniverseStore();
@@ -60,6 +64,8 @@ export function createUniverseServer(
   const techEditorEnabled = resolveTechEditorFlag(tech.state().registry, options.techEditorEnv ?? process.env);
   const techEditorToken = createEditorToken();
   const battle = openBattle(tech.root, options.battleLab);
+  const designs = createDesignStore(tech);
+  const sandboxEnabled = resolveSandboxFlag(tech.state().registry?.designConfig?.featureFlags.FEATURE_BALANCE_SANDBOX === true, options.sandboxEnv ?? process.env);
   const registry = tech.state().registry;
   if (registry) {
     try {
@@ -79,7 +85,7 @@ export function createUniverseServer(
   }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken, battle).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken, battle, designs, sandboxEnabled).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -92,7 +98,7 @@ export function createUniverseServer(
     });
   });
 
-  return { server, store, tech, techEditorEnabled, battleLab: battle.battleLab };
+  return { server, store, tech, techEditorEnabled, battleLab: battle.battleLab, designs, sandboxEnabled };
 }
 
 async function handle(
@@ -105,6 +111,8 @@ async function handle(
   techEditorEnabled: boolean,
   techEditorToken: string,
   battle: OpenBattle,
+  designs: DesignStore,
+  sandboxEnabled: boolean,
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
 
@@ -113,6 +121,12 @@ async function handle(
   }
   if (path.startsWith("/api/research")) {
     if (await handleResearch(request, response, path, tech, empire)) return;
+  }
+  if (path.startsWith("/api/designs")) {
+    if (await handleDesigns(request, response, path, designs)) return;
+  }
+  if (path.startsWith("/api/sandbox")) {
+    if (handleSandbox(request, response, path, sandboxEnabled)) return;
   }
   if (path.startsWith("/api/battle")) {
     const registry = tech.state().registry;

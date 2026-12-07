@@ -6,7 +6,7 @@ ASSUMPTION: Phase 1 branches from current main, which already contains the scale
 
 ASSUMPTION: Open questions in the designer spec use the defaults the spec names. Movement model is `repo` (the library's battle-speed function). Cloak model is `units`. An empire may keep 16 ship designs and 10 starbase designs. Race stat modifiers stay empty until a table is supplied. Deleting a design destroys the ships built from it. The designer opens in the Classic theme. Each hull has four picture placeholders. Invented hull layouts and the maneuver tile one cell aft of the travel engine come from the seed. Rename edits the same design; Save as new is a separate action. The balance sandbox does not copy a design into the empire.
 
-ASSUMPTION: Design storage is in memory for the demo empire, matching the research empire. The backend does not already persist that kind of player document.
+ASSUMPTION: Design storage is in memory for the demo empire, matching the research empire. The backend does not already persist that kind of player document. Starter designs fill required slots, plus one scanner on a ship and one of the best available weapon and shield on the starbase.
 
 ASSUMPTION: Seed `positionsSource` strings that start with `invented` are stored as layout source `invented`. The two schema values are `craig-stars` and `invented`.
 
