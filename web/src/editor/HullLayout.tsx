@@ -35,16 +35,22 @@ export function HullLayout(props: { text: string; onChange: (text: string) => vo
             onPointerDown={(event) => {
               event.currentTarget.parentElement?.setAttribute("data-drag", String(index));
             }}
+            title={hull.labels[index] ?? `Slot ${index + 1}`}
             onPointerUp={(event) => {
               event.currentTarget.parentElement?.removeAttribute("data-drag");
             }}
           >
-            {hull.labels[index] ?? index + 1}
+            {shortLabel(hull.labels[index], index)}
           </button>
         ))}
       </div>
     </div>
   );
+}
+
+function shortLabel(label: string | undefined, index: number): string {
+  const word = (label ?? "").split(/[\s/]+/)[0] ?? "";
+  return (word.slice(0, 4) || String(index + 1));
 }
 
 function snap(value: number): number {

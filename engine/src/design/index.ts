@@ -1,3 +1,5 @@
+export { getBattleSimulator, registerBattleSimulator } from "./battle-hook.js";
+export type { BattlePlanRef, BattleSimulator, BattleSummary } from "./battle-hook.js";
 export { NEUTRAL_MODIFIERS, isAvailable, resolveModifiers } from "./availability.js";
 export { parseDesignConfig } from "./config.js";
 export type { DesignConfig } from "./config.js";
