@@ -10,6 +10,7 @@ import { BattlePage } from "./battle/BattlePage";
 import { TechEditorGate, TechEditorWindow } from "./editor/gate";
 import { TechTreeWindow } from "./research/TechTree";
 import { ShipDesigner } from "./designer/ShipDesigner";
+import { SandboxWindow } from "./sandbox/SandboxWindow";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -36,8 +37,9 @@ function GameApp() {
   const [generating, setGenerating] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
-  const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer">("universe");
+  const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer" | "sandbox">("universe");
   const [battleLab, setBattleLab] = useState(false);
+  const [sandboxOn, setSandboxOn] = useState(false);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -57,6 +59,18 @@ function GameApp() {
         if (!response.ok) return;
         const body = (await response.json()) as { battleLab?: boolean };
         if (!cancelled) setBattleLab(body.battleLab === true);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/sandbox/sets")
+      .then((response) => {
+        if (!cancelled) setSandboxOn(response.ok);
       })
       .catch(() => undefined);
     return () => {
@@ -130,7 +144,7 @@ function GameApp() {
       <header className="top">
         <div>
           <p className="eyebrow">Jason Stars</p>
-          <h1>{view === "research" ? "Research" : view === "designer" ? "Ship Designer" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
+          <h1>{view === "research" ? "Research" : view === "designer" ? "Ship Designer" : view === "sandbox" ? "Balance Sandbox" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
           <nav className="view-nav" aria-label="Main">
             <button type="button" aria-current={view === "universe" ? "page" : undefined} onClick={() => setView("universe")}>
               Universe
@@ -144,6 +158,11 @@ function GameApp() {
             <button type="button" aria-current={view === "battle" ? "page" : undefined} onClick={() => setView("battle")}>
               Battle
             </button>
+            {sandboxOn ? (
+              <button type="button" aria-current={view === "sandbox" ? "page" : undefined} onClick={() => setView("sandbox")}>
+                Sandbox
+              </button>
+            ) : null}
             {battleLab ? (
               <button type="button" aria-current={view === "lab" ? "page" : undefined} onClick={() => setView("lab")}>
                 Battle lab
@@ -201,6 +220,7 @@ function GameApp() {
 
       {view === "research" ? <ResearchScreen /> : null}
       {view === "designer" ? <ShipDesigner onClose={() => setView("universe")} /> : null}
+      {view === "sandbox" ? <SandboxWindow onClose={() => setView("universe")} /> : null}
       {view === "battle" ? <BattlePage /> : null}
       {view === "lab" && battleLab ? <BattleLab /> : null}
 

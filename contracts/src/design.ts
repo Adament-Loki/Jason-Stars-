@@ -45,6 +45,8 @@ export type DesignWeapon = {
   power: number;
   range: number;
   initiative: number;
+  kind: "beam" | "torpedo";
+  accuracy: number;
 };
 
 export type DesignRange = {

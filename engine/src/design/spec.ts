@@ -332,6 +332,8 @@ function weaponLines(fits: readonly Fit[]): DesignSpec["weapons"] {
     if (fit.part.slotType !== "Beam" && fit.part.slotType !== "Torpedo") continue;
     const power = stat(fit.part, "power");
     if (power <= 0) continue;
+    const rawAccuracy = stat(fit.part, "accuracy");
+    const kind: "beam" | "torpedo" = fit.part.slotType === "Torpedo" ? "torpedo" : "beam";
     lines.push({
       partId: fit.part.id,
       qty: fit.quantity,
@@ -339,6 +341,8 @@ function weaponLines(fits: readonly Fit[]): DesignSpec["weapons"] {
       power,
       range: stat(fit.part, "range"),
       initiative: stat(fit.part, "initiative"),
+      kind,
+      accuracy: rawAccuracy > 1 ? rawAccuracy / 100 : rawAccuracy,
     });
   }
   return lines;

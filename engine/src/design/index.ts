@@ -2,6 +2,8 @@ export { NEUTRAL_MODIFIERS, isAvailable, resolveModifiers } from "./availability
 export { parseDesignConfig } from "./config.js";
 export type { DesignConfig } from "./config.js";
 export { designCost, discountFactor, upgradeCost } from "./cost.js";
+export { costEquivalent, deriveMetrics } from "./metrics.js";
+export type { DerivedMetrics, MineralWeights } from "./metrics.js";
 export { addPart, movePart, removePart, replacePart, setQuantity } from "./edit.js";
 export { cloakPercentFromUnits, computeDesignSpec, fourthRoot, libraryVersion, readFits, starsMovement } from "./spec.js";
 export { starterDesigns } from "./starters.js";
