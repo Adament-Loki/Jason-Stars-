@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { extname, join, resolve, sep } from "node:path";
+import { dirname, extname, join, resolve, sep } from "node:path";
 import {
   SCHEMA_VERSION,
   errorDocument,
@@ -51,6 +51,7 @@ export function createUniverseServer(
     techEditorEnv?: NodeJS.ProcessEnv;
     battleLab?: boolean;
     sandboxEnv?: NodeJS.ProcessEnv;
+    sandboxDir?: string;
   } = {},
 ) {
   const store = options.store ?? new UniverseStore();
@@ -66,6 +67,7 @@ export function createUniverseServer(
   const battle = openBattle(tech.root, options.battleLab);
   const designs = createDesignStore(tech);
   const sandboxEnabled = resolveSandboxFlag(tech.state().registry?.designConfig?.featureFlags.FEATURE_BALANCE_SANDBOX === true, options.sandboxEnv ?? process.env);
+  const sandboxDir = options.sandboxDir ?? join(dirname(tech.root), "sandbox-sets");
   const registry = tech.state().registry;
   if (registry) {
     try {
@@ -85,7 +87,7 @@ export function createUniverseServer(
   }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken, battle, designs, sandboxEnabled).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken, battle, designs, sandboxEnabled, sandboxDir).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -113,6 +115,7 @@ async function handle(
   battle: OpenBattle,
   designs: DesignStore,
   sandboxEnabled: boolean,
+  sandboxDir: string,
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
 
@@ -126,7 +129,7 @@ async function handle(
     if (await handleDesigns(request, response, path, designs)) return;
   }
   if (path.startsWith("/api/sandbox")) {
-    if (handleSandbox(request, response, path, sandboxEnabled)) return;
+    if (await handleSandbox(request, response, path, sandboxEnabled, tech, sandboxDir)) return;
   }
   if (path.startsWith("/api/battle")) {
     const registry = tech.state().registry;
