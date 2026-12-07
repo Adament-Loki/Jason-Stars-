@@ -53,6 +53,17 @@ export async function fetchParts(hullId: string, slotIndex: number | null, showL
   return body.parts as PartCard[];
 }
 
+export async function upgradeQuote(oldDesign: ShipDesign, next: ShipDesign): Promise<{ resources: number; ironium: number; boranium: number; germanium: number }> {
+  const response = await fetch("/api/designs/upgrade", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ old: oldDesign, next }),
+  });
+  const body = await read(response);
+  if (!response.ok) throw new ApiError(text(body, "Upgrade cost failed."));
+  return (body as { cost: { resources: number; ironium: number; boranium: number; germanium: number } }).cost;
+}
+
 export async function previewDesign(design: ShipDesign): Promise<{ spec: DesignSpec; messages: DesignMessage[] }> {
   const response = await fetch("/api/designs/preview", {
     method: "POST",

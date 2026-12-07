@@ -412,6 +412,19 @@ button.type-row.unusable {
   }
 }
 
+.layout-board {
+  position: relative;
+  margin: 12px 0;
+  background: var(--sd-well, #1b2430);
+}
+
+.layout-tile {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  font-size: 9px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .research-screen *,
   .research-screen *::before,

@@ -6,6 +6,7 @@ export type DesignConfig = {
   nameMaxLength: number;
   deleteDestroysShips: boolean;
   starbaseComponentCostFactor: number;
+  starbaseHullRefundFactor: number;
   movementModel: "repo" | "stars";
   movement: { min: number; max: number; massPerEngine: number };
   beamBonusCap: number;
@@ -58,6 +59,7 @@ export function parseDesignConfig(document: unknown): { ok: true; config: Design
     nameMaxLength: numberAt(source, "nameMaxLength", "nameMaxLength"),
     deleteDestroysShips: source.deleteDestroysShips === true,
     starbaseComponentCostFactor: numberAt(source, "starbaseComponentCostFactor", "starbaseComponentCostFactor"),
+    starbaseHullRefundFactor: numberAt(source, "starbaseHullRefundFactor", "starbaseHullRefundFactor"),
     movementModel: movementModel ?? "repo",
     movement: {
       min: numberAt(movement, "min", "movement.min"),

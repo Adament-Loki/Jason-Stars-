@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import type { DesignMessage, DesignSpec, DesignSummary, ShipDesign } from "@jason-stars/contracts";
 import { ApiError } from "../api";
-import { copyDesign, createDesign, deleteDesign, fetchDesigns, fetchHulls, fetchParts, previewDesign, updateDesign, type HullCard, type PartCard } from "./api";
+import { copyDesign, createDesign, deleteDesign, fetchDesigns, fetchHulls, fetchParts, previewDesign, updateDesign, upgradeQuote, type HullCard, type PartCard } from "./api";
 import { DesignList } from "./DesignList";
 import {
   designSignature,
@@ -55,6 +55,8 @@ export function ShipDesigner(props: { onClose: () => void }) {
   const [help, setHelp] = useState(false);
   const [details, setDetails] = useState<string | null>(null);
   const [menu, setMenu] = useState<{ index: number; x: number; y: number } | null>(null);
+  const [upgradeFrom, setUpgradeFrom] = useState("");
+  const [upgradeText, setUpgradeText] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const naming = useRef(false);
   const historyRef = useRef(history);
@@ -153,6 +155,26 @@ export function ShipDesigner(props: { onClose: () => void }) {
       cancelled = true;
     };
   }, [draft?.hullId, selectedSlot, showLocked]);
+
+  useEffect(() => {
+    if (kind !== "starbase" || !draft || !upgradeFrom) {
+      setUpgradeText(null);
+      return;
+    }
+    const previous = designs.find((item) => item.id === upgradeFrom);
+    if (!previous) return;
+    let cancelled = false;
+    void upgradeQuote(strip(previous), draft)
+      .then((cost) => {
+        if (!cancelled) setUpgradeText(`Upgrade from ${previous.name}: Ir ${cost.ironium} Bo ${cost.boranium} Ge ${cost.germanium} Re ${cost.resources}`);
+      })
+      .catch(() => {
+        if (!cancelled) setUpgradeText(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [kind, draft, upgradeFrom, designs]);
 
   function adopt(design: DesignSummary) {
     const next = strip(design);
@@ -534,6 +556,18 @@ export function ShipDesigner(props: { onClose: () => void }) {
                     setMenu({ index, x, y });
                   }}
                 />
+                {kind === "starbase" ? (
+                  <label className="upgrade-from">
+                    Upgrade from
+                    <select aria-label="Upgrade from" value={upgradeFrom} onChange={(event) => setUpgradeFrom(event.target.value)}>
+                      <option value="">Choose a starbase</option>
+                      {designs.filter((item) => item.id !== draft.id).map((item) => (
+                        <option key={item.id} value={item.id}>{item.name}</option>
+                      ))}
+                    </select>
+                  </label>
+                ) : null}
+                {upgradeText ? <p className="details">{upgradeText}</p> : null}
                 {details ? <p className="details">{details}</p> : null}
                 <ul className="messages">
                   {messages.map((message, index) => (

@@ -83,7 +83,7 @@ def check_design_config(root, problems):
     doc = json.loads(path.read_text(encoding="utf-8"))
     required = [
         "maxShipDesigns", "maxStarbaseDesigns", "nameMaxLength", "deleteDestroysShips",
-        "starbaseComponentCostFactor", "movementModel", "movement", "beamBonusCap",
+        "starbaseComponentCostFactor", "starbaseHullRefundFactor", "movementModel", "movement", "beamBonusCap",
         "jammerCap", "jammerMulti", "cloakModel", "tachyon", "ratingMovementNeutral",
         "sandbox", "featureFlags", "raceModifiers",
     ]

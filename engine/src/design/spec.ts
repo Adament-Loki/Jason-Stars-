@@ -159,8 +159,29 @@ export function computeDesignSpec(
       maxPopulation: stat(hull, "maxPopulation"),
       repairBonus: stat(hull, "repairBonus") + sumStat(fits, "repairBonus"),
       rangeBonus: stat(hull, "rangeBonus"),
+      ...orbitalSummary(fits),
     },
   };
+}
+
+function orbitalSummary(fits: ReturnType<typeof readFits>): {
+  stargateSafeMass: number | null;
+  stargateSafeRange: number | null;
+  massDriverSpeed: number | null;
+} {
+  const gates = fits.filter((fit) => fit.part.stats.safeHullMass !== undefined || fit.part.stats.safeRange !== undefined);
+  const drivers = fits.filter((fit) => typeof fit.part.stats.packetSpeed === "number");
+  return {
+    stargateSafeMass: bestLimit(gates.map((fit) => stat(fit.part, "safeHullMass"))),
+    stargateSafeRange: bestLimit(gates.map((fit) => stat(fit.part, "safeRange"))),
+    massDriverSpeed: drivers.length === 0 ? null : Math.max(...drivers.map((fit) => stat(fit.part, "packetSpeed"))),
+  };
+}
+
+function bestLimit(values: number[]): number | null {
+  if (values.length === 0) return null;
+  if (values.some((value) => value < 0)) return -1;
+  return Math.max(...values);
 }
 
 export function starsMovement(options: {
@@ -437,6 +458,9 @@ function emptySpec(): DesignSpec {
       maxPopulation: 0,
       repairBonus: 0,
       rangeBonus: 0,
+      stargateSafeMass: null,
+      stargateSafeRange: null,
+      massDriverSpeed: null,
     },
   };
 }

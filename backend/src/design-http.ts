@@ -28,6 +28,12 @@ export async function handleDesigns(
     const result = store.list(kind === "ship" || kind === "starbase" ? kind : undefined);
     return send(response, result.ok ? { status: 200, body: { designs: result.designs } } : result);
   }
+  if (path === "/api/designs/upgrade" && request.method === "POST") {
+    const body = await readJson(request);
+    if (body instanceof ReadFailure) return fail(response, body.message);
+    const result = store.upgrade(body);
+    return send(response, result.ok ? { status: 200, body: { cost: result.cost } } : result);
+  }
   if (path === "/api/designs/preview" && request.method === "POST") {
     const body = await readJson(request);
     if (body instanceof ReadFailure) return fail(response, body.message);
