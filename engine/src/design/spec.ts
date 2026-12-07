@@ -60,6 +60,17 @@ export function computeDesignSpec(
   const numTravelEngines = travel.reduce((sum, fit) => sum + fit.quantity, 0);
   const idealWarp = numTravelEngines === 0 ? null : Math.min(...travel.map((fit) => stat(fit.part, "idealSpeed")));
   const maxWarp = shipMaxWarp(travelParts);
+  const capital = hullTypeOf(hull) === "CapitalShip";
+  const hasScoop = travel.some((fit) => fit.part.stats.ramScoop === true);
+  const battleEngines = fits.filter((fit) => fit.slotType === "ManeuverEngine" && fit.part.stats.ramScoop !== true);
+  const battleIdeal = !capital || !hasScoop
+    ? idealWarp ?? 0
+    : battleEngines.some((fit) => fit.part.engineRole === "travel")
+      ? Math.min(...battleEngines.filter((fit) => fit.part.engineRole === "travel").map((fit) => stat(fit.part, "idealSpeed")))
+      : 0;
+  const battleEngineCount = !capital || !hasScoop
+    ? Math.max(1, numTravelEngines)
+    : Math.max(1, battleEngines.reduce((sum, fit) => sum + fit.quantity, 0));
   const movementBonus = fits.reduce((sum, fit) => sum + stat(fit.part, "movementBonus") * fit.quantity, 0);
   const maneuverBonus = maneuver ? stat(maneuver.part, "battleSpeedBonus") * maneuver.quantity : 0;
   const repoSpeed = battleSpeed(hull, expanded, registry.config);
@@ -67,9 +78,9 @@ export function computeDesignSpec(
     ? config.movement.min
     : config.movementModel === "stars"
       ? starsMovement({
-          idealSpeed: idealWarp ?? 0,
+          idealSpeed: battleIdeal,
           mass: totalMass,
-          travelEngines: Math.max(1, numTravelEngines),
+          travelEngines: battleEngineCount,
           movementBonus,
           maneuverBonus,
           config,
@@ -79,9 +90,9 @@ export function computeDesignSpec(
     ? config.movement.min
     : config.movementModel === "stars"
       ? starsMovement({
-          idealSpeed: idealWarp ?? 0,
+          idealSpeed: battleIdeal,
           mass: totalMass + cargo,
-          travelEngines: Math.max(1, numTravelEngines),
+          travelEngines: battleEngineCount,
           movementBonus,
           maneuverBonus,
           config,
@@ -385,6 +396,12 @@ function onePlus(items: readonly { v: number; n: number }[]): number {
 
 function sumStat(fits: readonly Fit[], key: string): number {
   return fits.reduce((sum, fit) => sum + stat(fit.part, key) * fit.quantity, 0);
+}
+
+function hullTypeOf(hull: TechPart): string {
+  if (!hull.document || typeof hull.document !== "object") return "";
+  const value = (hull.document as { hullType?: unknown }).hullType;
+  return typeof value === "string" ? value : "";
 }
 
 function stat(part: TechPart, key: string): number {

@@ -8,6 +8,7 @@ import {
   anchorsFor,
   applyArmorDamage,
   beamDamageAtDistance,
+  buildDesign,
   buildHostility,
   defaultBattleConfig,
   fromLegacy,
@@ -184,6 +185,28 @@ describe("plans", () => {
   });
 });
 
+describe("capital ship battle speed", () => {
+  it("uses the conventional engine and ignores a ram scoop", () => {
+    const built = buildDesign(
+      {
+        id: "bb",
+        owner: 0,
+        name: "Battleship",
+        hullId: "capital",
+        slots: [
+          { slotIndex: 0, componentId: "scoop", count: 3 },
+          { slotIndex: 1, componentId: "qj5", count: 1 },
+        ],
+      },
+      { prt: "JoAT", lrts: [] },
+      catalog,
+      defaultBattleConfig,
+    );
+    assert.equal(built.idealSpeed, 5);
+    assert.equal(built.numEngines, 1);
+  });
+});
+
 describe("battle config objects", () => {
   it("matches the committed json files", () => {
     assert.deepEqual(defaultBattleConfig, readJson(join(root, "tech-tree/scale42/battle.config.json")));
@@ -195,6 +218,8 @@ const catalog: DesignCatalog = {
   parts: new Map([
     ["scout", { id: "scout", name: "Scout", kind: "hull", hullType: "Scout", mass: 8, armor: 20, initiative: 1, cost: { resources: 10, ironium: 4, boranium: 2, germanium: 4 } }],
     ["base", { id: "base", name: "Starbase", kind: "hull", hullType: "Starbase", mass: 100, armor: 500, shield: 200, initiative: 4, rangeBonus: 1, cost: { resources: 100, ironium: 50, boranium: 20, germanium: 80 } }],
+    ["capital", { id: "capital", name: "Battleship", kind: "hull", hullType: "CapitalShip", mass: 200, armor: 2000, initiative: 10, cost: { resources: 200, ironium: 100, boranium: 20, germanium: 20 } }],
+    ["scoop", { id: "scoop", name: "Ram Scoop", kind: "component", mass: 10, engineRole: "travel", ramScoop: true, idealSpeed: 10, cost: { resources: 8, ironium: 3, boranium: 2, germanium: 9 } }],
     ["qj5", { id: "qj5", name: "Quick Jump 5", kind: "component", mass: 4, engineRole: "travel", idealSpeed: 5, cost: { resources: 5, ironium: 0, boranium: 0, germanium: 3 } }],
     ["qj6", { id: "qj6", name: "Quick Jump 6", kind: "component", mass: 4, engineRole: "travel", idealSpeed: 6, cost: { resources: 6, ironium: 0, boranium: 0, germanium: 4 } }],
     ["beam", { id: "beam", name: "Beam", kind: "component", mass: 1, isWeapon: true, power: 10, range: 6, weaponInitiative: 4, cost: { resources: 8, ironium: 0, boranium: 2, germanium: 2 } }],

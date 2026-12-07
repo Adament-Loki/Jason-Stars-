@@ -40,6 +40,7 @@ export type CatalogPart = {
   fuelCapacity?: number;
   rangeBonus?: number;
   engineRole?: "travel" | "maneuver" | null;
+  ramScoop?: boolean;
   idealSpeed?: number;
   battleSpeedBonus?: number;
   movementBonus?: number;
@@ -165,8 +166,10 @@ export function buildDesign(
     fuel += (part.fuelCapacity ?? 0) * count;
     reduce = Math.max(reduce, part.reduceMovement ?? 0);
     movementBonus += (part.movementBonus ?? 0) * count;
-    if (part.engineRole === "travel" || part.engineRole === "maneuver") engines += count;
-    if (part.engineRole === "travel" && (part.idealSpeed ?? 0) > travelIdeal) travelIdeal = part.idealSpeed ?? 0;
+    const capitalHull = hull.hullType === "CapitalShip";
+    const scoop = capitalHull && part.ramScoop === true;
+    if ((part.engineRole === "travel" || part.engineRole === "maneuver") && !scoop) engines += count;
+    if (part.engineRole === "travel" && !scoop && (part.idealSpeed ?? 0) > travelIdeal) travelIdeal = part.idealSpeed ?? 0;
     if (part.engineRole === "maneuver") {
       hasManeuver = true;
       const ideal = (part.idealSpeed ?? 0) > 0 ? (part.idealSpeed ?? 0) : 6 + (part.battleSpeedBonus ?? 0);
