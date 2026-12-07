@@ -19,7 +19,7 @@ export type ResearchFieldView = {
   weightLabel: string | null;
   lastShare: number;
   estTurns: string;
-  unlocks: { id: string; name: string; image: string }[];
+  unlocks: { id: string; name: string; image: string; level: number }[];
 };
 
 export type ResearchView = {
@@ -94,7 +94,7 @@ export function researchView(options: {
       weightLabel: weight === null ? null : formatWeight(weight),
       lastShare: state.lastShares[field],
       estTurns: estimate(nextCost, state.progress[field], state.lastShares[field], state.lastPool),
-      unlocks: unlocksAt(registry, field, level + 1, profile.prt),
+      unlocks: upcomingUnlocks(registry, field, level, profile.prt, 5),
     };
   });
   return {
@@ -126,6 +126,23 @@ function estimate(cost: number | null, progress: number, share: number, lastPool
   return String(Math.ceil(need / share));
 }
 
+function upcomingUnlocks(
+  registry: TechRegistry,
+  field: Field,
+  currentLevel: number,
+  prt: string,
+  limit: number,
+): { id: string; name: string; image: string; level: number }[] {
+  const found: { id: string; name: string; image: string; level: number }[] = [];
+  for (let level = currentLevel + 1; level <= registry.config.maxLevel && found.length < limit; level += 1) {
+    for (const part of unlocksAt(registry, field, level, prt)) {
+      found.push({ ...part, level });
+      if (found.length >= limit) break;
+    }
+  }
+  return found;
+}
+
 function unlocksAt(registry: TechRegistry, field: Field, level: number, prt: string): { id: string; name: string; image: string }[] {
   if (level <= 0 || level > registry.config.maxLevel) return [];
   const found: { id: string; name: string; image: string }[] = [];
@@ -134,5 +151,5 @@ function unlocksAt(registry: TechRegistry, field: Field, level: number, prt: str
     found.push({ id: part.id, name: part.name, image: part.image });
   }
   found.sort((a, b) => a.name.localeCompare(b.name));
-  return found.slice(0, 4);
+  return found;
 }
