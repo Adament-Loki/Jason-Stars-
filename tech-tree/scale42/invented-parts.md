@@ -36,7 +36,7 @@ has unlocks through levels 30-42. Rebalance in the editor. `techByPRT` rows show
 | Starlance Drive (`starlance-drive`) | component / Engine | Propulsion 32 | HE: Propulsion 27 | Efficient mid-late travel engine. Hyper Expansion races reach it sooner. |
 | Gravimetric Vector Drive (`gravimetric-vector-drive`) | component / Engine | Energy 32, Propulsion 35 |  | Top maneuvering engine for capital hulls: +4 battle speed and +3 initiative. |
 | Phase Drive (`phase-drive`) | component / Engine | Energy 26, Propulsion 37 |  | Phase-shifting travel engine: free to warp 5 and safe at warp 10. |
-| Void Scoop (`void-scoop`) | component / Engine | Energy 31, Propulsion 40 |  | Late ram scoop that harvests fuel from the void itself above warp 9. Cruiser-size and larger hulls only. |
+| Void Scoop (`void-scoop`) | component / Engine | Energy 31, Propulsion 40 |  | Late ram scoop that harvests fuel from the void itself above warp 9. Capital ships, cargo ships, and the Super-Fuel Xport only. |
 | Rift Drive (`rift-drive`) | component / Engine | Energy 33, Propulsion 42 |  | Folds space ahead of the ship. Free to warp 7, the best travel engine. |
 | Slipstream Thruster (`slipstream-thruster`) | component / Mechanical | Propulsion 30, Construction 20 |  | Mechanical thruster pod: adds +1 warp to the ship it is mounted on (like Overthruster, but safe on large hulls). |
 | Titan Cargo Pod (`titan-cargo-pod`) | component / Mechanical | Construction 34 |  | Huge cargo pod for freighters and hulls with spare General slots. |

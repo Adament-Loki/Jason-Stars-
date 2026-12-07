@@ -43,7 +43,7 @@ comp["properties"].update(common)
 comp["properties"]["engineRole"] = {"enum": ["travel", "maneuver"], "description":
     "Engines only. travel = sets warp speed (slot type Engine); maneuver = sets battle speed/initiative (slot type ManeuverEngine, capital hulls only)."}
 comp["properties"]["minHullSizeRank"] = {"type": "integer", "minimum": 1, "maximum": 5, "description":
-    "Mountable only on ship hulls whose sizeRank is at least this (ram scoops: 3 = Cruiser-size and up)."}
+    "Mountable only on ship hulls whose sizeRank is at least this. Ram scoops use allowedHulls instead of this rank."}
 comp["properties"]["maxHullSizeRank"] = {"type": "integer", "minimum": 1, "maximum": 5, "description":
     "Mountable only on ship hulls whose sizeRank is at most this (Pathfinder Drive: 2 = small and medium)."}
 st = comp["properties"]["slotType"]

@@ -809,7 +809,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 5,
-          "description": "Mountable only on ship hulls whose sizeRank is at least this (ram scoops: 3 = Cruiser-size and up)."
+          "description": "Mountable only on ship hulls whose sizeRank is at least this. Ram scoops use allowedHulls instead of this rank."
         },
         "maxHullSizeRank": {
           "type": "integer",

@@ -2,7 +2,7 @@
   "$schema": "../../schema/component.schema.json",
   "id": "void-scoop",
   "name": "Void Scoop",
-  "description": "Late ram scoop that harvests fuel from the void itself above warp 9. Cruiser-size and larger hulls only.",
+  "description": "Late ram scoop that harvests fuel from the void itself above warp 9. Capital ships, cargo ships, and the Super-Fuel Xport only.",
   "category": "Engine",
   "sortNumber": 25,
   "slotType": "Engine",
@@ -63,6 +63,20 @@
     "scale42"
   ],
   "engineRole": "travel",
-  "minHullSizeRank": 3,
-  "techSource": "invented"
+  "techSource": "invented",
+  "allowedHulls": [
+    "battleship",
+    "colossus-freighter",
+    "dreadnought",
+    "large-freighter",
+    "leviathan",
+    "medium-freighter",
+    "nubian",
+    "small-freighter",
+    "super-freighter",
+    "super-fuel-xport"
+  ],
+  "notes": [
+    "scale42: ram scoops mount only on capital ships, cargo ships (freighters), and the Super-Fuel Xport."
+  ]
 }

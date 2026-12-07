@@ -207,6 +207,23 @@ describe("design spec", () => {
       { slotIndex: 0, partId: "quick-jump-5", quantity: 3 },
     ]), registry, open, config);
     assert.equal(noManeuver.some((message) => message.code === "W2"), true);
+    const cargoScoop = validateDesignFull(ship("small-freighter", "Hauler", [
+      { slotIndex: 0, partId: "radiating-hydro-ram-scoop", quantity: 1 },
+    ]), registry, open, config);
+    assert.equal(cargoScoop.some((message) => message.code === "E4"), false);
+    const cruiserScoop = validateDesignFull(ship("cruiser", "Blocked", [
+      { slotIndex: 0, partId: "radiating-hydro-ram-scoop", quantity: 1 },
+    ]), registry, open, config);
+    assert.equal(cruiserScoop.some((message) => message.code === "E4"), true);
+    const capitalScoop = validateDesignFull(ship("battleship", "Scoop", [
+      { slotIndex: 0, partId: "radiating-hydro-ram-scoop", quantity: 3 },
+    ]), registry, open, config);
+    assert.equal(capitalScoop.some((message) => message.message === "A capital ship with a ram scoop needs a conventional engine in the battle slot."), true);
+    const capitalBattle = validateDesignFull(ship("battleship", "Scoop", [
+      { slotIndex: 0, partId: "radiating-hydro-ram-scoop", quantity: 3 },
+      { slotIndex: 1, partId: "quick-jump-5", quantity: 1 },
+    ]), registry, open, config);
+    assert.equal(capitalBattle.some((message) => message.message.includes("battle slot")), false);
     const noScan = validateDesignFull(ship("fuel-transport", "Tanker", [
       { slotIndex: 0, partId: "quick-jump-5", quantity: 1 },
     ]), registry, open, config);

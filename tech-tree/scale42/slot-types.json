@@ -81,8 +81,9 @@
       "Electrical"
     ],
     "ManeuverEngine": [
-      "ManeuverEngine"
+      "ManeuverEngine",
+      "Engine"
     ]
   },
-  "notes": "Engine slots accept travel engines (engineRole=travel); ManeuverEngine slots accept maneuver engines only."
+  "notes": "Engine slots accept travel engines. ManeuverEngine slots accept maneuver engines and conventional travel engines. Ram scoops stay out of the battle slot."
 }

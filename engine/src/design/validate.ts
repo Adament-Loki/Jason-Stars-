@@ -78,7 +78,15 @@ export function validateDesignFull(
   const warp = shipMaxWarp(travel);
   const speeds = new Set(travel.map((part) => numberStat(part.stats.maxSafeSpeed)));
   if (warp !== null && speeds.size > 1) messages.push(warning("W1", `slowest engine limits warp to ${warp}`));
-  if (hull.maneuverEngineSlot && !fits.some((fit) => fit.part.engineRole === "maneuver")) {
+  if (hullType(hull) === "CapitalShip" && fits.some((fit) => fit.part.stats.ramScoop === true)) {
+    const battleEngine = fits.some(
+      (fit) => fit.slotType === "ManeuverEngine" && fit.part.stats.ramScoop !== true && (fit.part.engineRole === "travel" || fit.part.engineRole === "maneuver"),
+    );
+    if (!battleEngine) {
+      messages.push(error("E4", "A capital ship with a ram scoop needs a conventional engine in the battle slot."));
+    }
+  }
+  if (hull.maneuverEngineSlot && !fits.some((fit) => fit.slotType === "ManeuverEngine")) {
     messages.push(warning("W2", "No maneuver engine: battle speed is the hull base."));
   }
   const spec = computeDesignSpec(design, registry, ctx, config);
@@ -98,6 +106,12 @@ export function validateDesignFull(
 function acceptsWeapon(registry: TechRegistry, slotType: string): boolean {
   const accepted = registry.slotTypes[slotType] ?? [];
   return accepted.includes("Beam") || accepted.includes("Torpedo");
+}
+
+function hullType(hull: { document: unknown }): string {
+  if (!hull.document || typeof hull.document !== "object") return "";
+  const value = (hull.document as { hullType?: unknown }).hullType;
+  return typeof value === "string" ? value : "";
 }
 
 function numberStat(value: unknown): number {

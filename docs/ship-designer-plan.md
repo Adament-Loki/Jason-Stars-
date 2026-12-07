@@ -28,6 +28,8 @@ ASSUMPTION: The designer highlights a slot from a copy of `slot-types.json` kept
 
 ASSUMPTION: Playwright is a web dev dependency. `npm test` stays the unit suite. `npm run test:e2e -w @jason-stars/web` drives the designer in Chromium, and CI installs Chromium before that script.
 
+ASSUMPTION: Ram scoops fit only capital ships (`hullType` CapitalShip: Battleship, Dreadnought, Nubian, Leviathan), cargo ships (`hullType` Freighter, every size), and the Super-Fuel Xport. The smaller Fuel Transport, cruisers, and other warships cannot mount one. A capital ship that mounts a ram scoop must also put a conventional engine, or a maneuver engine, in the battle slot. Battle speed ignores the ram scoop and uses that slot. Settler's Delight is not marked `ramScoop`, so it still fits only the Mini-Colony Ship.
+
 ASSUMPTION: Quick battle stays disabled until something calls `registerBattleSimulator`. The sandbox only asks `getBattleSimulator()` and does not import battle resolution.
 
 ASSUMPTION: The balance sandbox stores the working set in localStorage under `jason-stars.sandbox-set`. Server copies go in `tech-tree/sandbox-sets` only when that API is called. Torpedo accuracy above 1 is treated as a percent. Equal-cost fleets use the configured 10,000 resource budget and mineral weights of 1.

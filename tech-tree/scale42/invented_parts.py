@@ -118,10 +118,13 @@ def build(comps: dict):
             "Engine", "Engine", {"propulsion": 37, "energy": 20}, [70, 15, 20, 12], 24,
             {"idealSpeed": 10, "freeSpeed": 5, "maxSafeSpeed": 10, "fuelUsage": [0, 0, 0, 0, 0, 0, 20, 40, 55, 70, 85], "ramScoop": False},
             engineRole="travel"))
-    A(_base("void-scoop", "Void Scoop", "Late ram scoop that harvests fuel from the void itself above warp 9. Cruiser-size and larger hulls only.",
+    A(_base("void-scoop", "Void Scoop", "Late ram scoop that harvests fuel from the void itself above warp 9. Capital ships, cargo ships, and the Super-Fuel Xport only.",
             "Engine", "Engine", {"propulsion": 40, "energy": 28}, [70, 12, 18, 14], 18,
             {"idealSpeed": 10, "freeSpeed": 9, "maxSafeSpeed": 10, "fuelUsage": [0] * 10 + [20], "ramScoop": True},
-            engineRole="travel", minHullSizeRank=3, requiresLRT=["IFE"], bannedLRT=["NRSE"]))
+            engineRole="travel",
+            allowedHulls=["battleship", "colossus-freighter", "dreadnought", "large-freighter", "leviathan",
+                          "medium-freighter", "nubian", "small-freighter", "super-freighter", "super-fuel-xport"],
+            requiresLRT=["IFE"], bannedLRT=["NRSE"]))
     A(_base("rift-drive", "Rift Drive", "Folds space ahead of the ship. Free to warp 7, the best travel engine.",
             "Engine", "Engine", {"propulsion": 42, "energy": 32}, [95, 20, 25, 16], 28,
             {"idealSpeed": 10, "freeSpeed": 7, "maxSafeSpeed": 10, "fuelUsage": [0] * 8 + [25, 40, 55], "ramScoop": False},

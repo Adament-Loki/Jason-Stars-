@@ -21,7 +21,7 @@ const SLOT_TYPES: Record<string, readonly string[]> = {
   WeaponShield: ["Beam", "Torpedo", "Shield"],
   General: ["Scanner", "Shield", "Armor", "Beam", "Torpedo", "MineLayer", "Electrical", "Mechanical"],
   OrbitalElectrical: ["Orbital", "Electrical"],
-  ManeuverEngine: ["ManeuverEngine"],
+  ManeuverEngine: ["ManeuverEngine", "Engine"],
 };
 
 export type QuantityMode = "one" | "four" | "fill";

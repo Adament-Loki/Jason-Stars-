@@ -66,6 +66,7 @@ export function catalogFromRegistry(registry: TechRegistry): DesignCatalog {
     if (fuelCapacity !== undefined) mapped.fuelCapacity = fuelCapacity;
     if (rangeBonus !== undefined) mapped.rangeBonus = rangeBonus;
     if (part.engineRole) mapped.engineRole = part.engineRole;
+    if (flag(stats, "ramScoop")) mapped.ramScoop = true;
     if (idealSpeed !== undefined) mapped.idealSpeed = idealSpeed;
     if (battleSpeedBonus !== undefined) mapped.battleSpeedBonus = battleSpeedBonus;
     if (movementBonus !== undefined) mapped.movementBonus = movementBonus;

@@ -55,7 +55,7 @@
   "verified": true,
   "notes": [
     "IFE gate: see Trans-Galactic Mizer Scoop",
-    "scale42: ram scoops mount only on Cruiser-size and larger hulls (sizeRank >= 3)."
+    "scale42: ram scoops mount only on capital ships, cargo ships (freighters), and the Super-Fuel Xport."
   ],
   "legacy": {
     "table": "rgengine",
@@ -70,8 +70,19 @@
     "scale42"
   ],
   "engineRole": "travel",
-  "minHullSizeRank": 3,
   "mtOnly": false,
   "origin": "stars-derived",
-  "techSource": "extrapolated"
+  "techSource": "extrapolated",
+  "allowedHulls": [
+    "battleship",
+    "colossus-freighter",
+    "dreadnought",
+    "large-freighter",
+    "leviathan",
+    "medium-freighter",
+    "nubian",
+    "small-freighter",
+    "super-freighter",
+    "super-fuel-xport"
+  ]
 }

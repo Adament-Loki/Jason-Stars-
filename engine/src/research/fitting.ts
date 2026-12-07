@@ -11,8 +11,11 @@ export function slotAccepts(
 ): boolean {
   if (!part.slotType) return false;
   if (!(slotTypes[slotType] ?? []).includes(part.slotType)) return false;
-  if (part.engineRole === "travel") return slotType === "Engine";
   if (part.engineRole === "maneuver") return slotType === "ManeuverEngine";
+  if (part.engineRole === "travel") {
+    if (slotType === "Engine") return true;
+    return slotType === "ManeuverEngine" && part.stats.ramScoop !== true;
+  }
   return slotType !== "Engine" && slotType !== "ManeuverEngine";
 }
 
@@ -113,6 +116,7 @@ export function slotRefusal(part: TechPart, slotType: string): string {
     return "A maneuver engine cannot be placed in an Engine slot.";
   }
   if (part.engineRole === "travel" && slotType === "ManeuverEngine") {
+    if (part.stats.ramScoop === true) return "A ram scoop cannot be placed in a battle engine slot.";
     return "A travel engine cannot be placed in a ManeuverEngine slot.";
   }
   return `${part.name} does not fit a ${slotType} slot.`;

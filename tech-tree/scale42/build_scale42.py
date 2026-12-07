@@ -89,7 +89,7 @@ SIZE_CLASS = {
 }
 # Hulls that get a ManeuverEngine (battle) slot. Capital-size warships always do.
 # Jason (t56u) also named Meta Morph and Galleon, which keep their smaller sizeClass
-# (ram-scoop / Pathfinder rules and battleSpeedBase stay tied to physical size).
+# (Pathfinder rules and battleSpeedBase stay tied to physical size; ram scoops use an allow-list).
 # "Nebula" in that list is the Nubian. Leviathan is the invented capital warship.
 # Freighters, miners, utility, bombers and mid-size warships are not in this set.
 MANEUVER_HULLS = {
@@ -98,7 +98,6 @@ MANEUVER_HULLS = {
 }
 SIZE_RANK = {"small": 1, "medium": 2, "cruiser": 3, "large": 4, "capital": 5}
 BATTLE_SPEED_BASE = {"small": 3, "medium": 3, "cruiser": 2, "large": 2, "capital": 1}
-RAM_MIN_RANK = 3          # Cruiser-size and larger
 SMALL_ENGINE_MAX_RANK = 2  # Pathfinder Drive: small and medium hulls only
 
 
@@ -351,6 +350,8 @@ NEW_ENGINES = [
 ]
 RAM_IDS = ["radiating-hydro-ram-scoop", "sub-galactic-fuel-scoop", "trans-galactic-fuel-scoop",
            "trans-galactic-super-scoop", "trans-galactic-mizer-scoop", "galaxy-scoop"]
+RAM_HULLS = ["battleship", "colossus-freighter", "dreadnought", "large-freighter", "leviathan",
+             "medium-freighter", "nubian", "small-freighter", "super-freighter", "super-fuel-xport"]
 
 
 def rework_existing_engines(comps: dict):
@@ -360,8 +361,9 @@ def rework_existing_engines(comps: dict):
     for rid in RAM_IDS:
         c = comps[rid]
         assert c["stats"]["ramScoop"] is True, rid
-        c["minHullSizeRank"] = RAM_MIN_RANK
-        c.setdefault("notes", []).append("scale42: ram scoops mount only on Cruiser-size and larger hulls (sizeRank >= 3).")
+        c.pop("minHullSizeRank", None)
+        c["allowedHulls"] = list(RAM_HULLS)
+        c.setdefault("notes", []).append("scale42: ram scoops mount only on capital ships, cargo ships (freighters), and the Super-Fuel Xport.")
     qj = comps["quick-jump-5"]
     qj["description"] = "Early engine, a big step up from the Cinder Drive: best at warp 5, free to warp 1, no breakdown risk to warp 9."
     qj.setdefault("notes", []).append("scale42: now researched (about level 2) instead of a starting part; Cinder Drive is the starter.")

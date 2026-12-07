@@ -43,19 +43,21 @@ describe("engine fitting", () => {
     const registry = ready();
     const cinder = part(registry, "cinder-drive");
     const vector = part(registry, "vector-thruster");
+    const scoop = part(registry, "radiating-hydro-ram-scoop");
     assert.equal(slotAccepts(registry.slotTypes, "Engine", vector), false);
-    assert.equal(slotAccepts(registry.slotTypes, "ManeuverEngine", cinder), false);
+    assert.equal(slotAccepts(registry.slotTypes, "ManeuverEngine", cinder), true);
+    assert.equal(slotAccepts(registry.slotTypes, "ManeuverEngine", scoop), false);
     const cruiser = part(registry, "battle-cruiser");
     const refused = validateDesign(
       cruiser,
       [
         { part: vector, slotType: "Engine" },
-        { part: cinder, slotType: "ManeuverEngine" },
+        { part: scoop, slotType: "ManeuverEngine" },
       ],
       registry.slotTypes,
     );
     assert.ok(refused.some((message) => message.message.includes("maneuver engine")));
-    assert.ok(refused.some((message) => message.message.includes("travel engine")));
+    assert.ok(refused.some((message) => message.message.includes("ram scoop")));
   });
 
   it("applies hull size windows and the seed engine lineup", () => {
@@ -64,15 +66,21 @@ describe("engine fitting", () => {
     const cruiser = part(registry, "cruiser");
     const scoop = part(registry, "void-scoop");
     const pathfinder = part(registry, "pathfinder-drive");
-    assert.match(hullFitMessage(scoop, scout) ?? "", /size rank 3/);
-    assert.equal(hullFitMessage(scoop, cruiser), null);
+    assert.match(hullFitMessage(scoop, scout) ?? "", /only fits/);
+    assert.match(hullFitMessage(scoop, cruiser) ?? "", /only fits/);
+    assert.equal(hullFitMessage(scoop, part(registry, "small-freighter")), null);
+    assert.equal(hullFitMessage(scoop, part(registry, "battleship")), null);
+    assert.equal(hullFitMessage(scoop, part(registry, "super-fuel-xport")), null);
+    assert.match(hullFitMessage(scoop, part(registry, "fuel-transport")) ?? "", /only fits/);
     assert.match(hullFitMessage(pathfinder, cruiser) ?? "", /size rank 2/);
     assert.equal(hullFitMessage(pathfinder, scout), null);
     assert.equal(part(registry, "cinder-drive").techLevel.propulsion, 0);
     assert.equal(part(registry, "quick-jump-5").techLevel.propulsion, 2);
     assert.ok(part(registry, "fuel-mizer").requiresLRT.includes("IFE"));
     assert.equal(scoop.stats.ramScoop, true);
-    assert.equal(scoop.minHullSizeRank, 3);
+    assert.equal(scoop.minHullSizeRank, null);
+    assert.ok(scoop.allowedHulls.includes("super-fuel-xport"));
+    assert.equal(scoop.allowedHulls.includes("cruiser"), false);
     const slotted = [...registry.hulls.values()].filter((hull) => hull.maneuverEngineSlot).map((hull) => hull.name).sort();
     assert.deepEqual(slotted, ["Battle Cruiser", "Battleship", "Dreadnought", "Galleon", "Leviathan", "Meta Morph", "Nubian"]);
     for (const id of ["super-freighter", "privateer", "rogue", "warden", "cruiser", "mini-morph"]) {
