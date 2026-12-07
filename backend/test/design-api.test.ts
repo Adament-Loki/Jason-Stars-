@@ -13,6 +13,11 @@ describe("design api", () => {
       assert.ok(bases.designs.length > 0);
       const scout = ships.designs.find((design: { id: string }) => design.id === "starter-scout");
       assert.ok(scout);
+      const hulls = await json(await fetch(`${base}/api/designs/hulls`));
+      assert.equal(hulls.hulls.length, 41);
+      const parts = await json(await fetch(`${base}/api/designs/parts?hullId=scout&slotIndex=0`));
+      assert.ok(parts.parts.some((part: { id: string }) => part.id === "cinder-drive"));
+      assert.equal(parts.parts.some((part: { id: string }) => part.id === "laser"), false);
       let latest = scout;
       while (ships.designs.length < 16) {
         const copy = await fetch(`${base}/api/designs/${latest.id}/copy`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });

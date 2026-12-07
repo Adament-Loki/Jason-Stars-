@@ -12,6 +12,17 @@ export async function handleDesigns(
 ): Promise<boolean> {
   if (!path.startsWith("/api/designs")) return false;
   const url = new URL(request.url ?? "/", "http://127.0.0.1");
+  if (path === "/api/designs/hulls" && request.method === "GET") {
+    const result = store.hulls();
+    return send(response, result.ok ? { status: 200, body: { hulls: result.hulls } } : result);
+  }
+  if (path === "/api/designs/parts" && request.method === "GET") {
+    const hullId = url.searchParams.get("hullId") ?? "";
+    const slotText = url.searchParams.get("slotIndex");
+    const slotIndex = slotText === null || slotText === "" ? null : Number(slotText);
+    const result = store.parts(hullId, slotIndex !== null && Number.isInteger(slotIndex) ? slotIndex : null, url.searchParams.get("showLocked") === "1");
+    return send(response, result.ok ? { status: 200, body: { parts: result.parts } } : result);
+  }
   if (path === "/api/designs" && request.method === "GET") {
     const kind = url.searchParams.get("kind");
     const result = store.list(kind === "ship" || kind === "starbase" ? kind : undefined);

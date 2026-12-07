@@ -4,18 +4,22 @@ import { defaultRace } from "@jason-stars/engine/race";
 import {
   NEUTRAL_MODIFIERS,
   computeDesignSpec,
+  discountFactor,
+  isAvailable,
   libraryVersion,
   starterDesigns,
   validateDesignFull,
   type DesignConfig,
 } from "@jason-stars/engine/design";
-import { initialResearchState, researchProfileFromRace, type TechRegistry } from "@jason-stars/engine/research";
+import { hullFitMessage, initialResearchState, researchProfileFromRace, slotAccepts, type TechRegistry } from "@jason-stars/engine/research";
 import type { TechLibrary } from "./tech-library.js";
 
 type Census = { existing: number; built: number };
 
 export type DesignStore = {
   list(kind?: "ship" | "starbase"): { ok: true; designs: DesignSummary[] } | Failure;
+  hulls(): { ok: true; hulls: unknown[] } | Failure;
+  parts(hullId: string, slotIndex: number | null, showLocked: boolean): { ok: true; parts: unknown[] } | Failure;
   preview(body: unknown): { ok: true; spec: DesignSummary["spec"]; messages: DesignSummary["messages"] } | Failure;
   create(body: unknown): { ok: true; design: DesignSummary } | Failure;
   update(id: string, body: unknown): { ok: true; design: DesignSummary } | Failure;
@@ -69,6 +73,62 @@ export function createDesignStore(tech: TechLibrary): DesignStore {
         .filter((design) => !kind || design.kind === kind)
         .map((design) => summarize(design, current.registry, current.ctx, current.config, isLocked(design.id)));
       return { ok: true, designs: rows };
+    },
+    hulls() {
+      const current = ready();
+      if (!current.ok) return current;
+      const hulls = [...current.registry.hulls.values()].map((hull) => {
+        const access = isAvailable(hull, current.ctx, current.registry);
+        return {
+          id: hull.id,
+          name: hull.name,
+          category: hull.category,
+          kind: hull.category === "StarbaseHull" ? "starbase" : "ship",
+          sizeClass: hull.sizeClass,
+          sizeRank: hull.sizeRank,
+          cost: hull.cost,
+          mass: hull.mass,
+          slots: hull.slots,
+          layout: hull.layout,
+          imageCount: 4,
+          available: access.available,
+          reason: access.reason,
+          slotSummary: hull.slots.map((slot) => `${slot.count} ${slot.type}`).join(", "),
+        };
+      });
+      return { ok: true, hulls };
+    },
+    parts(hullId, slotIndex, showLocked) {
+      const current = ready();
+      if (!current.ok) return current;
+      const hull = current.registry.hulls.get(hullId);
+      if (!hull) return { ok: false, status: 404, message: "Hull not found." };
+      const slot = slotIndex === null ? null : hull.slots[slotIndex];
+      const factor = discountFactor(current.ctx.techLevels.miniaturization, current.registry.config);
+      const parts = [...current.registry.components.values()].flatMap((part) => {
+        if (slot && !slotAccepts(current.registry.slotTypes, slot.type, part)) return [];
+        if (slot && hullFitMessage(part, hull)) return [];
+        const access = isAvailable(part, current.ctx, current.registry);
+        if (!access.available && !showLocked) return [];
+        return [{
+          id: part.id,
+          name: part.name,
+          category: part.category,
+          slotType: part.slotType,
+          cost: part.cost,
+          discounted: {
+            resources: Math.ceil(part.cost.resources * factor),
+            ironium: Math.ceil(part.cost.ironium * factor),
+            boranium: Math.ceil(part.cost.boranium * factor),
+            germanium: Math.ceil(part.cost.germanium * factor),
+          },
+          mass: part.mass,
+          available: access.available,
+          reason: access.reason,
+        }];
+      });
+      parts.sort((left, right) => left.name.localeCompare(right.name));
+      return { ok: true, parts };
     },
     preview(body) {
       const current = ready();
