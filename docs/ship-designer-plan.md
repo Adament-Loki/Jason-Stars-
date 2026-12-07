@@ -23,3 +23,7 @@ ASSUMPTION: The armed-ship warning looks for a mounted armor or shield part. Eve
 ASSUMPTION: The stars movement model adds the maneuver engine's battle-speed bonus and then clamps to the configured 2..10.
 
 ASSUMPTION: The existing scale42 validator already reports per-level unlock counts above 3. That check is unchanged here. The library loader treats that cap as off.
+
+ASSUMPTION: The designer highlights a slot from a copy of `slot-types.json` kept in the page. A drop is kept only after the server part list says that part is available for that slot. Replacing a different part keeps the old quantity, clamped to the slot. Shift and Ctrl change how many are added or removed. A slot-to-slot drag moves or swaps the whole stack. Consecutive characters in the name, and consecutive digits for a quantity, are one undo step.
+
+ASSUMPTION: Playwright is a web dev dependency. `npm test` stays the unit suite. `npm run test:e2e -w @jason-stars/web` drives the designer in Chromium, and CI installs Chromium before that script.
