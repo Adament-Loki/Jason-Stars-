@@ -67,6 +67,7 @@ export function shipCloakPercent(parts: readonly Pick<TechPart, "stats">[], capP
   return Math.min(capPercent, sum);
 }
 
+/** @deprecated Additive jammer. Designs use the multiplicative stack in engine/src/design/spec.ts. */
 export function shipJammer(parts: readonly Pick<TechPart, "stats">[], cap = 0.95): number {
   const sum = parts.reduce((total, part) => total + statNumber(part, "torpedoJamming"), 0);
   return Math.min(cap, sum);

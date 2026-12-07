@@ -14,4 +14,12 @@ ASSUMPTION: A cargo or space-dock rectangle is centred on its point, the same wa
 
 ASSUMPTION: `design.config.json` is optional for a partial library build used by unit tests. The full tree load includes it, and an invalid file fails the build. The balance-sandbox flag defaults off.
 
+ASSUMPTION: Design cost applies the miniaturization rate to each list price, sums those floats, and ceils once. It does not round each line the way `discountedCost` does, because the spec also says to ceil once at the end.
+
+ASSUMPTION: Scanner range is the integer fourth root (two floor square roots) so two 100 ly scanners and one 60 ly scanner come out to 120. A built-in hull scanner adds a range only when the hull stats include one.
+
+ASSUMPTION: The armed-ship warning looks for a mounted armor or shield part. Every hull already has some armor, so a check on the hull total would never warn.
+
+ASSUMPTION: The stars movement model adds the maneuver engine's battle-speed bonus and then clamps to the configured 2..10.
+
 ASSUMPTION: The existing scale42 validator already reports per-level unlock counts above 3. That check is unchanged here. The library loader treats that cap as off.

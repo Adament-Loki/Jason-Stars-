@@ -254,6 +254,43 @@ function catalogEntry(
   };
 }
 
+export function partAvailability(
+  part: TechPart,
+  options: {
+    prt: string;
+    codes: ReadonlySet<string>;
+    levels: Record<Field, number>;
+    config: ResearchConfig;
+    lookup: (id: string) => TechPart | undefined;
+    held: ReadonlySet<string>;
+    ignoreTech?: boolean;
+  },
+): { available: boolean; missing: Record<Field, number>; reason: string | null } {
+  const required = requirementLevels(part, options.lookup, options.prt);
+  const missing = emptyMissing();
+  let missingLevels = 0;
+  for (const field of FIELDS) {
+    const gap = Math.max(0, (required[field] ?? 0) - (options.levels[field] ?? 0));
+    missing[field] = gap;
+    missingLevels += gap;
+  }
+  const gates = combinedTraitGates(part, options.lookup);
+  const gate = gateReason(part, gates, options.prt, options.codes);
+  const researchable = isResearchable(part, options.config);
+  const held = options.held.has(part.id);
+  if (!researchable && !held) {
+    return { available: false, missing, reason: "Mystery Trader only" };
+  }
+  if (gate) return { available: false, missing, reason: gate };
+  if (!options.ignoreTech && missingLevels > 0) {
+    const field = FIELDS.find((item) => (missing[item] ?? 0) > 0) ?? "energy";
+    const have = options.levels[field] ?? 0;
+    const need = required[field] ?? 0;
+    return { available: false, missing, reason: `Needs ${field} ${need} (have ${have}).` };
+  }
+  return { available: true, missing, reason: null };
+}
+
 function gateReason(
   part: TechPart,
   gates: { requiresLRT: readonly string[]; bannedLRT: readonly string[] },

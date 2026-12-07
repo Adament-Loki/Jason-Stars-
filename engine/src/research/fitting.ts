@@ -108,7 +108,7 @@ export function validateDesign(
   return messages;
 }
 
-function slotRefusal(part: TechPart, slotType: string): string {
+export function slotRefusal(part: TechPart, slotType: string): string {
   if (part.engineRole === "maneuver" && slotType !== "ManeuverEngine") {
     return "A maneuver engine cannot be placed in an Engine slot.";
   }
