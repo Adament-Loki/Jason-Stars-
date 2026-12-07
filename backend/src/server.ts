@@ -263,7 +263,7 @@ async function serveTechImage(
     sendJson(response, 404, errorDocument("invalidMessage", "notFound"));
     return true;
   }
-  writeBytes(response, request.method === "HEAD", body, "image/png");
+  writeBytes(response, request.method === "HEAD", body, "image/png", "public, max-age=86400");
   return true;
 }
 
@@ -290,11 +290,12 @@ async function serveStatic(
   return true;
 }
 
-function writeBytes(response: ServerResponse, head: boolean, body: Buffer, contentType: string): void {
+function writeBytes(response: ServerResponse, head: boolean, body: Buffer, contentType: string, cacheControl?: string): void {
   response.writeHead(200, {
     "content-type": contentType,
     "content-length": body.length,
     "x-content-type-options": "nosniff",
+    ...(cacheControl ? { "cache-control": cacheControl } : {}),
   });
   response.end(head ? undefined : body);
 }

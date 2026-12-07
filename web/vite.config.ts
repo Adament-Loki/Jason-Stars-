@@ -1,12 +1,57 @@
+import { createReadStream } from "node:fs";
+import { stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import type { Connect, Plugin, PreviewServer, ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
+const imageRoot = path.resolve(here, "../tech-tree/scale42/images");
+const TECH_IMAGE = /^\/images\/(?:components|hulls)(?:\/128)?\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
+
+function attachTechImages(server: ViteDevServer | PreviewServer): void {
+  server.middlewares.use(serveTechImage);
+}
+
+function serveTechImage(request: Connect.IncomingMessage, response: Connect.ServerResponse, next: Connect.NextFunction): void {
+  const url = (request.url ?? "").split("?")[0] ?? "";
+  if (!TECH_IMAGE.test(url)) {
+    next();
+    return;
+  }
+  const file = path.resolve(imageRoot, url.slice("/images/".length));
+  if (file !== imageRoot && !file.startsWith(`${imageRoot}${path.sep}`)) {
+    next();
+    return;
+  }
+  void stat(file).then((info) => {
+    if (!info.isFile()) {
+      next();
+      return;
+    }
+    response.statusCode = 200;
+    response.setHeader("content-type", "image/png");
+    response.setHeader("content-length", info.size);
+    response.setHeader("cache-control", "public, max-age=86400");
+    if (request.method === "HEAD") {
+      response.end();
+      return;
+    }
+    createReadStream(file).pipe(response);
+  }).catch(() => next());
+}
+
+function techImages(): Plugin {
+  return {
+    name: "tech-images",
+    configureServer: attachTechImages,
+    configurePreviewServer: attachTechImages,
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [techImages(), react()],
   define: {
     __FEATURE_TECH_EDITOR__: JSON.stringify(process.env.FEATURE_TECH_EDITOR === "true"),
   },

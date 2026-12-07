@@ -1,21 +1,62 @@
+import { useEffect, useState } from "react";
 import "./research.css";
 
 const TILE = /^images\/(?:components|hulls)\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
 
+const FRAME = { sm: 22, md: 36, lg: 96 } as const;
+
+function sharpTile(image: string): string {
+  return image.replace(/\/([^/]+\.png)$/, "/128/$1");
+}
+
 export function PartIcon({ image, size = "md" }: { image: string | null | undefined; size?: "sm" | "md" | "lg" }) {
-  const src = image && TILE.test(image) ? `/${image}` : null;
-  const retina = src ? src.replace(/\/([^/]+\.png)$/, "/128/$1") : null;
+  const tile = image && TILE.test(image) ? image : null;
+  const [src, setSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!tile) {
+      setSrc(null);
+      return;
+    }
+    const plain = `/${tile}`;
+    const sharp = `/${sharpTile(tile)}`;
+    const candidates = size === "lg" ? [sharp, plain, `${plain}?retry=1`] : [plain, sharp, `${plain}?retry=1`];
+    let cancelled = false;
+    let index = 0;
+    const load = (url: string) => {
+      const probe = new Image();
+      probe.onload = () => {
+        if (!cancelled) setSrc(url);
+      };
+      probe.onerror = () => {
+        if (cancelled) return;
+        index += 1;
+        const next = candidates[index];
+        if (next) load(next);
+        else setSrc(null);
+      };
+      probe.src = url;
+    };
+    const first = candidates[0];
+    if (!first) {
+      setSrc(null);
+      return;
+    }
+    setSrc(first);
+    load(first);
+    return () => {
+      cancelled = true;
+    };
+  }, [tile, size]);
+
+  const pixels = FRAME[size];
   return (
-    <span className={`part-icon-frame ${size}`}>
+    <span
+      className={`part-icon-frame ${size}`}
+      style={src ? { backgroundImage: `url("${src}")` } : undefined}
+    >
       {src ? (
-        <img
-          src={src}
-          srcSet={retina ? `${retina} 2x` : undefined}
-          alt=""
-          onError={(event) => {
-            event.currentTarget.hidden = true;
-          }}
-        />
+        <img src={src} alt="" width={pixels} height={pixels} decoding="async" />
       ) : null}
     </span>
   );

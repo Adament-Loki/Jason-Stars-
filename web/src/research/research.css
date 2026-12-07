@@ -247,7 +247,12 @@ button.type-row.unusable {
   flex: none;
   overflow: hidden;
   border-radius: 6px;
-  background: #070b14;
+  background-color: #121a2b;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
 }
 
 .part-icon-frame.md {
@@ -268,11 +273,26 @@ button.type-row.unusable {
   margin-bottom: 8px;
 }
 
+.part-icon-frame.sm img {
+  width: 22px;
+  height: 22px;
+}
+
+.part-icon-frame.md img {
+  width: 36px;
+  height: 36px;
+}
+
+.part-icon-frame.lg img {
+  width: 96px;
+  height: 96px;
+}
+
 .part-icon-frame img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   display: block;
+  flex: none;
+  max-width: none;
 }
 
 .next-unlocks {
