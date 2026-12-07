@@ -61,6 +61,7 @@ export {
   initiative,
   shipMaxWarp,
   slotAccepts,
+  slotRefusal,
   validateDesign,
 } from "./fitting.js";
 export type { DesignMessage, Mount } from "./fitting.js";
