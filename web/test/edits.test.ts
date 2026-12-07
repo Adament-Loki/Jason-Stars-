@@ -1,0 +1,119 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+  designSignature,
+  dropOntoSlot,
+  firstOpenSlot,
+  moveStack,
+  pushHistory,
+  quantityMode,
+  redoHistory,
+  removeFromSlot,
+  resetHistory,
+  slotAcceptsType,
+  spatialNeighbor,
+  undoHistory,
+  type History,
+} from "../src/designer/edits.ts";
+import type { ShipDesign } from "@jason-stars/contracts";
+
+const hull = [
+  { type: "Engine", count: 1 },
+  { type: "Weapon", count: 6 },
+  { type: "General", count: 2 },
+];
+
+function design(slots: ShipDesign["slots"]): ShipDesign {
+  return {
+    id: "d",
+    empireId: "demo",
+    kind: "ship",
+    name: "Scout",
+    notes: "",
+    hullId: "scout",
+    imageIndex: 0,
+    slots,
+    version: 1,
+    createdTurn: 0,
+    libraryVersion: "",
+    ownerKind: "own",
+    obsolete: false,
+  };
+}
+
+describe("designer edits", () => {
+  it("reads modifiers at drop time", () => {
+    assert.equal(quantityMode(false, false), "one");
+    assert.equal(quantityMode(true, false), "four");
+    assert.equal(quantityMode(false, true), "fill");
+    assert.equal(quantityMode(true, true), "fill");
+  });
+
+  it("adds, replaces, and clamps", () => {
+    assert.equal(slotAcceptsType("Weapon", "Beam"), true);
+    assert.equal(slotAcceptsType("Weapon", "Engine"), false);
+    const added = dropOntoSlot([], 1, "laser", 6, "four");
+    assert.deepEqual(added, [{ slotIndex: 1, partId: "laser", quantity: 4 }]);
+    const more = dropOntoSlot(added, 1, "laser", 6, "four");
+    assert.equal(more[0]?.quantity, 6);
+    const replaced = dropOntoSlot(more, 1, "phaser", 3, "one");
+    assert.deepEqual(replaced, [{ slotIndex: 1, partId: "phaser", quantity: 3 }]);
+  });
+
+  it("removes one, four, or the stack and swaps slots", () => {
+    const slots = [{ slotIndex: 1, partId: "laser", quantity: 6 }];
+    assert.equal(removeFromSlot(slots, 1, "one")[0]?.quantity, 5);
+    assert.equal(removeFromSlot(slots, 1, "four")[0]?.quantity, 2);
+    assert.equal(removeFromSlot(slots, 1, "fill").length, 0);
+    const swapped = moveStack(
+      [
+        { slotIndex: 0, partId: "drive", quantity: 1 },
+        { slotIndex: 1, partId: "laser", quantity: 4 },
+      ],
+      0,
+      1,
+      1,
+      6,
+    );
+    assert.deepEqual(swapped, [
+      { slotIndex: 0, partId: "laser", quantity: 1 },
+      { slotIndex: 1, partId: "drive", quantity: 1 },
+    ]);
+  });
+
+  it("finds the first slot with room", () => {
+    const slots = [{ slotIndex: 1, partId: "laser", quantity: 6 }];
+    assert.equal(firstOpenSlot(hull, slots, "Beam", "laser"), 2);
+    assert.equal(firstOpenSlot(hull, [], "Engine", "drive"), 0);
+  });
+
+  it("keeps 100 undo steps and one coalesced rename", () => {
+    let history: History<ShipDesign> = resetHistory(design([]));
+    for (let step = 0; step < 105; step += 1) {
+      history = pushHistory(history, design([{ slotIndex: 1, partId: "laser", quantity: step + 1 }]), (left, right) => designSignature(left) === designSignature(right), false);
+    }
+    assert.equal(history.past.length, 100);
+    history = undoHistory(history);
+    assert.equal(history.present.slots[0]?.quantity, 104);
+    history = redoHistory(history);
+    assert.equal(history.present.slots[0]?.quantity, 105);
+
+    let named = resetHistory(design([]));
+    named = pushHistory(named, { ...named.present, name: "S" }, (left, right) => designSignature(left) === designSignature(right), false);
+    named = pushHistory(named, { ...named.present, name: "Sc" }, (left, right) => designSignature(left) === designSignature(right), true);
+    assert.equal(named.past.length, 1);
+    assert.equal(undoHistory(named).present.name, "Scout");
+  });
+
+  it("moves to the nearest slot in that direction", () => {
+    const points = [
+      { x: 0, y: 0 },
+      { x: 2, y: 0 },
+      { x: 0, y: 2 },
+    ];
+    assert.equal(spatialNeighbor(points, 0, "right"), 1);
+    assert.equal(spatialNeighbor(points, 0, "down"), 2);
+    assert.equal(spatialNeighbor(points, 1, "left"), 0);
+    assert.equal(spatialNeighbor(points, 0, "up"), 0);
+  });
+});

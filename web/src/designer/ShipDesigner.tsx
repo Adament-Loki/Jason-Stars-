@@ -1,12 +1,30 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import type { DesignMessage, DesignSpec, DesignSummary, ShipDesign } from "@jason-stars/contracts";
 import { ApiError } from "../api";
 import { copyDesign, createDesign, deleteDesign, fetchDesigns, fetchHulls, fetchParts, previewDesign, updateDesign, type HullCard, type PartCard } from "./api";
 import { DesignList } from "./DesignList";
+import {
+  designSignature,
+  dropOntoSlot,
+  filled,
+  firstOpenSlot,
+  modeLabel,
+  moveStack,
+  pushHistory,
+  withSlot,
+  redoHistory,
+  removeFromSlot,
+  resetHistory,
+  slotAcceptsType,
+  undoHistory,
+  type History,
+  type QuantityMode,
+} from "./edits";
 import { HullPicker } from "./HullPicker";
 import { HullSchematic } from "./HullSchematic";
 import { PartList } from "./PartList";
 import { StatsPanel } from "./StatsPanel";
+import { beginDrag, takeSwallowedClick, type DragSession } from "./useDrag";
 import "./designer.css";
 
 const SHIP_LIMIT = 16;
@@ -19,9 +37,10 @@ export function ShipDesigner(props: { onClose: () => void }) {
   const [hulls, setHulls] = useState<HullCard[]>([]);
   const [parts, setParts] = useState<PartCard[]>([]);
   const [catalog, setCatalog] = useState<PartCard[]>([]);
-  const [draft, setDraft] = useState<ShipDesign | null>(null);
-  const [baseline, setBaseline] = useState<string>("");
+  const [history, setHistory] = useState<History<ShipDesign> | null>(null);
+  const [baseline, setBaseline] = useState("");
   const [spec, setSpec] = useState<DesignSpec | null>(null);
+  const [ghost, setGhost] = useState<DesignSpec | null>(null);
   const [messages, setMessages] = useState<DesignMessage[]>([]);
   const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
   const [armed, setArmed] = useState<string | null>(null);
@@ -31,8 +50,19 @@ export function ShipDesigner(props: { onClose: () => void }) {
   const [picking, setPicking] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [drag, setDrag] = useState<DragSession | null>(null);
+  const [announce, setAnnounce] = useState("");
+  const [help, setHelp] = useState(false);
+  const [details, setDetails] = useState<string | null>(null);
+  const [menu, setMenu] = useState<{ index: number; x: number; y: number } | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const naming = useRef(false);
+  const historyRef = useRef(history);
+  historyRef.current = history;
 
+  const draft = history?.present ?? null;
   const hull = hulls.find((item) => item.id === draft?.hullId) ?? null;
+  const locked = designs.find((design) => design.id === draft?.id)?.locked === true;
 
   useEffect(() => {
     let cancelled = false;
@@ -73,6 +103,30 @@ export function ShipDesigner(props: { onClose: () => void }) {
   }, [draft]);
 
   useEffect(() => {
+    if (!draft || !drag?.active || !hull) {
+      setGhost(null);
+      return;
+    }
+    const next = previewOf(draft, hull, drag);
+    if (!next) {
+      setGhost(null);
+      return;
+    }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      void previewDesign(next)
+        .then((result) => {
+          if (!cancelled) setGhost(result.spec);
+        })
+        .catch(() => undefined);
+    }, 80);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [draft, drag, hull]);
+
+  useEffect(() => {
     if (!draft) return;
     let cancelled = false;
     fetchParts(draft.hullId, null, true)
@@ -102,69 +156,177 @@ export function ShipDesigner(props: { onClose: () => void }) {
 
   function adopt(design: DesignSummary) {
     const next = strip(design);
-    setDraft(next);
-    setBaseline(signature(next));
+    naming.current = false;
+    setHistory(resetHistory(next));
+    setBaseline(designSignature(next));
     setSpec(design.spec);
     setMessages(design.messages);
     setSelectedSlot(null);
     setArmed(null);
     setError(null);
+    setMenu(null);
+    setDetails(null);
+  }
+
+  function commit(next: ShipDesign, coalesce = false) {
+    if (locked) return;
+    setHistory((current) => {
+      if (!current) return resetHistory(next);
+      return pushHistory(current, next, (left, right) => designSignature(left) === designSignature(right), coalesce);
+    });
+  }
+
+  function undo() {
+    naming.current = false;
+    setHistory((current) => (current ? undoHistory(current) : current));
+    setAnnounce("Undid the last change");
+  }
+
+  function redo() {
+    naming.current = false;
+    setHistory((current) => (current ? redoHistory(current) : current));
+    setAnnounce("Redid the last change");
   }
 
   function guard(): boolean {
-    if (!draft || signature(draft) === baseline) return true;
+    if (!draft || designSignature(draft) === baseline) return true;
     return window.confirm("Discard unsaved changes?");
   }
 
-  async function chooseSlot(index: number) {
-    if (!draft || !hull) return;
+  function chooseSlot(index: number) {
+    if (takeSwallowedClick()) return;
     setSelectedSlot(index);
-    if (!armed) return;
-    const fitting = await fetchParts(draft.hullId, index, true);
-    const part = fitting.find((item) => item.id === armed && item.available);
-    const slot = hull.slots[index];
-    if (!part || !slot) return;
-    place(index, part.id, slot.count);
-    setArmed(null);
+    setMenu(null);
+    if (!armed || !draft || !hull || locked) return;
+    void place(index, armed, "fill");
   }
 
   function choosePart(part: PartCard) {
-    if (!draft || !hull || !part.available) return;
+    if (!draft || !hull || !part.available || locked) return;
     if (selectedSlot !== null) {
-      const slot = hull.slots[selectedSlot];
-      if (!slot) return;
-      place(selectedSlot, part.id, slot.count);
+      void place(selectedSlot, part.id, "fill");
       setArmed(null);
       return;
     }
     setArmed((current) => (current === part.id ? null : part.id));
+    setAnnounce(part.id === armed ? "Disarmed" : `${part.name} armed`);
   }
 
-  function place(index: number, partId: string, quantity: number) {
-    setDraft((current) => (current ? { ...current, slots: withSlot(current.slots, index, partId, quantity) } : current));
+  async function place(index: number, partId: string, mode: QuantityMode) {
+    const current = historyRef.current?.present;
+    const currentHull = hulls.find((item) => item.id === current?.hullId) ?? null;
+    if (!current || !currentHull || locked) return;
+    const slot = currentHull.slots[index];
+    const part = catalog.find((item) => item.id === partId) ?? parts.find((item) => item.id === partId);
+    if (!slot || !part?.available || !slotAcceptsType(slot.type, part.slotType)) {
+      setAnnounce(part ? `${part.name} does not fit that slot` : "That part does not fit");
+      return;
+    }
+    const fitting = await fetchParts(current.hullId, index, true);
+    if (!fitting.some((item) => item.id === partId && item.available)) {
+      setAnnounce(`${part.name} is not available for that slot`);
+      return;
+    }
+    const latest = historyRef.current?.present ?? current;
+    const slots = dropOntoSlot(latest.slots, index, partId, slot.count, mode);
+    commit({ ...latest, slots });
+    const quantity = slots.find((item) => item.slotIndex === index)?.quantity ?? 0;
+    setSelectedSlot(index);
+    setAnnounce(`${slot.type} slot, ${quantity} of ${slot.count} ${part.name}`);
   }
 
-  function changeQuantity(index: number, quantity: number) {
-    if (!draft || !hull) return;
+  function changeQuantity(index: number, quantity: number, coalesce = false) {
+    const current = historyRef.current?.present;
+    if (!current || !hull || locked) return;
     const slot = hull.slots[index];
-    const current = draft.slots.find((item) => item.slotIndex === index);
-    if (!slot || !current?.partId) return;
-    const next = Math.max(0, Math.min(slot.count, Math.trunc(quantity) || 0));
-    place(index, current.partId, next);
+    const fitted = filled(current.slots, index);
+    if (!slot || !fitted?.partId) return;
+    const next = Math.max(0, Math.min(slot.count, Number.isFinite(quantity) ? Math.trunc(quantity) : 0));
+    const part = catalog.find((item) => item.id === fitted.partId);
+    commit({ ...current, slots: withSlot(current.slots, index, fitted.partId, next) }, coalesce);
+    setAnnounce(next > 0 ? `${part?.name ?? "Part"}, ${next} of ${slot.count}` : "Removed the stack");
+  }
+
+  function removeAt(index: number, mode: QuantityMode) {
+    const current = historyRef.current?.present;
+    if (!current || locked) return;
+    const before = filled(current.slots, index);
+    if (!before) return;
+    const slots = removeFromSlot(current.slots, index, mode);
+    commit({ ...current, slots });
+    const after = filled(slots, index);
+    setAnnounce(after ? `Removed down to ${after.quantity}` : "Removed the stack");
+  }
+
+  async function fillFirst(part: PartCard) {
+    const current = historyRef.current?.present;
+    if (!current || !hull || !part.available || locked) return;
+    const index = firstOpenSlot(hull.slots, current.slots, part.slotType, part.id);
+    if (index === null) {
+      setAnnounce(`${part.name} has no open slot`);
+      return;
+    }
+    await place(index, part.id, "fill");
+  }
+
+  async function finishDrag(session: DragSession) {
+    const current = historyRef.current?.present;
+    if (!current || !hull || locked) return;
+    if (session.source.kind === "slot" && session.over === null) {
+      const slots = removeFromSlot(current.slots, session.source.index, session.mode);
+      commit({ ...current, slots });
+      setAnnounce(session.mode === "fill" ? `Removed ${session.source.name}` : `Removed ${modeLabel(session.mode)} ${session.source.name}`);
+      return;
+    }
+    if (session.over === null) return;
+    const dest = hull.slots[session.over];
+    if (!dest || !slotAcceptsType(dest.type, session.source.slotType)) {
+      setAnnounce(`${session.source.name} does not fit that slot`);
+      return;
+    }
+    if (session.source.kind === "part") {
+      await place(session.over, session.source.partId, session.mode);
+      return;
+    }
+    if (session.source.index === session.over) return;
+    const sourceSlot = hull.slots[session.source.index];
+    const occupant = filled(current.slots, session.over);
+    if (occupant?.partId) {
+      const other = catalog.find((item) => item.id === occupant.partId);
+      if (!sourceSlot || !other || !slotAcceptsType(sourceSlot.type, other.slotType)) {
+        setAnnounce("Those slots cannot swap");
+        return;
+      }
+    }
+    if (!sourceSlot) return;
+    const slots = moveStack(current.slots, session.source.index, session.over, sourceSlot.count, dest.count);
+    commit({ ...current, slots });
+    setSelectedSlot(session.over);
+    setAnnounce(`Moved ${session.source.name}`);
+  }
+
+  function startPointer(source: DragSession["source"], event: ReactPointerEvent<HTMLElement>) {
+    if (locked) return;
+    beginDrag(event, source, setDrag, (session) => {
+      void finishDrag(session);
+    });
   }
 
   async function save() {
-    if (!draft) return;
+    const current = historyRef.current?.present;
+    if (!current || locked) return;
     setBusy(true);
     setError(null);
     try {
-      const exists = designs.some((design) => design.id === draft.id);
-      const saved = exists ? await updateDesign(draft) : await createDesign({ ...draft, id: "" });
+      const exists = designs.some((design) => design.id === current.id);
+      const saved = exists ? await updateDesign(current) : await createDesign({ ...current, id: "" });
       const next = await fetchDesigns(kind);
       setDesigns(next);
       adopt(saved);
+      setAnnounce(`Saved ${saved.name}`);
     } catch (reason) {
       setError(messageOf(reason));
+      setAnnounce(messageOf(reason));
     } finally {
       setBusy(false);
     }
@@ -174,6 +336,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
     const current = designs.find((design) => design.id === draft?.id);
     if (current) adopt(current);
     else if (designs[0]) adopt(designs[0]);
+    setAnnounce("Reverted unsaved changes");
   }
 
   async function copy() {
@@ -202,7 +365,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
       const next = await fetchDesigns(kind);
       setDesigns(next);
       if (next[0]) adopt(next[0]);
-      else setDraft(null);
+      else setHistory(null);
     } catch (reason) {
       setError(messageOf(reason));
     } finally {
@@ -226,17 +389,63 @@ export function ShipDesigner(props: { onClose: () => void }) {
       ownerKind: "own",
       obsolete: false,
     };
-    setDraft(fresh);
+    naming.current = false;
+    setHistory(resetHistory(fresh));
     setBaseline("");
     setPicking(false);
     setSelectedSlot(null);
     setArmed(null);
   }
 
-  const locked = designs.find((design) => design.id === draft?.id)?.locked === true;
+  function onKey(event: ReactKeyboardEvent<HTMLDivElement>) {
+    const typing = event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
+      event.preventDefault();
+      if (event.shiftKey) redo();
+      else undo();
+      return;
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") {
+      event.preventDefault();
+      redo();
+      return;
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+      event.preventDefault();
+      void save();
+      return;
+    }
+    if (event.key === "Escape") {
+      setArmed(null);
+      setHelp(false);
+      setMenu(null);
+      setDetails(null);
+      return;
+    }
+    if (typing) return;
+    if (event.key === "/") {
+      event.preventDefault();
+      searchRef.current?.focus();
+      return;
+    }
+    if (event.key === "?") {
+      setHelp(true);
+      return;
+    }
+    if (event.key === "i" && selectedSlot !== null && draft) {
+      const fitted = filled(draft.slots, selectedSlot);
+      const part = catalog.find((item) => item.id === fitted?.partId);
+      if (!part) return;
+      const text = `${part.name}. Re ${part.discounted.resources}, mass ${part.mass}.`;
+      setDetails(text);
+      setAnnounce(text);
+    }
+  }
+
+  const menuPart = menu && draft ? catalog.find((item) => item.id === filled(draft.slots, menu.index)?.partId) : undefined;
 
   return (
-    <div className={`designer ${theme}`}>
+    <div className={`designer ${theme}`} onKeyDown={onKey}>
       <div className="designer-frame">
         <header className="designer-title">
           <h1>Ship & Starbase Designer</h1>
@@ -246,6 +455,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
             <button type="button" onClick={() => setTheme((current) => (current === "classic" ? "dark" : "classic"))}>
               {theme === "classic" ? "Dark" : "Classic"}
             </button>
+            <button type="button" onClick={() => setHelp(true)}>Help</button>
             <button type="button" onClick={props.onClose}>Close</button>
           </div>
         </header>
@@ -270,9 +480,12 @@ export function ShipDesigner(props: { onClose: () => void }) {
               query={partQuery}
               showLocked={showLocked}
               armed={armed}
+              searchRef={searchRef}
               onQuery={setPartQuery}
               onShowLocked={setShowLocked}
               onPick={choosePart}
+              onFill={(part) => void fillFirst(part)}
+              onPointerDown={(part, event) => startPointer({ kind: "part", partId: part.id, name: part.name, slotType: part.slotType }, event)}
             />
           </div>
           <section className="stage" aria-label="Hull">
@@ -286,7 +499,13 @@ export function ShipDesigner(props: { onClose: () => void }) {
                       aria-label="Design name"
                       value={draft.name}
                       disabled={locked}
-                      onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+                      onChange={(event) => {
+                        commit({ ...draft, name: event.target.value }, naming.current);
+                        naming.current = true;
+                      }}
+                      onBlur={() => {
+                        naming.current = false;
+                      }}
                     />
                   </label>
                 </div>
@@ -296,27 +515,94 @@ export function ShipDesigner(props: { onClose: () => void }) {
                   parts={catalog}
                   selected={selectedSlot}
                   armed={armed}
-                  onSelect={(index) => void chooseSlot(index)}
+                  drag={drag?.active ? { slotType: drag.source.slotType, over: drag.over } : null}
+                  onSelect={chooseSlot}
+                  onPlace={(index, mode) => {
+                    if (!armed) return;
+                    void place(index, armed, mode);
+                  }}
                   onQuantity={changeQuantity}
+                  onRemove={removeAt}
+                  onSlotPointerDown={(index, event) => {
+                    const fitted = filled(draft.slots, index);
+                    const part = catalog.find((item) => item.id === fitted?.partId);
+                    if (!fitted?.partId || !part) return;
+                    startPointer({ kind: "slot", index, partId: fitted.partId, name: part.name, slotType: part.slotType }, event);
+                  }}
+                  onContext={(index, x, y) => {
+                    setSelectedSlot(index);
+                    setMenu({ index, x, y });
+                  }}
                 />
+                {details ? <p className="details">{details}</p> : null}
                 <ul className="messages">
                   {messages.map((message, index) => (
                     <li key={`${message.code}-${index}`} className={message.level}>{message.level === "error" ? "Error" : "Warning"}: {message.message}</li>
                   ))}
                 </ul>
                 <div className="row-actions">
+                  <button type="button" onClick={undo} disabled={!history || history.past.length === 0}>Undo</button>
+                  <button type="button" onClick={redo} disabled={!history || history.future.length === 0}>Redo</button>
                   <button type="button" onClick={cancel} disabled={busy}>Cancel</button>
                   <button type="button" onClick={() => void save()} disabled={busy || locked}>{locked ? "Locked" : "Save"}</button>
                 </div>
               </>
             ) : <p>Choose a design or a hull.</p>}
           </section>
-          <StatsPanel spec={spec} />
+          <StatsPanel spec={spec} ghost={ghost} />
         </div>
         {picking ? <HullPicker hulls={hulls} kind={kind} onPick={startFrom} onClose={() => setPicking(false)} /> : null}
+        {drag?.active ? (
+          <div className="drag-ghost" data-drag-ghost="true" style={{ left: drag.x + 12, top: drag.y + 12 }}>
+            <span>{drag.source.name}</span>
+            <span className="ghost-badge">{modeLabel(drag.mode)}</span>
+          </div>
+        ) : null}
+        {menu ? (
+          <div className="context-menu" style={{ left: menu.x, top: menu.y }} role="menu">
+            <button type="button" disabled={!menuPart} onClick={() => { if (menuPart) void place(menu.index, menuPart.id, "fill"); setMenu(null); }}>Fill</button>
+            <button type="button" disabled={!menuPart} onClick={() => { removeAt(menu.index, "fill"); setMenu(null); }}>Remove all</button>
+            <button
+              type="button"
+              disabled={!menuPart}
+              onClick={() => {
+                if (!menuPart) return;
+                const text = `${menuPart.name}. Re ${menuPart.discounted.resources}, mass ${menuPart.mass}.`;
+                setDetails(text);
+                setAnnounce(text);
+                setMenu(null);
+              }}
+            >
+              Part details
+            </button>
+          </div>
+        ) : null}
+        {help ? (
+          <div className="help" role="dialog" aria-label="Designer help">
+            <h2>Keyboard</h2>
+            <p>Arrows move across the hull. Enter fills the armed part, Space adds one, Shift+Space adds four. Delete clears a slot. Type a number to set the quantity. Ctrl+Z undoes, Ctrl+Shift+Z or Ctrl+Y redoes, Ctrl+S saves. Slash focuses the part search. Esc cancels an armed part.</p>
+            <button type="button" onClick={() => setHelp(false)}>Close</button>
+          </div>
+        ) : null}
+        <div className="sr-only" aria-live="polite">{announce}</div>
       </div>
     </div>
   );
+}
+
+function previewOf(design: ShipDesign, hull: HullCard, session: DragSession): ShipDesign | null {
+  if (session.over === null) {
+    if (session.source.kind !== "slot") return null;
+    return { ...design, slots: removeFromSlot(design.slots, session.source.index, session.mode) };
+  }
+  const dest = hull.slots[session.over];
+  if (!dest || !slotAcceptsType(dest.type, session.source.slotType)) return null;
+  if (session.source.kind === "part") {
+    return { ...design, slots: dropOntoSlot(design.slots, session.over, session.source.partId, dest.count, session.mode) };
+  }
+  const source = hull.slots[session.source.index];
+  if (!source || session.source.index === session.over) return null;
+  return { ...design, slots: moveStack(design.slots, session.source.index, session.over, source.count, dest.count) };
 }
 
 function strip(design: DesignSummary): ShipDesign {
@@ -335,17 +621,6 @@ function strip(design: DesignSummary): ShipDesign {
     ownerKind: design.ownerKind,
     obsolete: design.obsolete,
   };
-}
-
-function withSlot(slots: ShipDesign["slots"], index: number, partId: string, quantity: number): ShipDesign["slots"] {
-  const next = slots.filter((slot) => slot.slotIndex !== index);
-  if (quantity > 0) next.push({ slotIndex: index, partId, quantity });
-  next.sort((left, right) => left.slotIndex - right.slotIndex);
-  return next;
-}
-
-function signature(design: ShipDesign): string {
-  return JSON.stringify({ name: design.name, hullId: design.hullId, slots: design.slots, imageIndex: design.imageIndex });
 }
 
 function messageOf(reason: unknown): string {

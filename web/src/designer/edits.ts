@@ -1,0 +1,160 @@
+import type { DesignSlot, ShipDesign } from "@jason-stars/contracts";
+
+/** Mirrors tech-tree/scale42/slot-types.json. The server part list still decides a drop. */
+const SLOT_TYPES: Record<string, readonly string[]> = {
+  Engine: ["Engine"],
+  Scanner: ["Scanner"],
+  Shield: ["Shield"],
+  Armor: ["Armor"],
+  Weapon: ["Beam", "Torpedo"],
+  Bomb: ["Bomb"],
+  Mining: ["Mining"],
+  MineLayer: ["MineLayer"],
+  Electrical: ["Electrical"],
+  Mechanical: ["Mechanical"],
+  ElectricalMechanical: ["Electrical", "Mechanical"],
+  ShieldArmor: ["Shield", "Armor"],
+  ShieldElectricalMechanical: ["Shield", "Electrical", "Mechanical"],
+  ScannerElectricalMechanical: ["Scanner", "Electrical", "Mechanical"],
+  ScannerArmorElectricalMechanical: ["Scanner", "Armor", "Electrical", "Mechanical"],
+  MineLayerElectricalMechanical: ["MineLayer", "Electrical", "Mechanical"],
+  WeaponShield: ["Beam", "Torpedo", "Shield"],
+  General: ["Scanner", "Shield", "Armor", "Beam", "Torpedo", "MineLayer", "Electrical", "Mechanical"],
+  OrbitalElectrical: ["Orbital", "Electrical"],
+  ManeuverEngine: ["ManeuverEngine"],
+};
+
+export type QuantityMode = "one" | "four" | "fill";
+
+export function quantityMode(shiftKey: boolean, ctrlKey: boolean): QuantityMode {
+  if (ctrlKey) return "fill";
+  if (shiftKey) return "four";
+  return "one";
+}
+
+export function modeLabel(mode: QuantityMode): string {
+  if (mode === "fill") return "fill";
+  if (mode === "four") return "+4";
+  return "+1";
+}
+
+export function slotAcceptsType(slotType: string, partSlotType: string | null): boolean {
+  if (!partSlotType) return false;
+  return (SLOT_TYPES[slotType] ?? []).includes(partSlotType);
+}
+
+export function withSlot(slots: DesignSlot[], index: number, partId: string | null, quantity: number): DesignSlot[] {
+  const next = slots.filter((slot) => slot.slotIndex !== index);
+  if (partId && quantity > 0) next.push({ slotIndex: index, partId, quantity });
+  next.sort((left, right) => left.slotIndex - right.slotIndex);
+  return next;
+}
+
+export function filled(slots: DesignSlot[], index: number): DesignSlot | undefined {
+  return slots.find((slot) => slot.slotIndex === index && slot.partId && slot.quantity > 0);
+}
+
+export function clampQuantity(capacity: number, quantity: number): number {
+  if (!Number.isFinite(quantity)) return 0;
+  return Math.max(0, Math.min(capacity, Math.trunc(quantity)));
+}
+
+/** Add onto an empty slot or the same part. A different part is replaced and keeps its quantity, clamped. */
+export function dropOntoSlot(slots: DesignSlot[], index: number, partId: string, capacity: number, mode: QuantityMode): DesignSlot[] {
+  const current = filled(slots, index);
+  if (!current?.partId || current.partId === partId) {
+    const base = current?.partId === partId ? current.quantity : 0;
+    const added = mode === "fill" ? capacity : Math.min(capacity, base + (mode === "four" ? 4 : 1));
+    return withSlot(slots, index, partId, added);
+  }
+  return withSlot(slots, index, partId, clampQuantity(capacity, current.quantity));
+}
+
+export function removeFromSlot(slots: DesignSlot[], index: number, mode: QuantityMode): DesignSlot[] {
+  const current = filled(slots, index);
+  if (!current?.partId) return slots;
+  if (mode === "fill") return withSlot(slots, index, null, 0);
+  const amount = mode === "four" ? 4 : 1;
+  return withSlot(slots, index, current.partId, current.quantity - amount);
+}
+
+export function moveStack(slots: DesignSlot[], from: number, to: number, fromCapacity: number, toCapacity: number): DesignSlot[] {
+  if (from === to) return slots;
+  const source = filled(slots, from);
+  if (!source?.partId) return slots;
+  const target = filled(slots, to);
+  if (!target?.partId) {
+    const cleared = withSlot(slots, from, null, 0);
+    return withSlot(cleared, to, source.partId, Math.min(source.quantity, toCapacity));
+  }
+  const next = withSlot(slots, from, target.partId, Math.min(target.quantity, fromCapacity));
+  return withSlot(next, to, source.partId, Math.min(source.quantity, toCapacity));
+}
+
+export function firstOpenSlot(
+  slotTypes: readonly { type: string; count: number }[],
+  slots: DesignSlot[],
+  partSlotType: string | null,
+  partId: string,
+): number | null {
+  for (let index = 0; index < slotTypes.length; index += 1) {
+    const slot = slotTypes[index];
+    if (!slot || !slotAcceptsType(slot.type, partSlotType)) continue;
+    const current = filled(slots, index);
+    if (current && current.partId !== partId) continue;
+    if (current && current.quantity >= slot.count) continue;
+    return index;
+  }
+  return null;
+}
+
+export type History<T> = { past: T[]; present: T; future: T[] };
+
+export function resetHistory<T>(present: T): History<T> {
+  return { past: [], present, future: [] };
+}
+
+export function pushHistory<T>(history: History<T>, next: T, same: (left: T, right: T) => boolean, coalesce: boolean, limit = 100): History<T> {
+  if (same(history.present, next)) return history;
+  if (coalesce && history.past.length > 0) return { ...history, present: next, future: [] };
+  return { past: [...history.past, history.present].slice(-limit), present: next, future: [] };
+}
+
+export function undoHistory<T>(history: History<T>, limit = 100): History<T> {
+  const previous = history.past[history.past.length - 1];
+  if (previous === undefined) return history;
+  return { past: history.past.slice(0, -1), present: previous, future: [history.present, ...history.future].slice(0, limit) };
+}
+
+export function redoHistory<T>(history: History<T>, limit = 100): History<T> {
+  const next = history.future[0];
+  if (next === undefined) return history;
+  return { past: [...history.past, history.present].slice(-limit), present: next, future: history.future.slice(1) };
+}
+
+export type GridPoint = { x: number; y: number };
+
+export function spatialNeighbor(points: readonly GridPoint[], index: number, direction: "left" | "right" | "up" | "down"): number {
+  const origin = points[index];
+  if (!origin) return index;
+  let best = index;
+  let bestScore = Infinity;
+  points.forEach((point, candidate) => {
+    if (candidate === index) return;
+    const dx = point.x - origin.x;
+    const dy = point.y - origin.y;
+    const primary = direction === "left" ? -dx : direction === "right" ? dx : direction === "up" ? -dy : dy;
+    if (primary <= 0.01) return;
+    const secondary = direction === "left" || direction === "right" ? Math.abs(dy) : Math.abs(dx);
+    const score = primary + secondary * 2;
+    if (score < bestScore) {
+      bestScore = score;
+      best = candidate;
+    }
+  });
+  return best;
+}
+
+export function designSignature(design: ShipDesign): string {
+  return JSON.stringify({ name: design.name, hullId: design.hullId, slots: design.slots, imageIndex: design.imageIndex, notes: design.notes });
+}
