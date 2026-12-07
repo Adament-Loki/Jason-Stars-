@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
@@ -9,6 +10,12 @@ import {
   type UniverseSnapshot,
 } from "@jason-stars/contracts";
 import { UniverseInputError, createUniverse, listUniverseSizes } from "@jason-stars/engine";
+import type { BattleConfig } from "@jason-stars/contracts";
+import { defaultBattleConfig, runBattle } from "@jason-stars/engine/battle";
+import { catalogFromRegistry } from "./battle-catalog.js";
+import { demoSetup } from "./battle-demo.js";
+import { handleBattle, stamp } from "./battle-http.js";
+import { BattleStore, loadPlanTemplates } from "./battle-store.js";
 import { sendJson } from "./http.js";
 import { createResearchEmpire, type ResearchEmpire } from "./research-empire.js";
 import { handleResearch } from "./research-http.js";
@@ -39,6 +46,7 @@ export function createUniverseServer(
     nodeEnv?: string;
     watchTech?: boolean;
     techEditorEnv?: NodeJS.ProcessEnv;
+    battleLab?: boolean;
   } = {},
 ) {
   const store = options.store ?? new UniverseStore();
@@ -51,6 +59,18 @@ export function createUniverseServer(
   const empire = createResearchEmpire(tech);
   const techEditorEnabled = resolveTechEditorFlag(tech.state().registry, options.techEditorEnv ?? process.env);
   const techEditorToken = createEditorToken();
+  const battle = openBattle(tech.root, options.battleLab);
+  const registry = tech.state().registry;
+  if (registry) {
+    try {
+      battle.store.saveBattle(
+        stamp(runBattle(demoSetup(), battle.config, catalogFromRegistry(registry)), battle.config),
+        "demo",
+      );
+    } catch (error) {
+      console.warn(`demo battle skipped: ${error instanceof Error ? error.message : "unknown"}`);
+    }
+  }
   if (nodeEnv === "production" && !tech.state().ready) {
     throw new Error(`tech library failed to load:\n${tech.state().problems.join("\n")}`);
   }
@@ -59,7 +79,7 @@ export function createUniverseServer(
   }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken, battle).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -72,7 +92,7 @@ export function createUniverseServer(
     });
   });
 
-  return { server, store, tech, techEditorEnabled };
+  return { server, store, tech, techEditorEnabled, battleLab: battle.battleLab };
 }
 
 async function handle(
@@ -84,6 +104,7 @@ async function handle(
   empire: ResearchEmpire,
   techEditorEnabled: boolean,
   techEditorToken: string,
+  battle: OpenBattle,
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
 
@@ -92,6 +113,11 @@ async function handle(
   }
   if (path.startsWith("/api/research")) {
     if (await handleResearch(request, response, path, tech, empire)) return;
+  }
+  if (path.startsWith("/api/battle")) {
+    const registry = tech.state().registry;
+    const catalog = registry ? catalogFromRegistry(registry) : { parts: new Map() };
+    if (await handleBattle(request, response, path, battle.store, battle.config, catalog, battle.battleLab)) return;
   }
 
   if (path === "/api/sizes" && request.method === "GET") {
@@ -136,6 +162,25 @@ async function handle(
   if (staticRoot && (await serveStatic(request, response, staticRoot, path))) return;
 
   sendJson(response, 404, errorDocument("invalidMessage", "notFound"));
+}
+
+type OpenBattle = {
+  store: BattleStore;
+  config: BattleConfig;
+  battleLab: boolean;
+};
+
+function openBattle(techRoot: string, battleLabOverride: boolean | undefined): OpenBattle {
+  let config: BattleConfig = defaultBattleConfig;
+  try {
+    config = JSON.parse(readFileSync(join(techRoot, "battle.config.json"), "utf8")) as BattleConfig;
+  } catch {
+    config = defaultBattleConfig;
+  }
+  const battleLab = battleLabOverride ?? config.featureFlags.battleLab;
+  config = { ...config, featureFlags: { ...config.featureFlags, battleLab } };
+  const store = new BattleStore(loadPlanTemplates());
+  return { store, config, battleLab };
 }
 
 async function postUniverse(

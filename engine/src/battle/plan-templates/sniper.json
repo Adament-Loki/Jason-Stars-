@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "sniper",
+  "name": "Sniper",
+  "builtIn": true,
+  "targets": [{ "class": "bombersFreighters" }, { "class": "fuelTransports" }],
+  "tactic": "maximizeDamageRatio",
+  "attackWho": "enemies",
+  "dumpCargo": false
+}

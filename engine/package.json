@@ -7,7 +7,8 @@
     ".": "./src/index.ts",
     "./race": "./src/race/index.ts",
     "./research": "./src/research/index.ts",
-    "./research/client": "./src/research/client.ts"
+    "./research/client": "./src/research/client.ts",
+    "./battle": "./src/battle/index.ts"
   },
   "dependencies": {
     "@jason-stars/contracts": "*",

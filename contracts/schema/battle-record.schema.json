@@ -1,0 +1,652 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "battle-record.schema.json",
+  "title": "BattleRecord",
+  "description": "Round-by-round battle result. Spec section 7 prints the key rounds twice, once as {max} and once as the log. Both live under rounds so the document is one JSON object: rounds.max is the clock and rounds.log is the events.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "configHash",
+    "seed",
+    "board",
+    "scale",
+    "rounds",
+    "players",
+    "hostility",
+    "tokens",
+    "result"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "engineVersion": { "type": "string", "minLength": 1 },
+    "configHash": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["range", "movement"],
+      "properties": {
+        "range": { "type": "number", "minimum": 0 },
+        "movement": { "type": "number", "minimum": 0 }
+      }
+    },
+    "rounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max", "log"],
+      "properties": {
+        "max": { "type": "integer", "minimum": 1 },
+        "log": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/round" }
+        }
+      }
+    },
+    "players": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/player" }
+    },
+    "hostility": { "$ref": "#/$defs/playerMap" },
+    "tokens": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/token" }
+    },
+    "excluded": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/excluded" }
+    },
+    "starbase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "adoptedFromFleetId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "result": { "$ref": "#/$defs/result" }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer" },
+        { "type": "integer" }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "playerMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[1-9][0-9]*$": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "name", "anchor", "participant"],
+      "properties": {
+        "num": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "anchor": { "$ref": "#/$defs/point" },
+        "participant": { "type": "boolean" },
+        "color": { "type": "string", "minLength": 1 }
+      }
+    },
+    "token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "player",
+        "fleetId",
+        "designId",
+        "designName",
+        "hullId",
+        "start",
+        "quantity",
+        "quantityDamaged",
+        "damagePerShip",
+        "armorPerShip",
+        "shieldPool",
+        "initiative",
+        "movementQb",
+        "mass",
+        "isStarbase",
+        "weapons",
+        "plan"
+      ],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "player": { "type": "integer", "minimum": 1 },
+        "fleetId": { "type": "string", "minLength": 1 },
+        "designId": { "type": "string", "minLength": 1 },
+        "designName": { "type": "string", "minLength": 1 },
+        "hullId": { "type": "string", "minLength": 1 },
+        "hullType": { "type": "string", "minLength": 1 },
+        "start": { "$ref": "#/$defs/point" },
+        "quantity": { "type": "integer", "minimum": 0 },
+        "quantityDamaged": { "type": "integer", "minimum": 0 },
+        "damagePerShip": { "type": "number", "minimum": 0 },
+        "armorPerShip": { "type": "number", "minimum": 0 },
+        "shieldPool": { "type": "number", "minimum": 0 },
+        "initiative": { "type": "integer" },
+        "movementQb": { "type": "number", "minimum": 0 },
+        "mass": { "type": "number", "minimum": 0 },
+        "isStarbase": { "type": "boolean" },
+        "weapons": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/weapon" }
+        },
+        "plan": { "$ref": "#/$defs/resolvedPlan" }
+      }
+    },
+    "weapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "componentId", "count", "rangeB", "initiative"],
+      "properties": {
+        "slot": { "type": "integer", "minimum": 0 },
+        "componentId": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 1 },
+        "rangeB": { "type": "integer", "minimum": 0 },
+        "initiative": { "type": "integer" },
+        "power": { "type": "number", "minimum": 0 },
+        "kind": { "enum": ["beam", "torpedo"] },
+        "accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "gatling": { "type": "boolean" },
+        "sapper": { "type": "boolean" },
+        "capitalMissile": { "type": "boolean" }
+      }
+    },
+    "resolvedPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tactic", "targets", "attackWho"],
+      "properties": {
+        "tactic": { "$ref": "#/$defs/tactic" },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/targetSelector" }
+        },
+        "attackWho": { "$ref": "#/$defs/attackWho" },
+        "dumpCargo": { "type": "boolean" },
+        "fireMode": { "$ref": "#/$defs/fireMode" },
+        "range": { "$ref": "#/$defs/range" },
+        "retreat": { "$ref": "#/$defs/retreat" }
+      }
+    },
+    "retreat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["any", "all"] },
+        "scope": { "enum": ["token", "fleet"] },
+        "when": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/retreatCondition" }
+        }
+      }
+    },
+    "retreatCondition": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "armorLostPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "shipsLostPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "shieldsDown": { "const": true },
+        "armorDamaged": { "const": true },
+        "outnumbered": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ratio"],
+          "properties": {
+            "ratio": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "round": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gte"],
+          "properties": {
+            "gte": { "type": "integer", "minimum": 1, "maximum": 32 }
+          }
+        },
+        "designLost": { "type": "string" },
+        "alliesRetreating": { "const": true }
+      }
+    },
+    "tactic": {
+      "enum": [
+        "disengage",
+        "disengageIfChallenged",
+        "minimizeDamageToSelf",
+        "maximizeNetDamage",
+        "maximizeDamageRatio",
+        "maximizeDamage"
+      ]
+    },
+    "fireMode": {
+      "enum": ["attractiveness", "focus", "finishWounded", "spread", "biggestThreat"]
+    },
+    "attackWho": {
+      "oneOf": [
+        { "enum": ["nobody", "enemies", "enemiesAndNeutrals", "everyone"] },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["players"],
+          "properties": {
+            "players": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stance": {
+          "enum": ["auto", "maxRange", "allWeapons", "pointBlank", "hold", "exact"]
+        },
+        "distance": { "type": "integer", "minimum": 0, "maximum": 19 }
+      },
+      "if": {
+        "properties": { "stance": { "const": "exact" } },
+        "required": ["stance"]
+      },
+      "then": {
+        "properties": {
+          "distance": { "type": "integer", "minimum": 0, "maximum": 19 }
+        },
+        "required": ["distance"]
+      }
+    },
+    "has": {
+      "enum": [
+        "beam",
+        "torpedo",
+        "capitalMissile",
+        "sapper",
+        "gatling",
+        "rangeZero",
+        "bomb",
+        "shields",
+        "noShields",
+        "jammer",
+        "computer"
+      ]
+    },
+    "targetSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "enum": [
+            "none",
+            "any",
+            "starbase",
+            "armed",
+            "bombersFreighters",
+            "unarmed",
+            "fuelTransports",
+            "freighters"
+          ]
+        },
+        "hullType": { "type": "array", "items": { "type": "string" } },
+        "hullId": { "type": "array", "items": { "type": "string" } },
+        "designId": { "type": "array", "items": { "type": "string" } },
+        "sizeRank": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "max": { "type": "integer", "minimum": 1, "maximum": 5 }
+          }
+        },
+        "has": { "type": "array", "items": { "$ref": "#/$defs/has" } },
+        "role": {
+          "type": "array",
+          "items": { "enum": ["screen", "capital", "escort", "bomber", "freighter"] }
+        },
+        "damaged": { "type": "boolean" },
+        "player": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "excluded": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player", "fleetId", "designId", "quantity"],
+      "properties": {
+        "player": { "type": "integer", "minimum": 1 },
+        "fleetId": { "type": "string", "minLength": 1 },
+        "designId": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round", "events"],
+      "properties": {
+        "round": { "type": "integer", "minimum": 1 },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/event" }
+        }
+      }
+    },
+    "event": {
+      "oneOf": [
+        { "$ref": "#/$defs/moveEvent" },
+        { "$ref": "#/$defs/beamEvent" },
+        { "$ref": "#/$defs/torpedoEvent" },
+        { "$ref": "#/$defs/destroyedEvent" },
+        { "$ref": "#/$defs/tacticChangeEvent" },
+        { "$ref": "#/$defs/planChangeEvent" },
+        { "$ref": "#/$defs/retreatedEvent" },
+        { "$ref": "#/$defs/shieldRegenEvent" },
+        { "$ref": "#/$defs/decisionEvent" }
+      ]
+    },
+    "seq": { "type": "integer", "minimum": 1 },
+    "moveEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "type", "token", "from", "to"],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "move" },
+        "token": { "type": "integer", "minimum": 1 },
+        "from": { "$ref": "#/$defs/point" },
+        "to": { "$ref": "#/$defs/point" }
+      }
+    },
+    "targetAfter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quantity", "quantityDamaged", "damagePct", "shieldPool"],
+      "properties": {
+        "quantity": { "type": "integer", "minimum": 0 },
+        "quantityDamaged": { "type": "integer", "minimum": 0 },
+        "damagePct": { "type": "number", "minimum": 0 },
+        "shieldPool": { "type": "number", "minimum": 0 }
+      }
+    },
+    "beamEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seq",
+        "type",
+        "token",
+        "slot",
+        "target",
+        "from",
+        "to",
+        "distance",
+        "shieldDmg",
+        "armorDmg",
+        "killed",
+        "targetAfter"
+      ],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "beam" },
+        "token": { "type": "integer", "minimum": 1 },
+        "slot": { "type": "integer", "minimum": 0 },
+        "target": { "type": "integer", "minimum": 1 },
+        "from": { "$ref": "#/$defs/point" },
+        "to": { "$ref": "#/$defs/point" },
+        "distance": { "type": "integer", "minimum": 0 },
+        "shieldDmg": { "type": "number", "minimum": 0 },
+        "armorDmg": { "type": "number", "minimum": 0 },
+        "killed": { "type": "integer", "minimum": 0 },
+        "targetAfter": { "$ref": "#/$defs/targetAfter" }
+      }
+    },
+    "torpedoEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seq",
+        "type",
+        "token",
+        "slot",
+        "target",
+        "fired",
+        "hits",
+        "misses",
+        "shieldDmg",
+        "armorDmg",
+        "killed",
+        "targetAfter"
+      ],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "torpedo" },
+        "token": { "type": "integer", "minimum": 1 },
+        "slot": { "type": "integer", "minimum": 0 },
+        "target": { "type": "integer", "minimum": 1 },
+        "fired": { "type": "integer", "minimum": 0 },
+        "hits": { "type": "integer", "minimum": 0 },
+        "misses": { "type": "integer", "minimum": 0 },
+        "shieldDmg": { "type": "number", "minimum": 0 },
+        "armorDmg": { "type": "number", "minimum": 0 },
+        "killed": { "type": "integer", "minimum": 0 },
+        "targetAfter": { "$ref": "#/$defs/targetAfter" }
+      }
+    },
+    "destroyedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "type", "token"],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "destroyed" },
+        "token": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "tacticChangeEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "type", "token", "from", "to", "reason"],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "tacticChange" },
+        "token": { "type": "integer", "minimum": 1 },
+        "from": { "$ref": "#/$defs/tactic" },
+        "to": { "$ref": "#/$defs/tactic" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "planChangeEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "type", "token", "reason"],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "planChange" },
+        "token": { "type": "integer", "minimum": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "retreatedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "type", "token"],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "retreated" },
+        "token": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "shieldRegenEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "type", "token", "amount"],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "shieldRegen" },
+        "token": { "type": "integer", "minimum": 1 },
+        "amount": { "type": "number", "minimum": 0 }
+      }
+    },
+    "decisionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "type", "token", "chosenTarget", "selectorIndex", "reason"],
+      "properties": {
+        "seq": { "$ref": "#/$defs/seq" },
+        "type": { "const": "decision" },
+        "token": { "type": "integer", "minimum": 1 },
+        "chosenTarget": { "type": "integer", "minimum": 1 },
+        "selectorIndex": { "type": "integer", "minimum": 0 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "endReason",
+        "roundsFought",
+        "byPlayer",
+        "survivors",
+        "salvage",
+        "cargoLost",
+        "techGainCandidates"
+      ],
+      "properties": {
+        "endReason": { "enum": ["roundLimit", "oneSideLeft", "noHostility"] },
+        "roundsFought": { "type": "integer", "minimum": 0 },
+        "byPlayer": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[1-9][0-9]*$": { "$ref": "#/$defs/playerResult" }
+          }
+        },
+        "survivors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/survivor" }
+        },
+        "salvage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ironium", "boranium", "germanium", "depositedOnPlanet"],
+          "properties": {
+            "ironium": { "type": "number", "minimum": 0 },
+            "boranium": { "type": "number", "minimum": 0 },
+            "germanium": { "type": "number", "minimum": 0 },
+            "depositedOnPlanet": { "type": "boolean" }
+          }
+        },
+        "cargoLost": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[1-9][0-9]*$": { "$ref": "#/$defs/cargo" }
+          }
+        },
+        "techGainCandidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["player", "fromDesigns"],
+            "properties": {
+              "player": { "type": "integer", "minimum": 1 },
+              "fromDesigns": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "playerResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shipsStart",
+        "shipsLost",
+        "shipsRetreated",
+        "damageDealt",
+        "damageTaken",
+        "resourcesLost",
+        "mineralsLost"
+      ],
+      "properties": {
+        "shipsStart": { "type": "integer", "minimum": 0 },
+        "shipsLost": { "type": "integer", "minimum": 0 },
+        "shipsRetreated": { "type": "integer", "minimum": 0 },
+        "damageDealt": { "type": "number", "minimum": 0 },
+        "damageTaken": { "type": "number", "minimum": 0 },
+        "resourcesLost": { "type": "number", "minimum": 0 },
+        "mineralsLost": { "$ref": "#/$defs/minerals" }
+      }
+    },
+    "minerals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ironium", "boranium", "germanium"],
+      "properties": {
+        "ironium": { "type": "number", "minimum": 0 },
+        "boranium": { "type": "number", "minimum": 0 },
+        "germanium": { "type": "number", "minimum": 0 }
+      }
+    },
+    "cargo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ironium", "boranium", "germanium", "colonists"],
+      "properties": {
+        "ironium": { "type": "number", "minimum": 0 },
+        "boranium": { "type": "number", "minimum": 0 },
+        "germanium": { "type": "number", "minimum": 0 },
+        "colonists": { "type": "number", "minimum": 0 }
+      }
+    },
+    "survivor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token", "quantity", "quantityDamaged", "damagePerShip"],
+      "properties": {
+        "token": { "type": "integer", "minimum": 1 },
+        "quantity": { "type": "integer", "minimum": 0 },
+        "quantityDamaged": { "type": "integer", "minimum": 0 },
+        "damagePerShip": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

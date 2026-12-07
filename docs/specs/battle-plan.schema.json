@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "battle-plan.schema.json",
+  "title": "BattlePlan",
+  "description": "Battle plan v1. Stars! parity fields plus MVP improvements. Fields described as LATER are stored and validated but ignored by engine v1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "targets", "tactic", "attackWho"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 32},
+    "isDefault": {"type": "boolean", "default": false},
+    "builtIn": {"type": "boolean", "default": false},
+    "notes": {"type": "string", "maxLength": 500},
+    "targets": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/targetSelector"}},
+    "tactic": {"$ref": "#/$defs/tactic"},
+    "attackWho": {
+      "oneOf": [
+        {"enum": ["nobody", "enemies", "enemiesAndNeutrals", "everyone"]},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["players"],
+          "properties": {
+            "players": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}}
+          }
+        }
+      ]
+    },
+    "dumpCargo": {"type": "boolean", "default": false},
+    "fireMode": {"$ref": "#/$defs/fireMode"},
+    "range": {"$ref": "#/$defs/range"},
+    "retreat": {"$ref": "#/$defs/retreat"},
+    "tokenOverrides": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["match"],
+        "properties": {
+          "match": {"$ref": "#/$defs/ownSelector"},
+          "role": {"enum": ["line", "screen", "flank", "rear", "escort", "skirmisher", "picket"]},
+          "patch": {"$ref": "#/$defs/planPatch"}
+        }
+      }
+    },
+    "slotRules": {"description": "LATER (P7)", "type": "array", "items": {"$ref": "#/$defs/slotRule"}},
+    "holdFire": {
+      "description": "LATER (P7)",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"untilRound": {"type": "integer", "minimum": 1, "maximum": 32}, "untilFiredUpon": {"type": "boolean"}}
+    },
+    "avoid": {
+      "description": "LATER (P7)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["match"],
+        "properties": {
+          "match": {"$ref": "#/$defs/targetSelector"},
+          "extraSquares": {"type": "integer", "minimum": 0, "maximum": 6}
+        }
+      }
+    },
+    "starbase": {
+      "description": "LATER (P7)",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"engage": {"enum": ["always", "afterShieldsDown", "never"]}, "avoidRange": {"type": "boolean"}}
+    },
+    "formation": {
+      "description": "LATER (P7)",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keep": {"type": "boolean"},
+        "stationWeight": {"type": "number", "minimum": 0},
+        "deployWithPlayer": {"type": "integer", "minimum": 1}
+      }
+    },
+    "escort": {
+      "description": "LATER (P7)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protect"],
+      "properties": {
+        "protect": {"$ref": "#/$defs/ownSelector"},
+        "radius": {"type": "integer", "minimum": 0, "maximum": 10},
+        "intercept": {"type": "boolean"}
+      }
+    },
+    "rules": {
+      "description": "LATER (P7). Conditional plan patches, first match wins per field.",
+      "type": "array",
+      "maxItems": 16,
+      "items": {"$ref": "#/$defs/rule"}
+    }
+  },
+  "$defs": {
+    "tactic": {
+      "enum": [
+        "disengage",
+        "disengageIfChallenged",
+        "minimizeDamageToSelf",
+        "maximizeNetDamage",
+        "maximizeDamageRatio",
+        "maximizeDamage"
+      ]
+    },
+    "fireMode": {
+      "enum": ["attractiveness", "focus", "finishWounded", "spread", "biggestThreat"],
+      "default": "attractiveness"
+    },
+    "has": {
+      "enum": [
+        "beam",
+        "torpedo",
+        "capitalMissile",
+        "sapper",
+        "gatling",
+        "rangeZero",
+        "bomb",
+        "shields",
+        "noShields",
+        "jammer",
+        "computer"
+      ]
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stance": {"enum": ["auto", "maxRange", "allWeapons", "pointBlank", "hold", "exact"], "default": "auto"},
+        "distance": {"type": "integer", "minimum": 0, "maximum": 19}
+      },
+      "if": {"properties": {"stance": {"const": "exact"}}, "required": ["stance"]},
+      "then": {"properties": {"distance": {"type": "integer"}}, "required": ["distance"]}
+    },
+    "targetSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "enum": ["none", "any", "starbase", "armed", "bombersFreighters", "unarmed", "fuelTransports", "freighters"]
+        },
+        "hullType": {"type": "array", "items": {"type": "string"}},
+        "hullId": {"type": "array", "items": {"type": "string"}},
+        "designId": {"type": "array", "items": {"type": "string"}},
+        "sizeRank": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {"type": "integer", "minimum": 1, "maximum": 5},
+            "max": {"type": "integer", "minimum": 1, "maximum": 5}
+          }
+        },
+        "has": {"type": "array", "items": {"$ref": "#/$defs/has"}},
+        "role": {"type": "array", "items": {"enum": ["screen", "capital", "escort", "bomber", "freighter"]}},
+        "damaged": {"type": "boolean"},
+        "player": {"type": "array", "items": {"type": "integer", "minimum": 1}}
+      }
+    },
+    "ownSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "designId": {"type": "array", "items": {"type": "string"}},
+        "hullId": {"type": "array", "items": {"type": "string"}},
+        "hullType": {"type": "array", "items": {"type": "string"}},
+        "has": {"type": "array", "items": {"$ref": "#/$defs/has"}}
+      }
+    },
+    "planPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targets": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/targetSelector"}},
+        "tactic": {"$ref": "#/$defs/tactic"},
+        "fireMode": {"$ref": "#/$defs/fireMode"},
+        "range": {"$ref": "#/$defs/range"},
+        "retreat": {"$ref": "#/$defs/retreat"}
+      }
+    },
+    "retreat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {"enum": ["any", "all"], "default": "any"},
+        "scope": {"enum": ["token", "fleet"], "default": "token"},
+        "when": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/retreatCondition"}}
+      }
+    },
+    "retreatCondition": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "armorLostPct": {"type": "number", "minimum": 0, "maximum": 100},
+        "shipsLostPct": {"type": "number", "minimum": 0, "maximum": 100},
+        "shieldsDown": {"const": true},
+        "armorDamaged": {"const": true},
+        "outnumbered": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ratio"],
+          "properties": {"ratio": {"type": "number", "exclusiveMinimum": 0}}
+        },
+        "round": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gte"],
+          "properties": {"gte": {"type": "integer", "minimum": 1, "maximum": 32}}
+        },
+        "designLost": {"type": "string"},
+        "alliesRetreating": {"const": true}
+      }
+    },
+    "slotRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weaponKind": {"enum": ["beam", "torpedo", "sapper", "gatling", "capitalMissile"]},
+        "componentId": {"type": "string"},
+        "targets": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/targetSelector"}},
+        "fireMode": {"$ref": "#/$defs/fireMode"},
+        "holdFire": {"type": "boolean"}
+      }
+    },
+    "condition": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "enemyHas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["has"],
+          "properties": {"has": {"type": "array", "items": {"$ref": "#/$defs/has"}}}
+        },
+        "enemyCount": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "match": {"$ref": "#/$defs/targetSelector"},
+            "gte": {"type": "integer", "minimum": 0},
+            "lte": {"type": "integer", "minimum": 0}
+          }
+        },
+        "ownArmorPct": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lte"],
+          "properties": {"lte": {"type": "number", "minimum": 0, "maximum": 100}}
+        },
+        "round": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"gte": {"type": "integer", "minimum": 1}, "lte": {"type": "integer", "minimum": 1}}
+        },
+        "starbasePresent": {"const": true},
+        "enemyFasterThanUs": {"const": true},
+        "enemyOutrangesUs": {"const": true},
+        "shieldsDown": {"enum": ["self", "enemy"]},
+        "and": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/condition"}},
+        "or": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/condition"}},
+        "not": {"$ref": "#/$defs/condition"}
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["if", "then"],
+      "properties": {
+        "if": {"$ref": "#/$defs/condition"},
+        "then": {"$ref": "#/$defs/planPatch"},
+        "once": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -19,6 +19,7 @@ try {
     staticRoot,
     nodeEnv,
     watchTech: nodeEnv !== "production",
+    ...(process.env.BATTLE_LAB === "1" ? { battleLab: true } : {}),
   });
 } catch (error) {
   console.error(error instanceof Error ? error.message : "The API failed to start.");

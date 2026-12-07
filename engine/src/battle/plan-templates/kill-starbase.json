@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "kill-starbase",
+  "name": "Kill Starbase",
+  "builtIn": true,
+  "targets": [{ "class": "starbase" }, { "class": "armed" }],
+  "tactic": "maximizeDamage",
+  "attackWho": "enemies",
+  "dumpCargo": false
+}

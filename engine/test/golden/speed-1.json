@@ -1,0 +1,19 @@
+{
+  "endReason": "oneSideLeft",
+  "roundsFought": 7,
+  "firstFire": 5,
+  "movementQb": [
+    4,
+    4
+  ],
+  "anchors": [
+    [
+      2,
+      8
+    ],
+    [
+      17,
+      11
+    ]
+  ]
+}

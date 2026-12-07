@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "default",
+  "name": "Default",
+  "isDefault": true,
+  "builtIn": true,
+  "targets": [{ "class": "armed" }, { "class": "any" }],
+  "tactic": "maximizeDamageRatio",
+  "attackWho": "enemies",
+  "dumpCargo": false
+}
