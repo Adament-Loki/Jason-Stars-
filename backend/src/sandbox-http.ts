@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import type { DesignContext, ShipDesign } from "@jason-stars/contracts";
-import { NEUTRAL_MODIFIERS, computeDesignSpec, deriveMetrics, isAvailable, libraryVersion, validateDesignFull, type DesignConfig } from "@jason-stars/engine/design";
+import { NEUTRAL_MODIFIERS, computeDesignSpec, deriveMetrics, getBattleSimulator, isAvailable, libraryVersion, validateDesignFull, type DesignConfig } from "@jason-stars/engine/design";
 import type { TechLibrary } from "./tech-library.js";
 import { sendJson } from "./http.js";
 
@@ -31,6 +31,11 @@ export async function handleSandbox(
   const config = registry?.designConfig;
   if (!registry || !config) {
     sendJson(response, 500, { schema: "designError", message: "The tech library is not ready." });
+    return true;
+  }
+  if (path === "/api/sandbox/battle" && request.method === "GET") {
+    const simulator = getBattleSimulator();
+    sendJson(response, 200, { available: simulator !== null, version: simulator?.version ?? null });
     return true;
   }
   if (path === "/api/sandbox/sets" && request.method === "GET") {

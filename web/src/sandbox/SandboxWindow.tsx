@@ -41,6 +41,7 @@ export function SandboxWindow(props: { onClose: () => void }) {
   const [baselineId, setBaselineId] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [hideZero, setHideZero] = useState(true);
+  const [battleReady, setBattleReady] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE);
@@ -59,6 +60,19 @@ export function SandboxWindow(props: { onClose: () => void }) {
   useEffect(() => {
     window.localStorage.setItem(STORAGE, JSON.stringify({ name, context, designs, baselineId }));
   }, [name, context, designs, baselineId]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/sandbox/battle")
+      .then((response) => response.json())
+      .then((body: { available?: boolean }) => {
+        if (!cancelled) setBattleReady(body.available === true);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -146,6 +160,7 @@ export function SandboxWindow(props: { onClose: () => void }) {
         <header className="designer-title">
           <h1>Balance Sandbox</h1>
           <div className="title-actions">
+            <button type="button" disabled={!battleReady} title={battleReady ? "Run a quick battle" : "Battle engine not installed"}>Quick battle</button>
             <button type="button" onClick={exportSet}>Export</button>
             <button type="button" onClick={downloadCsv}>CSV</button>
             <button type="button" onClick={props.onClose}>Close</button>
