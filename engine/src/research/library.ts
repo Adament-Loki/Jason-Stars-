@@ -1,5 +1,6 @@
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { ErrorObject, ValidateFunction } from "ajv";
+import { parseDesignConfig, type DesignConfig } from "../design/config.js";
 import { asRecord, parseResearchConfig, type ResearchConfig } from "./config.js";
 import { parseCostTable, type CostTable } from "./costs.js";
 import { CATEGORY_DIR, FIELDS, emptyLevels, isField, type Field } from "./fields.js";
@@ -52,9 +53,18 @@ export type TechPart = {
   sizeClass: string | null;
   sizeRank: number | null;
   maneuverEngineSlot: boolean;
-  slots: readonly { type: string; count: number }[];
+  slots: readonly { type: string; count: number; required: boolean }[];
+  layout: HullLayout | null;
   sortNumber: number;
   document: unknown;
+};
+
+export type HullLayout = {
+  unit: "cell";
+  slotPositions: readonly { x: number; y: number }[];
+  cargo: { x: number; y: number; w: number; h: number; round: boolean } | null;
+  spaceDock: { x: number; y: number; w: number; h: number; round: boolean } | null;
+  source: "craig-stars" | "invented";
 };
 
 export type TechRegistry = {
@@ -67,6 +77,7 @@ export type TechRegistry = {
   costs: CostTable;
   config: ResearchConfig;
   traitMap: Readonly<Record<string, readonly string[]>>;
+  designConfig: DesignConfig | null;
   componentCount: number;
   hullCount: number;
 };
@@ -83,6 +94,7 @@ export function buildLibrary(files: readonly LibraryFile[], rules: LibraryRules 
   const byPath = new Map(files.map((file) => [normalizePath(file.relativePath), file.document]));
 
   const configDoc = byPath.get("research.config.json");
+  const designDoc = byPath.get("design.config.json");
   const costsDoc = byPath.get("research-costs.json");
   const slotsDoc = byPath.get("slot-types.json");
   const traitDoc = byPath.get("trait-map.json");
@@ -101,6 +113,8 @@ export function buildLibrary(files: readonly LibraryFile[], rules: LibraryRules 
   if (costsResult && !costsResult.ok) problems.push(...costsResult.problems);
   const slotTypes = slotsDoc === undefined ? null : parseSlotTypes(slotsDoc, problems);
   const traitMap = traitDoc === undefined ? null : parseTraitMap(traitDoc, problems);
+  const designResult = designDoc === undefined ? null : parseDesignConfig(designDoc);
+  if (designResult && !designResult.ok) problems.push(...designResult.problems);
 
   const components = new Map<string, TechPart>();
   const hulls = new Map<string, TechPart>();
@@ -133,7 +147,15 @@ export function buildLibrary(files: readonly LibraryFile[], rules: LibraryRules 
   return {
     ok: true,
     warnings,
-    registry: finishRegistry(components, hulls, slotTypes, costs, config, traitMap),
+    registry: finishRegistry(
+      components,
+      hulls,
+      slotTypes,
+      costs,
+      config,
+      traitMap,
+      designResult && designResult.ok ? designResult.config : null,
+    ),
   };
 }
 
@@ -252,6 +274,7 @@ function toPart(
     sizeRank: typeof source.sizeRank === "number" ? source.sizeRank : null,
     maneuverEngineSlot: source.maneuverEngineSlot === true,
     slots,
+    layout: kind === "hull" ? readLayout(source.layout, id || relativePath, problems) : null,
     sortNumber: typeof source.sortNumber === "number" ? source.sortNumber : 0,
     document: source,
   };
@@ -322,15 +345,51 @@ function readCombination(value: unknown): TechPart["combination"] {
   return { costPremium, cloakCap, jammerCap };
 }
 
-function readSlots(value: unknown): { type: string; count: number }[] {
+function readSlots(value: unknown): { type: string; count: number; required: boolean }[] {
   if (!Array.isArray(value)) return [];
-  const slots: { type: string; count: number }[] = [];
+  const slots: { type: string; count: number; required: boolean }[] = [];
   for (const item of value) {
     const source = asRecord(item);
     if (!source || typeof source.type !== "string" || typeof source.count !== "number") continue;
-    slots.push({ type: source.type, count: source.count });
+    slots.push({ type: source.type, count: source.count, required: source.required === true });
   }
   return slots;
+}
+
+function readLayout(value: unknown, id: string, problems: string[]): HullLayout | null {
+  if (value === undefined) return null;
+  const source = asRecord(value);
+  const positions = source && Array.isArray(source.slotPositions) ? source.slotPositions : null;
+  const sourceName = source?.source === "craig-stars" || source?.source === "invented" ? source.source : null;
+  if (!source || source.unit !== "cell" || !positions || !sourceName) {
+    problems.push(`${id}: layout must set unit, slotPositions, and source`);
+    return null;
+  }
+  const slotPositions: { x: number; y: number }[] = [];
+  for (const point of positions) {
+    const record = asRecord(point);
+    if (!record || typeof record.x !== "number" || typeof record.y !== "number") {
+      problems.push(`${id}: layout position must have x and y`);
+      return null;
+    }
+    slotPositions.push({ x: record.x, y: record.y });
+  }
+  return {
+    unit: "cell",
+    slotPositions,
+    cargo: readLayoutRect(source.cargo),
+    spaceDock: readLayoutRect(source.spaceDock),
+    source: sourceName,
+  };
+}
+
+function readLayoutRect(value: unknown): { x: number; y: number; w: number; h: number; round: boolean } | null {
+  const source = asRecord(value);
+  if (!source) return null;
+  if (typeof source.x !== "number" || typeof source.y !== "number" || typeof source.w !== "number" || typeof source.h !== "number") {
+    return null;
+  }
+  return { x: source.x, y: source.y, w: source.w, h: source.h, round: source.round === true };
 }
 
 function stringList(value: unknown): string[] {
@@ -548,6 +607,7 @@ function finishRegistry(
   costs: CostTable,
   config: ResearchConfig,
   traitMap: Record<string, readonly string[]>,
+  designConfig: DesignConfig | null,
 ): TechRegistry {
   const parts = new Map<string, TechPart>([...components, ...hulls]);
   const byCategory = new Map<string, TechPart[]>();
@@ -578,6 +638,7 @@ function finishRegistry(
     costs,
     config,
     traitMap,
+    designConfig,
     componentCount: components.size,
     hullCount: hulls.size,
   };

@@ -1,0 +1,2603 @@
+{
+ "kind": "hullLayouts",
+ "units": "grid cells; (0,0) is the centre of a 5x5 schematic; 1 cell = one 64px slot tile (craig-stars convention)",
+ "source": "craig-stars cs/techstore.go (MIT), sirgwain/craig-stars main",
+ "hulls": {
+  "b-17-bomber": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Bomb",
+     "count": 4,
+     "x": -0.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Bomb",
+     "count": 4,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "b-52-bomber": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 3,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Bomb",
+     "count": 4,
+     "x": -0.5,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Bomb",
+     "count": 4,
+     "x": -0.5,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Bomb",
+     "count": 4,
+     "x": 0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Bomb",
+     "count": 4,
+     "x": 0.5,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "ScannerElectricalMechanical",
+     "count": 2,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Shield",
+     "count": 2,
+     "x": -0.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "battle-cruiser": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true,
+     "craigStarsCapacity": 2
+    },
+    {
+     "index": 1,
+     "type": "ManeuverEngine",
+     "count": 1,
+     "x": -2.5,
+     "y": 0.0,
+     "required": false,
+     "positionsSource": "invented: one cell aft (left) of the travel Engine slot; schematic bounds auto-fit"
+    },
+    {
+     "index": 2,
+     "type": "ShieldElectricalMechanical",
+     "count": 2,
+     "x": -0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ShieldElectricalMechanical",
+     "count": 2,
+     "x": -0.5,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Weapon",
+     "count": 3,
+     "x": 0.5,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Weapon",
+     "count": 3,
+     "x": 0.5,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "General",
+     "count": 3,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "ShieldArmor",
+     "count": 4,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "battleship": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 3,
+     "x": -2.0,
+     "y": 0.0,
+     "required": true,
+     "craigStarsCapacity": 4
+    },
+    {
+     "index": 1,
+     "type": "ManeuverEngine",
+     "count": 1,
+     "x": -3.0,
+     "y": 0.0,
+     "required": false,
+     "positionsSource": "invented: one cell aft (left) of the travel Engine slot; schematic bounds auto-fit"
+    },
+    {
+     "index": 2,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 2.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Shield",
+     "count": 8,
+     "x": 1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Weapon",
+     "count": 6,
+     "x": 0.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Weapon",
+     "count": 6,
+     "x": 0.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Weapon",
+     "count": 2,
+     "x": -1.0,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "Weapon",
+     "count": 2,
+     "x": -1.0,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Weapon",
+     "count": 4,
+     "x": 1.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 9,
+     "type": "Armor",
+     "count": 6,
+     "x": 0.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 10,
+     "type": "Electrical",
+     "count": 3,
+     "x": -1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 11,
+     "type": "Electrical",
+     "count": 3,
+     "x": -1.0,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "citadel-station": {
+   "origin": "invented",
+   "slots": [
+    {
+     "index": 0,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": -1,
+     "y": 0,
+     "required": false
+    },
+    {
+     "index": 1,
+     "type": "Weapon",
+     "count": 28,
+     "x": 0.5,
+     "y": -2,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Electrical",
+     "count": 4,
+     "x": 0,
+     "y": -1,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Shield",
+     "count": 32,
+     "x": -0.5,
+     "y": -2,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Shield",
+     "count": 32,
+     "x": 0.5,
+     "y": 2,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Electrical",
+     "count": 4,
+     "x": 0,
+     "y": 1,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Weapon",
+     "count": 28,
+     "x": -0.5,
+     "y": 2,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "ShieldArmor",
+     "count": 24,
+     "x": -2,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Electrical",
+     "count": 4,
+     "x": 1,
+     "y": 0,
+     "required": false
+    },
+    {
+     "index": 9,
+     "type": "ShieldArmor",
+     "count": 24,
+     "x": 2,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 10,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": 1,
+     "y": 1,
+     "required": false
+    },
+    {
+     "index": 11,
+     "type": "Weapon",
+     "count": 28,
+     "x": 2,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "invented: hand-placed draft, review in the hull layout editor",
+   "spaceDockSlotPosition": {
+    "x": 0,
+    "y": 0
+   },
+   "spaceDockSlotSize": {
+    "x": 1,
+    "y": 1
+   },
+   "spaceDockSlotCircle": true
+  },
+  "colony-ship": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Mechanical",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "cargoSlotSize": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "colossus-freighter": {
+   "origin": "invented",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 4,
+     "x": -2,
+     "y": 0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerElectricalMechanical",
+     "count": 3,
+     "x": 1,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 6,
+     "x": 1,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Electrical",
+     "count": 2,
+     "x": -0.5,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Mechanical",
+     "count": 4,
+     "x": -0.5,
+     "y": 1.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "invented: hand-placed draft, review in the hull layout editor",
+   "cargoSlotPosition": {
+    "x": -1,
+    "y": -0.5
+   },
+   "cargoSlotSize": {
+    "x": 2,
+    "y": 2
+   }
+  },
+  "cruiser": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ShieldElectricalMechanical",
+     "count": 1,
+     "x": -0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldElectricalMechanical",
+     "count": 1,
+     "x": -0.5,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Weapon",
+     "count": 2,
+     "x": 0.5,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Weapon",
+     "count": 2,
+     "x": 0.5,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "General",
+     "count": 2,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "ShieldArmor",
+     "count": 2,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "death-star": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": 0.0,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 1,
+     "type": "Weapon",
+     "count": 32,
+     "x": -2.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Electrical",
+     "count": 4,
+     "x": -1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Electrical",
+     "count": 4,
+     "x": 2.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Shield",
+     "count": 30,
+     "x": -1.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Shield",
+     "count": 30,
+     "x": 1.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Electrical",
+     "count": 4,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "Weapon",
+     "count": 32,
+     "x": -1.0,
+     "y": -2.0,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Electrical",
+     "count": 4,
+     "x": -1.0,
+     "y": 2.0,
+     "required": false
+    },
+    {
+     "index": 9,
+     "type": "Weapon",
+     "count": 32,
+     "x": 2.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 10,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": 0.0,
+     "y": 1.4125,
+     "required": false
+    },
+    {
+     "index": 11,
+     "type": "ShieldArmor",
+     "count": 20,
+     "x": 1.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 12,
+     "type": "Electrical",
+     "count": 4,
+     "x": -2.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 13,
+     "type": "ShieldArmor",
+     "count": 20,
+     "x": -1.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 14,
+     "type": "Electrical",
+     "count": 4,
+     "x": 1.0,
+     "y": -2.0,
+     "required": false
+    },
+    {
+     "index": 15,
+     "type": "Weapon",
+     "count": 32,
+     "x": 1.0,
+     "y": 2.0,
+     "required": false
+    }
+   ],
+   "spaceDockSlotPosition": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "spaceDockSlotSize": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "destroyer": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Weapon",
+     "count": 1,
+     "x": 0.5,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Weapon",
+     "count": 1,
+     "x": 0.5,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "General",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Armor",
+     "count": 2,
+     "x": 0.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Mechanical",
+     "count": 1,
+     "x": -0.5,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Electrical",
+     "count": 1,
+     "x": -0.5,
+     "y": 1.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "dreadnought": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 4,
+     "x": -2.0,
+     "y": 0.0,
+     "required": true,
+     "craigStarsCapacity": 5
+    },
+    {
+     "index": 1,
+     "type": "ManeuverEngine",
+     "count": 1,
+     "x": -3.0,
+     "y": 0.0,
+     "required": false,
+     "positionsSource": "invented: one cell aft (left) of the travel Engine slot; schematic bounds auto-fit"
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 4,
+     "x": -2.0,
+     "y": -0.975,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ShieldArmor",
+     "count": 4,
+     "x": -2.0,
+     "y": 0.975,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Weapon",
+     "count": 6,
+     "x": -1.0,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Weapon",
+     "count": 6,
+     "x": -1.0,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Electrical",
+     "count": 4,
+     "x": -1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "Electrical",
+     "count": 4,
+     "x": -1.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Weapon",
+     "count": 8,
+     "x": 0.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 9,
+     "type": "Weapon",
+     "count": 8,
+     "x": 0.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 10,
+     "type": "Armor",
+     "count": 8,
+     "x": 0.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 11,
+     "type": "WeaponShield",
+     "count": 5,
+     "x": 1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 12,
+     "type": "WeaponShield",
+     "count": 5,
+     "x": 1.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 13,
+     "type": "General",
+     "count": 2,
+     "x": 2.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "frigate": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Scanner",
+     "count": 2,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "General",
+     "count": 3,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ShieldArmor",
+     "count": 2,
+     "x": -0.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "fuel-transport": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -0.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Shield",
+     "count": 1,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "galleon": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 3,
+     "x": -2.0,
+     "y": 0.0,
+     "required": true,
+     "craigStarsCapacity": 4
+    },
+    {
+     "index": 1,
+     "type": "ManeuverEngine",
+     "count": 1,
+     "x": -3.0,
+     "y": 0.0,
+     "required": false,
+     "positionsSource": "invented: one cell aft (left) of the travel Engine slot; schematic bounds auto-fit"
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 2,
+     "x": -0.5,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ShieldArmor",
+     "count": 2,
+     "x": -0.5,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "General",
+     "count": 3,
+     "x": 0.5,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "General",
+     "count": 3,
+     "x": 0.5,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "MineLayerElectricalMechanical",
+     "count": 2,
+     "x": 1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "ElectricalMechanical",
+     "count": 2,
+     "x": 1.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Scanner",
+     "count": 2,
+     "x": 2.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": -1.0,
+    "y": -0.5
+   },
+   "cargoSlotSize": {
+    "x": 2.0,
+    "y": 2.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "large-freighter": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerElectricalMechanical",
+     "count": 2,
+     "x": 1.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 2,
+     "x": 1.5,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": -0.5,
+    "y": -0.5
+   },
+   "cargoSlotSize": {
+    "x": 2.0,
+    "y": 2.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "leviathan": {
+   "origin": "invented",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 4,
+     "x": -2,
+     "y": 0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ManeuverEngine",
+     "count": 1,
+     "x": -3,
+     "y": 0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 6,
+     "x": -2,
+     "y": -1,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ShieldArmor",
+     "count": 6,
+     "x": -2,
+     "y": 1,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Weapon",
+     "count": 8,
+     "x": -1,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Weapon",
+     "count": 8,
+     "x": -1,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Weapon",
+     "count": 10,
+     "x": 0,
+     "y": -1,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "Electrical",
+     "count": 4,
+     "x": -1,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Electrical",
+     "count": 4,
+     "x": -1,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 9,
+     "type": "Armor",
+     "count": 8,
+     "x": 0,
+     "y": 0,
+     "required": false
+    },
+    {
+     "index": 10,
+     "type": "WeaponShield",
+     "count": 6,
+     "x": 1,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 11,
+     "type": "WeaponShield",
+     "count": 6,
+     "x": 1,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 12,
+     "type": "General",
+     "count": 3,
+     "x": 2,
+     "y": 0,
+     "required": false
+    }
+   ],
+   "positionsSource": "invented: hand-placed draft, review in the hull layout editor"
+  },
+  "maxi-miner": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 3,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerArmorElectricalMechanical",
+     "count": 2,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Mining",
+     "count": 4,
+     "x": -0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Mining",
+     "count": 1,
+     "x": 0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Mining",
+     "count": 4,
+     "x": -0.5,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Mining",
+     "count": 1,
+     "x": 0.5,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "medium-freighter": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -2.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 2.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": -1.0,
+    "y": 0.0
+   },
+   "cargoSlotSize": {
+    "x": 2.0,
+    "y": 1.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "meta-morph": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -2.0,
+     "y": 0.0,
+     "required": true,
+     "craigStarsCapacity": 3
+    },
+    {
+     "index": 1,
+     "type": "ManeuverEngine",
+     "count": 1,
+     "x": -3.0,
+     "y": 0.0,
+     "required": false,
+     "positionsSource": "invented: one cell aft (left) of the travel Engine slot; schematic bounds auto-fit"
+    },
+    {
+     "index": 2,
+     "type": "General",
+     "count": 8,
+     "x": -1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "General",
+     "count": 2,
+     "x": 1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "General",
+     "count": 2,
+     "x": 1.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "General",
+     "count": 1,
+     "x": 2.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "General",
+     "count": 2,
+     "x": -1.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "General",
+     "count": 2,
+     "x": -1.0,
+     "y": 1.0,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": 0.0,
+    "y": -0.5
+   },
+   "cargoSlotSize": {
+    "x": 1.0,
+    "y": 2.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "midget-miner": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -0.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Mining",
+     "count": 2,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "miner": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerArmorElectricalMechanical",
+     "count": 2,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Mining",
+     "count": 2,
+     "x": -0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Mining",
+     "count": 1,
+     "x": 0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Mining",
+     "count": 2,
+     "x": -0.5,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Mining",
+     "count": 1,
+     "x": 0.5,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "mini-bomber": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -0.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Bomb",
+     "count": 2,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "mini-colony-ship": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Mechanical",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "cargoSlotSize": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "mini-mine-layer": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "MineLayer",
+     "count": 2,
+     "x": 0.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "MineLayer",
+     "count": 2,
+     "x": 0.0,
+     "y": 0.5125,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "mini-miner": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Mining",
+     "count": 1,
+     "x": 0.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Mining",
+     "count": 1,
+     "x": 0.0,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "mini-morph": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -2.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "General",
+     "count": 3,
+     "x": -1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "General",
+     "count": 1,
+     "x": 1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "General",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "General",
+     "count": 1,
+     "x": 2.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "General",
+     "count": 2,
+     "x": -1.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "General",
+     "count": 2,
+     "x": -1.0,
+     "y": 1.0,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": 0.0,
+    "y": -0.5
+   },
+   "cargoSlotSize": {
+    "x": 1.0,
+    "y": 2.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "nubian": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -2.0,
+     "y": 0.0,
+     "required": true,
+     "craigStarsCapacity": 3
+    },
+    {
+     "index": 1,
+     "type": "ManeuverEngine",
+     "count": 1,
+     "x": -3.0,
+     "y": 0.0,
+     "required": false,
+     "positionsSource": "invented: one cell aft (left) of the travel Engine slot; schematic bounds auto-fit"
+    },
+    {
+     "index": 2,
+     "type": "General",
+     "count": 3,
+     "x": -2.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "General",
+     "count": 3,
+     "x": -2.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "General",
+     "count": 3,
+     "x": -1.0,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "General",
+     "count": 3,
+     "x": -1.0,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "General",
+     "count": 3,
+     "x": -1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "General",
+     "count": 3,
+     "x": -1.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "General",
+     "count": 3,
+     "x": 0.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 9,
+     "type": "General",
+     "count": 3,
+     "x": 0.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 10,
+     "type": "General",
+     "count": 3,
+     "x": 0.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 11,
+     "type": "General",
+     "count": 3,
+     "x": 1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 12,
+     "type": "General",
+     "count": 3,
+     "x": 1.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 13,
+     "type": "General",
+     "count": 3,
+     "x": 2.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "orbital-fort": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 1,
+     "type": "Weapon",
+     "count": 12,
+     "x": 0.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 12,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Weapon",
+     "count": 12,
+     "x": 0.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "ShieldArmor",
+     "count": 12,
+     "x": -1.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "privateer": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ShieldArmor",
+     "count": 2,
+     "x": 1.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 1.5,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "General",
+     "count": 1,
+     "x": 0.5,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "General",
+     "count": 1,
+     "x": 0.5,
+     "y": 1.0,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": -0.5,
+    "y": 0.0
+   },
+   "cargoSlotSize": {
+    "x": 2.0,
+    "y": 1.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "rogue": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.75,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ShieldArmor",
+     "count": 3,
+     "x": 0.75,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "MineLayerElectricalMechanical",
+     "count": 2,
+     "x": 0.75,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Scanner",
+     "count": 1,
+     "x": 1.75,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "General",
+     "count": 2,
+     "x": -0.25,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "General",
+     "count": 2,
+     "x": -0.25,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "MineLayerElectricalMechanical",
+     "count": 2,
+     "x": 0.75,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "Electrical",
+     "count": 1,
+     "x": -1.25,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Electrical",
+     "count": 1,
+     "x": -1.25,
+     "y": 1.5,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": -0.75,
+    "y": -0.5
+   },
+   "cargoSlotSize": {
+    "x": 1.525,
+    "y": 2.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "scout": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Scanner",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "General",
+     "count": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "small-freighter": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 1,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 1,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": -0.5,
+    "y": 0.0
+   },
+   "cargoSlotSize": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "space-dock": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": -1.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 1,
+     "type": "Weapon",
+     "count": 16,
+     "x": 0.0,
+     "y": -1.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 24,
+     "x": -1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Weapon",
+     "count": 16,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Shield",
+     "count": 24,
+     "x": 0.0,
+     "y": 1.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Electrical",
+     "count": 2,
+     "x": 1.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Electrical",
+     "count": 2,
+     "x": 1.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "Weapon",
+     "count": 16,
+     "x": -1.0,
+     "y": 1.0,
+     "required": false
+    }
+   ],
+   "spaceDockSlotPosition": {
+    "x": -0.125,
+    "y": -0.125
+   },
+   "spaceDockSlotSize": {
+    "x": 1.25,
+    "y": 1.25
+   },
+   "spaceDockSlotCircle": true,
+   "positionsSource": "craig-stars"
+  },
+  "space-station": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": -1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 1,
+     "type": "Weapon",
+     "count": 16,
+     "x": 0.5,
+     "y": -2.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Shield",
+     "count": 16,
+     "x": -0.5,
+     "y": -2.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Weapon",
+     "count": 16,
+     "x": 2.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "ShieldArmor",
+     "count": 16,
+     "x": -2.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Shield",
+     "count": 16,
+     "x": 0.5,
+     "y": 2.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Electrical",
+     "count": 3,
+     "x": 0.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "Weapon",
+     "count": 16,
+     "x": -0.5,
+     "y": 2.0,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Electrical",
+     "count": 3,
+     "x": 0.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 9,
+     "type": "Weapon",
+     "count": 16,
+     "x": -2.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 10,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 11,
+     "type": "ShieldArmor",
+     "count": 16,
+     "x": 2.0,
+     "y": -0.5,
+     "required": false
+    }
+   ],
+   "spaceDockSlotPosition": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "spaceDockSlotSize": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "stealth-bomber": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Bomb",
+     "count": 4,
+     "x": 0.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Bomb",
+     "count": 4,
+     "x": 0.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 1.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Electrical",
+     "count": 3,
+     "x": 1.0,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "super-freighter": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 3,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerElectricalMechanical",
+     "count": 3,
+     "x": 1.5,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "ShieldArmor",
+     "count": 5,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Electrical",
+     "count": 2,
+     "x": 1.5,
+     "y": 0.975,
+     "required": false
+    }
+   ],
+   "cargoSlotPosition": {
+    "x": -0.5,
+    "y": -1.0
+   },
+   "cargoSlotSize": {
+    "x": 2.0,
+    "y": 2.975
+   },
+   "positionsSource": "craig-stars"
+  },
+  "super-fuel-xport": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.0,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Shield",
+     "count": 2,
+     "x": 0.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Scanner",
+     "count": 1,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "super-mine-layer": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 3,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "MineLayer",
+     "count": 8,
+     "x": -0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "MineLayer",
+     "count": 8,
+     "x": -0.5,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ShieldArmor",
+     "count": 3,
+     "x": 0.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "ScannerElectricalMechanical",
+     "count": 3,
+     "x": 1.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "MineLayerElectricalMechanical",
+     "count": 3,
+     "x": 1.5,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "ultra-miner": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.5,
+     "y": 0.0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "ScannerArmorElectricalMechanical",
+     "count": 3,
+     "x": 1.5,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Mining",
+     "count": 4,
+     "x": -0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Mining",
+     "count": 2,
+     "x": 0.5,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Mining",
+     "count": 4,
+     "x": -0.5,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Mining",
+     "count": 2,
+     "x": 0.5,
+     "y": 0.5,
+     "required": false
+    }
+   ],
+   "positionsSource": "craig-stars"
+  },
+  "ultra-station": {
+   "origin": "stars-derived",
+   "slots": [
+    {
+     "index": 0,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": 0.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 1,
+     "type": "Weapon",
+     "count": 16,
+     "x": -2.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Electrical",
+     "count": 3,
+     "x": -1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "Weapon",
+     "count": 16,
+     "x": 2.0,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "Shield",
+     "count": 20,
+     "x": -1.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "Shield",
+     "count": 20,
+     "x": 1.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "Electrical",
+     "count": 3,
+     "x": 1.0,
+     "y": 0.0,
+     "required": false
+    },
+    {
+     "index": 7,
+     "type": "Weapon",
+     "count": 16,
+     "x": -0.5,
+     "y": -2.0,
+     "required": false
+    },
+    {
+     "index": 8,
+     "type": "Electrical",
+     "count": 3,
+     "x": -0.5,
+     "y": 2.0,
+     "required": false
+    },
+    {
+     "index": 9,
+     "type": "Weapon",
+     "count": 16,
+     "x": 2.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 10,
+     "type": "OrbitalElectrical",
+     "count": 1,
+     "x": 0.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 11,
+     "type": "ShieldArmor",
+     "count": 20,
+     "x": 1.0,
+     "y": 1.0,
+     "required": false
+    },
+    {
+     "index": 12,
+     "type": "Weapon",
+     "count": 16,
+     "x": -2.0,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 13,
+     "type": "ShieldArmor",
+     "count": 20,
+     "x": -1.0,
+     "y": -1.0,
+     "required": false
+    },
+    {
+     "index": 14,
+     "type": "Electrical",
+     "count": 3,
+     "x": 0.5,
+     "y": -2.0,
+     "required": false
+    },
+    {
+     "index": 15,
+     "type": "Weapon",
+     "count": 16,
+     "x": 0.5,
+     "y": 2.0,
+     "required": false
+    }
+   ],
+   "spaceDockSlotPosition": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "spaceDockSlotSize": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "positionsSource": "craig-stars"
+  },
+  "warden": {
+   "origin": "invented",
+   "slots": [
+    {
+     "index": 0,
+     "type": "Engine",
+     "count": 2,
+     "x": -1.5,
+     "y": 0,
+     "required": true
+    },
+    {
+     "index": 1,
+     "type": "Weapon",
+     "count": 4,
+     "x": 0,
+     "y": -1,
+     "required": false
+    },
+    {
+     "index": 2,
+     "type": "Weapon",
+     "count": 3,
+     "x": 0,
+     "y": 1,
+     "required": false
+    },
+    {
+     "index": 3,
+     "type": "ShieldArmor",
+     "count": 4,
+     "x": 0,
+     "y": 0,
+     "required": false
+    },
+    {
+     "index": 4,
+     "type": "ShieldElectricalMechanical",
+     "count": 2,
+     "x": 1,
+     "y": -0.5,
+     "required": false
+    },
+    {
+     "index": 5,
+     "type": "ScannerElectricalMechanical",
+     "count": 1,
+     "x": 1,
+     "y": 0.5,
+     "required": false
+    },
+    {
+     "index": 6,
+     "type": "General",
+     "count": 2,
+     "x": 2,
+     "y": 0,
+     "required": false
+    }
+   ],
+   "positionsSource": "invented: hand-placed draft, review in the hull layout editor"
+  }
+ }
+}

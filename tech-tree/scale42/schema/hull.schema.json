@@ -136,6 +136,18 @@
         }
       }
     },
+    "layoutRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 },
+        "round": { "type": "boolean" }
+      }
+    },
     "slot": {
       "type": "object",
       "additionalProperties": false,
@@ -1591,6 +1603,36 @@
             "FuelTransport"
           ],
           "description": "Broad scanner class (ship hulls only)."
+        },
+        "imageCount": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4,
+          "description": "How many hull picture variants the designer can cycle. Placeholders until art exists."
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "slotPositions", "source"],
+          "properties": {
+            "unit": { "const": "cell" },
+            "slotPositions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x", "y"],
+                "properties": {
+                  "x": { "type": "number" },
+                  "y": { "type": "number" }
+                }
+              }
+            },
+            "cargo": { "$ref": "#/$defs/layoutRect" },
+            "spaceDock": { "$ref": "#/$defs/layoutRect" },
+            "source": { "enum": ["craig-stars", "invented"] }
+          }
         },
         "slots": {
           "type": "array",

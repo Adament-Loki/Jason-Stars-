@@ -42,7 +42,8 @@
   "slots": [
     {
       "type": "Engine",
-      "count": 1
+      "count": 1,
+      "required": true
     },
     {
       "type": "Mining",
@@ -67,5 +68,19 @@
   "mtOnly": false,
   "maneuverEngineSlot": false,
   "origin": "stars-derived",
-  "techSource": "extrapolated"
+  "techSource": "extrapolated",
+  "layout": {
+    "unit": "cell",
+    "slotPositions": [
+      {
+        "x": -0.5,
+        "y": 0.0
+      },
+      {
+        "x": 0.5,
+        "y": 0.0
+      }
+    ],
+    "source": "craig-stars"
+  }
 }

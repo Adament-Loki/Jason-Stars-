@@ -16,6 +16,20 @@ describe("tech library", () => {
     if (!built.ok) return;
     assert.equal(built.registry.componentCount, 250);
     assert.equal(built.registry.hullCount, 41);
+    assert.equal(built.registry.designConfig?.movementModel, "repo");
+    assert.equal(built.registry.designConfig?.featureFlags.FEATURE_BALANCE_SANDBOX, false);
+    const battleship = built.registry.hulls.get("battleship");
+    assert.ok(battleship);
+    assert.equal(battleship.layout?.slotPositions.length, battleship.slots.length);
+    assert.equal(battleship.slots.length, 12);
+    assert.equal(battleship.slots[0]?.type, "Engine");
+    assert.equal(battleship.slots[0]?.required, true);
+    assert.equal(battleship.slots[1]?.type, "ManeuverEngine");
+    assert.equal(battleship.slots[1]?.required, false);
+    const engine = battleship.layout?.slotPositions[0];
+    const maneuver = battleship.layout?.slotPositions[1];
+    assert.ok(engine && maneuver);
+    assert.equal(maneuver.x, engine.x - 1);
     assert.equal(built.registry.parts.size, 291);
     const ids = new Set(built.registry.parts.keys());
     assert.equal(ids.size, 291);
@@ -195,6 +209,7 @@ function readSeed(): LibraryFile[] {
     join(root, "slot-types.json"),
     join(root, "research-costs.json"),
     join(root, "research.config.json"),
+    join(root, "design.config.json"),
     join(root, "trait-map.json"),
     join(root, "schema/component.schema.json"),
     join(root, "schema/hull.schema.json"),

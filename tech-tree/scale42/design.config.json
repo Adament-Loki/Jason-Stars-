@@ -1,0 +1,19 @@
+{
+  "maxShipDesigns": 16,
+  "maxStarbaseDesigns": 10,
+  "nameMaxLength": 32,
+  "deleteDestroysShips": true,
+  "starbaseComponentCostFactor": 0.5,
+  "movementModel": "repo",
+  "movement": { "min": 2, "max": 10, "massPerEngine": 70 },
+  "beamBonusCap": 2.55,
+  "jammerCap": { "ship": 0.95, "starbase": 0.95 },
+  "jammerMulti": { "ship": 1.0, "starbase": 0.75 },
+  "cloakModel": "units",
+  "tachyon": { "perDetector": 0.05, "maxReduction": 0.81 },
+  "ratingMovementNeutral": 6,
+  "sandbox": { "mineralWeights": { "ironium": 1, "boranium": 1, "germanium": 1 }, "fleetBudgetDefault": 10000, "maxDesignsPerSet": 24 },
+  "featureFlags": { "FEATURE_BALANCE_SANDBOX": false },
+  "raceModifiers": {},
+  "ui": { "undoLimit": 100, "longPressMs": 300, "tileScaleMin": 48, "tileScaleMax": 80 }
+}
