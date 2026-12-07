@@ -9,6 +9,7 @@ import { BattleLab } from "./battle/BattleLab";
 import { BattlePage } from "./battle/BattlePage";
 import { TechEditorGate, TechEditorWindow } from "./editor/gate";
 import { TechTreeWindow } from "./research/TechTree";
+import { ShipDesigner } from "./designer/ShipDesigner";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -35,8 +36,19 @@ function GameApp() {
   const [generating, setGenerating] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
-  const [view, setView] = useState<"universe" | "research" | "battle" | "lab">("universe");
+  const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer">("universe");
   const [battleLab, setBattleLab] = useState(false);
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "F4") {
+        event.preventDefault();
+        setView("designer");
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -118,13 +130,16 @@ function GameApp() {
       <header className="top">
         <div>
           <p className="eyebrow">Jason Stars</p>
-          <h1>{view === "research" ? "Research" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
+          <h1>{view === "research" ? "Research" : view === "designer" ? "Ship Designer" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
           <nav className="view-nav" aria-label="Main">
             <button type="button" aria-current={view === "universe" ? "page" : undefined} onClick={() => setView("universe")}>
               Universe
             </button>
             <button type="button" aria-current={view === "research" ? "page" : undefined} onClick={() => setView("research")}>
               Research
+            </button>
+            <button type="button" aria-current={view === "designer" ? "page" : undefined} onClick={() => setView("designer")}>
+              Ship Designer
             </button>
             <button type="button" aria-current={view === "battle" ? "page" : undefined} onClick={() => setView("battle")}>
               Battle
@@ -185,6 +200,7 @@ function GameApp() {
       ) : null}
 
       {view === "research" ? <ResearchScreen /> : null}
+      {view === "designer" ? <ShipDesigner onClose={() => setView("universe")} /> : null}
       {view === "battle" ? <BattlePage /> : null}
       {view === "lab" && battleLab ? <BattleLab /> : null}
 
