@@ -145,16 +145,16 @@ describe("research turn", () => {
       grPrimary: "energy",
     });
     assert.deepEqual(plan.shares, {
-      energy: 417,
-      weapons: 84,
-      propulsion: 84,
-      construction: 83,
-      electronics: 83,
-      biotechnology: 83,
-      miniaturization: 83,
-      planetary: 83,
+      energy: 500,
+      weapons: 100,
+      propulsion: 100,
+      construction: 100,
+      electronics: 100,
+      biotechnology: 100,
+      miniaturization: 100,
+      planetary: 100,
     });
-    assert.equal(sumShares(plan.shares), 1000);
+    assert.equal(sumShares(plan.shares), 1200);
 
     const flat = parseResearchConfig({
       ...config,
@@ -186,7 +186,9 @@ describe("research turn", () => {
       grPrimary: "energy",
     });
     assert.equal(toPrimary.shares.weapons, 0);
-    assert.equal(sumShares(toPrimary.shares), 120);
+    assert.equal(toPrimary.shares.energy, 72);
+    assert.equal(toPrimary.shares.propulsion, 12);
+    assert.equal(sumShares(toPrimary.shares), 144);
     assert.ok(toPrimary.shares.energy > toPrimary.shares.propulsion);
 
     const primaryMaxed = emptyLevels();
@@ -201,7 +203,7 @@ describe("research turn", () => {
       grPrimary: "energy",
     });
     assert.equal(onward.shares.energy, 0);
-    assert.equal(sumShares(onward.shares), 700);
+    assert.equal(sumShares(onward.shares), 840);
     const values = FIELDS.filter((field) => field !== "energy").map((field) => onward.shares[field]);
     assert.ok(Math.max(...values) - Math.min(...values) <= 1);
   });

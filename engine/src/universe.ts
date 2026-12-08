@@ -12,7 +12,7 @@ import {
   type Wormhole,
 } from "@jason-stars/contracts";
 import { Cluster } from "./cluster.js";
-import { edgeFor } from "./sizes.js";
+import { edgeFor, homeworldCap } from "./sizes.js";
 import { UniverseInputError } from "./universe-input-error.js";
 
 /**
@@ -53,7 +53,14 @@ export class Universe {
     if (!isSeed(parts.seed)) throw new UniverseInputError("seedInvalid");
 
     const edge = edgeFor(parts.size);
-    this.#size = Object.freeze({ name: parts.size, x: edge, y: edge, wrapX: true, wrapY: true });
+    this.#size = Object.freeze({
+      name: parts.size,
+      x: edge,
+      y: edge,
+      wrapX: true,
+      wrapY: true,
+      maxPlayers: homeworldCap(parts.size),
+    });
     this.#seed = parts.seed;
     this.#planets = Object.freeze(parts.planets.map((planet) => copyPlanet(planet)));
     this.#clusters = Object.freeze([...parts.clusters]);

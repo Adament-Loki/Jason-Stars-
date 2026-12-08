@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { SizeName } from "@jason-stars/contracts";
-import { createUniverse, homeworldCap, homeworldSeparation } from "../src/index.js";
+import { UniverseInputError, createUniverse, homeworldCap, homeworldSeparation } from "../src/index.js";
 
 const CAPS: Record<SizeName, number> = {
   small: 10,
@@ -33,5 +33,23 @@ describe("homeworld placement", () => {
       .map((planet) => planet.id);
     assert.deepEqual(first, second);
     assert.equal(first.length, 10);
+  });
+
+  it("seats only the requested players and leaves planet positions alone", () => {
+    const full = createUniverse({ size: "small", seed: 1 });
+    const seated = createUniverse({ size: "small", seed: 1, players: 4 });
+    assert.equal(seated.planets.filter((planet) => planet.homeworld).length, 4);
+    assert.deepEqual(
+      seated.planets.map((planet) => [planet.id, planet.x, planet.y, planet.name]),
+      full.planets.map((planet) => [planet.id, planet.x, planet.y, planet.name]),
+    );
+    const fullIds = new Set(full.planets.filter((planet) => planet.homeworld).map((planet) => planet.id));
+    for (const planet of seated.planets) {
+      if (planet.homeworld) assert.equal(fullIds.has(planet.id), true);
+    }
+    assert.throws(
+      () => createUniverse({ size: "small", seed: 1, players: 11 }),
+      (error: unknown) => error instanceof UniverseInputError && error.reason === "playersInvalid",
+    );
   });
 });

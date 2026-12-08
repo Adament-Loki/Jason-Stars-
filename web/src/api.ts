@@ -30,12 +30,13 @@ export async function fetchUniverse(): Promise<Universe | null> {
   return snapshot.universe;
 }
 
-export async function generateUniverse(size: SizeName, seed: number): Promise<Universe> {
+export async function generateUniverse(size: SizeName, seed: number, players: number): Promise<Universe> {
   const body: UniverseRequest = {
     schema: "universeRequest",
     schemaVersion: 1,
     size,
     seed,
+    players,
   };
   const response = await fetch("/api/universe", {
     method: "POST",
@@ -75,6 +76,8 @@ function messageFor(reason: string | undefined, status: number): string {
       return "Choose a small, medium, large, or huge universe.";
     case "seedInvalid":
       return "The seed must be a whole number from 0 to 4294967295.";
+    case "playersInvalid":
+      return "Choose a player count from 1 up to this map's homeworld cap.";
     case "generationFailed":
       return "The server failed while generating the universe.";
     default:

@@ -125,5 +125,8 @@ async function read(response: Response): Promise<Record<string, unknown>> {
 }
 
 function text(body: Record<string, unknown>, fallback: string): string {
-  return typeof body.message === "string" ? body.message : fallback;
+  if (typeof body.message === "string" && body.message.length > 0) return body.message;
+  if (body.reason === "generationFailed") return "The server failed while loading the designer.";
+  if (body.reason === "notFound") return "The designer service is not available.";
+  return fallback;
 }

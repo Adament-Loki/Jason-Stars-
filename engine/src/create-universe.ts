@@ -18,14 +18,20 @@ import { UniverseInputError } from "./universe-input-error.js";
  * holds at most six planets. A planet that crosses an edge continues on the
  * opposite side. Names, base environment, and minerals are drawn afterward,
  * so those rolls do not move a planet. Homeworlds are chosen last, one per
- * player at the size's player cap. They spread across the map, using the
- * shorter way around either seam.
- * A size or seed outside the contract throws {@link UniverseInputError}
- * before any placement runs.
+ * seated player. The count defaults to the size's player cap and never
+ * exceeds it. They spread across the map, using the shorter way around
+ * either seam. Changing the player count does not move planets.
+ * A size, seed, or player count outside the contract throws
+ * {@link UniverseInputError} before any placement runs.
  */
-export function createUniverse(input: { size: SizeName; seed: number }): Universe {
+export function createUniverse(input: { size: SizeName; seed: number; players?: number }): Universe {
   if (!isSizeName(input.size)) throw new UniverseInputError("sizeUnknown");
   if (!isSeed(input.seed)) throw new UniverseInputError("seedInvalid");
+  const cap = homeworldCap(input.size);
+  const players = input.players ?? cap;
+  if (!Number.isInteger(players) || players < 1 || players > cap) {
+    throw new UniverseInputError("playersInvalid");
+  }
 
   const edge = edgeFor(input.size);
   const range = clusterRange(input.size);
@@ -59,7 +65,7 @@ export function createUniverse(input: { size: SizeName; seed: number }): Univers
 
   const taken = new Set<string>();
   const detailed = placed.map((planet) => ({ ...planet, ...describePlanet(rng, taken) }));
-  const planets = designateHomeworlds(detailed, homeworldCap(input.size), rng, edge, edge);
+  const planets = designateHomeworlds(detailed, players, rng, edge, edge);
 
   return new Universe({ size: input.size, seed: input.seed, planets, clusters });
 }

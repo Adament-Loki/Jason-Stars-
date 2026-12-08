@@ -16,6 +16,8 @@ export type Size = {
   wrapX: boolean;
   /** Top and bottom are the same edge. Travel uses the shorter way around. */
   wrapY: boolean;
+  /** Most homeworlds this map will designate, one per player. */
+  maxPlayers: number;
 };
 
 /** Inclusive environment scale. Base radiation, gravity, and temperature use it. */
@@ -100,6 +102,8 @@ export type UniverseRequest = {
   schemaVersion: typeof SCHEMA_VERSION;
   size: SizeName;
   seed: number;
+  /** Players to seat. Omitted means the size's maxPlayers. */
+  players?: number;
 };
 
 export type UniverseCatalog = {
@@ -119,6 +123,7 @@ export type ErrorReason =
   | "bodyInvalid"
   | "sizeUnknown"
   | "seedInvalid"
+  | "playersInvalid"
   | "notFound"
   | "generationFailed";
 
@@ -131,7 +136,7 @@ export type ErrorDocument = {
   reason: ErrorReason;
 };
 
-export type RequestRejection = "bodyInvalid" | "sizeUnknown" | "seedInvalid";
+export type RequestRejection = "bodyInvalid" | "sizeUnknown" | "seedInvalid" | "playersInvalid";
 
 export function isSizeName(value: string): value is SizeName {
   return (SIZE_NAMES as readonly string[]).includes(value);
@@ -159,7 +164,7 @@ export function parseUniverseRequest(
 ): { ok: true; value: UniverseRequest } | { ok: false; reason: RequestRejection } {
   if (!isRecord(input)) return { ok: false, reason: "bodyInvalid" };
 
-  const allowed = new Set(["schema", "schemaVersion", "size", "seed"]);
+  const allowed = new Set(["schema", "schemaVersion", "size", "seed", "players"]);
   for (const key of Object.keys(input)) {
     if (!allowed.has(key)) return { ok: false, reason: "bodyInvalid" };
   }
@@ -174,6 +179,19 @@ export function parseUniverseRequest(
 
   if (!isSeed(input.seed)) return { ok: false, reason: "seedInvalid" };
 
+  let players: number | undefined;
+  if (input.players !== undefined) {
+    if (
+      typeof input.players !== "number" ||
+      !Number.isInteger(input.players) ||
+      input.players < 1 ||
+      input.players > 30
+    ) {
+      return { ok: false, reason: "playersInvalid" };
+    }
+    players = input.players;
+  }
+
   return {
     ok: true,
     value: {
@@ -181,6 +199,7 @@ export function parseUniverseRequest(
       schemaVersion: SCHEMA_VERSION,
       size: input.size,
       seed: input.seed,
+      ...(players === undefined ? {} : { players }),
     },
   };
 }

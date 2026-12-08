@@ -85,7 +85,7 @@ The fee used at runtime is `techFeeCoefficient` from config. The base-cost array
 
 Chosen defaults are the spec's defaults. Nothing here blocks the build.
 
-1. **GR normalization.** Keep 50 and 10, normalized to 100. Primary weight 41.667 (shown 41.7%), each other field 8.333 (shown 8.3%). `grNormalizeTo100` stays true.
+1. **GR split.** The primary field gets 50% of the research pool and each other field gets 10% of the pool (120% of the pool in research progress). The percents are not scaled down to 100. `grNormalizeTo100` stays true so a total other than 100 still loads; it does not scale the spend.
 2. **Former PRT gates.** They stay removed. No part regains a PRT gate in code. The only gate left is Settler's Delight (`requiresPRT: ["HE"]`). Further differences are `techByPRT` edits, not new race rules. `prt-gates.json` stays a reference list.
 3. **Research budget.** Default 15% of empire resources, minimum 0, maximum 100. Empire-wide. No production reserve. There was no existing research-percentage setting to reuse.
 4. **Race wizard prices.** The six original fields keep today's point prices and starting-level window, which already allows Propulsion 2. Miniaturization and Planetary/Orbital are Normal and start at 0. They are not given a point price in this change.

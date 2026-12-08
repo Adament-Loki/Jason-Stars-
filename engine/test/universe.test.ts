@@ -102,7 +102,14 @@ describe("createUniverse input", () => {
   it("lists square edges for every size", () => {
     assert.deepEqual(
       listUniverseSizes(),
-      SIZES.map((name) => ({ name, x: EDGES[name], y: EDGES[name], wrapX: true, wrapY: true })),
+      SIZES.map((name) => ({
+        name,
+        x: EDGES[name],
+        y: EDGES[name],
+        wrapX: true,
+        wrapY: true,
+        maxPlayers: homeworldCap(name),
+      })),
     );
   });
 });
@@ -116,7 +123,14 @@ function assertRules(universe: Universe): void {
 
   assert.equal(document.schema, "universe");
   assert.equal(document.schemaVersion, 1);
-  assert.deepEqual(document.size, { name: document.size.name, x: edge, y: edge, wrapX: true, wrapY: true });
+  assert.deepEqual(document.size, {
+    name: document.size.name,
+    x: edge,
+    y: edge,
+    wrapX: true,
+    wrapY: true,
+    maxPlayers: homeworldCap(document.size.name),
+  });
   assert.deepEqual(document, universe.toDocument());
   assert.deepEqual(universe.wormholes, []);
   assert.deepEqual(universe.fleets, []);

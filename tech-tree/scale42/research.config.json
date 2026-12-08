@@ -13,7 +13,7 @@
     "grOtherPct": 10,
     "grNormalizeTo100": true,
     "lockedFieldEfficiency": 1,
-    "note": "50 + 7*10 = 120. With grNormalizeTo100 the shares are scaled to 100: primary 41.67%, others 8.33%. Set grNormalizeTo100=false to reject configs that do not already sum to 100."
+    "note": "The primary field receives grPrimaryPct percent of the research pool and each other field receives grOtherPct percent. Defaults are 50 and 10, so a turn grants 120% of the pool as research progress. grNormalizeTo100 false still rejects a config whose percents do not sum to 100; it does not scale the spend."
   },
   "researchBudget": {
     "defaultPct": 15,

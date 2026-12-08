@@ -64,7 +64,9 @@ export function grRawWeights(config: ResearchConfig, primary: Field): Record<Fie
 }
 
 export function formatWeight(weight: number): string {
-  return `${weight.toFixed(1)}%`;
+  const rounded = Math.round(weight * 10) / 10;
+  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  return `${text}%`;
 }
 
 export type SpendPlan = {
@@ -94,7 +96,9 @@ export function planResearchSpend(options: {
     ? grWeightsAfterMax(nominal, options.levels, options.config, options.grPrimary)
     : nominal;
   if (options.generalized) {
-    const shares = largestRemainder(pool, weights);
+    const weightSum = FIELDS.reduce((sum, field) => sum + weights[field], 0);
+    const target = Math.round((pool * weightSum) / 100);
+    const shares = largestRemainder(target, weights);
     const efficiency = options.config.generalizedResearch.lockedFieldEfficiency;
     if (efficiency !== 1) {
       for (const field of FIELDS) {

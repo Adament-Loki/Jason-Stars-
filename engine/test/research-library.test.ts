@@ -79,6 +79,8 @@ describe("tech library", () => {
     const view = researchView({ registry: built.registry, state, profile: profile.profile, resourcesPerTurn: 1000 });
     const energy = view.fields.find((field) => field.field === "energy");
     assert.ok(energy);
+    assert.equal(energy.costRate, "normal");
+    assert.equal(energy.costNote, null);
     assert.equal(energy.unlocks.length, 5);
     let previous = energy.level;
     for (const part of energy.unlocks) {
@@ -86,6 +88,42 @@ describe("tech library", () => {
       assert.ok(part.level >= previous);
       previous = part.level;
     }
+  });
+
+  it("names cheap and expensive rates and keeps generalized research at 50 and 10", () => {
+    assert.equal(built.ok, true);
+    if (!built.ok) return;
+    const profile = researchProfileFromRace(
+      {
+        prt: "JoAT",
+        lrts: ["GeneralizedResearch"],
+        rates: [0, 2, 1, 1, 1, 1],
+        tech: [0, 0, 0, 0, 0, 0],
+        name: "Spread",
+      },
+      built.registry.config,
+    );
+    assert.equal(profile.ok, true);
+    if (!profile.ok) return;
+    const state = initialResearchState({
+      config: built.registry.config,
+      startingTech: profile.profile.startingTech,
+      budgetPct: 100,
+    });
+    const view = researchView({ registry: built.registry, state, profile: profile.profile, resourcesPerTurn: 1000 });
+    const energy = view.fields.find((field) => field.field === "energy");
+    const weapons = view.fields.find((field) => field.field === "weapons");
+    const planetary = view.fields.find((field) => field.field === "planetary");
+    assert.equal(energy?.costRate, "cheap");
+    assert.equal(energy?.costNote, "50% discount");
+    assert.equal(weapons?.costRate, "expensive");
+    assert.equal(weapons?.costNote, "75% increase");
+    assert.equal(planetary?.costRate, "normal");
+    assert.equal(planetary?.costNote, null);
+    assert.equal(view.primaryLabel, "50%");
+    assert.equal(view.otherLabel, "10%");
+    assert.equal(view.projectedShares.energy, 500);
+    assert.equal(view.projectedShares.weapons, 100);
   });
 
   it("allows more than 3 unlocks at one level", () => {

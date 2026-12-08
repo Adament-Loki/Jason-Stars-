@@ -11,6 +11,8 @@ export type ResearchField = {
   locked: boolean;
   lockReason: string | null;
   weightLabel: string | null;
+  costRate: "cheap" | "normal" | "expensive";
+  costNote: string | null;
   lastShare: number;
   estTurns: string;
   unlocks: { id: string; name: string; image: string; level: number }[];

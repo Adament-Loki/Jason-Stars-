@@ -32,7 +32,7 @@ The command exits 0 when the seed is valid.
 
 Numbers that change the feel of research belong in `research.config.json`.
 
-- `generalizedResearch.grPrimaryPct` and `grOtherPct` are the raw Generalized Research weights. With `grNormalizeTo100` they are scaled so the eight fields total 100. The race wizard reads the resulting labels from `GET /api/research/config`.
+- `generalizedResearch.grPrimaryPct` and `grOtherPct` are percents of the research pool. Defaults are 50 and 10, so a turn grants the primary field half the pool and each other field a tenth (120% of the pool in research progress). `grNormalizeTo100` false still rejects a config whose percents do not already sum to 100. The race wizard reads the labels from `GET /api/research/config`.
 - `researchBudget.defaultPct` is the starting share of empire resources (15). The demo empire has `demo.resourcesPerTurn` resources each research turn.
 - `techFeeCoefficient` is the per-level fee added inside the cost formula.
 - `miniaturization.discountPerLevel` and `maxDiscount` discount build costs. List prices in the part files stay as written.
