@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { formatWeight, isField, normalizedGrWeights, type PartAvailability } from "@jason-stars/engine/research";
+import { formatWeight, grRawWeights, isField, type PartAvailability } from "@jason-stars/engine/research";
 import { sendJson } from "./http.js";
 import type { ResearchEmpire } from "./research-empire.js";
 import type { TechLibrary } from "./tech-library.js";
@@ -32,7 +32,7 @@ export async function handleResearch(
       sendJson(response, 500, { schema: "researchError", message: "The tech library is not ready." });
       return true;
     }
-    const weights = normalizedGrWeights(registry.config, "energy");
+    const weights = grRawWeights(registry.config, "energy");
     sendJson(response, 200, {
       schema: "researchConfig",
       researchBudget: registry.config.researchBudget,

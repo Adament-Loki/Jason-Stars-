@@ -319,6 +319,7 @@ export function ResearchScreen() {
               <div className="research-row-body">
                 <div className="research-facts">
                   <h3>{row.label}</h3>
+                  <p>{costLine(row)}</p>
                   <p>Current Level: {row.level}</p>
                   <p>Next Level: {nextLevel ?? "—"}</p>
                   <p>Resources to Next Level: {resourcesLeft === null ? "—" : resourcesLeft.toLocaleString("en-US")}</p>
@@ -437,6 +438,12 @@ function locksFrom(doc: ResearchStateDoc): Record<Field, boolean> {
 
 function labelFor(doc: ResearchStateDoc, field: Field): string {
   return doc.fields.find((item) => item.field === field)?.label ?? field;
+}
+
+function costLine(row: { costRate: string; costNote: string | null }): string {
+  if (row.costRate === "cheap" && row.costNote) return `Cheap: ${row.costNote}`;
+  if (row.costRate === "expensive" && row.costNote) return `Expensive: ${row.costNote}`;
+  return "Normal";
 }
 
 function weightNumber(label: string | null): number {

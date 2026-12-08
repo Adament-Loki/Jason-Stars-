@@ -30,6 +30,7 @@ function GameApp() {
   const [sizes, setSizes] = useState<Size[] | null>(null);
   const [size, setSize] = useState<SizeName>("small");
   const [seedText, setSeedText] = useState("");
+  const [playersText, setPlayersText] = useState("10");
   const [universe, setUniverse] = useState<Universe | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -88,6 +89,8 @@ function GameApp() {
         setUniverse(current);
         setSize(current.size.name);
         setSeedText(String(current.seed));
+        const seated = current.planets.filter((planet) => planet.homeworld).length;
+        if (seated > 0) setPlayersText(String(seated));
       })
       .catch((reason: unknown) => {
         if (cancelled) return;
@@ -102,11 +105,11 @@ function GameApp() {
     };
   }, []);
 
-  async function generate(nextSize: SizeName, nextSeed: number) {
+  async function generate(nextSize: SizeName, nextSeed: number, nextPlayers: number) {
     setGenerating(true);
     setError(null);
     try {
-      const next = await generateUniverse(nextSize, nextSeed);
+      const next = await generateUniverse(nextSize, nextSeed, nextPlayers);
       setUniverse(next);
       setSelectedId(null);
       setSize(next.size.name);
@@ -118,6 +121,17 @@ function GameApp() {
     }
   }
 
+  function playerCap(): number {
+    return sizes?.find((option) => option.name === size)?.maxPlayers ?? 1;
+  }
+
+  function onSize(next: SizeName) {
+    setSize(next);
+    const cap = sizes?.find((option) => option.name === next)?.maxPlayers;
+    const current = Number(playersText);
+    if (cap && Number.isInteger(current) && current > cap) setPlayersText(String(cap));
+  }
+
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const seed = parseSeed(seedText);
@@ -125,7 +139,12 @@ function GameApp() {
       setError(`Enter a whole number seed from 0 to ${SEED_MAX}.`);
       return;
     }
-    void generate(size, seed);
+    const players = parsePlayers(playersText, playerCap());
+    if (players === null) {
+      setError(`Enter a player count from 1 to ${playerCap()}.`);
+      return;
+    }
+    void generate(size, seed, players);
   }
 
   function onRandom() {
@@ -133,7 +152,12 @@ function GameApp() {
     crypto.getRandomValues(bytes);
     const seed = bytes[0] ?? 0;
     setSeedText(String(seed));
-    void generate(size, seed);
+    const players = parsePlayers(playersText, playerCap());
+    if (players === null) {
+      setError(`Enter a player count from 1 to ${playerCap()}.`);
+      return;
+    }
+    void generate(size, seed, players);
   }
 
   const selected = universe?.planets.find((planet) => planet.id === selectedId) ?? null;
@@ -177,7 +201,7 @@ function GameApp() {
               name="size"
               value={size}
               disabled={!sizes || generating}
-              onChange={(event) => setSize(event.target.value as SizeName)}
+              onChange={(event) => onSize(event.target.value as SizeName)}
             >
               {(sizes ?? []).map((option) => (
                 <option key={option.name} value={option.name}>
@@ -185,6 +209,18 @@ function GameApp() {
                 </option>
               ))}
             </select>
+          </label>
+          <label>
+            Players
+            <input
+              name="players"
+              inputMode="numeric"
+              autoComplete="off"
+              value={playersText}
+              aria-invalid={error?.toLowerCase().includes("player") ?? false}
+              disabled={!sizes || generating}
+              onChange={(event) => setPlayersText(event.target.value)}
+            />
           </label>
           <label>
             Seed
@@ -265,7 +301,15 @@ function emptyTitle(loading: boolean, loadFailed: boolean): string {
 function emptyCopy(loading: boolean, loadFailed: boolean): string {
   if (loading) return "Checking the server for a committed universe.";
   if (loadFailed) return "The map stays empty until the server returns a universe.";
-  return "Choose a size and a seed, then generate. The map shows planets only. Clusters are not drawn.";
+  return "Choose a size, a player count, and a seed, then generate. The map shows planets only. Clusters are not drawn.";
+}
+
+function parsePlayers(text: string, cap: number): number | null {
+  const trimmed = text.trim();
+  if (!/^\d+$/.test(trimmed)) return null;
+  const value = Number(trimmed);
+  if (!Number.isInteger(value) || value < 1 || value > cap) return null;
+  return value;
 }
 
 function errorMessage(reason: unknown): string {

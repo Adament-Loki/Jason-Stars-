@@ -88,6 +88,39 @@ describe("universe api", () => {
     });
   });
 
+  it("seats the requested players", async () => {
+    await withServer(async (base) => {
+      const response = await fetch(`${base}/api/universe`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          schema: "universeRequest",
+          schemaVersion: 1,
+          size: "small",
+          seed: 1,
+          players: 3,
+        }),
+      });
+      assert.equal(response.status, 200);
+      const document = (await response.json()) as { planets: { homeworld: boolean }[] };
+      assert.equal(document.planets.filter((planet) => planet.homeworld).length, 3);
+
+      const tooMany = await fetch(`${base}/api/universe`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          schema: "universeRequest",
+          schemaVersion: 1,
+          size: "small",
+          seed: 1,
+          players: 11,
+        }),
+      });
+      assert.equal(tooMany.status, 400);
+      assert.equal((await tooMany.json()).reason, "playersInvalid");
+    });
+  });
+
   it("lists the square map sizes", async () => {
     await withServer(async (base) => {
       const response = await fetch(`${base}/api/sizes`);

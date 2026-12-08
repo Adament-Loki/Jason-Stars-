@@ -242,22 +242,21 @@ Research works like the original game's research budget, with one addition: the 
 
 ## 6. Generalized Research (GR)
 
-GR is a **split of the research budget** (section 5.1): the budget the player sets still decides how much goes to research; GR only fixes how that pool is divided across the 8 fields.
+GR is a **split of the research budget** (section 5.1): the budget the player sets still decides how much is paid for research. GR then grants research progress as a percent of that pool, and the percents are allowed to total more than 100.
 
-**Owner decision:** the primary field gets **50** and each of the seven other fields gets **10**. That totals 50 + 7 x 10 = **120**, which is more than 100, so the default behavior is to **normalize to 100**:
+**Owner decision:** the primary field gets **50% of the pool** and each of the seven other fields gets **10% of the pool**. That is 50 + 7 x 10 = **120% of the pool** in research progress. The empire still pays only the pool.
 
 ```
-raw[primary] = grPrimaryPct (50);  raw[other] = grOtherPct (10)
-total = grPrimaryPct + 7 * grOtherPct          // 120 with the defaults
-weight[field] = raw[field] * 100 / total       // primary 41.667, each other 8.333
+share[primary] = pool * grPrimaryPct / 100     // 50% of the pool
+share[other] = pool * grOtherPct / 100         // 10% of the pool
 ```
 
-- Config (section 3.6): `generalizedResearch.grPrimaryPct` (default 50), `generalizedResearch.grOtherPct` (default 10), `generalizedResearch.grNormalizeTo100` (default `true`). The owner may change these; they are the only knobs. If `grNormalizeTo100` is `false`, the config must already total 100 or loading fails with a clear message. Reject `grPrimaryPct <= 0`, `grOtherPct < 0`, and non-numeric values.
-- The pool is split with the largest-remainder method on the decimal weights (section 4 step 2), so integer shares sum exactly to the pool. Show the weights rounded to one decimal in the UI ("41.7% / 8.3%").
+- Config (section 3.6): `generalizedResearch.grPrimaryPct` (default 50), `generalizedResearch.grOtherPct` (default 10), `generalizedResearch.grNormalizeTo100` (default `true`). The owner may change these; they are the only knobs. The percents are not scaled to 100. If `grNormalizeTo100` is `false`, the config must already total 100 or loading fails with a clear message. Reject `grPrimaryPct <= 0`, `grOtherPct < 0`, and non-numeric values.
+- Integer shares use the largest-remainder method on those percents of the pool, so they sum to 120% of the pool with the defaults (a pool of 1,000 grants 1,200). Show the percents in the UI ("50%" / "10%").
 - Other fields are **locked** at their weight (the player cannot raise or lower them). The player may change the primary field at any time at no cost; progress is kept in every field. The primary's weight is whatever the rule gives it and is not directly editable. The race wizard's GR text must read these numbers from config, not hard-code 15%.
 - If a locked field is maxed, its share goes to the **primary** field only. If the primary is maxed, its share goes to the other non-maxed fields evenly.
 - Optional **GR bonus** (config, default off): `generalizedResearch.lockedFieldEfficiency` multiplies the points that go into locked fields (default 1.0). Leave it at 1.0; expose it so balance can try 1.1 to 1.25 (a GR race wastes less when its locked fields matter).
-- The research screen shows locked rows with the lock icon and the reason ("Generalized Research: 8.3% fixed").
+- The research screen shows locked rows with the lock icon and the reason ("Generalized Research: 10% fixed").
 
 ## 7. Engines, slots, and fleet warp
 
@@ -426,7 +425,7 @@ All of these exist as automated tests unless marked manual.
 - Maxed field: share is redistributed (default) or refunded per config; all fields maxed refunds the pool.
 
 **GR**
-- With defaults (50 / 10, normalize on): the primary field's weight is 41.667 and each other field's weight is 8.333 and they total 100 within 0.001; a pool of 1,000 splits into integer shares that sum to 1,000 exactly (primary 417, others 83 or 84 by largest remainder with the fixed-order tie rule), independent of field order.
+- With defaults (50 / 10): the primary field receives 50% of the pool and each other field receives 10%. A pool of 1,000 grants 500 to the primary and 100 to each other field (1,200 total), independent of field order. The empire pays the pool, not the boosted total.
 - `grPrimaryPct = 30, grOtherPct = 10` (total 100) gives 30 / 10 with no scaling; with `grNormalizeTo100 = false` and a total that is not 100, config load fails with a clear message.
 - Changing the primary field keeps progress; locked fields cannot be edited through the UI or API; a maxed locked field's share goes to the primary; a maxed primary's share goes evenly to the other non-maxed fields.
 - GR applies to the research budget pool (budget % still scales the pool).
@@ -476,9 +475,9 @@ All of these exist as automated tests unless marked manual.
 
 ## 15. Open questions to surface in the plan
 
-List these in `docs/research-tree-plan.md` with your chosen default, so the owner can answer them. Do not block on them. (Already decided by the owner and implemented as above: GR 50/10 normalized, PRT gates removed except engines with `techByPRT`, research budget then field split, no free HE propulsion, all fields to 42, Mystery Trader kept with `mtOnly`.)
+List these in `docs/research-tree-plan.md` with your chosen default, so the owner can answer them. Do not block on them. (Already decided by the owner and implemented as above: GR 50% of the pool to the primary field and 10% to each other field, PRT gates removed except engines with `techByPRT`, research budget then field split, no free HE propulsion, all fields to 42, Mystery Trader kept with `mtOnly`.)
 
-1. **GR normalization:** 50 + 7 x 10 = 120 is scaled to 100 (primary 41.7%, others 8.3%). Confirm that is the intent, or give numbers that sum to 100 (for example 44 / 8).
+1. **GR split:** the primary field gets 50% of the research pool and each other field gets 10% (120% of the pool in research progress). The percents are not scaled to 100.
 2. **Game rules that used to be PRT gates:** the alternate-reality colonizing module and its restrictions on planetary defenses/scanners, mine layers, mass drivers, stealth and smart-bomb parts were PRT-gated and are now open to everyone. Which of these should become race rules or `techByPRT` entries for HE/AR/JoAT/IL/WM?
 3. **Research budget:** default budget percent (15 in the seed config), whether it is empire-wide (assumed) or per planet, and whether production needs a minimum reserve.
 4. **Race wizard:** how starting Propulsion 2 (and other starting tech) is priced, and Cheap/Normal/Expensive choices for Miniaturization and Planetary/Orbital (default Normal for both).
@@ -487,4 +486,4 @@ List these in `docs/research-tree-plan.md` with your chosen default, so the owne
 
 ## 16. Definition of done
 
-Everything in section 13 passes (including GR 41.7/8.3 normalization, `techByPRT`, `mtOnly`, and the research budget); the seed data loads and validates; a player can open the research screen, split their leftover resources across fields, see their race's tree, and plan a path to a part; an admin with the flag on can edit and save the library with undo, diff, and import/export; with the flag off the editor does not exist for anyone; docs describe the data format, the config file, the flag, and how to add a part.
+Everything in section 13 passes (including GR at 50% and 10% of the pool, `techByPRT`, `mtOnly`, and the research budget); the seed data loads and validates; a player can open the research screen, split their leftover resources across fields, see their race's tree, and plan a path to a part; an admin with the flag on can edit and save the library with undo, diff, and import/export; with the flag off the editor does not exist for anyone; docs describe the data format, the config file, the flag, and how to add a part.

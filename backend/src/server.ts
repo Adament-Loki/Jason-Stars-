@@ -126,7 +126,14 @@ async function handle(
     if (await handleResearch(request, response, path, tech, empire)) return;
   }
   if (path.startsWith("/api/designs")) {
-    if (await handleDesigns(request, response, path, designs)) return;
+    try {
+      if (await handleDesigns(request, response, path, designs)) return;
+    } catch (error) {
+      const detail = error instanceof Error && error.message ? error.message : "The designer could not load.";
+      console.warn(`designer request failed: ${detail}`);
+      if (!response.headersSent) sendJson(response, 500, { schema: "designError", message: detail });
+      return;
+    }
   }
   if (path.startsWith("/api/sandbox")) {
     if (await handleSandbox(request, response, path, sandboxEnabled, tech, sandboxDir)) return;

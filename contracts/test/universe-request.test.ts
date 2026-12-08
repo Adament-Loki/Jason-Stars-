@@ -41,6 +41,16 @@ describe("parseUniverseRequest", () => {
     assert.deepEqual(parsed, { ok: false, reason: "sizeUnknown" });
   });
 
+  it("accepts a player count and rejects one outside 1 through 30", () => {
+    const seated = parseUniverseRequest({ ...request(1), players: 4 });
+    assert.equal(seated.ok, true);
+    if (seated.ok) assert.equal(seated.value.players, 4);
+    for (const players of [0, 31, 1.5, "4"]) {
+      const parsed = parseUniverseRequest({ ...request(1), players });
+      assert.deepEqual(parsed, { ok: false, reason: "playersInvalid" });
+    }
+  });
+
   it("rejects a seed that is not a uint32", () => {
     for (const seed of [-1, 1.5, SEED_MAX + 1, Number.NaN, "1"]) {
       const parsed = parseUniverseRequest({ ...request(1), seed });

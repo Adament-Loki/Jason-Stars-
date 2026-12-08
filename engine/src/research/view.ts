@@ -1,5 +1,6 @@
-import { formatWeight, normalizedGrWeights, planResearchSpend } from "./allocate.js";
+import { formatWeight, grRawWeights, planResearchSpend } from "./allocate.js";
 import { requirementLevels } from "./combined.js";
+import type { CostFactorName } from "./config.js";
 import { levelCost, researchPool, sumLevels } from "./costs.js";
 import { FIELD_LABEL, FIELDS, type Field } from "./fields.js";
 import type { TechRegistry } from "./library.js";
@@ -17,6 +18,8 @@ export type ResearchFieldView = {
   locked: boolean;
   lockReason: string | null;
   weightLabel: string | null;
+  costRate: CostFactorName;
+  costNote: string | null;
   lastShare: number;
   estTurns: string;
   unlocks: { id: string; name: string; image: string; level: number }[];
@@ -51,7 +54,7 @@ export function researchView(options: {
 }): ResearchView {
   const { registry, state, profile } = options;
   const config = registry.config;
-  const weights = profile.generalized ? normalizedGrWeights(config, state.grPrimary) : null;
+  const weights = profile.generalized ? grRawWeights(config, state.grPrimary) : null;
   const plan = planResearchSpend({
     resources: options.resourcesPerTurn,
     budgetPct: state.budgetPct,
@@ -92,6 +95,8 @@ export function researchView(options: {
       locked,
       lockReason,
       weightLabel: weight === null ? null : formatWeight(weight),
+      costRate: profile.factorNames[field],
+      costNote: costRateNote(profile.factorNames[field], config.costFactors),
       lastShare: state.lastShares[field],
       estTurns: estimate(nextCost, state.progress[field], state.lastShares[field], state.lastPool),
       unlocks: upcomingUnlocks(registry, field, level, profile.prt, 5),
@@ -112,10 +117,21 @@ export function researchView(options: {
     lrts: profile.lrts,
     name: profile.name,
     fields,
-    totalAllocation: profile.generalized ? 100 : FIELDS.reduce((sum, field) => sum + state.allocation[field], 0),
+    totalAllocation: profile.generalized
+      ? FIELDS.reduce((sum, field) => sum + (weights?.[field] ?? 0), 0)
+      : FIELDS.reduce((sum, field) => sum + state.allocation[field], 0),
     lastTurnAllocation: state.lastTurnAllocation,
     notices: options.notices ?? [],
   };
+}
+
+function costRateNote(
+  rate: CostFactorName,
+  factors: { cheap: number; normal: number; expensive: number },
+): string | null {
+  if (rate === "cheap") return `${Math.round((1 - factors.cheap) * 100)}% discount`;
+  if (rate === "expensive") return `${Math.round((factors.expensive - 1) * 100)}% increase`;
+  return null;
 }
 
 function estimate(cost: number | null, progress: number, share: number, lastPool: number): string {

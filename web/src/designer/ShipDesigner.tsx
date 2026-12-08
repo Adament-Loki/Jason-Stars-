@@ -68,17 +68,26 @@ export function ShipDesigner(props: { onClose: () => void }) {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([fetchDesigns(kind), fetchHulls()])
-      .then(([nextDesigns, nextHulls]) => {
-        if (cancelled) return;
-        setDesigns(nextDesigns);
-        setHulls(nextHulls);
-        const first = nextDesigns[0];
-        if (first) adopt(first);
-      })
-      .catch((reason: unknown) => {
-        if (!cancelled) setError(messageOf(reason));
-      });
+    async function load() {
+      let reason: unknown = null;
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          const [nextDesigns, nextHulls] = await Promise.all([fetchDesigns(kind), fetchHulls()]);
+          if (cancelled) return;
+          setDesigns(nextDesigns);
+          setHulls(nextHulls);
+          const first = nextDesigns[0];
+          if (first) adopt(first);
+          return;
+        } catch (caught) {
+          reason = caught;
+          if (cancelled || attempt === 1) break;
+          await new Promise((resolve) => window.setTimeout(resolve, 400));
+        }
+      }
+      if (!cancelled) setError(messageOf(reason));
+    }
+    void load();
     return () => {
       cancelled = true;
     };

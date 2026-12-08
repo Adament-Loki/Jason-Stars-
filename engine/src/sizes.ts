@@ -66,6 +66,6 @@ export function homeworldCap(size: SizeName): number {
 export function listUniverseSizes(): Size[] {
   return (Object.keys(EDGES) as SizeName[]).map((name) => {
     const edge = edgeFor(name);
-    return { name, x: edge, y: edge, wrapX: true, wrapY: true };
+    return { name, x: edge, y: edge, wrapX: true, wrapY: true, maxPlayers: homeworldCap(name) };
   });
 }
