@@ -1,0 +1,239 @@
+{
+  "set": "Race icons (race emblems for the race wizard)",
+  "count": 25,
+  "frame_block": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc.",
+  "style_block": "Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+  "post_processing": "tools/compose.py replaces everything outside the inner disc with the shared frame template (ref/frame-template.png), so the ring and background are pixel-identical across the set; tools/build_tiles.py makes the 64 and 128 PNG tiles.",
+  "originality": "Original designs for this project. No Stars! (Empire Interactive / Microprose) art or likenesses, and nothing copied from other IP, was used as an image input.",
+  "items": [
+    {
+      "index": 0,
+      "id": "race-01",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original humanoid alien species, a front-facing bust portrait of a regal human-like being with deep cobalt-blue skin, subtle silver filigree markings across the brow and cheeks, swept-back silver-white hair, calm luminous pale-gold eyes, wearing a high dark-navy collar with gold trim. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-01.jpg",
+      "tile64": "images/race-01.png",
+      "tile128": "images/128/race-01.png"
+    },
+    {
+      "index": 1,
+      "id": "race-02",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original insectoid alien species, a front-facing bust portrait of a proud mantis-like being with a triangular head, two huge faceted emerald-green compound eyes, small serrated mandibles, two long swept-back antennae, glossy amber-and-green chitin plates, wearing a dark segmented chitin collar. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-02.jpg",
+      "tile64": "images/race-02.png",
+      "tile128": "images/128/race-02.png"
+    },
+    {
+      "index": 2,
+      "id": "race-03",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original avian alien species, a front-facing bust portrait of a proud raptor-like being with a strong hooked golden beak, sharp golden eyes, layered iridescent cobalt-blue and teal feathers, a tall crest of swept crimson-and-gold plumes, wearing a dark leather-and-metal collar. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-03.jpg",
+      "tile64": "images/race-03.png",
+      "tile128": "images/128/race-03.png"
+    },
+    {
+      "index": 3,
+      "id": "race-04",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original aquatic alien species, a front-facing bust portrait of a deep-sea being with a broad smooth head, large glossy black eyes, wide fin-like ears, a tall dorsal fin crest, pearlescent blue-teal scales, glowing cyan bioluminescent lines along the cheeks and gills, wearing a dark collar of overlapping shell plates. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-04.jpg",
+      "tile64": "images/race-04.png",
+      "tile128": "images/128/race-04.png"
+    },
+    {
+      "index": 4,
+      "id": "race-05",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original crystalline alien species, a front-facing bust portrait of a being whose head and shoulders are made of interlocking faceted amethyst-violet and ice-cyan crystals, a crown of tall crystal shards, glowing white-violet light shining from within the crystal core, angular geometric face with two bright gemstone eyes. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-05.jpg",
+      "tile64": "images/race-05.png",
+      "tile128": "images/128/race-05.png"
+    },
+    {
+      "index": 5,
+      "id": "race-06",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original robotic machine-intelligence species, a front-facing bust portrait of a sleek humanoid android with a smooth white-ceramic and brushed-chrome head, a single wide horizontal glowing cyan optical visor band, fine panel seams, small antenna fins on the sides of the head, armoured mechanical shoulders. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-06.jpg",
+      "tile64": "images/race-06.png",
+      "tile128": "images/128/race-06.png"
+    },
+    {
+      "index": 6,
+      "id": "race-07",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original reptilian alien species, a front-facing bust portrait of a proud lizard-like being with a broad scaled snout, swept-back bony crest, amber slit-pupil eyes and bronze-olive scales, wearing a dark armoured collar. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-07.jpg",
+      "tile64": "images/race-07.png",
+      "tile128": "images/128/race-07.png"
+    },
+    {
+      "index": 7,
+      "id": "race-08",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original energy-being alien species, a front-facing bust made of pure living plasma and light: a humanoid head and shoulders formed from swirling golden-white and electric-blue energy, two bright star-like glowing eyes, wisps of luminous flame rising from the crown like a halo, translucent edges dissolving into glowing particles. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-08.jpg",
+      "tile64": "images/race-08.png",
+      "tile128": "images/128/race-08.png"
+    },
+    {
+      "index": 8,
+      "id": "race-09",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original fungal alien species, a front-facing bust portrait of a mushroom-like being with a broad domed cap in deep crimson-red with pale cream spots, a pale ivory stalk-like face beneath the cap with two small dark glossy eyes and a calm mouth, glowing teal bioluminescent spore dots drifting around it, a collar of layered fungal gills and mycelium roots at the shoulders. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-09.jpg",
+      "tile64": "images/race-09.png",
+      "tile128": "images/128/race-09.png"
+    },
+    {
+      "index": 9,
+      "id": "race-10",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original plant alien species, a front-facing bust portrait of a treant-like being with a face of rough warm-brown bark, two glowing emerald-green eyes set in the bark, a crown of large lush green leaves and curling vines spreading upward, glowing green chlorophyll veins running down the neck, shoulders of mossy bark and roots. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-10.jpg",
+      "tile64": "images/race-10.png",
+      "tile128": "images/128/race-10.png"
+    },
+    {
+      "index": 10,
+      "id": "race-11",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original amorphous alien species, a front-facing bust of a translucent glossy slime creature: a rounded blob body of iridescent turquoise-and-magenta gel, a bright glowing golden core visible inside its chest, two large round luminous eyes floating inside the gel, several soft pseudopod tendrils curling upward from the top and sides, wet reflective highlights. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-11.jpg",
+      "tile64": "images/race-11.png",
+      "tile128": "images/128/race-11.png"
+    },
+    {
+      "index": 11,
+      "id": "race-12",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original lithic rock alien species, a front-facing bust portrait of a stone golem being with a blocky carved head of dark charcoal-grey granite, a heavy brow ridge, two glowing molten-orange eyes, glowing magma-orange cracks running through the stone of the face and neck, jagged rock spikes on the shoulders. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-12.jpg",
+      "tile64": "images/race-12.png",
+      "tile128": "images/128/race-12.png"
+    },
+    {
+      "index": 12,
+      "id": "race-13",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original cephalopod alien species, a front-facing bust portrait of an octopus-like being with a tall bulbous mantle head in deep magenta-purple with lighter speckles, two large intelligent golden eyes with horizontal pupils, a ring of curling tentacles with pale suction cups forming a beard and collar below the face. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-13.jpg",
+      "tile64": "images/race-13.png",
+      "tile128": "images/128/race-13.png"
+    },
+    {
+      "index": 13,
+      "id": "race-14",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original arachnid alien species, a front-facing bust portrait of a spider-like being with a glossy obsidian-black chitin cephalothorax, a cluster of eight glowing ruby-red eyes, two large curved fangs, spiny armoured legs rising behind the head like a crown, subtle violet iridescence on the carapace. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-14.jpg",
+      "tile64": "images/race-14.png",
+      "tile128": "images/128/race-14.png"
+    },
+    {
+      "index": 14,
+      "id": "race-15",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original lupine alien species, a front-facing bust portrait of a proud wolf-like humanoid with silver-grey and white fur, tall pointed ears, piercing ice-blue eyes, a strong muzzle, a few thin braids with small bronze beads in the fur, wearing a dark fur-lined leather-and-metal collar with a bronze clasp. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-15.jpg",
+      "tile64": "images/race-15.png",
+      "tile128": "images/128/race-15.png"
+    },
+    {
+      "index": 15,
+      "id": "race-16",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original shadow alien species, a front-facing bust of a hooded wraith made of swirling shadow smoke, with clearly defined edges: the hood and cloak are outlined by a bright glowing violet-purple energy rim so the hooded silhouette stands out strongly against the dark background, wisps of violet smoke curling outward, two large intensely glowing pale cyan eyes inside the hood, a gaunt shadowy face with faint violet veins. Plain dark navy disc background. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-16.jpg",
+      "tile64": "images/race-16.png",
+      "tile128": "images/128/race-16.png",
+      "redraw_note": "Redrawn: the first render was too dark and muddy at 64 px; this prompt adds the glowing violet rim outline."
+    },
+    {
+      "index": 16,
+      "id": "race-17",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original amphibian alien species, a front-facing bust portrait of a frog-like being with smooth mottled teal-green and yellow skin, two large bulging golden eyes on top of the head with horizontal pupils, a wide calm mouth, a pale cream throat pouch, small fin frills along the jaw, wearing a collar of woven reeds and bronze bands. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-17.jpg",
+      "tile64": "images/race-17.png",
+      "tile128": "images/128/race-17.png"
+    },
+    {
+      "index": 17,
+      "id": "race-18",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original shelled alien species, a front-facing bust portrait of an ancient wise tortoise-like being with a large head, wrinkled teal-green and bronze leathery skin, bright glowing golden eyes, a strong hooked beak, and a huge domed shell arching behind its head like a throne, the shell made of polished bronze and deep teal armoured scutes with bright glowing cyan seams. Regal and imposing, not cute. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-18.jpg",
+      "tile64": "images/race-18.png",
+      "tile128": "images/128/race-18.png",
+      "redraw_note": "Redrawn: the first render was dull and muddy; this prompt asks for a front-facing, regal, brighter version."
+    },
+    {
+      "index": 18,
+      "id": "race-19",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original serpentine dragon-like alien species, a front-facing bust portrait of a coiled wyrm with a long elegant horned head, polished obsidian-black scales with emerald-green iridescence, two glowing emerald eyes, swept-back curved horns, long whisker-like tendrils, its serpentine body coiling around its neck and shoulders. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-19.jpg",
+      "tile64": "images/race-19.png",
+      "tile128": "images/128/race-19.png"
+    },
+    {
+      "index": 19,
+      "id": "race-20",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original cyborg alien species, a front-facing bust portrait of a humanoid whose face is split: the left half is organic pale lavender skin with a violet eye, the right half is polished gunmetal and brass cybernetic plating with a glowing amber mechanical eye and exposed fine circuitry, cables at the neck, armoured shoulders. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-20.jpg",
+      "tile64": "images/race-20.png",
+      "tile128": "images/128/race-20.png"
+    },
+    {
+      "index": 20,
+      "id": "race-21",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original coral alien species, a front-facing bust of a reef-born being with a crown of tall branching coral antlers in vivid coral-pink and salmon, a smooth pearly white face with two glowing turquoise eyes, a collar of tube sponges and small fan corals at the shoulders. Plain empty dark navy background inside the disc. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-21.jpg",
+      "tile64": "images/race-21.png",
+      "tile128": "images/128/race-21.png",
+      "redraw_note": "Redrawn: the first render had reef scenery in the disc background; this prompt asks for a plain dark navy disc."
+    },
+    {
+      "index": 21,
+      "id": "race-22",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original liquid-metal alien species, a front-facing bust of a humanoid formed from flowing mirror-polished chrome liquid metal, a smooth featureless reflective face with two glowing electric-blue slit eyes, rippling mercury-like surface with droplets floating off the shoulders, reflections of blue light across the chrome. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-22.jpg",
+      "tile64": "images/race-22.png",
+      "tile128": "images/128/race-22.png"
+    },
+    {
+      "index": 22,
+      "id": "race-23",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original psionic alien species, a front-facing bust portrait of a serene telepath with an elongated smooth pale ivory-lavender cranium, large almond-shaped eyes glowing soft magenta-violet, delicate glowing violet psionic energy rings and wisps orbiting the head, a high dark robe collar with a violet gem at the throat. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-23.jpg",
+      "tile64": "images/race-23.png",
+      "tile128": "images/128/race-23.png"
+    },
+    {
+      "index": 23,
+      "id": "race-24",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original gas-cloud alien species, a front-facing bust of a being made of swirling cosmic nebula gas: a rounded head and shoulders formed from dense magenta, rose and teal nebula clouds with tiny embedded stars, two bright white-gold glowing eyes, wispy tendrils of gas streaming from the crown, a soft inner glow. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-24.jpg",
+      "tile64": "images/race-24.png",
+      "tile128": "images/128/race-24.png"
+    },
+    {
+      "index": 24,
+      "id": "race-25",
+      "prompt": "Use the reference image (the shared medallion frame template) as the exact frame and background: keep its circular gunmetal medallion ring with the thin cyan inlay line, and its dark navy hex-grid background outside the ring, unchanged. Paint a portrait ONLY inside the inner circular disc. Subject: an original insectoid alien species of a different kind, a front-facing bust portrait of an armoured rhinoceros-beetle-like being with a glossy iridescent copper-and-emerald domed carapace head, one large forked horn sweeping forward from the brow, two faceted amber eyes, heavy armoured shoulder plates like beetle elytra. Modern, high-detail, game-ready sci-fi portrait icon in the spirit of a premium 4X strategy game; physically based materials, soft key light from upper left plus a crisp cool-cyan rim light on the right edge; bold readable silhouette and strong value contrast so the subject still reads at 64x64 pixels. The figure fills most of the inner disc but stays fully inside it and does not overlap the metal ring. No text, no letters, no numbers, no logos, no watermark.",
+      "reference_image": "ref/frame-template.png",
+      "master": "art/race-25.jpg",
+      "tile64": "images/race-25.png",
+      "tile128": "images/128/race-25.png"
+    }
+  ],
+  "naming": "Race icons have no names: players name their own races. Files use numbered ids race-01..race-25. An internal-only depiction note for art direction is kept outside the repo deliverables."
+}

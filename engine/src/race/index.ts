@@ -84,7 +84,7 @@ export {
   tri,
 } from "./points.js";
 export type { Term } from "./points.js";
-export { cloneRace, defaultRace, raceFromJson, raceToJson, RaceJsonError } from "./race.js";
+export { RACE_ICON_COUNT, cloneRace, defaultRace, raceFromJson, raceIconId, raceToJson, RaceJsonError } from "./race.js";
 export type { Race, RaceJson } from "./race.js";
 export { handicap, handicapResult, validate } from "./rules.js";
 export type { Handicap } from "./rules.js";

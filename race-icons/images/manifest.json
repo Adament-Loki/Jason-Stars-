@@ -1,0 +1,522 @@
+{
+  "art": "original",
+  "note": "AI-rendered race portraits and sigils, original to this project. Not derived from Stars! or craig-stars art. No race names: players name their own races; race.icon is the zero-based index into this ordered list.",
+  "count": 25,
+  "portrait": {
+    "master": 1024,
+    "tile": 64,
+    "retina": 128
+  },
+  "sigil": {
+    "master": 1024,
+    "sizes": [
+      128,
+      64,
+      32,
+      16
+    ],
+    "background": "transparent"
+  },
+  "items": [
+    {
+      "id": "race-01",
+      "index": 0,
+      "portrait": {
+        "master": "art/masters/race-01.jpg",
+        "image": "images/portraits/race-01.png",
+        "image128": "images/portraits/128/race-01.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-01.png",
+        "image": "images/sigils/race-01.png",
+        "image128": "images/sigils/128/race-01.png",
+        "image32": "images/sigils/32/race-01.png",
+        "image16": "images/sigils/16/race-01.png",
+        "palette": [
+          "#013279",
+          "#D0D1D3"
+        ]
+      }
+    },
+    {
+      "id": "race-02",
+      "index": 1,
+      "portrait": {
+        "master": "art/masters/race-02.jpg",
+        "image": "images/portraits/race-02.png",
+        "image128": "images/portraits/128/race-02.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-02.png",
+        "image": "images/sigils/race-02.png",
+        "image128": "images/sigils/128/race-02.png",
+        "image32": "images/sigils/32/race-02.png",
+        "image16": "images/sigils/16/race-02.png",
+        "palette": [
+          "#0E6C3F",
+          "#CB9233"
+        ]
+      }
+    },
+    {
+      "id": "race-03",
+      "index": 2,
+      "portrait": {
+        "master": "art/masters/race-03.jpg",
+        "image": "images/portraits/race-03.png",
+        "image128": "images/portraits/128/race-03.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-03.png",
+        "image": "images/sigils/race-03.png",
+        "image128": "images/sigils/128/race-03.png",
+        "image32": "images/sigils/32/race-03.png",
+        "image16": "images/sigils/16/race-03.png",
+        "palette": [
+          "#0245A1",
+          "#D0142B"
+        ]
+      }
+    },
+    {
+      "id": "race-04",
+      "index": 3,
+      "portrait": {
+        "master": "art/masters/race-04.jpg",
+        "image": "images/portraits/race-04.png",
+        "image128": "images/portraits/128/race-04.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-04.png",
+        "image": "images/sigils/race-04.png",
+        "image128": "images/sigils/128/race-04.png",
+        "image32": "images/sigils/32/race-04.png",
+        "image16": "images/sigils/16/race-04.png",
+        "palette": [
+          "#007287",
+          "#00D6F2"
+        ]
+      }
+    },
+    {
+      "id": "race-05",
+      "index": 4,
+      "portrait": {
+        "master": "art/masters/race-05.jpg",
+        "image": "images/portraits/race-05.png",
+        "image128": "images/portraits/128/race-05.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-05.png",
+        "image": "images/sigils/race-05.png",
+        "image128": "images/sigils/128/race-05.png",
+        "image32": "images/sigils/32/race-05.png",
+        "image16": "images/sigils/16/race-05.png",
+        "palette": [
+          "#5F2897",
+          "#49CCF8"
+        ]
+      }
+    },
+    {
+      "id": "race-06",
+      "index": 5,
+      "portrait": {
+        "master": "art/masters/race-06.jpg",
+        "image": "images/portraits/race-06.png",
+        "image128": "images/portraits/128/race-06.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-06.png",
+        "image": "images/sigils/race-06.png",
+        "image128": "images/sigils/128/race-06.png",
+        "image32": "images/sigils/32/race-06.png",
+        "image16": "images/sigils/16/race-06.png",
+        "palette": [
+          "#C6C6C8",
+          "#21BBF7"
+        ]
+      }
+    },
+    {
+      "id": "race-07",
+      "index": 6,
+      "portrait": {
+        "master": "art/masters/race-07.jpg",
+        "image": "images/portraits/race-07.png",
+        "image128": "images/portraits/128/race-07.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-07.png",
+        "image": "images/sigils/race-07.png",
+        "image128": "images/sigils/128/race-07.png",
+        "image32": "images/sigils/32/race-07.png",
+        "image16": "images/sigils/16/race-07.png",
+        "palette": [
+          "#6E5A2E",
+          "#C68527"
+        ]
+      }
+    },
+    {
+      "id": "race-08",
+      "index": 7,
+      "portrait": {
+        "master": "art/masters/race-08.jpg",
+        "image": "images/portraits/race-08.png",
+        "image128": "images/portraits/128/race-08.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-08.png",
+        "image": "images/sigils/race-08.png",
+        "image128": "images/sigils/128/race-08.png",
+        "image32": "images/sigils/32/race-08.png",
+        "image16": "images/sigils/16/race-08.png",
+        "palette": [
+          "#FEC302",
+          "#007AFB"
+        ]
+      }
+    },
+    {
+      "id": "race-09",
+      "index": 8,
+      "portrait": {
+        "master": "art/masters/race-09.jpg",
+        "image": "images/portraits/race-09.png",
+        "image128": "images/portraits/128/race-09.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-09.png",
+        "image": "images/sigils/race-09.png",
+        "image128": "images/sigils/128/race-09.png",
+        "image32": "images/sigils/32/race-09.png",
+        "image16": "images/sigils/16/race-09.png",
+        "palette": [
+          "#C81326",
+          "#F3E3C9"
+        ]
+      }
+    },
+    {
+      "id": "race-10",
+      "index": 9,
+      "portrait": {
+        "master": "art/masters/race-10.jpg",
+        "image": "images/portraits/race-10.png",
+        "image128": "images/portraits/128/race-10.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-10.png",
+        "image": "images/sigils/race-10.png",
+        "image128": "images/sigils/128/race-10.png",
+        "image32": "images/sigils/32/race-10.png",
+        "image16": "images/sigils/16/race-10.png",
+        "palette": [
+          "#5D923D",
+          "#855A31"
+        ]
+      }
+    },
+    {
+      "id": "race-11",
+      "index": 10,
+      "portrait": {
+        "master": "art/masters/race-11.jpg",
+        "image": "images/portraits/race-11.png",
+        "image128": "images/portraits/128/race-11.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-11.png",
+        "image": "images/sigils/race-11.png",
+        "image128": "images/sigils/128/race-11.png",
+        "image32": "images/sigils/32/race-11.png",
+        "image16": "images/sigils/16/race-11.png",
+        "palette": [
+          "#0BC2BD",
+          "#C00979"
+        ]
+      }
+    },
+    {
+      "id": "race-12",
+      "index": 11,
+      "portrait": {
+        "master": "art/masters/race-12.jpg",
+        "image": "images/portraits/race-12.png",
+        "image128": "images/portraits/128/race-12.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-12.png",
+        "image": "images/sigils/race-12.png",
+        "image128": "images/sigils/128/race-12.png",
+        "image32": "images/sigils/32/race-12.png",
+        "image16": "images/sigils/16/race-12.png",
+        "palette": [
+          "#7E8389",
+          "#F1741F"
+        ]
+      }
+    },
+    {
+      "id": "race-13",
+      "index": 12,
+      "portrait": {
+        "master": "art/masters/race-13.jpg",
+        "image": "images/portraits/race-13.png",
+        "image128": "images/portraits/128/race-13.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-13.png",
+        "image": "images/sigils/race-13.png",
+        "image128": "images/sigils/128/race-13.png",
+        "image32": "images/sigils/32/race-13.png",
+        "image16": "images/sigils/16/race-13.png",
+        "palette": [
+          "#96155B",
+          "#EFAE2B"
+        ]
+      }
+    },
+    {
+      "id": "race-14",
+      "index": 13,
+      "portrait": {
+        "master": "art/masters/race-14.jpg",
+        "image": "images/portraits/race-14.png",
+        "image128": "images/portraits/128/race-14.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-14.png",
+        "image": "images/sigils/race-14.png",
+        "image128": "images/sigils/128/race-14.png",
+        "image32": "images/sigils/32/race-14.png",
+        "image16": "images/sigils/16/race-14.png",
+        "palette": [
+          "#7C33D6",
+          "#D71A3C"
+        ]
+      }
+    },
+    {
+      "id": "race-15",
+      "index": 14,
+      "portrait": {
+        "master": "art/masters/race-15.jpg",
+        "image": "images/portraits/race-15.png",
+        "image128": "images/portraits/128/race-15.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-15.png",
+        "image": "images/sigils/race-15.png",
+        "image128": "images/sigils/128/race-15.png",
+        "image32": "images/sigils/32/race-15.png",
+        "image16": "images/sigils/16/race-15.png",
+        "palette": [
+          "#485B6C",
+          "#5AE6FC"
+        ]
+      }
+    },
+    {
+      "id": "race-16",
+      "index": 15,
+      "portrait": {
+        "master": "art/masters/race-16.jpg",
+        "image": "images/portraits/race-16.png",
+        "image128": "images/portraits/128/race-16.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-16.png",
+        "image": "images/sigils/race-16.png",
+        "image128": "images/sigils/128/race-16.png",
+        "image32": "images/sigils/32/race-16.png",
+        "image16": "images/sigils/16/race-16.png",
+        "palette": [
+          "#530E93",
+          "#07F8FD"
+        ]
+      }
+    },
+    {
+      "id": "race-17",
+      "index": 16,
+      "portrait": {
+        "master": "art/masters/race-17.jpg",
+        "image": "images/portraits/race-17.png",
+        "image128": "images/portraits/128/race-17.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-17.png",
+        "image": "images/sigils/race-17.png",
+        "image128": "images/sigils/128/race-17.png",
+        "image32": "images/sigils/32/race-17.png",
+        "image16": "images/sigils/16/race-17.png",
+        "palette": [
+          "#1E8069",
+          "#EDB321"
+        ]
+      }
+    },
+    {
+      "id": "race-18",
+      "index": 17,
+      "portrait": {
+        "master": "art/masters/race-18.jpg",
+        "image": "images/portraits/race-18.png",
+        "image128": "images/portraits/128/race-18.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-18.png",
+        "image": "images/sigils/race-18.png",
+        "image128": "images/sigils/128/race-18.png",
+        "image32": "images/sigils/32/race-18.png",
+        "image16": "images/sigils/16/race-18.png",
+        "palette": [
+          "#025158",
+          "#AD7D3C"
+        ]
+      }
+    },
+    {
+      "id": "race-19",
+      "index": 18,
+      "portrait": {
+        "master": "art/masters/race-19.jpg",
+        "image": "images/portraits/race-19.png",
+        "image128": "images/portraits/128/race-19.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-19.png",
+        "image": "images/sigils/race-19.png",
+        "image128": "images/sigils/128/race-19.png",
+        "image32": "images/sigils/32/race-19.png",
+        "image16": "images/sigils/16/race-19.png",
+        "palette": [
+          "#047F50",
+          "#87D7A4"
+        ]
+      }
+    },
+    {
+      "id": "race-20",
+      "index": 19,
+      "portrait": {
+        "master": "art/masters/race-20.jpg",
+        "image": "images/portraits/race-20.png",
+        "image128": "images/portraits/128/race-20.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-20.png",
+        "image": "images/sigils/race-20.png",
+        "image128": "images/sigils/128/race-20.png",
+        "image32": "images/sigils/32/race-20.png",
+        "image16": "images/sigils/16/race-20.png",
+        "palette": [
+          "#AB99CD",
+          "#747E8A"
+        ]
+      }
+    },
+    {
+      "id": "race-21",
+      "index": 20,
+      "portrait": {
+        "master": "art/masters/race-21.jpg",
+        "image": "images/portraits/race-21.png",
+        "image128": "images/portraits/128/race-21.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-21.png",
+        "image": "images/sigils/race-21.png",
+        "image128": "images/sigils/128/race-21.png",
+        "image32": "images/sigils/32/race-21.png",
+        "image16": "images/sigils/16/race-21.png",
+        "palette": [
+          "#FE606C",
+          "#23CDDC"
+        ]
+      }
+    },
+    {
+      "id": "race-22",
+      "index": 21,
+      "portrait": {
+        "master": "art/masters/race-22.jpg",
+        "image": "images/portraits/race-22.png",
+        "image128": "images/portraits/128/race-22.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-22.png",
+        "image": "images/sigils/race-22.png",
+        "image128": "images/sigils/128/race-22.png",
+        "image32": "images/sigils/32/race-22.png",
+        "image16": "images/sigils/16/race-22.png",
+        "palette": [
+          "#A0A1A5",
+          "#0287EA"
+        ]
+      }
+    },
+    {
+      "id": "race-23",
+      "index": 22,
+      "portrait": {
+        "master": "art/masters/race-23.jpg",
+        "image": "images/portraits/race-23.png",
+        "image128": "images/portraits/128/race-23.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-23.png",
+        "image": "images/sigils/race-23.png",
+        "image128": "images/sigils/128/race-23.png",
+        "image32": "images/sigils/32/race-23.png",
+        "image16": "images/sigils/16/race-23.png",
+        "palette": [
+          "#D7B7F8",
+          "#9546F4"
+        ]
+      }
+    },
+    {
+      "id": "race-24",
+      "index": 23,
+      "portrait": {
+        "master": "art/masters/race-24.jpg",
+        "image": "images/portraits/race-24.png",
+        "image128": "images/portraits/128/race-24.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-24.png",
+        "image": "images/sigils/race-24.png",
+        "image128": "images/sigils/128/race-24.png",
+        "image32": "images/sigils/32/race-24.png",
+        "image16": "images/sigils/16/race-24.png",
+        "palette": [
+          "#04ADB7",
+          "#EA0675"
+        ]
+      }
+    },
+    {
+      "id": "race-25",
+      "index": 24,
+      "portrait": {
+        "master": "art/masters/race-25.jpg",
+        "image": "images/portraits/race-25.png",
+        "image128": "images/portraits/128/race-25.png"
+      },
+      "sigil": {
+        "master": "art/sigils/race-25.png",
+        "image": "images/sigils/race-25.png",
+        "image128": "images/sigils/128/race-25.png",
+        "image32": "images/sigils/32/race-25.png",
+        "image16": "images/sigils/16/race-25.png",
+        "palette": [
+          "#A55B2D",
+          "#107D50"
+        ]
+      }
+    }
+  ]
+}

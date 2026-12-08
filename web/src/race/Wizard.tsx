@@ -12,11 +12,13 @@ import {
   TECH_MIN,
   TECH_RANGE,
   axisCentre,
+  RACE_ICON_COUNT,
   defaultRace,
   effectiveBaseline,
   habitableIn,
   habitability,
   handicap,
+  raceIconId,
   raceToJson,
   terms,
   validate,
@@ -45,16 +47,15 @@ const FACTORY_KEYS = ["fout", "fcost"] as const satisfies readonly EconKey[];
 const MINE_KEYS = ["mout", "mcost"] as const satisfies readonly EconKey[];
 const COLONIST_KEYS = ["col", "fop", "mop"] as const satisfies readonly EconKey[];
 
-const ICONS = [
-  { name: "Star", d: "M12 2.5l2.6 6.4 6.9.6-5.2 4.4 1.6 6.7L12 17.8 6.1 20.6l1.6-6.7L2.5 9.5l6.9-.6z" },
-  { name: "Comet", d: "M4 16c2-6 4.2-8 8-8 3.2 0 5.2 1.6 8 6M8 16h8M10 19h4" },
-  { name: "Orbit", d: "M12 4a8 8 0 100 16 8 8 0 000-16zm0 4v4l3 2" },
-  { name: "Scroll", d: "M6 4h9l4 4v12H6zM15 4v4h4" },
-  { name: "Cross", d: "M5 12h14M12 5v14" },
-  { name: "Peak", d: "M4 18l8-13 8 13H4z" },
-  { name: "Crate", d: "M4 8h16v11H4zM8 8V5h8v3" },
-  { name: "Gem", d: "M12 3l8 6v6l-8 6-8-6V9z" },
-] as const;
+const RACE_ICON_IDS = Array.from({ length: RACE_ICON_COUNT }, (_, index) => raceIconId(index));
+
+function portraitUrl(id: string, size?: 128): string {
+  return `/images/races/portraits/${size ? `${size}/` : ""}${id}.png`;
+}
+
+function sigilUrl(id: string, size?: 128 | 32 | 16): string {
+  return `/images/races/sigils/${size ? `${size}/` : ""}${id}.png`;
+}
 
 const STORAGE_KEY = "jason-stars.race";
 const habCache = new Map<string, number>();
@@ -315,24 +316,40 @@ function IdentityPage({ editor, onPrt }: { editor: Editor; onPrt: (prt: PrtId) =
             <input value={race.plural} onChange={(event) => setRace({ ...race, plural: event.target.value })} />
           </label>
         </div>
-        <div>
-          <p className="hint">Icon</p>
-          <div className="icon-row" role="radiogroup" aria-label="Icon">
-          {ICONS.map((icon, index) => (
-            <button
-              key={icon.name}
-              type="button"
-              role="radio"
-              aria-checked={race.icon === index}
-              aria-label={icon.name}
-              aria-pressed={race.icon === index}
-              onClick={() => setRace({ ...race, icon: index })}
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                <path d={icon.d} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-              </svg>
-            </button>
-          ))}
+        <div className="icon-picker">
+          <div>
+            <p className="hint">Portrait</p>
+            <div className="icon-row portraits" role="radiogroup" aria-label="Portrait">
+              {RACE_ICON_IDS.map((id, index) => {
+                const selected = id === raceIconId(race.icon);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    aria-label={`Portrait ${index + 1}`}
+                    aria-pressed={selected}
+                    onClick={() => setRace({ ...race, icon: index })}
+                  >
+                    <img src={portraitUrl(id)} srcSet={`${portraitUrl(id, 128)} 2x`} alt="" width={56} height={56} />
+                    <span className="portrait-num" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="sigil-preview" role="img" aria-label="Sigil for the chosen portrait">
+            <img
+              src={sigilUrl(raceIconId(race.icon))}
+              srcSet={`${sigilUrl(raceIconId(race.icon), 128)} 2x`}
+              alt=""
+              width={64}
+              height={64}
+            />
+            <span className="hint">Sigil</span>
           </div>
         </div>
       </fieldset>

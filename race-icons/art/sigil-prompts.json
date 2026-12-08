@@ -1,0 +1,444 @@
+{
+  "set": "Race sigils (flat emblems paired with the race portraits)",
+  "count": 25,
+  "style_block": "Flat vector emblem / sigil, centred on a plain pure white (or pure black) background. Bold simple symbolic shapes, exactly one or two solid ink colours, no gradients, no shading, no texture, no thin lines, thick shapes that stay readable at 32 px and 16 px. SOLID FILLED shapes: no white or black areas inside the emblem (they would become transparent holes). The reference image is the race's portrait, used only for its colours and identity. No text, no letters, no numbers, no frame, no circle, no border, no watermark. Original design, no Stars! or other IP.",
+  "naming": "Sigils have no names: players name their own races. Files use numbered ids race-01..race-25, the same id as the portrait.",
+  "post_processing": "tools/clean_sigils.py removes the white/black background, flattens each sigil to one or two solid inks, writes sigils/masters (1024 RGBA) and sigils/{128,64,32,16}.",
+  "originality": "Original designs for this project. No Stars! art or other IP used as an image input.",
+  "items": [
+    {
+      "index": 0,
+      "id": "race-01",
+      "brief": "Symmetrical heraldic face-mask of a blue humanoid head, solid deep cobalt blue, with bold silver-white filigree lines across the brow and two solid silver-white almond eyes.",
+      "palette": [
+        "#013279",
+        "#D0D1D3"
+      ],
+      "raw": "sigils/raw/race-01.jpg",
+      "master": "sigils/masters/race-01.png",
+      "tiles": {
+        "128": "sigils/128/race-01.png",
+        "64": "sigils/64/race-01.png",
+        "32": "sigils/32/race-01.png",
+        "16": "sigils/16/race-01.png"
+      },
+      "redraw_note": "Redrawn: the first render used white for the face, which became transparent holes."
+    },
+    {
+      "index": 1,
+      "id": "race-02",
+      "brief": "Symmetrical front-facing mantis head: triangular emerald head, two large emerald compound eyes, long swept-back amber antennae.",
+      "palette": [
+        "#0E6C3F",
+        "#CB9233"
+      ],
+      "raw": "sigils/raw/race-02.jpg",
+      "master": "sigils/masters/race-02.png",
+      "tiles": {
+        "128": "sigils/128/race-02.png",
+        "64": "sigils/64/race-02.png",
+        "32": "sigils/32/race-02.png",
+        "16": "sigils/16/race-02.png"
+      }
+    },
+    {
+      "index": 2,
+      "id": "race-03",
+      "brief": "Raptor head in profile, solid cobalt blue, with a tall swept crimson feather crest.",
+      "palette": [
+        "#0245A1",
+        "#D0142B"
+      ],
+      "raw": "sigils/raw/race-03.jpg",
+      "master": "sigils/masters/race-03.png",
+      "tiles": {
+        "128": "sigils/128/race-03.png",
+        "64": "sigils/64/race-03.png",
+        "32": "sigils/32/race-03.png",
+        "16": "sigils/16/race-03.png"
+      }
+    },
+    {
+      "index": 3,
+      "id": "race-04",
+      "brief": "Front-facing deep-sea fish head, solid deep teal, tall pointed dorsal fin crest, swept fin-like ears on both sides, two bright cyan almond eyes, one bold cyan wave stroke below.",
+      "palette": [
+        "#007287",
+        "#00D6F2"
+      ],
+      "raw": "sigils/raw/race-04.jpg",
+      "master": "sigils/masters/race-04.png",
+      "tiles": {
+        "128": "sigils/128/race-04.png",
+        "64": "sigils/64/race-04.png",
+        "32": "sigils/32/race-04.png",
+        "16": "sigils/16/race-04.png"
+      },
+      "redraw_note": "Redrawn: the first render read as a leaf/crystal shield; v2 had a white face. Final is a solid teal fish head with cyan eyes and a wave."
+    },
+    {
+      "index": 4,
+      "id": "race-05",
+      "brief": "Crystal crown of a few large faceted shards: one tall central shard and shorter shards leaning outward, amethyst violet with large ice-cyan facet planes.",
+      "palette": [
+        "#5F2897",
+        "#49CCF8"
+      ],
+      "raw": "sigils/raw/race-05.jpg",
+      "master": "sigils/masters/race-05.png",
+      "tiles": {
+        "128": "sigils/128/race-05.png",
+        "64": "sigils/64/race-05.png",
+        "32": "sigils/32/race-05.png",
+        "16": "sigils/16/race-05.png"
+      },
+      "redraw_note": "Redrawn: the first render was too detailed (many small facets) for 16 px."
+    },
+    {
+      "index": 5,
+      "id": "race-06",
+      "brief": "Front-facing android helmet, flat silver-grey, with one wide horizontal glowing cyan visor.",
+      "palette": [
+        "#C6C6C8",
+        "#21BBF7"
+      ],
+      "raw": "sigils/raw/race-06.jpg",
+      "master": "sigils/masters/race-06.png",
+      "tiles": {
+        "128": "sigils/128/race-06.png",
+        "64": "sigils/64/race-06.png",
+        "32": "sigils/32/race-06.png",
+        "16": "sigils/16/race-06.png"
+      }
+    },
+    {
+      "index": 6,
+      "id": "race-07",
+      "brief": "Front-facing lizard head with a swept-back bony crest, bronze-olive, with amber slit eyes and amber crest spikes.",
+      "palette": [
+        "#6E5A2E",
+        "#C68527"
+      ],
+      "raw": "sigils/raw/race-07.jpg",
+      "master": "sigils/masters/race-07.png",
+      "tiles": {
+        "128": "sigils/128/race-07.png",
+        "64": "sigils/64/race-07.png",
+        "32": "sigils/32/race-07.png",
+        "16": "sigils/16/race-07.png"
+      }
+    },
+    {
+      "index": 7,
+      "id": "race-08",
+      "brief": "Flame-shaped energy head in gold with a blue core and two blue eyes.",
+      "palette": [
+        "#FEC302",
+        "#007AFB"
+      ],
+      "raw": "sigils/raw/race-08.jpg",
+      "master": "sigils/masters/race-08.png",
+      "tiles": {
+        "128": "sigils/128/race-08.png",
+        "64": "sigils/64/race-08.png",
+        "32": "sigils/32/race-08.png",
+        "16": "sigils/16/race-08.png"
+      }
+    },
+    {
+      "index": 8,
+      "id": "race-09",
+      "brief": "Mushroom: broad crimson cap with cream spots on a cream stalk.",
+      "palette": [
+        "#C81326",
+        "#F3E3C9"
+      ],
+      "raw": "sigils/raw/race-09.jpg",
+      "master": "sigils/masters/race-09.png",
+      "tiles": {
+        "128": "sigils/128/race-09.png",
+        "64": "sigils/64/race-09.png",
+        "32": "sigils/32/race-09.png",
+        "16": "sigils/16/race-09.png"
+      }
+    },
+    {
+      "index": 9,
+      "id": "race-10",
+      "brief": "Stylised young tree: crown of green leaves on a brown trunk with roots.",
+      "palette": [
+        "#5D923D",
+        "#855A31"
+      ],
+      "raw": "sigils/raw/race-10.jpg",
+      "master": "sigils/masters/race-10.png",
+      "tiles": {
+        "128": "sigils/128/race-10.png",
+        "64": "sigils/64/race-10.png",
+        "32": "sigils/32/race-10.png",
+        "16": "sigils/16/race-10.png"
+      }
+    },
+    {
+      "index": 10,
+      "id": "race-11",
+      "brief": "Slime blob with rounded pseudopod bumps, turquoise, with magenta tendril tips and a magenta core.",
+      "palette": [
+        "#0BC2BD",
+        "#C00979"
+      ],
+      "raw": "sigils/raw/race-11.jpg",
+      "master": "sigils/masters/race-11.png",
+      "tiles": {
+        "128": "sigils/128/race-11.png",
+        "64": "sigils/64/race-11.png",
+        "32": "sigils/32/race-11.png",
+        "16": "sigils/16/race-11.png"
+      }
+    },
+    {
+      "index": 11,
+      "id": "race-12",
+      "brief": "Blocky rock-golem bust, one flat slate grey, with molten-orange eyes and molten-orange cracks.",
+      "palette": [
+        "#7E8389",
+        "#F1741F"
+      ],
+      "raw": "sigils/raw/race-12.jpg",
+      "master": "sigils/masters/race-12.png",
+      "tiles": {
+        "128": "sigils/128/race-12.png",
+        "64": "sigils/64/race-12.png",
+        "32": "sigils/32/race-12.png",
+        "16": "sigils/16/race-12.png"
+      },
+      "redraw_note": "Redrawn: the first render was shaded and faceted, not flat. Final is flat grey with orange eyes and cracks."
+    },
+    {
+      "index": 12,
+      "id": "race-13",
+      "brief": "Octopus seen head-on: bulbous magenta-purple mantle, two gold eyes, curling tentacles.",
+      "palette": [
+        "#96155B",
+        "#EFAE2B"
+      ],
+      "raw": "sigils/raw/race-13.jpg",
+      "master": "sigils/masters/race-13.png",
+      "tiles": {
+        "128": "sigils/128/race-13.png",
+        "64": "sigils/64/race-13.png",
+        "32": "sigils/32/race-13.png",
+        "16": "sigils/16/race-13.png"
+      }
+    },
+    {
+      "index": 13,
+      "id": "race-14",
+      "brief": "Front-facing spider: rounded body, eight thick angular legs, bright violet, two large crimson eyes.",
+      "palette": [
+        "#7C33D6",
+        "#D71A3C"
+      ],
+      "raw": "sigils/raw/race-14.jpg",
+      "master": "sigils/masters/race-14.png",
+      "tiles": {
+        "128": "sigils/128/race-14.png",
+        "64": "sigils/64/race-14.png",
+        "32": "sigils/32/race-14.png",
+        "16": "sigils/16/race-14.png"
+      },
+      "redraw_note": "Redrawn: the first render was very dark violet and vanished on dark backgrounds."
+    },
+    {
+      "index": 14,
+      "id": "race-15",
+      "brief": "Front-facing wolf head as one solid steel blue-grey silhouette with a jagged fur edge and pointed ears, icy-cyan eyes and nose.",
+      "palette": [
+        "#485B6C",
+        "#5AE6FC"
+      ],
+      "raw": "sigils/raw/race-15.jpg",
+      "master": "sigils/masters/race-15.png",
+      "tiles": {
+        "128": "sigils/128/race-15.png",
+        "64": "sigils/64/race-15.png",
+        "32": "sigils/32/race-15.png",
+        "16": "sigils/16/race-15.png"
+      },
+      "redraw_note": "Redrawn: the first render had black inner lines (holes) and lost its blue eyes; v2 had a white face. Final is a solid steel-blue wolf."
+    },
+    {
+      "index": 15,
+      "id": "race-16",
+      "brief": "Hooded shadow figure: one solid deep-violet pointed hood and cloak, two bold cyan slanted eyes.",
+      "palette": [
+        "#530E93",
+        "#07F8FD"
+      ],
+      "raw": "sigils/raw/race-16.jpg",
+      "master": "sigils/masters/race-16.png",
+      "tiles": {
+        "128": "sigils/128/race-16.png",
+        "64": "sigils/64/race-16.png",
+        "32": "sigils/32/race-16.png",
+        "16": "sigils/16/race-16.png"
+      },
+      "redraw_note": "Redrawn: the first render was a hollow hood outline; v2 had a white gap ring. Final is a solid violet hood with cyan eyes."
+    },
+    {
+      "index": 16,
+      "id": "race-17",
+      "brief": "Front-facing frog head, teal-green, with two large bulging gold eyes.",
+      "palette": [
+        "#1E8069",
+        "#EDB321"
+      ],
+      "raw": "sigils/raw/race-17.jpg",
+      "master": "sigils/masters/race-17.png",
+      "tiles": {
+        "128": "sigils/128/race-17.png",
+        "64": "sigils/64/race-17.png",
+        "32": "sigils/32/race-17.png",
+        "16": "sigils/16/race-17.png"
+      }
+    },
+    {
+      "index": 17,
+      "id": "race-18",
+      "brief": "Tortoise seen head-on from above: domed shell of bronze-outlined hexagons in dark teal, small head at the bottom.",
+      "palette": [
+        "#025158",
+        "#AD7D3C"
+      ],
+      "raw": "sigils/raw/race-18.jpg",
+      "master": "sigils/masters/race-18.png",
+      "tiles": {
+        "128": "sigils/128/race-18.png",
+        "64": "sigils/64/race-18.png",
+        "32": "sigils/32/race-18.png",
+        "16": "sigils/16/race-18.png"
+      }
+    },
+    {
+      "index": 18,
+      "id": "race-19",
+      "brief": "Coiled horned serpent-dragon in a circular pose, emerald with a light-green belly.",
+      "palette": [
+        "#047F50",
+        "#87D7A4"
+      ],
+      "raw": "sigils/raw/race-19.jpg",
+      "master": "sigils/masters/race-19.png",
+      "tiles": {
+        "128": "sigils/128/race-19.png",
+        "64": "sigils/64/race-19.png",
+        "32": "sigils/32/race-19.png",
+        "16": "sigils/16/race-19.png"
+      }
+    },
+    {
+      "index": 19,
+      "id": "race-20",
+      "brief": "Humanoid face split down the middle: organic lavender half on the left, steel-grey mechanical half on the right.",
+      "palette": [
+        "#AB99CD",
+        "#747E8A"
+      ],
+      "raw": "sigils/raw/race-20.jpg",
+      "master": "sigils/masters/race-20.png",
+      "tiles": {
+        "128": "sigils/128/race-20.png",
+        "64": "sigils/64/race-20.png",
+        "32": "sigils/32/race-20.png",
+        "16": "sigils/16/race-20.png"
+      }
+    },
+    {
+      "index": 20,
+      "id": "race-21",
+      "brief": "Two branching coral antlers in coral pink rising from a turquoise gem.",
+      "palette": [
+        "#FE606C",
+        "#23CDDC"
+      ],
+      "raw": "sigils/raw/race-21.jpg",
+      "master": "sigils/masters/race-21.png",
+      "tiles": {
+        "128": "sigils/128/race-21.png",
+        "64": "sigils/64/race-21.png",
+        "32": "sigils/32/race-21.png",
+        "16": "sigils/16/race-21.png"
+      }
+    },
+    {
+      "index": 21,
+      "id": "race-22",
+      "brief": "Liquid-metal droplet (not a face): a large chrome-silver teardrop with small satellite droplets and a bold electric-blue wave band across it.",
+      "palette": [
+        "#A0A1A5",
+        "#0287EA"
+      ],
+      "raw": "sigils/raw/race-22.jpg",
+      "master": "sigils/masters/race-22.png",
+      "tiles": {
+        "128": "sigils/128/race-22.png",
+        "64": "sigils/64/race-22.png",
+        "32": "sigils/32/race-22.png",
+        "16": "sigils/16/race-22.png"
+      },
+      "redraw_note": "Redrawn: the first render was a grey alien head, too similar to race-23. Final is a liquid-metal droplet."
+    },
+    {
+      "index": 22,
+      "id": "race-23",
+      "brief": "Psionic third eye: a large stylised eye with concentric psychic-wave arcs radiating left and right, lavender and violet.",
+      "palette": [
+        "#D7B7F8",
+        "#9546F4"
+      ],
+      "raw": "sigils/raw/race-23.jpg",
+      "master": "sigils/masters/race-23.png",
+      "tiles": {
+        "128": "sigils/128/race-23.png",
+        "64": "sigils/64/race-23.png",
+        "32": "sigils/32/race-23.png",
+        "16": "sigils/16/race-23.png"
+      },
+      "redraw_note": "Redrawn: the first render was a lavender alien head, too similar to race-22. Final is a psionic third eye."
+    },
+    {
+      "index": 23,
+      "id": "race-24",
+      "brief": "Swirling gas vortex of curved magenta and teal bands with a small alien face in the centre.",
+      "palette": [
+        "#04ADB7",
+        "#EA0675"
+      ],
+      "raw": "sigils/raw/race-24.jpg",
+      "master": "sigils/masters/race-24.png",
+      "tiles": {
+        "128": "sigils/128/race-24.png",
+        "64": "sigils/64/race-24.png",
+        "32": "sigils/32/race-24.png",
+        "16": "sigils/16/race-24.png"
+      }
+    },
+    {
+      "index": 24,
+      "id": "race-25",
+      "brief": "Armoured beetle seen from above, copper body, with a forked emerald horn.",
+      "palette": [
+        "#A55B2D",
+        "#107D50"
+      ],
+      "raw": "sigils/raw/race-25.jpg",
+      "master": "sigils/masters/race-25.png",
+      "tiles": {
+        "128": "sigils/128/race-25.png",
+        "64": "sigils/64/race-25.png",
+        "32": "sigils/32/race-25.png",
+        "16": "sigils/16/race-25.png"
+      }
+    }
+  ]
+}

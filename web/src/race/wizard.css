@@ -311,6 +311,60 @@ dialog.race-wizard[open] {
   background: transparent;
 }
 
+.icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.icon-row.portraits {
+  flex: 1 1 320px;
+}
+
+.icon-row.portraits button {
+  width: 64px;
+  min-height: 0;
+  padding: 3px 3px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  background: #0c121e;
+}
+
+.icon-row.portraits button img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.portrait-num {
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sigil-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0c121e;
+}
+
+.sigil-preview img {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
 .icon-row button[aria-pressed="true"],
 .segment button[aria-pressed="true"],
 .choice input:checked + span {
