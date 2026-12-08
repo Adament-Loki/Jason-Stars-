@@ -272,6 +272,7 @@ function empireContext(registry: TechRegistry): DesignContext {
     lrts: [...race.lrts],
     ownedMtParts: [],
     raceModifiers: { ...NEUTRAL_MODIFIERS },
+    unlockHulls: true,
   };
 }
 

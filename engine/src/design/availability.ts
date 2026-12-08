@@ -32,6 +32,9 @@ export function isAvailable(
   ctx: DesignContext,
   registry: TechRegistry,
 ): { available: boolean; missing: Record<string, number>; reason: string | null } {
+  if (ctx.unlockHulls === true && (part.category === "ShipHull" || part.category === "StarbaseHull")) {
+    return { available: true, missing: {}, reason: null };
+  }
   return partAvailability(part, {
     prt: ctx.prt,
     codes: raceCodes(ctx.lrts, registry.traitMap),

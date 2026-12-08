@@ -34,4 +34,6 @@ ASSUMPTION: Quick battle stays disabled until something calls `registerBattleSim
 
 ASSUMPTION: The balance sandbox stores the working set in localStorage under `jason-stars.sandbox-set`. Server copies go in `tech-tree/sandbox-sets` only when that API is called. Torpedo accuracy above 1 is treated as a percent. Equal-cost fleets use the configured 10,000 resource budget and mineral weights of 1.
 
+ASSUMPTION: The ship designer is an editor, not a game turn. Every hull is unlocked there, including hulls the demo race has not researched and hulls that ask for a trait. Components still follow that race's tech, and the balance sandbox keeps its own tech limits.
+
 ASSUMPTION: Starbase upgrade cost follows craig-stars: shared part quantities cancel, a changed hull costs the new hull minus `starbaseHullRefundFactor` (0.5) times the old hull, and leftover parts are rebated by category (70 percent of the difference, plus the higher of 20 percent of the new cost and 30 percent of the new cost minus 10 percent of the old). The result is multiplied by the race starbase cost factor, ceiled, and never negative. Line prices use this library's miniaturization discount, not craig-stars per-item rounding, because the craig-stars test parts are not in scale42.
