@@ -143,6 +143,8 @@ export type DesignContext = {
   lrts: string[];
   ownedMtParts: string[];
   ignoreTech?: boolean;
+  /** Designer editor: every hull can be opened, regardless of tech. Parts stay gated. */
+  unlockHulls?: boolean;
   raceModifiers: RaceDesignModifiers;
 };
 

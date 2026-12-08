@@ -15,6 +15,29 @@ describe("design api", () => {
       assert.ok(scout);
       const hulls = await json(await fetch(`${base}/api/designs/hulls`));
       assert.equal(hulls.hulls.length, 41);
+      assert.equal(hulls.hulls.every((hull: { available: boolean }) => hull.available), true);
+      const leviathan = hulls.hulls.find((hull: { id: string }) => hull.id === "leviathan");
+      assert.equal(leviathan?.available, true);
+      const opened = await json(await fetch(`${base}/api/designs/preview`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          id: "preview-leviathan",
+          empireId: "demo",
+          kind: "ship",
+          name: "Leviathan",
+          notes: "",
+          hullId: "leviathan",
+          imageIndex: 0,
+          slots: [],
+          version: 0,
+          createdTurn: 0,
+          libraryVersion: "",
+          ownerKind: "own",
+          obsolete: false,
+        }),
+      }));
+      assert.equal(opened.messages.some((message: { code: string }) => message.code === "E1"), false);
       const parts = await json(await fetch(`${base}/api/designs/parts?hullId=scout&slotIndex=0`));
       assert.ok(parts.parts.some((part: { id: string }) => part.id === "cinder-drive"));
       assert.equal(parts.parts.some((part: { id: string }) => part.id === "laser"), false);
