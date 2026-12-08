@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { ORIGINAL_REFERENCE_SUM, assignSortNumbers, buildLibrary, type LibraryFile } from "../src/research/index.js";
+import { ORIGINAL_REFERENCE_SUM, assignSortNumbers, buildLibrary, initialResearchState, researchProfileFromRace, researchView, type LibraryFile } from "../src/research/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../tech-tree/scale42");
 
@@ -63,6 +63,28 @@ describe("tech library", () => {
       const late = levels.filter((level) => level >= 30);
       assert.ok(levels.some((level) => level >= 40), field);
       assert.ok(late.length >= 6, field);
+    }
+  });
+
+  it("lists the next five unlocks and the level each one needs", () => {
+    assert.equal(built.ok, true);
+    if (!built.ok) return;
+    const profile = researchProfileFromRace(
+      { prt: "JoAT", lrts: [], rates: [1, 1, 1, 1, 1, 1], tech: [0, 0, 0, 0, 0, 0], name: "New race" },
+      built.registry.config,
+    );
+    assert.equal(profile.ok, true);
+    if (!profile.ok) return;
+    const state = initialResearchState({ config: built.registry.config, startingTech: profile.profile.startingTech });
+    const view = researchView({ registry: built.registry, state, profile: profile.profile, resourcesPerTurn: 1000 });
+    const energy = view.fields.find((field) => field.field === "energy");
+    assert.ok(energy);
+    assert.equal(energy.unlocks.length, 5);
+    let previous = energy.level;
+    for (const part of energy.unlocks) {
+      assert.ok(part.level > energy.level);
+      assert.ok(part.level >= previous);
+      previous = part.level;
     }
   });
 

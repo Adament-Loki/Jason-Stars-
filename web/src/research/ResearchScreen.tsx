@@ -10,7 +10,7 @@ import {
 } from "@jason-stars/engine/research/client";
 import { ApiError } from "../api";
 import { subscribeResearchChanged } from "../editor/selection";
-import { applyResearchTurn, fetchResearchState, saveAllocation, type ResearchStateDoc } from "./api";
+import { applyResearchTurn, fetchPart, fetchResearchState, saveAllocation, type PartDocument, type ResearchField, type ResearchStateDoc } from "./api";
 import { PartIcon } from "./icon";
 import { openTechTree } from "./TechTree";
 import "./research.css";
@@ -22,8 +22,13 @@ export function ResearchScreen() {
   const [locks, setLocks] = useState<Record<Field, boolean> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const [detail, setDetail] = useState<PartDocument["part"] | null>(null);
   const docRef = useRef<ResearchStateDoc | null>(null);
   const saveTimer = useRef<number | null>(null);
+  const leaveTimer = useRef<number | null>(null);
+  const detailCache = useRef(new Map<string, PartDocument["part"]>());
 
   useEffect(() => {
     let cancelled = false;
@@ -37,6 +42,7 @@ export function ResearchScreen() {
     return () => {
       cancelled = true;
       if (saveTimer.current !== null) window.clearTimeout(saveTimer.current);
+      if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
     };
   }, []);
 
@@ -47,6 +53,31 @@ export function ResearchScreen() {
         .catch((reason: unknown) => setError(messageOf(reason)));
     });
   }, []);
+
+  useEffect(() => {
+    if (!previewId) {
+      setDetail(null);
+      return;
+    }
+    const cached = detailCache.current.get(previewId);
+    if (cached) {
+      setDetail(cached);
+      return;
+    }
+    let cancelled = false;
+    fetchPart(previewId)
+      .then((document) => {
+        if (cancelled) return;
+        detailCache.current.set(previewId, document.part);
+        setDetail(document.part);
+      })
+      .catch((reason: unknown) => {
+        if (!cancelled) setError(messageOf(reason));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [previewId]);
 
   function adopt(next: ResearchStateDoc) {
     docRef.current = next;
@@ -93,6 +124,11 @@ export function ResearchScreen() {
     const next = redistributeAllocation(allocation, field, value, locks);
     setAllocation(next);
     queue(budget, next, locks);
+  }
+
+  function stepField(field: Field, delta: number) {
+    if (!allocation) return;
+    onField(field, allocation[field] + delta);
   }
 
   function onLock(field: Field) {
@@ -144,6 +180,28 @@ export function ResearchScreen() {
     }
   }
 
+  function showPart(id: string) {
+    if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
+    setPreviewId(id);
+  }
+
+  function leavePart() {
+    if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = window.setTimeout(() => {
+      setPreviewId((current) => (current === pinnedId ? current : null));
+    }, 180);
+  }
+
+  function togglePin(id: string) {
+    if (pinnedId === id) {
+      setPinnedId(null);
+      setPreviewId(null);
+      return;
+    }
+    setPinnedId(id);
+    setPreviewId(id);
+  }
+
   if (!doc || !allocation || !locks) {
     return (
       <section className="research-screen" aria-label="Research">
@@ -154,21 +212,15 @@ export function ResearchScreen() {
   }
 
   const pool = researchPool(doc.resourcesPerTurn, budget);
-  const total = doc.generalized ? 100 : FIELDS.reduce((sum, field) => sum + allocation[field], 0);
-  const levelUps = doc.fields.filter((field) => field.nextCost !== null && field.progress + (doc.projectedShares[field.field] ?? 0) >= field.nextCost);
+  const rows = doc.fields.filter((row): row is ResearchField & { field: Field } => isPrimaryField(row.field));
 
   return (
     <section className="research-screen" aria-label="Research" data-research-screen>
       <header className="research-head">
-        <div>
-          <h2>Research</h2>
-          <p>
-            {doc.name} · {doc.prt}
-            {doc.generalized ? " · Generalized Research" : ""}
-          </p>
-        </div>
-        <p className="research-total" aria-live="polite">
-          Field split {total}%
+        <h2>Research</h2>
+        <p>
+          {doc.name} · {doc.prt}
+          {doc.generalized ? " · Generalized Research" : ""}
         </p>
       </header>
 
@@ -179,21 +231,43 @@ export function ResearchScreen() {
       ) : null}
 
       <div className="research-budget">
-        <label htmlFor="research-budget">Research budget {budget}%</label>
-        <input
-          id="research-budget"
-          type="range"
-          min={0}
-          max={100}
-          step={1}
-          value={budget}
-          aria-valuetext={`${budget}% of empire resources, ${pool.toLocaleString("en-US")} resources`}
-          onChange={(event) => onBudget(Number(event.target.value))}
-        />
-        <p>
-          {budget}% of {doc.resourcesPerTurn.toLocaleString("en-US")} resources → {pool.toLocaleString("en-US")} this turn.
-          {doc.treasury > 0 ? ` Treasury ${doc.treasury.toLocaleString("en-US")}.` : ""}
-        </p>
+        <div className="research-budget-main">
+          <label htmlFor="research-budget">Research budget {budget}%</label>
+          <input
+            id="research-budget"
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={budget}
+            aria-valuetext={`${budget}% of empire resources, ${pool.toLocaleString("en-US")} resources`}
+            onChange={(event) => onBudget(Number(event.target.value))}
+          />
+          <p>
+            {budget}% of {doc.resourcesPerTurn.toLocaleString("en-US")} → {pool.toLocaleString("en-US")} this turn
+            {doc.treasury > 0 ? ` · Treasury ${doc.treasury.toLocaleString("en-US")}` : ""}
+          </p>
+        </div>
+        <ul className="research-splits" aria-label="Field allocation">
+          {rows.map((row) => {
+            const field = row.field;
+            const value = doc.generalized ? weightNumber(row.weightLabel) : allocation[field];
+            const shown = doc.generalized ? (row.weightLabel ?? `${value}%`) : `${allocation[field]}%`;
+            const held = row.locked || doc.generalized || busy;
+            return (
+              <li key={field} className="research-chip">
+                <span>{row.label}</span>
+                <span className="research-chip-value">{shown}</span>
+                <button type="button" className="research-step" aria-label={`Decrease ${row.label}`} disabled={held} onClick={() => stepField(field, -1)}>
+                  Down
+                </button>
+                <button type="button" className="research-step" aria-label={`Increase ${row.label}`} disabled={held} onClick={() => stepField(field, 1)}>
+                  Up
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       {doc.generalized ? (
@@ -231,104 +305,71 @@ export function ResearchScreen() {
       </div>
 
       <ul className="research-fields">
-        {doc.fields.map((row) => {
-          const field = isPrimaryField(row.field) ? row.field : null;
-          if (!field) return null;
+        {rows.map((row) => {
+          const field = row.field;
           const value = doc.generalized ? weightNumber(row.weightLabel) : allocation[field];
           const shown = doc.generalized ? (row.weightLabel ?? `${value}%`) : String(allocation[field]);
-          const progressMax = row.nextCost ?? Math.max(row.progress, 1);
-          const progressPct = row.nextCost === null ? 100 : Math.min(100, (row.progress / progressMax) * 100);
+          const held = row.locked || doc.generalized || busy;
+          const nextLevel = row.nextCost === null ? null : row.level + 1;
+          const resourcesLeft = row.nextCost === null ? null : Math.max(0, row.nextCost - row.progress);
+          const turns = turnsToNext(resourcesLeft, doc.projectedShares[field] ?? 0);
+          const open = previewId !== null && row.unlocks.some((part) => part.id === previewId);
           return (
-            <li key={field} className="research-row">
-              <div className="research-row-main">
-                <div className="research-row-title">
+            <li key={field} className="research-row" onMouseLeave={leavePart}>
+              <div className="research-row-body">
+                <div className="research-facts">
                   <h3>{row.label}</h3>
-                  <span>
-                    Level {row.level} / {row.maxLevel}
-                  </span>
+                  <p>Current Level: {row.level}</p>
+                  <p>Next Level: {nextLevel ?? "—"}</p>
+                  <p>Resources to Next Level: {resourcesLeft === null ? "—" : resourcesLeft.toLocaleString("en-US")}</p>
+                  <p>Turns to Reach next level: {turns}</p>
+                  <p className="research-alloc">
+                    Percent Allocated: {shown}
+                    <button type="button" className="research-step" aria-label={`Decrease ${row.label} allocation`} disabled={held} onClick={() => stepField(field, -1)}>
+                      Down
+                    </button>
+                    <button type="button" className="research-step" aria-label={`Increase ${row.label} allocation`} disabled={held} onClick={() => stepField(field, 1)}>
+                      Up
+                    </button>
+                    <button
+                      type="button"
+                      className="research-step"
+                      aria-pressed={row.locked}
+                      aria-label={`Lock ${row.label}`}
+                      disabled={doc.generalized || busy}
+                      onClick={() => onLock(field)}
+                    >
+                      {row.locked ? "Locked" : "Lock"}
+                    </button>
+                  </p>
+                  {row.lockReason ? <p className="research-lock">{row.lockReason}</p> : null}
                 </div>
-                <div
-                  className="research-meter"
-                  role="progressbar"
-                  aria-label={`${row.label} progress`}
-                  aria-valuemin={0}
-                  aria-valuemax={progressMax}
-                  aria-valuenow={row.progress}
-                >
-                  <span style={{ width: `${progressPct}%` }} />
-                </div>
-                <p className="research-meta">
-                  {row.nextCost === null ? "Maxed" : `Next level ${row.nextCost.toLocaleString("en-US")}`}
-                  {" · "}
-                  {doc.projectedShares[field] ?? 0} this turn
-                  {" · "}
-                  {row.estTurns} turns
-                  {row.unlocks.length > 0 ? (
-                    <span className="next-unlocks">
-                      {" · Next: "}
-                      {row.unlocks.map((part) => (
-                        <span key={part.id} className="next-unlock">
-                          <PartIcon image={part.image} size="sm" />
-                          {part.name}
-                        </span>
-                      ))}
-                    </span>
-                  ) : null}
-                </p>
-                {row.lockReason ? <p className="research-lock">{row.lockReason}</p> : null}
+                <ul className="research-upcoming" aria-label={`Next techs for ${row.label}`}>
+                  {row.unlocks.length === 0 ? <li className="research-upcoming-empty">No further techs</li> : null}
+                  {row.unlocks.map((part) => (
+                    <li key={part.id}>
+                      <button
+                        type="button"
+                        className="research-tech"
+                        aria-pressed={pinnedId === part.id}
+                        onMouseEnter={() => showPart(part.id)}
+                        onFocus={() => showPart(part.id)}
+                        onClick={() => togglePin(part.id)}
+                      >
+                        <PartIcon image={part.image} size="sm" />
+                        <span className="research-tech-level">Level {part.level}</span>
+                        <span className="research-tech-name">{part.name}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="research-row-split">
-                <label htmlFor={`alloc-${field}`}>
-                  Allocation
-                  <input
-                    id={`alloc-${field}`}
-                    type="range"
-                    min={0}
-                    max={100}
-                    step={1}
-                    value={Math.round(value)}
-                    disabled={row.locked || busy}
-                    aria-valuetext={shown}
-                    onChange={(event) => onField(field, Number(event.target.value))}
-                  />
-                </label>
-                <input
-                  className="research-number"
-                  type="number"
-                  min={0}
-                  max={100}
-                  inputMode="numeric"
-                  aria-label={`${row.label} allocation percent`}
-                  value={doc.generalized ? shown.replace("%", "") : allocation[field]}
-                  disabled={row.locked || busy}
-                  onChange={(event) => {
-                    const parsed = Number(event.target.value);
-                    if (Number.isInteger(parsed)) onField(field, parsed);
-                  }}
-                />
-                <button
-                  type="button"
-                  aria-pressed={row.locked}
-                  aria-label={`Lock ${row.label}`}
-                  disabled={doc.generalized || busy}
-                  onClick={() => onLock(field)}
-                >
-                  {row.locked ? "Locked" : "Lock"}
-                </button>
-                <button type="button" disabled={busy || row.locked} onClick={() => onAllIn(field)}>
-                  {doc.generalized ? "Make primary" : "All in"}
-                </button>
-              </div>
+              {open && detail && detail.id === previewId ? <PartSpecs part={detail} pinned={pinnedId === detail.id} /> : null}
             </li>
           );
         })}
       </ul>
 
-      <p className="research-summary">
-        Pool {doc.pool.toLocaleString("en-US")}.{" "}
-        {doc.fields.map((field) => `${field.label} ${doc.projectedShares[field.field] ?? 0}`).join(", ")}.
-        {levelUps.length > 0 ? ` Projected level-ups: ${levelUps.map((field) => field.label).join(", ")}.` : " No projected level-ups."}
-      </p>
       {doc.notices.length > 0 ? (
         <ul className="research-notices">
           {doc.notices.map((notice) => (
@@ -338,6 +379,41 @@ export function ResearchScreen() {
       ) : null}
     </section>
   );
+}
+
+function PartSpecs({ part, pinned }: { part: PartDocument["part"]; pinned: boolean }) {
+  return (
+    <div className="research-specs" role="region" aria-label={`${part.name} specs`}>
+      <PartIcon image={part.image} size="md" />
+      <div>
+        <h3>
+          {part.name}
+          {pinned ? " · pinned" : ""}
+        </h3>
+        <p>{part.description}</p>
+        <p>
+          Mass {part.mass}. Cost {part.cost.resources.toLocaleString("en-US")} resources, {part.cost.ironium} ironium, {part.cost.boranium} boranium, {part.cost.germanium} germanium.
+        </p>
+        {part.stats.length > 0 ? (
+          <ul>
+            {part.stats.map((stat) => (
+              <li key={stat.label}>
+                {stat.label}: {stat.value}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {part.hullRules.length > 0 ? <p>{part.hullRules.join(". ")}.</p> : null}
+      </div>
+    </div>
+  );
+}
+
+function turnsToNext(resourcesLeft: number | null, share: number): string {
+  if (resourcesLeft === null) return "—";
+  if (resourcesLeft === 0) return "0";
+  if (share <= 0) return "—";
+  return String(Math.ceil(resourcesLeft / share));
 }
 
 function recordFrom(doc: ResearchStateDoc, key: "allocation" | "lastTurnAllocation"): Record<Field, number> {
