@@ -8,20 +8,23 @@ import { defineConfig } from "vite";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const imageRoot = path.resolve(here, "../tech-tree/scale42/images");
+const raceImageRoot = path.resolve(here, "../race-icons/images");
 const TECH_IMAGE = /^\/images\/(?:components|hulls)(?:\/128)?\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
+const RACE_IMAGE = /^\/images\/races\/(?:portraits|sigils)(?:\/(?:128|32|16))?\/race-(?:0[1-9]|1\d|2[0-5])\.png$/;
 
 function attachTechImages(server: ViteDevServer | PreviewServer): void {
   server.middlewares.use(serveTechImage);
 }
 
-function serveTechImage(request: Connect.IncomingMessage, response: Connect.ServerResponse, next: Connect.NextFunction): void {
-  const url = (request.url ?? "").split("?")[0] ?? "";
-  if (!TECH_IMAGE.test(url)) {
-    next();
-    return;
-  }
-  const file = path.resolve(imageRoot, url.slice("/images/".length));
-  if (file !== imageRoot && !file.startsWith(`${imageRoot}${path.sep}`)) {
+function sendTile(
+  root: string,
+  relative: string,
+  request: Connect.IncomingMessage,
+  response: Connect.ServerResponse,
+  next: Connect.NextFunction,
+): void {
+  const file = path.resolve(root, relative);
+  if (file !== root && !file.startsWith(`${root}${path.sep}`)) {
     next();
     return;
   }
@@ -40,6 +43,19 @@ function serveTechImage(request: Connect.IncomingMessage, response: Connect.Serv
     }
     createReadStream(file).pipe(response);
   }).catch(() => next());
+}
+
+function serveTechImage(request: Connect.IncomingMessage, response: Connect.ServerResponse, next: Connect.NextFunction): void {
+  const url = (request.url ?? "").split("?")[0] ?? "";
+  if (TECH_IMAGE.test(url)) {
+    sendTile(imageRoot, url.slice("/images/".length), request, response, next);
+    return;
+  }
+  if (RACE_IMAGE.test(url)) {
+    sendTile(raceImageRoot, url.slice("/images/races/".length), request, response, next);
+    return;
+  }
+  next();
 }
 
 function techImages(): Plugin {

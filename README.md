@@ -29,5 +29,6 @@ npm start
 - `backend` — HTTP API, the committed universe, and research state
 - `web` — React map, race wizard, and research screen
 - `tech-tree/scale42` — 42-level research tech tree (250 components, 41 hulls). Player docs: `docs/research-tree.md`. Validate with `npm run validate-tech`.
+- `race-icons` — 25 original race portraits and matching sigils. Players name their own races.
 
 The web client imports `@jason-stars/engine/race` and `@jason-stars/engine/research/client` only. Accounts, WebSockets, and PostgreSQL are not part of this slice.

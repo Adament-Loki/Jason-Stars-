@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { dirname, extname, join, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   SCHEMA_VERSION,
   errorDocument,
@@ -176,6 +177,7 @@ async function handle(
 
   if (request.method === "GET" || request.method === "HEAD") {
     if (await serveTechImage(request, response, tech.root, path)) return;
+    if (await serveRaceImage(request, response, path)) return;
   }
 
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -253,6 +255,11 @@ async function readBody(request: IncomingMessage): Promise<string> {
 }
 
 const TECH_IMAGE = /^\/images\/(?:components|hulls)(?:\/128)?\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
+const RACE_IMAGE = /^\/images\/races\/(?:portraits|sigils)(?:\/(?:128|32|16))?\/race-(?:0[1-9]|1\d|2[0-5])\.png$/;
+
+function raceImageDir(): string {
+  return resolve(dirname(fileURLToPath(import.meta.url)), "../../race-icons/images");
+}
 
 async function serveTechImage(
   request: IncomingMessage,
@@ -265,6 +272,24 @@ async function serveTechImage(
   const filePath = resolve(root, `.${pathname}`);
   const images = `${root}${sep}images${sep}`;
   if (!filePath.startsWith(images)) return false;
+  const body = await readFile(filePath).catch(() => undefined);
+  if (!body) {
+    sendJson(response, 404, errorDocument("invalidMessage", "notFound"));
+    return true;
+  }
+  writeBytes(response, request.method === "HEAD", body, "image/png", "public, max-age=86400");
+  return true;
+}
+
+async function serveRaceImage(
+  request: IncomingMessage,
+  response: ServerResponse,
+  pathname: string,
+): Promise<boolean> {
+  if (!RACE_IMAGE.test(pathname)) return false;
+  const root = raceImageDir();
+  const filePath = resolve(root, pathname.slice("/images/races/".length));
+  if (!filePath.startsWith(`${root}${sep}`)) return false;
   const body = await readFile(filePath).catch(() => undefined);
   if (!body) {
     sendJson(response, 404, errorDocument("invalidMessage", "notFound"));

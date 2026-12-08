@@ -30,7 +30,9 @@ import {
   innate,
   integCluster,
   packageValue,
+  RACE_ICON_COUNT,
   raceFromJson,
+  raceIconId,
   raceToJson,
   techCurve,
   terms,
@@ -766,6 +768,21 @@ describe("16.6 validation, boundaries, and properties", () => {
     assert.equal(balance(loaded), balance(original));
     assert.equal(balance(loaded), 80);
     for (const field of TECH_FIELDS) assert.equal(typeof field, "string");
+  });
+
+  it("falls back to the first portrait when a saved icon is out of range", () => {
+    assert.equal(RACE_ICON_COUNT, 25);
+    assert.equal(raceIconId(0), "race-01");
+    assert.equal(raceIconId(24), "race-25");
+    const saved = raceFromJson({ ...JOAT_JSON, icon: 40 });
+    assert.equal(saved.icon, 40);
+    assert.equal(raceIconId(saved.icon), "race-01");
+    assert.equal(raceIconId(-1), "race-01");
+    assert.equal(raceIconId(8.5), "race-01");
+    assert.equal(raceIconId(Number.NaN), "race-01");
+    const encoded = raceToJson(saved);
+    assert.equal(encoded.icon, 40);
+    assert.equal(raceIconId(raceFromJson(encoded).icon), "race-01");
   });
 
   it("does not depend on LRT order, rate order, or toggling a baked trait", () => {

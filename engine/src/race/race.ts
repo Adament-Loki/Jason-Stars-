@@ -66,6 +66,18 @@ function tech6(value: Tech6): Tech6 {
   return [value[0], value[1], value[2], value[3], value[4], value[5]];
 }
 
+/** Portraits and sigils shipped in race-icons, race-01 through race-25. */
+export const RACE_ICON_COUNT = 25;
+
+/**
+ * `race.icon` to `"race-01"`..`"race-25"`.
+ * Out-of-range or non-integer values fall back to the first portrait.
+ */
+export function raceIconId(icon: number): string {
+  const index = Number.isInteger(icon) && icon >= 0 && icon < RACE_ICON_COUNT ? icon : 0;
+  return `race-${String(index + 1).padStart(2, "0")}`;
+}
+
 export function defaultRace(prt: PrtId = "JoAT"): Race {
   const def = PRTS_BY_ID[prt];
   return {

@@ -1,0 +1,718 @@
+{
+  "race-01": {
+    "clusters": [
+      [
+        "#013279",
+        302362
+      ],
+      [
+        "#D0D1D3",
+        45522
+      ]
+    ],
+    "inks": [
+      [
+        "#013279",
+        302362
+      ],
+      [
+        "#D0D1D3",
+        45522
+      ]
+    ],
+    "palette": [
+      "#013279",
+      "#D0D1D3"
+    ],
+    "source_background": "white",
+    "source": "raw/race-01.jpg"
+  },
+  "race-02": {
+    "clusters": [
+      [
+        "#0E6C3F",
+        165849
+      ],
+      [
+        "#CB9233",
+        46081
+      ],
+      [
+        "#C9B074",
+        4722
+      ]
+    ],
+    "inks": [
+      [
+        "#0E6C3F",
+        165849
+      ],
+      [
+        "#CB9233",
+        50803
+      ]
+    ],
+    "palette": [
+      "#0E6C3F",
+      "#CB9233"
+    ],
+    "source_background": "white",
+    "source": "raw/race-02.jpg"
+  },
+  "race-03": {
+    "clusters": [
+      [
+        "#0245A1",
+        184636
+      ],
+      [
+        "#D0142B",
+        68568
+      ]
+    ],
+    "inks": [
+      [
+        "#0245A1",
+        184636
+      ],
+      [
+        "#D0142B",
+        68568
+      ]
+    ],
+    "palette": [
+      "#0245A1",
+      "#D0142B"
+    ],
+    "source_background": "white",
+    "source": "raw/race-03.jpg"
+  },
+  "race-04": {
+    "clusters": [
+      [
+        "#017287",
+        229912
+      ],
+      [
+        "#04D5F1",
+        28109
+      ]
+    ],
+    "inks": [
+      [
+        "#017287",
+        258021
+      ]
+    ],
+    "palette": [
+      "#007287",
+      "#00D6F2"
+    ],
+    "source_background": "white",
+    "source": "raw/race-04.jpg"
+  },
+  "race-05": {
+    "clusters": [
+      [
+        "#5F2897",
+        169223
+      ],
+      [
+        "#49CCF8",
+        83015
+      ]
+    ],
+    "inks": [
+      [
+        "#5F2897",
+        169223
+      ],
+      [
+        "#49CCF8",
+        83015
+      ]
+    ],
+    "palette": [
+      "#5F2897",
+      "#49CCF8"
+    ],
+    "source_background": "white",
+    "source": "raw/race-05.jpg"
+  },
+  "race-06": {
+    "clusters": [
+      [
+        "#C6C6C8",
+        319537
+      ],
+      [
+        "#21BBF7",
+        26047
+      ]
+    ],
+    "inks": [
+      [
+        "#C6C6C8",
+        319537
+      ],
+      [
+        "#21BBF7",
+        26047
+      ]
+    ],
+    "palette": [
+      "#C6C6C8",
+      "#21BBF7"
+    ],
+    "source_background": "black",
+    "source": "raw/race-06.jpg"
+  },
+  "race-07": {
+    "clusters": [
+      [
+        "#725D2E",
+        320767
+      ],
+      [
+        "#C78729",
+        87855
+      ]
+    ],
+    "inks": [
+      [
+        "#725D2E",
+        408622
+      ]
+    ],
+    "palette": [
+      "#6E5A2E",
+      "#C68527"
+    ],
+    "source_background": "white",
+    "source": "raw/race-07.jpg"
+  },
+  "race-08": {
+    "clusters": [
+      [
+        "#FEC302",
+        156259
+      ],
+      [
+        "#007AFB",
+        93487
+      ],
+      [
+        "#F7D552",
+        6283
+      ],
+      [
+        "#2E81BA",
+        3969
+      ]
+    ],
+    "inks": [
+      [
+        "#FEC302",
+        162542
+      ],
+      [
+        "#007AFB",
+        97456
+      ]
+    ],
+    "palette": [
+      "#FEC302",
+      "#007AFB"
+    ],
+    "source_background": "white",
+    "source": "raw/race-08.jpg"
+  },
+  "race-09": {
+    "clusters": [
+      [
+        "#C81326",
+        199062
+      ],
+      [
+        "#F3E3C9",
+        170098
+      ]
+    ],
+    "inks": [
+      [
+        "#C81326",
+        199062
+      ],
+      [
+        "#F3E3C9",
+        170098
+      ]
+    ],
+    "palette": [
+      "#C81326",
+      "#F3E3C9"
+    ],
+    "source_background": "black",
+    "source": "raw/race-09.jpg"
+  },
+  "race-10": {
+    "clusters": [
+      [
+        "#5D923D",
+        189166
+      ],
+      [
+        "#855A31",
+        39324
+      ],
+      [
+        "#84AA69",
+        3771
+      ]
+    ],
+    "inks": [
+      [
+        "#5D923D",
+        192937
+      ],
+      [
+        "#855A31",
+        39324
+      ]
+    ],
+    "palette": [
+      "#5D923D",
+      "#855A31"
+    ],
+    "source_background": "white",
+    "source": "raw/race-10.jpg"
+  },
+  "race-11": {
+    "clusters": [
+      [
+        "#0BC2BD",
+        383006
+      ],
+      [
+        "#C00979",
+        46979
+      ]
+    ],
+    "inks": [
+      [
+        "#0BC2BD",
+        383006
+      ],
+      [
+        "#C00979",
+        46979
+      ]
+    ],
+    "palette": [
+      "#0BC2BD",
+      "#C00979"
+    ],
+    "source_background": "white",
+    "source": "raw/race-11.jpg"
+  },
+  "race-12": {
+    "clusters": [
+      [
+        "#7E8389",
+        249032
+      ],
+      [
+        "#475057",
+        159733
+      ],
+      [
+        "#F2731E",
+        21352
+      ]
+    ],
+    "inks": [
+      [
+        "#7E8389",
+        408765
+      ],
+      [
+        "#F2731E",
+        21352
+      ]
+    ],
+    "palette": [
+      "#7E8389",
+      "#F1741F"
+    ],
+    "source_background": "white",
+    "source": "raw/race-12.jpg"
+  },
+  "race-13": {
+    "clusters": [
+      [
+        "#96155B",
+        350360
+      ],
+      [
+        "#EFAE2B",
+        14412
+      ]
+    ],
+    "inks": [
+      [
+        "#96155B",
+        350360
+      ],
+      [
+        "#EFAE2B",
+        14412
+      ]
+    ],
+    "palette": [
+      "#96155B",
+      "#EFAE2B"
+    ],
+    "source_background": "white",
+    "source": "raw/race-13.jpg"
+  },
+  "race-14": {
+    "clusters": [
+      [
+        "#7C33D6",
+        301345
+      ],
+      [
+        "#D71A3C",
+        12142
+      ],
+      [
+        "#9E73D4",
+        6336
+      ]
+    ],
+    "inks": [
+      [
+        "#7C33D6",
+        307681
+      ],
+      [
+        "#D71A3C",
+        12142
+      ]
+    ],
+    "palette": [
+      "#7C33D6",
+      "#D71A3C"
+    ],
+    "source_background": "white",
+    "source": "raw/race-14.jpg"
+  },
+  "race-15": {
+    "clusters": [
+      [
+        "#485B6C",
+        427952
+      ],
+      [
+        "#5AE6FC",
+        13841
+      ]
+    ],
+    "inks": [
+      [
+        "#485B6C",
+        427952
+      ],
+      [
+        "#5AE6FC",
+        13841
+      ]
+    ],
+    "palette": [
+      "#485B6C",
+      "#5AE6FC"
+    ],
+    "source_background": "white",
+    "source": "raw/race-15.jpg"
+  },
+  "race-16": {
+    "clusters": [
+      [
+        "#530E93",
+        249338
+      ],
+      [
+        "#07F8FD",
+        13313
+      ]
+    ],
+    "inks": [
+      [
+        "#530E93",
+        249338
+      ],
+      [
+        "#07F8FD",
+        13313
+      ]
+    ],
+    "palette": [
+      "#530E93",
+      "#07F8FD"
+    ],
+    "source_background": "white",
+    "source": "raw/race-16.jpg"
+  },
+  "race-17": {
+    "clusters": [
+      [
+        "#1E8069",
+        304452
+      ],
+      [
+        "#EDB321",
+        54556
+      ]
+    ],
+    "inks": [
+      [
+        "#1E8069",
+        304452
+      ],
+      [
+        "#EDB321",
+        54556
+      ]
+    ],
+    "palette": [
+      "#1E8069",
+      "#EDB321"
+    ],
+    "source_background": "white",
+    "source": "raw/race-17.jpg"
+  },
+  "race-18": {
+    "clusters": [
+      [
+        "#025158",
+        324508
+      ],
+      [
+        "#AD7D3C",
+        175774
+      ]
+    ],
+    "inks": [
+      [
+        "#025158",
+        324508
+      ],
+      [
+        "#AD7D3C",
+        175774
+      ]
+    ],
+    "palette": [
+      "#025158",
+      "#AD7D3C"
+    ],
+    "source_background": "white",
+    "source": "raw/race-18.jpg"
+  },
+  "race-19": {
+    "clusters": [
+      [
+        "#057F50",
+        301114
+      ],
+      [
+        "#88D7A5",
+        82140
+      ]
+    ],
+    "inks": [
+      [
+        "#057F50",
+        383254
+      ]
+    ],
+    "palette": [
+      "#047F50",
+      "#87D7A4"
+    ],
+    "source_background": "white",
+    "source": "raw/race-19.jpg"
+  },
+  "race-20": {
+    "clusters": [
+      [
+        "#AB99CD",
+        189803
+      ],
+      [
+        "#747E8A",
+        158235
+      ]
+    ],
+    "inks": [
+      [
+        "#AB99CD",
+        189803
+      ],
+      [
+        "#747E8A",
+        158235
+      ]
+    ],
+    "palette": [
+      "#AB99CD",
+      "#747E8A"
+    ],
+    "source_background": "white",
+    "source": "raw/race-20.jpg"
+  },
+  "race-21": {
+    "clusters": [
+      [
+        "#FE606C",
+        234913
+      ],
+      [
+        "#23CDDC",
+        19365
+      ],
+      [
+        "#FB959C",
+        5998
+      ]
+    ],
+    "inks": [
+      [
+        "#FE606C",
+        240911
+      ],
+      [
+        "#23CDDC",
+        19365
+      ]
+    ],
+    "palette": [
+      "#FE606C",
+      "#23CDDC"
+    ],
+    "source_background": "white",
+    "source": "raw/race-21.jpg"
+  },
+  "race-22": {
+    "clusters": [
+      [
+        "#A0A1A5",
+        197163
+      ],
+      [
+        "#0287EA",
+        36883
+      ]
+    ],
+    "inks": [
+      [
+        "#A0A1A5",
+        197163
+      ],
+      [
+        "#0287EA",
+        36883
+      ]
+    ],
+    "palette": [
+      "#A0A1A5",
+      "#0287EA"
+    ],
+    "source_background": "white",
+    "source": "raw/race-22.jpg"
+  },
+  "race-23": {
+    "clusters": [
+      [
+        "#8E61D6",
+        189616
+      ],
+      [
+        "#B49BDA",
+        4370
+      ]
+    ],
+    "inks": [
+      [
+        "#8E61D6",
+        193986
+      ]
+    ],
+    "palette": [
+      "#D7B7F8",
+      "#9546F4"
+    ],
+    "source_background": "white",
+    "source": "raw/race-23.jpg"
+  },
+  "race-24": {
+    "clusters": [
+      [
+        "#04ADB7",
+        168027
+      ],
+      [
+        "#EA0675",
+        159979
+      ],
+      [
+        "#CC3687",
+        4340
+      ]
+    ],
+    "inks": [
+      [
+        "#04ADB7",
+        168027
+      ],
+      [
+        "#EA0675",
+        164319
+      ]
+    ],
+    "palette": [
+      "#04ADB7",
+      "#EA0675"
+    ],
+    "source_background": "white",
+    "source": "raw/race-24.jpg"
+  },
+  "race-25": {
+    "clusters": [
+      [
+        "#A55B2D",
+        185314
+      ],
+      [
+        "#107D50",
+        86581
+      ]
+    ],
+    "inks": [
+      [
+        "#A55B2D",
+        185314
+      ],
+      [
+        "#107D50",
+        86581
+      ]
+    ],
+    "palette": [
+      "#A55B2D",
+      "#107D50"
+    ],
+    "source_background": "white",
+    "source": "raw/race-25.jpg"
+  }
+}
