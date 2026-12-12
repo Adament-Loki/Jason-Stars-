@@ -7,17 +7,23 @@ type View = {
   offsetY: number;
 };
 
+type SpacePoint = { x: number; y: number };
+
 const PAD = 36;
 const CLICK_SLOP = 4;
 
 export function MapCanvas({
   universe,
   selectedId,
+  selectedPoint,
   onSelect,
+  onSelectPoint,
 }: {
   universe: Universe;
   selectedId: string | null;
-  onSelect: (planet: Planet) => void;
+  selectedPoint: SpacePoint | null;
+  onSelect: (planet: Planet | null) => void;
+  onSelectPoint: (point: SpacePoint) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewRef = useRef<View>({ scale: 1, offsetX: 0, offsetY: 0 });
@@ -44,7 +50,7 @@ export function MapCanvas({
     }
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(context, width, height, universe, viewRef.current, selectedId);
+    paint(context, width, height, universe, viewRef.current, selectedId, selectedPoint);
   };
 
   useEffect(() => {
@@ -79,17 +85,21 @@ export function MapCanvas({
         event.clientX - rect.left,
         event.clientY - rect.top,
         event.deltaY < 0 ? 1.12 : 1 / 1.12,
+        canvas.clientWidth,
+        canvas.clientHeight,
+        universe.size.x,
+        universe.size.y,
       );
       drawRef.current();
     };
 
     canvas.addEventListener("wheel", onWheel, { passive: false });
     return () => canvas.removeEventListener("wheel", onWheel);
-  }, []);
+  }, [universe]);
 
   useEffect(() => {
     drawRef.current();
-  }, [selectedId]);
+  }, [selectedId, selectedPoint]);
 
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
@@ -100,6 +110,10 @@ export function MapCanvas({
       canvas.clientWidth / 2,
       canvas.clientHeight / 2,
       factor,
+      canvas.clientWidth,
+      canvas.clientHeight,
+      universe.size.x,
+      universe.size.y,
     );
     drawRef.current();
   }
@@ -108,7 +122,7 @@ export function MapCanvas({
     <div className="map-stage">
       <canvas
         ref={canvasRef}
-        aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets, opposite edges connected`}
+        aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets. Click a point to read its coordinates.`}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           dragRef.current = {
@@ -122,7 +136,8 @@ export function MapCanvas({
         }}
         onPointerMove={(event) => {
           const drag = dragRef.current;
-          if (!drag || drag.id !== event.pointerId) return;
+          const canvas = canvasRef.current;
+          if (!drag || !canvas || drag.id !== event.pointerId) return;
           if (!drag.moved) {
             const dx = event.clientX - drag.originX;
             const dy = event.clientY - drag.originY;
@@ -133,6 +148,7 @@ export function MapCanvas({
           viewRef.current.offsetY += event.clientY - drag.y;
           drag.x = event.clientX;
           drag.y = event.clientY;
+          clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
           drawRef.current();
         }}
         onPointerUp={(event) => {
@@ -142,8 +158,16 @@ export function MapCanvas({
           if (drag.moved) return;
           const canvas = canvasRef.current;
           if (!canvas) return;
+          const point = pointAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
+          if (!point) return;
           const planet = planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
-          if (planet) onSelect(planet);
+          if (planet) {
+            onSelect(planet);
+            onSelectPoint({ x: planet.x, y: planet.y });
+            return;
+          }
+          onSelect(null);
+          onSelectPoint(point);
         }}
         onPointerCancel={(event) => {
           if (dragRef.current?.id === event.pointerId) dragRef.current = null;
@@ -173,6 +197,20 @@ type Drag = {
   moved: boolean;
 };
 
+function pointAt(
+  canvas: HTMLCanvasElement,
+  universe: Universe,
+  view: View,
+  clientX: number,
+  clientY: number,
+): SpacePoint | null {
+  const rect = canvas.getBoundingClientRect();
+  const x = (clientX - rect.left - view.offsetX) / view.scale;
+  const y = universe.size.y - (clientY - rect.top - view.offsetY) / view.scale;
+  if (x < 0 || y < 0 || x > universe.size.x || y > universe.size.y) return null;
+  return { x, y };
+}
+
 function planetAt(
   canvas: HTMLCanvasElement,
   universe: Universe,
@@ -187,25 +225,15 @@ function planetAt(
   const reach2 = reach * reach;
   let best: Planet | null = null;
   let bestDistance = reach2;
-  const copies = visibleCopies(view, canvas.clientWidth, canvas.clientHeight, universe.size);
 
   for (const planet of universe.planets) {
-    for (let copyX = copies.xMin; copyX <= copies.xMax; copyX += 1) {
-      for (let copyY = copies.yMin; copyY <= copies.yMax; copyY += 1) {
-      const { sx, sy } = toScreen(
-        planet.x + copyX * universe.size.x,
-        planet.y + copyY * universe.size.y,
-        universe.size.y,
-        view,
-      );
-      const dx = sx - x;
-      const dy = sy - y;
-      const distance = dx * dx + dy * dy;
-      if (distance <= bestDistance) {
-        bestDistance = distance;
-        best = planet;
-      }
-      }
+    const { sx, sy } = toScreen(planet.x, planet.y, universe.size.y, view);
+    const dx = sx - x;
+    const dy = sy - y;
+    const distance = dx * dx + dy * dy;
+    if (distance <= bestDistance) {
+      bestDistance = distance;
+      best = planet;
     }
   }
 
@@ -214,29 +242,6 @@ function planetAt(
 
 function planetRadius(view: View): number {
   return Math.min(2.5, Math.max(0.8, 5 * view.scale * 0.28));
-}
-
-type Copies = { xMin: number; xMax: number; yMin: number; yMax: number };
-
-function visibleCopies(
-  view: View,
-  width: number,
-  height: number,
-  size: { x: number; y: number; wrapX: boolean; wrapY: boolean },
-): Copies {
-  const worldLeft = (0 - view.offsetX) / view.scale;
-  const worldRight = (width - view.offsetX) / view.scale;
-  const yAt = (screenY: number) => size.y - (screenY - view.offsetY) / view.scale;
-  const worldTop = yAt(0);
-  const worldBottom = yAt(height);
-  const lowY = Math.min(worldTop, worldBottom);
-  const highY = Math.max(worldTop, worldBottom);
-  return {
-    xMin: size.wrapX ? Math.floor(worldLeft / size.x) : 0,
-    xMax: size.wrapX ? Math.floor((worldRight - 1e-9) / size.x) : 0,
-    yMin: size.wrapY ? Math.floor(lowY / size.y) : 0,
-    yMax: size.wrapY ? Math.floor(highY / size.y) : 0,
-  };
 }
 
 function toScreen(x: number, y: number, extentY: number, view: View): { sx: number; sy: number } {
@@ -256,12 +261,32 @@ function fitView(width: number, height: number, extentX: number, extentY: number
   };
 }
 
-function zoomAt(view: View, fitScale: number, x: number, y: number, factor: number): void {
-  const next = clamp(view.scale * factor, fitScale * 0.85, fitScale * 48);
+function zoomAt(
+  view: View,
+  fitScale: number,
+  x: number,
+  y: number,
+  factor: number,
+  width: number,
+  height: number,
+  extentX: number,
+  extentY: number,
+): void {
+  const next = clamp(view.scale * factor, fitScale, fitScale * 48);
   const ratio = next / view.scale;
   view.offsetX = x - (x - view.offsetX) * ratio;
   view.offsetY = y - (y - view.offsetY) * ratio;
   view.scale = next;
+  clampView(view, width, height, extentX, extentY);
+}
+
+function clampView(view: View, width: number, height: number, extentX: number, extentY: number): void {
+  const mapWidth = extentX * view.scale;
+  const mapHeight = extentY * view.scale;
+  if (mapWidth <= width) view.offsetX = (width - mapWidth) / 2;
+  else view.offsetX = Math.min(0, Math.max(width - mapWidth, view.offsetX));
+  if (mapHeight <= height) view.offsetY = (height - mapHeight) / 2;
+  else view.offsetY = Math.min(0, Math.max(height - mapHeight, view.offsetY));
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -275,109 +300,92 @@ function paint(
   universe: Universe,
   view: View,
   selectedId: string | null,
+  selectedPoint: SpacePoint | null,
 ): void {
   const extentX = universe.size.x;
   const extentY = universe.size.y;
-  const wrapX = universe.size.wrapX;
-  const wrapY = universe.size.wrapY;
   const project = (x: number, y: number) => toScreen(x, y, extentY, view);
-  const worldLeft = wrapX ? (0 - view.offsetX) / view.scale : 0;
-  const worldRight = wrapX ? (width - view.offsetX) / view.scale : extentX;
-  const yAt = (screenY: number) => extentY - (screenY - view.offsetY) / view.scale;
-  const worldTop = wrapY ? yAt(0) : extentY;
-  const worldBottom = wrapY ? yAt(height) : 0;
-  const copies = visibleCopies(view, width, height, universe.size);
+  const origin = project(0, 0);
+  const far = project(extentX, extentY);
+  const left = Math.min(origin.sx, far.sx);
+  const top = Math.min(origin.sy, far.sy);
+  const mapWidth = Math.abs(far.sx - origin.sx);
+  const mapHeight = Math.abs(far.sy - origin.sy);
 
   context.fillStyle = "#070b14";
   context.fillRect(0, 0, width, height);
 
+  context.save();
+  context.beginPath();
+  context.rect(left, top, mapWidth, mapHeight);
+  context.clip();
+
   context.beginPath();
   context.strokeStyle = "rgba(186, 204, 230, 0.14)";
   context.lineWidth = 1;
-  const firstColumn = Math.floor(Math.min(worldLeft, worldRight) / 100) * 100;
-  const lastColumn = Math.max(worldLeft, worldRight);
-  for (let ly = firstColumn; ly <= lastColumn; ly += 100) {
-    const from = project(ly, worldBottom);
-    const to = project(ly, worldTop);
+  for (let ly = 0; ly <= extentX; ly += 100) {
+    const from = project(ly, 0);
+    const to = project(ly, extentY);
     context.moveTo(from.sx, from.sy);
     context.lineTo(to.sx, to.sy);
   }
-  const firstRow = Math.floor(Math.min(worldBottom, worldTop) / 100) * 100;
-  const lastRow = Math.max(worldBottom, worldTop);
-  for (let ly = firstRow; ly <= lastRow; ly += 100) {
-    const from = project(worldLeft, ly);
-    const to = project(worldRight, ly);
+  for (let ly = 0; ly <= extentY; ly += 100) {
+    const from = project(0, ly);
+    const to = project(extentX, ly);
     context.moveTo(from.sx, from.sy);
     context.lineTo(to.sx, to.sy);
   }
   context.stroke();
 
-  const origin = project(0, 0);
-  const far = project(extentX, extentY);
-  context.strokeStyle = "rgba(232, 238, 248, 0.72)";
-  context.lineWidth = 1.5;
-  context.beginPath();
-  if (!wrapY) {
-    const topFrom = project(worldLeft, extentY);
-    const topTo = project(worldRight, extentY);
-    const bottomFrom = project(worldLeft, 0);
-    const bottomTo = project(worldRight, 0);
-    context.moveTo(topFrom.sx, topFrom.sy);
-    context.lineTo(topTo.sx, topTo.sy);
-    context.moveTo(bottomFrom.sx, bottomFrom.sy);
-    context.lineTo(bottomTo.sx, bottomTo.sy);
-  }
-  if (!wrapX) {
-    const leftFrom = project(0, worldBottom);
-    const leftTo = project(0, worldTop);
-    const rightFrom = project(extentX, worldBottom);
-    const rightTo = project(extentX, worldTop);
-    context.moveTo(leftFrom.sx, leftFrom.sy);
-    context.lineTo(leftTo.sx, leftTo.sy);
-    context.moveTo(rightFrom.sx, rightFrom.sy);
-    context.lineTo(rightTo.sx, rightTo.sy);
-  }
-  context.stroke();
-
-  // One dot per planet. The closest pair in a cluster is about 5 ly apart.
-  // Keep the dot under a third of that gap so neighbors stay separate,
-  // and do not shrink it below a visible point. Copies repeat across both
-  // seams so the board continues instead of stopping.
   const radius = planetRadius(view);
-  const selected: Array<{ sx: number; sy: number }> = [];
+  let selected: { sx: number; sy: number } | null = null;
   context.fillStyle = "#f5f8ff";
   for (const planet of universe.planets) {
-    for (let copyX = copies.xMin; copyX <= copies.xMax; copyX += 1) {
-      for (let copyY = copies.yMin; copyY <= copies.yMax; copyY += 1) {
-      const point = project(planet.x + copyX * extentX, planet.y + copyY * extentY);
-      if (planet.homeworld) {
-        context.beginPath();
-        context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
-        context.strokeStyle = "#e6b34a";
-        context.lineWidth = 1.5;
-        context.stroke();
-        context.fillStyle = "#e6b34a";
-        context.beginPath();
-        context.arc(point.sx, point.sy, Math.max(radius, 2.2), 0, Math.PI * 2);
-        context.fill();
-        context.fillStyle = "#f5f8ff";
-      } else {
-        context.beginPath();
-        context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
-        context.fill();
-      }
-      if (planet.id === selectedId) selected.push(point);
-      }
+    const point = project(planet.x, planet.y);
+    if (planet.homeworld) {
+      context.beginPath();
+      context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
+      context.strokeStyle = "#e6b34a";
+      context.lineWidth = 1.5;
+      context.stroke();
+      context.fillStyle = "#e6b34a";
+      context.beginPath();
+      context.arc(point.sx, point.sy, Math.max(radius, 2.2), 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#f5f8ff";
+    } else {
+      context.beginPath();
+      context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+      context.fill();
     }
+    if (planet.id === selectedId) selected = point;
   }
 
-  context.strokeStyle = "#8eb6ff";
-  context.lineWidth = 1.5;
-  for (const point of selected) {
+  if (selected) {
+    context.strokeStyle = "#8eb6ff";
+    context.lineWidth = 1.5;
     context.beginPath();
-    context.arc(point.sx, point.sy, radius + 4, 0, Math.PI * 2);
+    context.arc(selected.sx, selected.sy, radius + 4, 0, Math.PI * 2);
     context.stroke();
   }
+
+  if (selectedPoint) {
+    const mark = project(selectedPoint.x, selectedPoint.y);
+    context.strokeStyle = "#d7e4ff";
+    context.lineWidth = 1.25;
+    context.beginPath();
+    context.moveTo(mark.sx - 9, mark.sy);
+    context.lineTo(mark.sx + 9, mark.sy);
+    context.moveTo(mark.sx, mark.sy - 9);
+    context.lineTo(mark.sx, mark.sy + 9);
+    context.stroke();
+  }
+
+  context.restore();
+
+  context.strokeStyle = "rgba(232, 238, 248, 0.72)";
+  context.lineWidth = 1.5;
+  context.strokeRect(left, top, mapWidth, mapHeight);
 
   context.fillStyle = "#b7c4d6";
   context.font = "12px 'Segoe UI', sans-serif";
