@@ -85,6 +85,10 @@ function copyAxis(values: Axis3): Axis3 {
   return [values[0], values[1], values[2]];
 }
 
+/** Band a new race starts with. Toggling Immune puts this axis back on it. */
+const HAB_LO = 40;
+const HAB_HI = 160;
+
 function moveBand(lo: number, hi: number, delta: number): [number, number] {
   let nextLo = lo + delta;
   let nextHi = hi + delta;
@@ -506,7 +510,11 @@ function HabPage({ editor }: { editor: Editor }) {
             onImmune={(immune) => {
               const imm: Race["imm"] = [race.imm[0], race.imm[1], race.imm[2]];
               imm[index] = immune;
-              setRace({ ...race, imm });
+              const nextLo = copyAxis(race.lo);
+              const nextHi = copyAxis(race.hi);
+              nextLo[index] = HAB_LO;
+              nextHi[index] = HAB_HI;
+              setRace({ ...race, imm, lo: nextLo, hi: nextHi });
             }}
           />
         ))}
@@ -521,9 +529,11 @@ function HabPage({ editor }: { editor: Editor }) {
         onChange={(growthRate) => setRace({ ...race, growth: growthRate })}
       />
       <p className="hab-odds">
-        {odds > 0
-          ? `1 in ${odds} planets will be habitable to your race.`
-          : "No planets will be habitable to your race."}
+        {odds === 1
+          ? "All planets will be habitable by you."
+          : odds > 0
+            ? `1 in ${odds} planets will be habitable to your race.`
+            : "No planets will be habitable to your race."}
       </p>
     </>
   );
