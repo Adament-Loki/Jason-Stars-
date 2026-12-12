@@ -23,10 +23,15 @@ const MINERALS = [
 export function PlanetSummary({ planet }: { planet: Planet }) {
   return (
     <aside className="planet-summary" aria-label={`${planet.name} summary`}>
-      <h2>
-        {planet.name}
-        {planet.homeworld ? <span className="homeworld-tag">Homeworld</span> : null}
-      </h2>
+      <div>
+        <h2>
+          {planet.name}
+          {planet.homeworld ? <span className="homeworld-tag">Homeworld</span> : null}
+        </h2>
+        <p className="planet-coords">
+          {planet.x.toLocaleString("en-US", { maximumFractionDigits: 1 })} × {planet.y.toLocaleString("en-US", { maximumFractionDigits: 1 })} ly
+        </p>
+      </div>
       <div className="planet-groups">
         <div className="planet-group">
           {ATTRIBUTES.map((attribute) => (

@@ -37,6 +37,7 @@ function GameApp() {
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedPoint, setSelectedPoint] = useState<{ x: number; y: number } | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
   const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer" | "sandbox">("universe");
   const [battleLab, setBattleLab] = useState(false);
@@ -112,6 +113,7 @@ function GameApp() {
       const next = await generateUniverse(nextSize, nextSeed, nextPlayers);
       setUniverse(next);
       setSelectedId(null);
+      setSelectedPoint(null);
       setSize(next.size.name);
       setSeedText(String(next.seed));
     } catch (reason) {
@@ -266,9 +268,11 @@ function GameApp() {
             <MapCanvas
               universe={universe}
               selectedId={selected?.id ?? null}
-              onSelect={(planet: Planet) => setSelectedId(planet.id)}
+              selectedPoint={selectedPoint}
+              onSelect={(planet: Planet | null) => setSelectedId(planet?.id ?? null)}
+              onSelectPoint={setSelectedPoint}
             />
-            {selected ? <PlanetSummary planet={selected} /> : null}
+            {selected ? <PlanetSummary planet={selected} /> : selectedPoint ? <SpacePoint point={selectedPoint} /> : null}
           </div>
         ) : (
           <div className="map-empty">
@@ -285,6 +289,18 @@ function GameApp() {
       {wizardOpen ? <RaceWizard onClose={() => setWizardOpen(false)} /> : null}
     </div>
   );
+}
+
+function SpacePoint({ point }: { point: { x: number; y: number } }) {
+  return (
+    <p className="planet-summary space-point">
+      {formatLy(point.x)} × {formatLy(point.y)} ly
+    </p>
+  );
+}
+
+function formatLy(value: number): string {
+  return value.toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 0 });
 }
 
 function labelFor(name: string): string {
