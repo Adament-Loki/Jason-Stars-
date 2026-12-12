@@ -395,7 +395,8 @@ function LrtPage({ editor }: { editor: Editor }) {
   const { race, setRace, errors } = editor;
   const duplicate = errorsMatching(errors, "unknown or duplicate LRT");
   const forbidden = errors.filter((error) => error.includes("cannot take"));
-  const grText = useGrSplitText();
+  const [notedId, setNotedId] = useState<string | null>(null);
+  const noted = LRTS.find((lrt) => lrt.id === notedId) ?? null;
   return (
     <>
       {duplicate.map((error) => (
@@ -403,70 +404,81 @@ function LrtPage({ editor }: { editor: Editor }) {
           {error}
         </p>
       ))}
-      <div className="lrt-list">
-        {LRTS.map((lrt) => {
-          const checked = race.lrts.includes(lrt.id);
-          const blocked = race.prt === "WM" && lrt.id === "AdvancedMinefields";
-          const reasonId = blocked ? "wm-minefields" : undefined;
-          return (
-            <div key={lrt.id}>
-            <label className="lrt-check">
-              <input
-                type="checkbox"
-                checked={checked}
-                disabled={blocked && !checked}
-                aria-describedby={reasonId}
-                onChange={(event) => {
-                  const next = event.target.checked
-                    ? [...race.lrts, lrt.id]
-                    : race.lrts.filter((name) => name !== lrt.id);
-                  setRace({ ...race, lrts: next });
-                }}
-              />
-              {lrt.name}
-              {blocked ? (
-                <span id="wm-minefields" className="field-error">
-                  War Monger cannot take this trait
-                </span>
-              ) : null}
-              {forbidden
-                .filter((error) => error.includes(lrt.id))
-                .map((error) => (
-                  <p key={error} className="field-error" role="alert">
-                    {error}
-                  </p>
-                ))}
-            </label>
-            {lrt.id === "GeneralizedResearch" ? <p className="hint">{grText}</p> : null}
-            </div>
-          );
-        })}
+      <div
+        className="lrt-stage"
+        onMouseLeave={(event) => {
+          const next = event.relatedTarget;
+          if (next instanceof Node && event.currentTarget.contains(next)) return;
+          const focused = document.activeElement;
+          if (focused instanceof Node && event.currentTarget.contains(focused)) return;
+          setNotedId(null);
+        }}
+        onBlur={(event) => {
+          const next = event.relatedTarget;
+          if (next instanceof Node && event.currentTarget.contains(next)) return;
+          setNotedId(null);
+        }}
+      >
+        <div className="lrt-list">
+          {LRTS.map((lrt) => {
+            const checked = race.lrts.includes(lrt.id);
+            const blocked = race.prt === "WM" && lrt.id === "AdvancedMinefields";
+            const reasonId = blocked ? "wm-minefields" : undefined;
+            return (
+              <label
+                key={lrt.id}
+                className={notedId === lrt.id ? "lrt-check is-noted" : "lrt-check"}
+                onMouseEnter={() => setNotedId(lrt.id)}
+                onFocus={() => setNotedId(lrt.id)}
+              >
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  disabled={blocked && !checked}
+                  aria-describedby={
+                    [notedId === lrt.id ? `lrt-note-${lrt.id}` : null, reasonId].filter(Boolean).join(" ") || undefined
+                  }
+                  onChange={(event) => {
+                    const next = event.target.checked
+                      ? [...race.lrts, lrt.id]
+                      : race.lrts.filter((name) => name !== lrt.id);
+                    setRace({ ...race, lrts: next });
+                    setNotedId(lrt.id);
+                  }}
+                />
+                {lrt.name}
+                {blocked ? (
+                  <span id="wm-minefields" className="field-error">
+                    War Monger cannot take this trait
+                  </span>
+                ) : null}
+                {forbidden
+                  .filter((error) => error.includes(lrt.id))
+                  .map((error) => (
+                    <p key={error} className="field-error" role="alert">
+                      {error}
+                    </p>
+                  ))}
+              </label>
+            );
+          })}
+        </div>
+        {noted ? (
+          <aside className="lrt-note" id={`lrt-note-${noted.id}`} aria-live="polite">
+            <h3>{noted.name}</h3>
+            <p>{pointCost(noted.price)}</p>
+            <p>{noted.effect}</p>
+          </aside>
+        ) : null}
       </div>
     </>
   );
 }
 
-function useGrSplitText(): string {
-  const [text, setText] = useState("The field split is read from the research config.");
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/research/config")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body: unknown) => {
-        if (cancelled || !body || typeof body !== "object") return;
-        const weights = (body as { generalizedResearch?: { primaryLabel?: unknown; otherLabel?: unknown } }).generalizedResearch;
-        const primary = weights?.primaryLabel;
-        const other = weights?.otherLabel;
-        if (typeof primary === "string" && typeof other === "string") {
-          setText(`${primary} of the research pool goes to the primary field and ${other} to each of the other seven fields.`);
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  return text;
+function pointCost(price: number): string {
+  if (price > 0) return `Costs ${price} points.`;
+  if (price < 0) return `Worth ${Math.abs(price)} points.`;
+  return "No point cost.";
 }
 
 function HabPage({ editor }: { editor: Editor }) {

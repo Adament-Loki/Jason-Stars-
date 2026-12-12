@@ -458,10 +458,40 @@ dialog.race-wizard[open] {
   color: var(--ink);
 }
 
+.lrt-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  gap: 16px;
+  align-items: start;
+}
+
 .lrt-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 12px;
+}
+
+.lrt-note {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: #121a2b;
+}
+
+.lrt-note h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.lrt-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .race-wizard label.lrt-check {
@@ -470,6 +500,16 @@ dialog.race-wizard[open] {
   gap: 8px;
   color: var(--ink);
   min-width: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.race-wizard label.lrt-check input {
+  width: auto;
+}
+
+.race-wizard label.lrt-check.is-noted {
+  background: #1a3358;
 }
 
 .research-list {
@@ -610,8 +650,12 @@ dialog.race-wizard[open] {
 }
 
 @media (max-width: 980px) {
-  .lrt-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .lrt-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .lrt-note {
+    position: static;
   }
 }
 
@@ -627,7 +671,7 @@ dialog.race-wizard[open] {
   }
 
   .lrt-list {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 
   .wizard-grid {
