@@ -1,8 +1,10 @@
 import type { RandomEventKind } from "@jason-stars/contracts";
 import { hazardCopies, overlaysFromUniverse, wormholeSegments } from "./map.js";
+import { estimateHazardRisk, hazardEffectsAt, wormholeShortcut } from "./route.js";
 import { defaultEventSettings, eventPreset } from "./rates.js";
 
 export { hazardCopies, overlaysFromUniverse, wormholeSegments };
+export { estimateHazardRisk, hazardEffectsAt, wormholeShortcut };
 export type { MapHazard, MapWormhole } from "./map.js";
 
 export { defaultEventSettings, eventPreset };
