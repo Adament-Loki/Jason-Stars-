@@ -31,9 +31,13 @@ import {
   integCluster,
   packageValue,
   RACE_ICON_COUNT,
+  RACE_NAME_MAX_LENGTH,
   raceFromJson,
   raceIconId,
+  racePortraitIndex,
+  raceSigilIndex,
   raceToJson,
+  sigilId,
   techCurve,
   terms,
   traitValue,
@@ -437,6 +441,7 @@ describe("16.5 worked races", () => {
         ["LRTs vs PRT package", -100],
       ],
       balance: 80,
+      errors: ["name longer than 32"],
       handicap: [50, "Factories", "10 factories"],
     },
     {
@@ -502,6 +507,7 @@ describe("16.5 worked races", () => {
         ["LRTs vs PRT package", 50],
       ],
       balance: 163,
+      errors: ["name longer than 32"],
       handicap: [50, "MineralConcentrations", "+25 on the lowest concentration, +13 on all"],
     },
     {
@@ -534,6 +540,7 @@ describe("16.5 worked races", () => {
         ["LRTs vs PRT package", 175],
       ],
       balance: 70,
+      errors: ["name longer than 32"],
       handicap: [50, "Defenses", "5 defenses"],
     },
     {
@@ -813,5 +820,76 @@ describe("16.6 validation, boundaries, and properties", () => {
       assert.ok(next <= previous, `width ${width} term ${next} rose above ${previous}`);
       previous = next;
     }
+  });
+
+  it("keeps a long name and refuses it until it is shortened", () => {
+    assert.equal(RACE_NAME_MAX_LENGTH, 32);
+    const name = "n".repeat(33);
+    const plural = "p".repeat(40);
+    const loaded = raceFromJson({ ...JOAT_JSON, name, plural });
+    assert.equal(loaded.name, name);
+    assert.equal(loaded.plural, plural);
+    assert.equal(raceToJson(loaded).name, name);
+    assert.equal(raceToJson(loaded).plural, plural);
+    const errors = validate(loaded);
+    assert.equal(errors.includes("name longer than 32"), true);
+    assert.equal(errors.includes("plural longer than 32"), true);
+    loaded.name = name.slice(0, 32);
+    loaded.plural = plural.slice(0, 32);
+    assert.equal(
+      validate(loaded).some((error) => error.includes("longer than")),
+      false,
+    );
+  });
+
+  it("loads an old icon as the portrait and a null sigil that follows it", () => {
+    const loaded = raceFromJson({ ...JOAT_JSON, icon: 4, note: "ignored" });
+    assert.equal(loaded.icon, 4);
+    assert.equal(loaded.portrait, 4);
+    assert.equal(loaded.sigil, null);
+    assert.equal(racePortraitIndex(loaded.portrait), 4);
+    assert.equal(raceSigilIndex(loaded.sigil, loaded.portrait), 4);
+    assert.equal("note" in raceToJson(loaded), false);
+    const saved = raceToJson(loaded);
+    assert.equal(saved.icon, 4);
+    assert.equal(saved.portrait, 4);
+    assert.equal(saved.sigil, null);
+  });
+
+  it("writes icon equal to portrait and keeps an overridden sigil", () => {
+    const loaded = raceFromJson({ ...JOAT_JSON, icon: 1, portrait: 4, sigil: 7 });
+    assert.equal(loaded.icon, 1);
+    assert.equal(loaded.portrait, 4);
+    assert.equal(loaded.sigil, 7);
+    loaded.portrait = 5;
+    assert.equal(raceSigilIndex(loaded.sigil, loaded.portrait), 7);
+    const saved = raceToJson(loaded);
+    assert.equal(saved.icon, 5);
+    assert.equal(saved.portrait, 5);
+    assert.equal(saved.sigil, 7);
+    loaded.sigil = null;
+    assert.equal(raceSigilIndex(loaded.sigil, loaded.portrait), 5);
+    assert.equal(raceToJson(loaded).icon, loaded.portrait);
+  });
+
+  it("maps sigil ids and falls back when an index is out of range", () => {
+    assert.equal(sigilId(0), "race-01");
+    assert.equal(sigilId(24), "race-25");
+    assert.equal(sigilId(25), "generic-01");
+    assert.equal(sigilId(44), "generic-20");
+    assert.equal(sigilId(45), "race-01");
+    assert.equal(sigilId(-1), "race-01");
+    assert.equal(sigilId(1.5), "race-01");
+    assert.equal(racePortraitIndex(0), 0);
+    assert.equal(racePortraitIndex(24), 24);
+    assert.equal(racePortraitIndex(40), 0);
+    assert.equal(racePortraitIndex(-1), 0);
+    assert.equal(raceSigilIndex(null, 4), 4);
+    assert.equal(raceSigilIndex(null, 40), 0);
+    assert.equal(raceSigilIndex(7, 4), 7);
+    assert.equal(raceSigilIndex(25, 4), 25);
+    assert.equal(raceSigilIndex(44, 4), 44);
+    assert.equal(raceSigilIndex(45, 4), 0);
+    assert.equal(raceSigilIndex(8.5, 4), 0);
   });
 });

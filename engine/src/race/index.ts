@@ -19,6 +19,7 @@ export {
   HAB_DIVISOR,
   HANDICAP_CAP,
   HANDICAP_USES,
+  RACE_NAME_MAX_LENGTH,
   H_DEFAULT,
   HE_HAB_IMMUNE,
   HE_HAB_REF,
@@ -84,7 +85,18 @@ export {
   tri,
 } from "./points.js";
 export type { Term } from "./points.js";
-export { RACE_ICON_COUNT, cloneRace, defaultRace, raceFromJson, raceIconId, raceToJson, RaceJsonError } from "./race.js";
+export {
+  RACE_ICON_COUNT,
+  cloneRace,
+  defaultRace,
+  raceFromJson,
+  raceIconId,
+  racePortraitIndex,
+  raceSigilIndex,
+  raceToJson,
+  sigilId,
+  RaceJsonError,
+} from "./race.js";
 export type { Race, RaceJson } from "./race.js";
 export { handicap, handicapResult, validate } from "./rules.js";
 export type { Handicap } from "./rules.js";

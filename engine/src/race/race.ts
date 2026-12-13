@@ -16,6 +16,10 @@ export type Race = {
   name: string;
   plural: string;
   icon: number;
+  /** 0..24. The file's icon is written equal to this. */
+  portrait: number;
+  /** Null follows the portrait. A number is an override and stays when the portrait changes. */
+  sigil: number | null;
   prt: PrtId;
   lrts: string[];
   lo: Axis3;
@@ -41,6 +45,8 @@ export type RaceJson = {
   name: string;
   plural: string;
   icon: number;
+  portrait: number;
+  sigil: number | null;
   prt: PrtId;
   lrts: string[];
   lo: Axis3;
@@ -78,12 +84,38 @@ export function raceIconId(icon: number): string {
   return `race-${String(index + 1).padStart(2, "0")}`;
 }
 
+/** Last sigil index. 0..24 are paired; 25..44 are the generic sigils added in E2. */
+const SIGIL_INDEX_LAST = 44;
+
+/** Portrait index 0..24. Out of range falls back to 0, same as raceIconId. */
+export function racePortraitIndex(portrait: number): number {
+  return Number.isInteger(portrait) && portrait >= 0 && portrait < RACE_ICON_COUNT ? portrait : 0;
+}
+
+/**
+ * Null uses the portrait. A number uses that sigil index.
+ * Out of range falls back to 0, same as raceIconId.
+ */
+export function raceSigilIndex(sigil: number | null, portrait: number): number {
+  if (sigil === null) return racePortraitIndex(portrait);
+  return Number.isInteger(sigil) && sigil >= 0 && sigil <= SIGIL_INDEX_LAST ? sigil : 0;
+}
+
+/** 0..24 is race-01..race-25. 25..44 is generic-01..generic-20. */
+export function sigilId(index: number): string {
+  const safe = Number.isInteger(index) && index >= 0 && index <= SIGIL_INDEX_LAST ? index : 0;
+  if (safe < RACE_ICON_COUNT) return raceIconId(safe);
+  return `generic-${String(safe - RACE_ICON_COUNT + 1).padStart(2, "0")}`;
+}
+
 export function defaultRace(prt: PrtId = "JoAT"): Race {
   const def = PRTS_BY_ID[prt];
   return {
     name: "New race",
     plural: "New races",
     icon: 0,
+    portrait: 0,
+    sigil: null,
     prt,
     lrts: [...def.baked],
     lo: [40, 40, 40],
@@ -123,7 +155,9 @@ export function raceToJson(race: Race): RaceJson {
   return {
     name: race.name,
     plural: race.plural,
-    icon: race.icon,
+    icon: race.portrait,
+    portrait: race.portrait,
+    sigil: race.sigil,
     prt: race.prt,
     lrts: [...race.lrts],
     lo: [race.lo[0], race.lo[1], race.lo[2]],
@@ -210,6 +244,11 @@ function readTech(source: Record<string, unknown>, key: string): Tech6 {
   return [nums[0] ?? 0, nums[1] ?? 0, nums[2] ?? 0, nums[3] ?? 0, nums[4] ?? 0, nums[5] ?? 0];
 }
 
+function readSigil(source: Record<string, unknown>): number | null {
+  if (!Object.hasOwn(source, "sigil") || source.sigil === null) return null;
+  return readNumber(source, "sigil");
+}
+
 function readLrts(source: Record<string, unknown>): string[] {
   const value = source.lrts;
   if (!Array.isArray(value) || value.some((item) => typeof item !== "string")) {
@@ -219,7 +258,9 @@ function readLrts(source: Record<string, unknown>): string[] {
 }
 
 /**
- * Load a race. Missing plural and icon use the defaults. Any stored balance is ignored.
+ * Load a race. Missing plural and icon use the defaults.
+ * portrait defaults to icon, then 0. A missing sigil stays null so it follows the portrait.
+ * Names are kept as stored, including ones longer than the limit. Any stored balance is ignored.
  */
 export function raceFromJson(value: unknown): Race {
   const source = readObject(value);
@@ -229,10 +270,13 @@ export function raceFromJson(value: unknown): Race {
   if (!isHandicapUse(handicap)) {
     throw new RaceJsonError(`handicap_use must be one of ${HANDICAP_USES.join(", ")}`);
   }
+  const icon = readNumber(source, "icon", 0);
   const race: Race = {
     name: readString(source, "name"),
     plural: readString(source, "plural", "New races"),
-    icon: readNumber(source, "icon", 0),
+    icon,
+    portrait: Object.hasOwn(source, "portrait") ? readNumber(source, "portrait") : icon,
+    sigil: readSigil(source),
     prt,
     lrts: readLrts(source),
     lo: readAxis(source, "lo"),
