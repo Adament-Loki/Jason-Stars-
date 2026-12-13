@@ -34,6 +34,7 @@ import {
   type Race,
   type Tech6,
 } from "@jason-stars/engine/race";
+import { PopulationGraph } from "./PopulationGraph";
 import { PortraitPicker } from "./PortraitPicker";
 import { SigilPicker } from "./SigilPicker";
 import { classifyRaceFile, isLockedRaceFile, lockRaceFile, unlockRaceFile, type LockedRaceFile } from "./race-file";
@@ -970,6 +971,7 @@ function HabPage({ editor }: { editor: Editor }) {
         error={errorsMatching(errors, "growth")[0]}
         onChange={(growthRate) => setRace({ ...race, growth: growthRate })}
       />
+      <PopulationGraph race={race} />
       <p className="hab-odds">
         {odds === 1
           ? "All planets will be habitable by you."

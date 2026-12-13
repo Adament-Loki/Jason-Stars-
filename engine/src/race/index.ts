@@ -64,7 +64,7 @@ export type {
   Tech6,
   TechField,
 } from "./data.js";
-export { axisCentre, clusterWeight, habitability, innate, integCluster } from "./hab.js";
+export { axisCentre, clusterWeight, habitability, innate, integCluster, planetHabitability } from "./hab.js";
 export type { HabitabilityInput } from "./hab.js";
 export { floorDiv, roundHalfAway, truncDiv } from "./int.js";
 export {
@@ -100,5 +100,17 @@ export {
   RaceJsonError,
 } from "./race.js";
 export type { Race, RaceJson } from "./race.js";
+export {
+  AR_SURFACE_NOTE,
+  HOMEWORLD_START_POP,
+  HOMEWORLD_YEARS,
+  POPULATION_MODIFIERS,
+  effectiveHabitability,
+  maxPopulation,
+  ninetyPercentYear,
+  populationModifiers,
+  projectHomeworld,
+} from "./growth.js";
+export type { AppliedModifier, HomeworldStartMode, HomeworldYear, PopulationFactors, PopulationModifier } from "./growth.js";
 export { handicap, handicapResult, validate } from "./rules.js";
 export type { Handicap } from "./rules.js";
