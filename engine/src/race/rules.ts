@@ -5,6 +5,7 @@ import {
   FORBIDDEN_LRTS,
   HANDICAP_CAP,
   LRT_PRICE,
+  RACE_NAME_MAX_LENGTH,
   TECH_FIELDS,
   TECH_MAX,
   TECH_MIN,
@@ -45,6 +46,8 @@ function inRange(value: number, min: number, max: number): boolean {
 /** Exact strings from the validation table, plus range checks for economy and rates. */
 export function validate(race: Race, knownBalance?: number): string[] {
   const errors: string[] = [];
+  if (race.name.length > RACE_NAME_MAX_LENGTH) errors.push(`name longer than ${RACE_NAME_MAX_LENGTH}`);
+  if (race.plural.length > RACE_NAME_MAX_LENGTH) errors.push(`plural longer than ${RACE_NAME_MAX_LENGTH}`);
   for (let axis = 0; axis < 3; axis += 1) {
     if (race.imm[axis]) continue;
     const lo = race.lo[axis];

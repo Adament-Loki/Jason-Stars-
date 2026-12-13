@@ -110,6 +110,24 @@ dialog.race-wizard[open] {
   font-size: 22px;
 }
 
+.wizard-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.wizard-race-name {
+  margin: 0;
+  max-width: min(28rem, 100%);
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .wizard-page {
   overflow: auto;
   padding: 16px 18px 8px;
@@ -292,7 +310,6 @@ dialog.race-wizard[open] {
 }
 
 .choice-row,
-.icon-row,
 .segment {
   display: flex;
   flex-wrap: wrap;
@@ -300,32 +317,131 @@ dialog.race-wizard[open] {
 }
 
 .choice,
-.icon-row button,
 .segment button {
   min-height: 40px;
 }
 
-.icon-row button {
-  width: 44px;
-  padding: 6px;
-  background: transparent;
-}
-
-.icon-picker {
+.identity-summary {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
 }
 
-.icon-row.portraits {
-  flex: 1 1 320px;
+.identity-portrait {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #0c121e;
 }
 
-.icon-row.portraits button {
+.identity-sigil {
   width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #0c121e;
+}
+
+.identity-captions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.identity-captions p {
+  margin: 0;
+}
+
+.identity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+form .identity-actions {
+  margin-top: 8px;
+}
+
+.race-wizard label.name-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+
+.race-wizard label.name-field input {
+  grid-column: 1 / -1;
+}
+
+.name-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.race-file {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+}
+
+.race-file label {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.race-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+dialog.icon-picker-dialog[open],
+dialog.race-file-dialog[open] {
+  width: min(520px, calc(100vw - 48px));
+  max-height: min(720px, calc(100vh - 48px));
+  overflow: auto;
+  margin: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.icon-picker-dialog h2,
+.race-file-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.portrait-grid,
+.sigil-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.portrait-grid {
+  grid-template-columns: repeat(5, 72px);
+}
+
+.sigil-grid {
+  grid-template-columns: repeat(5, 44px);
+}
+
+.portrait-grid button,
+.sigil-grid button {
+  width: 100%;
   min-height: 0;
-  padding: 3px 3px 2px;
+  padding: 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -333,12 +449,52 @@ dialog.race-wizard[open] {
   background: #0c121e;
 }
 
-.icon-row.portraits button img {
+.portrait-grid button img {
   display: block;
   width: 56px;
   height: 56px;
   border-radius: 6px;
   object-fit: cover;
+}
+
+.sigil-grid button img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.picker-match {
+  width: 100%;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.portrait-grid button[aria-checked="true"],
+.sigil-grid button[aria-checked="true"],
+.picker-match[aria-checked="true"],
+.portrait-grid button.is-active,
+.sigil-grid button.is-active,
+.picker-match.is-active {
+  border-color: var(--accent);
+}
+
+.race-file-header {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0 0 12px;
+}
+
+.race-file-header div {
+  display: contents;
+}
+
+.race-file-header dt {
+  color: var(--muted);
+}
+
+.race-file-header dd {
+  margin: 0;
 }
 
 .portrait-num {
@@ -365,7 +521,6 @@ dialog.race-wizard[open] {
   height: 64px;
 }
 
-.icon-row button[aria-pressed="true"],
 .segment button[aria-pressed="true"],
 .choice input:checked + span {
   border-color: var(--accent);

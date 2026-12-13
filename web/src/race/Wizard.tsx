@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
   AR_RES_MAX,
   AR_RES_MIN,
@@ -12,14 +12,18 @@ import {
   TECH_MIN,
   TECH_RANGE,
   axisCentre,
-  RACE_ICON_COUNT,
+  RACE_NAME_MAX_LENGTH,
   defaultRace,
   effectiveBaseline,
+  raceFromJson,
   habitableIn,
   habitability,
   handicap,
   raceIconId,
+  racePortraitIndex,
+  raceSigilIndex,
   raceToJson,
+  sigilId,
   terms,
   validate,
   type Axis3,
@@ -30,6 +34,10 @@ import {
   type Race,
   type Tech6,
 } from "@jason-stars/engine/race";
+import { PortraitPicker } from "./PortraitPicker";
+import { SigilPicker } from "./SigilPicker";
+import { classifyRaceFile, isLockedRaceFile, lockRaceFile, unlockRaceFile, type LockedRaceFile } from "./race-file";
+import { DAMAGED_RACE_FILE, WRONG_RACE_PASSWORD } from "./race-crypto";
 import "./wizard.css";
 
 const PAGES = [
@@ -47,8 +55,6 @@ const FACTORY_KEYS = ["fout", "fcost"] as const satisfies readonly EconKey[];
 const MINE_KEYS = ["mout", "mcost"] as const satisfies readonly EconKey[];
 const COLONIST_KEYS = ["col", "fop", "mop"] as const satisfies readonly EconKey[];
 
-const RACE_ICON_IDS = Array.from({ length: RACE_ICON_COUNT }, (_, index) => raceIconId(index));
-
 function portraitUrl(id: string, size?: 128): string {
   return `/images/races/portraits/${size ? `${size}/` : ""}${id}.png`;
 }
@@ -58,7 +64,12 @@ function sigilUrl(id: string, size?: 128 | 32 | 16): string {
 }
 
 const STORAGE_KEY = "jason-stars.race";
+const PASSWORD_TRIES = 5;
+const PASSWORD_HINT =
+  "Locked race files are encrypted. Without the password they cannot be opened or edited. A forgotten password cannot be recovered.";
 const habCache = new Map<string, number>();
+
+type UnlockState = { file: LockedRaceFile; tries: number; error: string | null };
 
 type Editor = {
   race: Race;
@@ -172,6 +183,10 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
   const [race, setRace] = useState(() => defaultRace("JoAT"));
   const [page, setPage] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
+  const [filePassword, setFilePassword] = useState<string | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [unlock, setUnlock] = useState<UnlockState | null>(null);
+  const [unlockBusy, setUnlockBusy] = useState(false);
   const { score, pending } = useHabScore(race);
   const scored = useMemo(() => pricedRace(race), [race]);
   const points = useMemo(
@@ -199,18 +214,117 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
     const fresh = defaultRace(next);
     fresh.name = race.name;
     fresh.plural = race.plural;
-    fresh.icon = race.icon;
+    fresh.portrait = race.portrait;
+    fresh.sigil = race.sigil;
+    fresh.icon = race.portrait;
     setRace(fresh);
   }
 
-  function finish() {
-    const saved = pricedRace(race);
-    const freshErrors = validate(saved);
-    if (freshErrors.length > 0) {
-      setNotice(freshErrors[0] ?? "This race cannot be saved.");
+  function openParsed(parsed: unknown) {
+    const kind = classifyRaceFile(parsed);
+    if (kind === "damaged") {
+      setFileError(DAMAGED_RACE_FILE);
       return;
     }
-    const body = JSON.stringify(raceToJson(saved), null, 2);
+    if (kind === "locked" && isLockedRaceFile(parsed)) {
+      setUnlock({ file: parsed, tries: 0, error: null });
+      setFileError(null);
+      return;
+    }
+    try {
+      setRace(raceFromJson(parsed));
+      setPage(0);
+      setNotice(null);
+      setFileError(null);
+    } catch (error) {
+      setFileError(error instanceof Error && error.message ? error.message : "This file is not a race file.");
+    }
+  }
+
+  async function openRaceFile(file: File) {
+    setFileError(null);
+    let text: string;
+    try {
+      text = await file.text();
+    } catch {
+      setFileError("This file could not be read.");
+      return;
+    }
+    try {
+      openParsed(JSON.parse(text));
+    } catch {
+      setFileError("This file is not a race file.");
+    }
+  }
+
+  function loadLastSaved() {
+    setFileError(null);
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      setFileError("No saved race file.");
+      return;
+    }
+    try {
+      openParsed(JSON.parse(raw));
+    } catch {
+      setFileError("This file is not a race file.");
+    }
+  }
+
+  async function submitUnlock(entered: string) {
+    if (!unlock || unlockBusy) return;
+    setUnlockBusy(true);
+    try {
+      const plain = await unlockRaceFile(unlock.file, entered);
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(plain);
+      } catch {
+        setUnlock(null);
+        setFileError(DAMAGED_RACE_FILE);
+        return;
+      }
+      setRace(raceFromJson(parsed));
+      setFilePassword(entered);
+      setUnlock(null);
+      setPage(0);
+      setNotice(null);
+      setFileError(null);
+    } catch (error) {
+      const message = error instanceof Error && error.message ? error.message : DAMAGED_RACE_FILE;
+      if (message === WRONG_RACE_PASSWORD) {
+        const tries = unlock.tries + 1;
+        if (tries >= PASSWORD_TRIES) {
+          setUnlock(null);
+          setFileError(WRONG_RACE_PASSWORD);
+          return;
+        }
+        setUnlock({ ...unlock, tries, error: WRONG_RACE_PASSWORD });
+        return;
+      }
+      setUnlock({ ...unlock, error: message });
+    } finally {
+      setUnlockBusy(false);
+    }
+  }
+
+  async function finish() {
+    const saved = pricedRace(race);
+    const blocked = validate(saved);
+    if (blocked.length > 0) {
+      setNotice(blocked[0] ?? "This race cannot be saved.");
+      return;
+    }
+    const plain = JSON.stringify(raceToJson(saved), null, 2);
+    let body = plain;
+    if (filePassword) {
+      try {
+        body = JSON.stringify(await lockRaceFile(saved, filePassword, bought.points), null, 2);
+      } catch {
+        setNotice("The race file could not be encrypted.");
+        return;
+      }
+    }
     localStorage.setItem(STORAGE_KEY, body);
     const blob = new Blob([body], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -241,7 +355,10 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
           <header className="wizard-head">
             <div className="wizard-title">
               <div>
-                <p className="eyebrow">Custom Race Wizard</p>
+                <div className="wizard-kicker">
+                  <p className="eyebrow">Custom Race Wizard</p>
+                  <p className="wizard-race-name">{race.name}</p>
+                </div>
                 <h2 id={titleId}>{pageTitle}</h2>
               </div>
               <div className="wizard-tools">
@@ -274,7 +391,18 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
                 {notice}
               </p>
             ) : null}
-            {page === 0 ? <IdentityPage editor={editor} onPrt={applyPrt} /> : null}
+            {page === 0 ? (
+              <IdentityPage
+                editor={editor}
+                onPrt={applyPrt}
+                passwordSet={filePassword !== null}
+                onPasswordSet={setFilePassword}
+                onPasswordRemove={() => setFilePassword(null)}
+                fileError={fileError}
+                onOpenFile={(file) => void openRaceFile(file)}
+                onLoadSaved={loadLastSaved}
+              />
+            ) : null}
             {page === 1 ? <LrtPage editor={editor} /> : null}
             {page === 2 ? <HabPage editor={editor} /> : null}
             {page === 3 ? <EconomyPage editor={editor} /> : null}
@@ -291,7 +419,7 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
                   Next
                 </button>
               ) : (
-                <button type="button" disabled={errors.length > 0 || pending} onClick={finish}>
+                <button type="button" disabled={errors.length > 0 || pending} onClick={() => void finish()}>
                   Finish
                 </button>
               )}
@@ -299,64 +427,168 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
           </footer>
         </div>
       </div>
+      {unlock ? (
+        <UnlockDialog
+          file={unlock.file}
+          error={unlock.error}
+          busy={unlockBusy}
+          onCancel={() => setUnlock(null)}
+          onSubmit={(entered) => void submitUnlock(entered)}
+        />
+      ) : null}
     </dialog>
   );
 }
 
-function IdentityPage({ editor, onPrt }: { editor: Editor; onPrt: (prt: PrtId) => void }) {
-  const { race, setRace } = editor;
+function IdentityPage({
+  editor,
+  onPrt,
+  passwordSet,
+  onPasswordSet,
+  onPasswordRemove,
+  fileError,
+  onOpenFile,
+  onLoadSaved,
+}: {
+  editor: Editor;
+  onPrt: (prt: PrtId) => void;
+  passwordSet: boolean;
+  onPasswordSet: (password: string) => void;
+  onPasswordRemove: () => void;
+  fileError: string | null;
+  onOpenFile: (file: File) => void;
+  onLoadSaved: () => void;
+}) {
+  const { race, setRace, errors } = editor;
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [portraitOpen, setPortraitOpen] = useState(false);
+  const [sigilOpen, setSigilOpen] = useState(false);
   const def = PRTS_BY_ID[race.prt];
+  const portrait = racePortraitIndex(race.portrait);
+  const sigil = raceSigilIndex(race.sigil, race.portrait);
+  const portraitId = raceIconId(portrait);
+  const nameError = errors.find((error) => error.startsWith("name longer than "));
+  const pluralError = errors.find((error) => error.startsWith("plural longer than "));
   return (
     <>
       <fieldset className="group">
         <legend>Race</legend>
         <div className="wizard-grid">
-          <label>
-            Name
-            <input value={race.name} onChange={(event) => setRace({ ...race, name: event.target.value })} />
-          </label>
-          <label>
-            Plural name
-            <input value={race.plural} onChange={(event) => setRace({ ...race, plural: event.target.value })} />
-          </label>
-        </div>
-        <div className="icon-picker">
-          <div>
-            <p className="hint">Portrait</p>
-            <div className="icon-row portraits" role="radiogroup" aria-label="Portrait">
-              {RACE_ICON_IDS.map((id, index) => {
-                const selected = id === raceIconId(race.icon);
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    aria-label={`Portrait ${index + 1}`}
-                    aria-pressed={selected}
-                    onClick={() => setRace({ ...race, icon: index })}
-                  >
-                    <img src={portraitUrl(id)} srcSet={`${portraitUrl(id, 128)} 2x`} alt="" width={56} height={56} />
-                    <span className="portrait-num" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          <div className="sigil-preview" role="img" aria-label="Sigil for the chosen portrait">
-            <img
-              src={sigilUrl(raceIconId(race.icon))}
-              srcSet={`${sigilUrl(raceIconId(race.icon), 128)} 2x`}
-              alt=""
-              width={64}
-              height={64}
+          <label className="name-field">
+            <span>Name</span>
+            <span className="name-count" aria-hidden="true">
+              {race.name.length}/{RACE_NAME_MAX_LENGTH}
+            </span>
+            <input
+              value={race.name}
+              maxLength={RACE_NAME_MAX_LENGTH}
+              aria-invalid={Boolean(nameError)}
+              onChange={(event) => setRace({ ...race, name: event.target.value })}
             />
-            <span className="hint">Sigil</span>
+          </label>
+          <label className="name-field">
+            <span>Plural name</span>
+            <span className="name-count" aria-hidden="true">
+              {race.plural.length}/{RACE_NAME_MAX_LENGTH}
+            </span>
+            <input
+              value={race.plural}
+              maxLength={RACE_NAME_MAX_LENGTH}
+              aria-invalid={Boolean(pluralError)}
+              onChange={(event) => setRace({ ...race, plural: event.target.value })}
+            />
+          </label>
+        </div>
+        {nameError ? (
+          <p className="field-error" role="alert">
+            {nameError}
+          </p>
+        ) : null}
+        {pluralError ? (
+          <p className="field-error" role="alert">
+            {pluralError}
+          </p>
+        ) : null}
+        <div className="identity-summary">
+          <img
+            className="identity-portrait"
+            src={portraitUrl(portraitId, 128)}
+            alt={`Portrait ${portrait + 1}`}
+            width={96}
+            height={96}
+          />
+          <img
+            className="identity-sigil"
+            src={sigilUrl(sigilId(sigil), 128)}
+            alt={race.sigil === null ? "Sigil: matches portrait" : `Sigil ${sigil + 1}`}
+            width={64}
+            height={64}
+          />
+          <div className="identity-captions">
+            <p>Portrait {portrait + 1}</p>
+            <p>{race.sigil === null ? "Sigil: matches portrait" : `Sigil ${sigil + 1}`}</p>
           </div>
         </div>
+        <div className="identity-actions">
+          <button type="button" onClick={() => setPortraitOpen(true)}>
+            Select race portrait
+          </button>
+          <button type="button" onClick={() => setSigilOpen(true)}>
+            Choose sigil
+          </button>
+          {race.sigil !== null ? (
+            <button type="button" className="secondary" onClick={() => setRace({ ...race, sigil: null })}>
+              Reset to portrait
+            </button>
+          ) : null}
+        </div>
+        <div className="identity-actions">
+          <button type="button" className="secondary" onClick={() => fileRef.current?.click()}>
+            Open race file…
+          </button>
+          <button type="button" className="secondary" onClick={onLoadSaved}>
+            Load last saved
+          </button>
+          <input
+            ref={fileRef}
+            className="race-file-input"
+            type="file"
+            accept=".race.json"
+            aria-label="Open race file"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (file) onOpenFile(file);
+            }}
+          />
+        </div>
+        {fileError ? (
+          <p className="field-error" role="alert">
+            {fileError}
+          </p>
+        ) : null}
       </fieldset>
+      <PasswordFields passwordSet={passwordSet} onSet={onPasswordSet} onRemove={onPasswordRemove} />
+      {portraitOpen ? (
+        <PortraitPicker
+          selected={race.portrait}
+          onChoose={(index) => {
+            setRace({ ...race, portrait: index, icon: index });
+            setPortraitOpen(false);
+          }}
+          onCancel={() => setPortraitOpen(false)}
+        />
+      ) : null}
+      {sigilOpen ? (
+        <SigilPicker
+          selected={race.sigil}
+          onChoose={(index) => {
+            setRace({ ...race, sigil: index });
+            setSigilOpen(false);
+          }}
+          onCancel={() => setSigilOpen(false)}
+        />
+      ) : null}
       <div className="choice-row" role="radiogroup" aria-label="Primary racial trait">
         {PRTS.map((id) => (
           <label key={id} className="choice" onClick={() => onPrt(id)}>
@@ -392,6 +624,216 @@ function IdentityPage({ editor, onPrt }: { editor: Editor; onPrt: (prt: PrtId) =
         </ul>
       </section>
     </>
+  );
+}
+
+function PasswordFields({
+  passwordSet,
+  onSet,
+  onRemove,
+}: {
+  passwordSet: boolean;
+  onSet: (password: string) => void;
+  onRemove: () => void;
+}) {
+  const [changing, setChanging] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
+  const showForm = !passwordSet || changing;
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (draft.length === 0) {
+      setFormError("Enter a password.");
+      return;
+    }
+    if (draft !== confirm) {
+      setFormError("Passwords do not match.");
+      return;
+    }
+    onSet(draft);
+    setDraft("");
+    setConfirm("");
+    setFormError(null);
+    setChanging(false);
+  }
+
+  return (
+    <fieldset className="group">
+      <legend>Race file password</legend>
+      <p className="hint">{PASSWORD_HINT}</p>
+      {showForm ? (
+        <form onSubmit={submit}>
+          <div className="wizard-grid">
+            <label>
+              Password
+              <input
+                type="password"
+                autoComplete="new-password"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+              />
+            </label>
+            <label>
+              Confirm password
+              <input
+                type="password"
+                autoComplete="new-password"
+                value={confirm}
+                onChange={(event) => setConfirm(event.target.value)}
+              />
+            </label>
+          </div>
+          <div className="identity-actions">
+            <button type="submit">{passwordSet ? "Change" : "Set password"}</button>
+            {passwordSet ? (
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  setChanging(false);
+                  setDraft("");
+                  setConfirm("");
+                  setFormError(null);
+                }}
+              >
+                Cancel
+              </button>
+            ) : null}
+          </div>
+        </form>
+      ) : (
+        <div className="identity-actions">
+          <button type="button" onClick={() => setChanging(true)}>
+            Change
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => {
+              onRemove();
+              setChanging(false);
+              setDraft("");
+              setConfirm("");
+              setFormError(null);
+            }}
+          >
+            Remove
+          </button>
+        </div>
+      )}
+      {formError ? (
+        <p className="field-error" role="alert">
+          {formError}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}
+
+function publicNumber(value: unknown): string {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0 ? String(value + 1) : "—";
+}
+
+function UnlockDialog({
+  file,
+  error,
+  busy,
+  onCancel,
+  onSubmit,
+}: {
+  file: LockedRaceFile;
+  error: string | null;
+  busy: boolean;
+  onCancel: () => void;
+  onSubmit: (password: string) => void;
+}) {
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [draft, setDraft] = useState("");
+  const meta = file.meta;
+
+  useEffect(() => {
+    const node = dialogRef.current;
+    if (!node) return;
+    if (!node.open) node.showModal();
+    return () => {
+      if (node.open) node.close();
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="race-file-dialog"
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onCancel();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        onCancel();
+      }}
+    >
+      <h2 id={titleId}>Unlock race file</h2>
+      <dl className="race-file-header">
+        <div>
+          <dt>Name</dt>
+          <dd>{typeof meta.name === "string" ? meta.name : ""}</dd>
+        </div>
+        <div>
+          <dt>Plural name</dt>
+          <dd>{typeof meta.plural === "string" ? meta.plural : ""}</dd>
+        </div>
+        <div>
+          <dt>Portrait</dt>
+          <dd>{publicNumber(meta.portrait)}</dd>
+        </div>
+        <div>
+          <dt>Sigil</dt>
+          <dd>{publicNumber(meta.sigil)}</dd>
+        </div>
+        <div>
+          <dt>Handicap points</dt>
+          <dd>{typeof meta.handicapPoints === "number" ? meta.handicapPoints : "—"}</dd>
+        </div>
+      </dl>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          const entered = draft;
+          setDraft("");
+          onSubmit(entered);
+        }}
+      >
+        <label>
+          Password
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+          />
+        </label>
+        <div className="identity-actions">
+          <button type="submit" disabled={busy}>
+            Unlock
+          </button>
+          <button type="button" className="secondary" onClick={onCancel}>
+            Cancel
+          </button>
+        </div>
+      </form>
+      {error ? (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+    </dialog>
   );
 }
 

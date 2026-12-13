@@ -32,6 +32,7 @@ export const GLOBAL_TECH_DEFAULT = 3;
 export const TECH3_FACTOR = 1;
 export const RATE_ESC_BASE = 150;
 export const HANDICAP_CAP = 50;
+export const RACE_NAME_MAX_LENGTH = 32;
 
 export const TECH_FIELDS = [
   "Energy",
