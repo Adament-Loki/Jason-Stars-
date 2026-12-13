@@ -4,6 +4,7 @@ import {
   type SizeName,
   type Universe,
   type UniverseCatalog,
+  type RandomEventSettings,
   type UniverseRequest,
   type UniverseSnapshot,
 } from "@jason-stars/contracts";
@@ -30,13 +31,19 @@ export async function fetchUniverse(): Promise<Universe | null> {
   return snapshot.universe;
 }
 
-export async function generateUniverse(size: SizeName, seed: number, players: number): Promise<Universe> {
+export async function generateUniverse(
+  size: SizeName,
+  seed: number,
+  players: number,
+  events?: RandomEventSettings,
+): Promise<Universe> {
   const body: UniverseRequest = {
     schema: "universeRequest",
     schemaVersion: 1,
     size,
     seed,
     players,
+    ...(events === undefined ? {} : { events }),
   };
   const response = await fetch("/api/universe", {
     method: "POST",

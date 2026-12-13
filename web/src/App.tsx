@@ -1,9 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { SEED_MAX, type Planet, type Size, type SizeName, type Universe } from "@jason-stars/contracts";
+import { SEED_MAX, type Planet, type RandomEventSettings, type Size, type SizeName, type Universe } from "@jason-stars/contracts";
+import { defaultEventSettings } from "@jason-stars/engine/events/client";
 import { ApiError, fetchCatalog, fetchUniverse, generateUniverse, parseSeed } from "./api";
 import { MapCanvas } from "./MapCanvas";
 import { PlanetSummary } from "./PlanetSummary";
 import { RaceWizard } from "./race/Wizard";
+import { RandomEventsPanel } from "./events/RandomEventsPanel";
 import { ResearchScreen } from "./research/ResearchScreen";
 import { BattleLab } from "./battle/BattleLab";
 import { BattlePage } from "./battle/BattlePage";
@@ -39,6 +41,8 @@ function GameApp() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedPoint, setSelectedPoint] = useState<{ x: number; y: number } | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [eventsOpen, setEventsOpen] = useState(false);
+  const [events, setEvents] = useState<RandomEventSettings>(() => defaultEventSettings());
   const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer" | "sandbox">("universe");
   const [battleLab, setBattleLab] = useState(false);
   const [sandboxOn, setSandboxOn] = useState(false);
@@ -110,7 +114,7 @@ function GameApp() {
     setGenerating(true);
     setError(null);
     try {
-      const next = await generateUniverse(nextSize, nextSeed, nextPlayers);
+      const next = await generateUniverse(nextSize, nextSeed, nextPlayers, events);
       setUniverse(next);
       setSelectedId(null);
       setSelectedPoint(null);
@@ -243,6 +247,9 @@ function GameApp() {
           <button type="button" className="secondary" disabled={!sizes || generating} onClick={onRandom}>
             Random seed
           </button>
+          <button type="button" className="secondary" onClick={() => setEventsOpen(true)}>
+            Random events
+          </button>
           <button type="button" className="secondary" onClick={() => setWizardOpen(true)}>
             Custom race
           </button>
@@ -287,6 +294,9 @@ function GameApp() {
         </p>
       </section> : null}
       {wizardOpen ? <RaceWizard onClose={() => setWizardOpen(false)} /> : null}
+      {eventsOpen ? (
+        <RandomEventsPanel settings={events} onChange={setEvents} onClose={() => setEventsOpen(false)} />
+      ) : null}
     </div>
   );
 }

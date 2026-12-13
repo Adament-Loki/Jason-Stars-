@@ -1,0 +1,134 @@
+dialog.events-panel[open] {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.events-panel::backdrop {
+  background: rgba(4, 7, 14, 0.72);
+}
+
+.events-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 24px);
+  padding: 16px 18px 18px;
+}
+
+.events-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.events-head h2 {
+  margin: 2px 0 0;
+  font-size: 22px;
+}
+
+.events-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  min-height: 0;
+}
+
+.events-row {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.events-row legend {
+  padding: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.events-row p {
+  margin: 2px 0 0;
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rate-choice {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.rate-choice label {
+  position: relative;
+  display: flex;
+}
+
+.rate-choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  min-height: 0;
+  outline: none;
+}
+
+.rate-choice span {
+  display: block;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rate-choice label:first-child span {
+  border-radius: 6px 0 0 6px;
+}
+
+.rate-choice label:last-child span {
+  border-radius: 0 6px 6px 0;
+}
+
+.rate-choice input:checked + span {
+  background: #1a3358;
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.rate-choice input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .events-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rate-choice {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

@@ -3,6 +3,7 @@ import { once } from "node:events";
 import type { AddressInfo } from "node:net";
 import { describe, it } from "node:test";
 import { createUniverse, listUniverseSizes } from "@jason-stars/engine";
+import { eventPreset } from "@jason-stars/engine/events/client";
 import { createUniverseServer } from "../src/server.js";
 import type { UniverseStore } from "../src/store.js";
 
@@ -118,6 +119,41 @@ describe("universe api", () => {
       });
       assert.equal(tooMany.status, 400);
       assert.equal((await tooMany.json()).reason, "playersInvalid");
+    });
+  });
+
+  it("accepts event rates and does not change the universe yet", async () => {
+    await withServer(async (base) => {
+      const events = eventPreset("allHigh");
+      events.rates.asteroidField = "off";
+      const response = await fetch(`${base}/api/universe`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          schema: "universeRequest",
+          schemaVersion: 1,
+          size: "small",
+          seed: 1,
+          players: 3,
+          events,
+        }),
+      });
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), createUniverse({ size: "small", seed: 1, players: 3 }).toDocument());
+
+      const bad = await fetch(`${base}/api/universe`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          schema: "universeRequest",
+          schemaVersion: 1,
+          size: "small",
+          seed: 1,
+          events: { schema: "randomEventSettings", schemaVersion: 1, rates: { asteroidField: "medium" } },
+        }),
+      });
+      assert.equal(bad.status, 400);
+      assert.equal((await bad.json()).reason, "bodyInvalid");
     });
   });
 
