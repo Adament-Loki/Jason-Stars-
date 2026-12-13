@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 import "./research.css";
 
-const TILE = /^images\/(?:components|hulls)\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
+const TILE = /^images\/(?:components|hulls|hull-packs\/[a-z0-9]+(?:-[a-z0-9]+)*)\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
 
-const FRAME = { sm: 22, md: 36, lg: 96 } as const;
+const FRAME = { sm: 22, md: 36, lg: 96, tile: 32, hull: 64 } as const;
 
 function sharpTile(image: string): string {
   return image.replace(/\/([^/]+\.png)$/, "/128/$1");
 }
 
-export function PartIcon({ image, size = "md" }: { image: string | null | undefined; size?: "sm" | "md" | "lg" }) {
+export function PartIcon({ image, size = "md", category }: { image: string | null | undefined; size?: "sm" | "md" | "lg" | "tile" | "hull"; category?: string }) {
   const tile = image && TILE.test(image) ? image : null;
+  const pixels = FRAME[size];
   const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export function PartIcon({ image, size = "md" }: { image: string | null | undefi
     }
     const plain = `/${tile}`;
     const sharp = `/${sharpTile(tile)}`;
-    const candidates = size === "lg" ? [sharp, plain, `${plain}?retry=1`] : [plain, sharp, `${plain}?retry=1`];
+    const candidates = pixels > 40 ? [sharp, plain, `${plain}?retry=1`] : [plain, sharp, `${plain}?retry=1`];
     let cancelled = false;
     let index = 0;
     const load = (url: string) => {
@@ -47,9 +48,8 @@ export function PartIcon({ image, size = "md" }: { image: string | null | undefi
     return () => {
       cancelled = true;
     };
-  }, [tile, size]);
+  }, [tile, size, pixels]);
 
-  const pixels = FRAME[size];
   return (
     <span
       className={`part-icon-frame ${size}`}
@@ -57,7 +57,9 @@ export function PartIcon({ image, size = "md" }: { image: string | null | undefi
     >
       {src ? (
         <img src={src} alt="" width={pixels} height={pixels} decoding="async" />
-      ) : null}
+      ) : (
+        <span className="part-icon-glyph" aria-hidden="true">{(category ?? "?").slice(0, 1)}</span>
+      )}
     </span>
   );
 }

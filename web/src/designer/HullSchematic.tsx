@@ -1,13 +1,16 @@
 import { useRef, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import type { DesignSlot } from "@jason-stars/contracts";
+import type { DesignSlot, DesignSpec } from "@jason-stars/contracts";
+import { PartIcon } from "../research/icon";
 import type { HullCard, PartCard } from "./api";
 import { slotAcceptsType, spatialNeighbor, type QuantityMode } from "./edits";
-import { slotCode, slotLabel } from "./labels";
+import { dockText, formatKt, slotPaint } from "./slotStyle";
 
 export function HullSchematic(props: {
   hull: HullCard;
   slots: DesignSlot[];
   parts: PartCard[];
+  spec: DesignSpec | null;
+  theme: "classic" | "dark";
   selected: number | null;
   armed: string | null;
   drag: { slotType: string | null; over: number | null } | null;
@@ -92,10 +95,25 @@ export function HullSchematic(props: {
         style={{ width: bounds.width * tile, height: bounds.height * tile }}
         onKeyDown={onKey}
       >
+        {layout?.cargo ? (
+          <div className="area" data-area="cargo" style={boxStyle(layout.cargo, bounds, tile, slotPaint("Cargo", props.theme))}>
+            <span className="marker">{slotPaint("Cargo", props.theme).marker}</span>
+            <span>Cargo</span>
+            <span>{formatKt(props.spec?.cargo ?? 0)}</span>
+          </div>
+        ) : null}
+        {layout?.spaceDock ? (
+          <div className={`area${layout.spaceDock.round ? " round" : ""}`} data-area="dock" style={boxStyle(layout.spaceDock, bounds, tile, slotPaint("SpaceDock", props.theme))}>
+            <span className="marker">{slotPaint("SpaceDock", props.theme).marker}</span>
+            <span>Space Dock</span>
+            <span>{dockText(props.spec?.utility.dockCapacity ?? null)}</span>
+          </div>
+        ) : null}
         {props.hull.slots.map((slot, index) => {
           const point = positions[index] ?? { x: index, y: 0 };
           const filled = props.slots.find((item) => item.slotIndex === index && item.partId && item.quantity > 0);
           const part = filled?.partId ? props.parts.find((item) => item.id === filled.partId) : undefined;
+          const paint = slotPaint(slot.type, props.theme);
           const accepts = props.drag ? slotAcceptsType(slot.type, props.drag.slotType) : false;
           const className = [
             "tile",
@@ -113,14 +131,18 @@ export function HullSchematic(props: {
               type="button"
               role="gridcell"
               data-slot-index={index}
+              data-marker={paint.marker}
               className={className}
               aria-selected={props.selected === index}
               aria-label={tileLabel(slot.type, slot.count, filled?.quantity ?? 0, part?.name)}
+              title={part?.name}
               style={{
                 width: tile - 4,
                 height: tile - 4,
                 left: (point.x - 0.5 - bounds.minX) * tile,
                 top: (point.y - 0.5 - bounds.minY) * tile,
+                ["--tile-fill" as string]: paint.fill,
+                color: paint.ink,
               }}
               onClick={() => props.onSelect(index)}
               onPointerDown={(event) => props.onSlotPointerDown(index, event)}
@@ -134,11 +156,11 @@ export function HullSchematic(props: {
                 props.onQuantity(index, filled.quantity + (event.deltaY < 0 ? 1 : -1));
               }}
             >
-              <span className="tile-name">{part ? part.name : slotLabel(slot.type)}</span>
+              <span className="marker">{paint.marker}</span>
+              {part ? <PartIcon image={part.image} size="tile" category={part.category} /> : null}
               <span className={slot.required && !filled ? "tile-count need" : "tile-count"}>
                 {filled ? `${filled.quantity} of ${slot.count}` : slot.required ? `needs ${slot.count}` : `up to ${slot.count}`}
               </span>
-              <span className={`tile-code cat-${categoryKey(part?.category ?? slot.type)}`}>{slotCode(part?.slotType ?? slot.type)}</span>
             </button>
           );
         })}
@@ -166,8 +188,20 @@ function tileLabel(type: string, count: number, quantity: number, name?: string)
   return `${type} slot, empty, up to ${count}`;
 }
 
-function categoryKey(value: string): string {
-  return value.toLowerCase().replace(/[^a-z]/g, "");
+function boxStyle(
+  box: { x: number; y: number; w: number; h: number },
+  bounds: { minX: number; minY: number },
+  tile: number,
+  paint: { fill: string; ink: string },
+): Record<string, string | number> {
+  return {
+    width: box.w * tile - 4,
+    height: box.h * tile - 4,
+    left: (box.x - box.w / 2 - bounds.minX) * tile,
+    top: (box.y - box.h / 2 - bounds.minY) * tile,
+    ["--tile-fill" as string]: paint.fill,
+    color: paint.ink,
+  };
 }
 
 function measure(

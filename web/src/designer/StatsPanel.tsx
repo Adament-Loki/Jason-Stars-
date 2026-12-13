@@ -1,6 +1,6 @@
-import type { DesignSpec } from "@jason-stars/contracts";
+import type { DesignSpec, EngineAdvice } from "@jason-stars/contracts";
 
-export function StatsPanel(props: { spec: DesignSpec | null; ghost: DesignSpec | null }) {
+export function StatsPanel(props: { spec: DesignSpec | null; ghost: DesignSpec | null; advice: EngineAdvice | null }) {
   const spec = props.spec;
   if (!spec) return <aside className="stats" tabIndex={0}><h2>Stats</h2><p className="muted">Choose a design.</p></aside>;
   const ghost = props.ghost;
@@ -26,6 +26,15 @@ export function StatsPanel(props: { spec: DesignSpec | null; ghost: DesignSpec |
         {spec.cargo > 0 ? <Row label="Cargo" value={`${spec.cargo} kT`} /> : null}
         {!spec.isStarbase && spec.fuelCapacity > 0 ? <Row label="Fuel" value={`${spec.fuelCapacity}`} /> : null}
       </section>
+      {!spec.isStarbase && props.advice ? (
+        <section aria-label="Engines">
+          <h3>Engines</h3>
+          <Row label="Battle speed" value={`${props.advice.currentMq} mq`} />
+          <Row label="Target" value={`${props.advice.targetMq} mq`} />
+          <Row label="For target" value={props.advice.nMin === null ? "—" : String(props.advice.nMin)} />
+          <Row label="Usable floor" value={props.advice.nUsable === null ? "—" : `${props.advice.nUsable} for ${props.advice.usableFloorMq} mq`} />
+        </section>
+      ) : null}
       <section>
         <h3>Movement</h3>
         <Row label="Init / Move" value={`${spec.initiative} / ${spec.movement}`} />

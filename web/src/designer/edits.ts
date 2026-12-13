@@ -32,6 +32,18 @@ export function quantityMode(shiftKey: boolean, ctrlKey: boolean): QuantityMode 
   return "one";
 }
 
+export function freeName(base: string, used: readonly string[], max: number): string {
+  const trimmed = base.trim().slice(0, max);
+  const taken = (name: string) => used.some((other) => other.trim().toLowerCase() === name.trim().toLowerCase());
+  if (!taken(trimmed)) return trimmed;
+  for (let index = 2; index < 1000; index += 1) {
+    const suffix = ` ${index}`;
+    const candidate = `${base.trim().slice(0, Math.max(1, max - suffix.length))}${suffix}`;
+    if (!taken(candidate)) return candidate;
+  }
+  return trimmed;
+}
+
 export function modeLabel(mode: QuantityMode): string {
   if (mode === "fill") return "fill";
   if (mode === "four") return "+4";

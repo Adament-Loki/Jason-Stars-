@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import type { DesignMessage, DesignSpec, DesignSummary, ShipDesign } from "@jason-stars/contracts";
+import type { DesignMessage, DesignSpec, DesignerSession, EngineAdvice, DesignSummary, ShipDesign } from "@jason-stars/contracts";
 import { ApiError } from "../api";
-import { copyDesign, createDesign, deleteDesign, fetchDesigns, fetchHulls, fetchParts, previewDesign, updateDesign, upgradeQuote, type HullCard, type PartCard } from "./api";
+import { PartIcon } from "../research/icon";
+import { copyDesign, createDesign, deleteDesign, fetchDesigns, fetchHulls, fetchParts, fetchSession, previewDesign, updateDesign, upgradeQuote, type HullCard, type PartCard } from "./api";
 import { DesignList } from "./DesignList";
 import {
   designSignature,
   dropOntoSlot,
   filled,
   firstOpenSlot,
+  freeName,
   modeLabel,
   moveStack,
   pushHistory,
@@ -25,12 +27,12 @@ import { HullSchematic } from "./HullSchematic";
 import { PartList } from "./PartList";
 import { StatsPanel } from "./StatsPanel";
 import { beginDrag, takeSwallowedClick, type DragSession } from "./useDrag";
+import { HullBuilder } from "./HullBuilder";
 import "./designer.css";
 
-const SHIP_LIMIT = 16;
-const STARBASE_LIMIT = 10;
-
-export function ShipDesigner(props: { onClose: () => void }) {
+export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: () => void }) {
+  const host = props.host ?? "empire";
+  const base = host === "empire" ? "/api/empire/designs" : "/api/designs";
   const [kind, setKind] = useState<"ship" | "starbase">("ship");
   const [theme, setTheme] = useState<"classic" | "dark">("classic");
   const [designs, setDesigns] = useState<DesignSummary[]>([]);
@@ -40,7 +42,12 @@ export function ShipDesigner(props: { onClose: () => void }) {
   const [history, setHistory] = useState<History<ShipDesign> | null>(null);
   const [baseline, setBaseline] = useState("");
   const [spec, setSpec] = useState<DesignSpec | null>(null);
+  const [advice, setAdvice] = useState<EngineAdvice | null>(null);
   const [ghost, setGhost] = useState<DesignSpec | null>(null);
+  const [session, setSession] = useState<DesignerSession | null>(null);
+  const [fitsSlot, setFitsSlot] = useState(true);
+  const [previewAs, setPreviewAs] = useState(false);
+  const [mode, setMode] = useState<"design" | "builder">("design");
   const [messages, setMessages] = useState<DesignMessage[]>([]);
   const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
   const [armed, setArmed] = useState<string | null>(null);
@@ -72,10 +79,11 @@ export function ShipDesigner(props: { onClose: () => void }) {
       let reason: unknown = null;
       for (let attempt = 0; attempt < 2; attempt += 1) {
         try {
-          const [nextDesigns, nextHulls] = await Promise.all([fetchDesigns(kind), fetchHulls()]);
+          const [nextDesigns, nextHulls, nextSession] = await Promise.all([fetchDesigns(kind, base), fetchHulls(base), fetchSession(base)]);
           if (cancelled) return;
           setDesigns(nextDesigns);
           setHulls(nextHulls);
+          setSession(nextSession);
           const first = nextDesigns[0];
           if (first) adopt(first);
           return;
@@ -91,17 +99,18 @@ export function ShipDesigner(props: { onClose: () => void }) {
     return () => {
       cancelled = true;
     };
-  }, [kind]);
+  }, [kind, base]);
 
   useEffect(() => {
     if (!draft) return;
     let cancelled = false;
     const timer = window.setTimeout(() => {
-      void previewDesign(draft)
+      void previewDesign(draft, base, previewAs ? { prt: session?.prt ?? "JoAT", ignoreTech: false, ignoreTraits: false, unlockHulls: false, techLevels: session?.techLevels } : undefined)
         .then((result) => {
           if (cancelled) return;
           setSpec(result.spec);
           setMessages(result.messages);
+          setAdvice(result.engineAdvice);
         })
         .catch((reason: unknown) => {
           if (!cancelled) setError(messageOf(reason));
@@ -111,7 +120,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [draft]);
+  }, [draft, base, previewAs, session]);
 
   useEffect(() => {
     if (!draft || !drag?.active || !hull) {
@@ -125,7 +134,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
     }
     let cancelled = false;
     const timer = window.setTimeout(() => {
-      void previewDesign(next)
+      void previewDesign(next, base)
         .then((result) => {
           if (!cancelled) setGhost(result.spec);
         })
@@ -140,7 +149,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
   useEffect(() => {
     if (!draft) return;
     let cancelled = false;
-    fetchParts(draft.hullId, null, true)
+    fetchParts(draft.hullId, null, true, base)
       .then((next) => {
         if (!cancelled) setCatalog(next);
       })
@@ -148,12 +157,12 @@ export function ShipDesigner(props: { onClose: () => void }) {
     return () => {
       cancelled = true;
     };
-  }, [draft?.hullId]);
+  }, [draft?.hullId, base]);
 
   useEffect(() => {
     if (!draft) return;
     let cancelled = false;
-    fetchParts(draft.hullId, selectedSlot, showLocked)
+    fetchParts(draft.hullId, fitsSlot ? selectedSlot : null, showLocked, base)
       .then((next) => {
         if (!cancelled) setParts(next);
       })
@@ -163,7 +172,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
     return () => {
       cancelled = true;
     };
-  }, [draft?.hullId, selectedSlot, showLocked]);
+  }, [draft?.hullId, selectedSlot, showLocked, fitsSlot, base]);
 
   useEffect(() => {
     if (kind !== "starbase" || !draft || !upgradeFrom) {
@@ -173,7 +182,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
     const previous = designs.find((item) => item.id === upgradeFrom);
     if (!previous) return;
     let cancelled = false;
-    void upgradeQuote(strip(previous), draft)
+    void upgradeQuote(strip(previous), draft, base)
       .then((cost) => {
         if (!cancelled) setUpgradeText(`Upgrade from ${previous.name}: Ir ${cost.ironium} Bo ${cost.boranium} Ge ${cost.germanium} Re ${cost.resources}`);
       })
@@ -253,7 +262,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
       setAnnounce(part ? `${part.name} does not fit that slot` : "That part does not fit");
       return;
     }
-    const fitting = await fetchParts(current.hullId, index, true);
+    const fitting = await fetchParts(current.hullId, index, true, base);
     if (!fitting.some((item) => item.id === partId && item.available)) {
       setAnnounce(`${part.name} is not available for that slot`);
       return;
@@ -350,8 +359,8 @@ export function ShipDesigner(props: { onClose: () => void }) {
     setError(null);
     try {
       const exists = designs.some((design) => design.id === current.id);
-      const saved = exists ? await updateDesign(current) : await createDesign({ ...current, id: "" });
-      const next = await fetchDesigns(kind);
+      const saved = exists ? await updateDesign(current, base) : await createDesign({ ...current, id: "" }, base);
+      const next = await fetchDesigns(kind, base);
       setDesigns(next);
       adopt(saved);
       setAnnounce(`Saved ${saved.name}`);
@@ -374,8 +383,8 @@ export function ShipDesigner(props: { onClose: () => void }) {
     if (!draft?.id || !guard()) return;
     setBusy(true);
     try {
-      const saved = await copyDesign(draft.id);
-      setDesigns(await fetchDesigns(kind));
+      const saved = await copyDesign(draft.id, base);
+      setDesigns(await fetchDesigns(kind, base));
       adopt(saved);
     } catch (reason) {
       setError(messageOf(reason));
@@ -392,8 +401,8 @@ export function ShipDesigner(props: { onClose: () => void }) {
     if (!window.confirm(text)) return;
     setBusy(true);
     try {
-      await deleteDesign(draft.id, ships > 0);
-      const next = await fetchDesigns(kind);
+      await deleteDesign(draft.id, ships > 0, base);
+      const next = await fetchDesigns(kind, base);
       setDesigns(next);
       if (next[0]) adopt(next[0]);
       else setHistory(null);
@@ -409,7 +418,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
       id: "",
       empireId: "demo",
       kind: nextHull.kind,
-      name: nextHull.name,
+      name: freeName(nextHull.name, designs.map((design) => design.name), 32),
       notes: "",
       hullId: nextHull.id,
       imageIndex: 0,
@@ -476,7 +485,7 @@ export function ShipDesigner(props: { onClose: () => void }) {
   const menuPart = menu && draft ? catalog.find((item) => item.id === filled(draft.slots, menu.index)?.partId) : undefined;
 
   return (
-    <div className={`designer ${theme}`} onKeyDown={onKey}>
+    <div className={`designer ${theme}`} data-host={host} data-ship-cap={session?.shipCap ?? ""} onKeyDown={onKey}>
       <div className="designer-frame">
         <header className="designer-title">
           <h1>Ship & Starbase Designer</h1>
@@ -486,23 +495,37 @@ export function ShipDesigner(props: { onClose: () => void }) {
             <button type="button" onClick={() => setTheme((current) => (current === "classic" ? "dark" : "classic"))}>
               {theme === "classic" ? "Dark" : "Classic"}
             </button>
+            {host === "standalone" && session?.hullBuilder ? (
+              <button type="button" aria-pressed={mode === "builder"} onClick={() => setMode((current) => (current === "design" ? "builder" : "design"))}>
+                {mode === "design" ? "Hull Builder" : "Design"}
+              </button>
+            ) : null}
+            {host === "standalone" ? (
+              <label className="preview-as">
+                <input type="checkbox" checked={previewAs} onChange={(event) => setPreviewAs(event.target.checked)} />
+                Preview as
+              </label>
+            ) : null}
             <button type="button" onClick={() => setHelp(true)}>Help</button>
             <button type="button" onClick={props.onClose}>Close</button>
           </div>
         </header>
         {error ? <p className="banner" role="alert">{error}</p> : null}
+        {mode === "builder" && host === "standalone" ? <HullBuilder base={base} previewAs={previewAs} onOpenDesign={() => setMode("design")} /> : (
         <div className="designer-grid">
           <div className="designer-side">
             <DesignList
               designs={designs}
-              limit={kind === "ship" ? SHIP_LIMIT : STARBASE_LIMIT}
+              limit={kind === "ship" ? session?.shipCap ?? 0 : session?.starbaseCap ?? 0}
               selectedId={draft?.id ?? ""}
               query={query}
               onQuery={setQuery}
               onSelect={(design) => {
                 if (guard()) adopt(design);
               }}
-              onNew={() => setPicking(true)}
+              onNew={() => {
+                if (guard()) setPicking(true);
+              }}
               onCopy={() => void copy()}
               onDelete={() => void remove()}
             />
@@ -510,20 +533,27 @@ export function ShipDesigner(props: { onClose: () => void }) {
               parts={parts}
               query={partQuery}
               showLocked={showLocked}
+              fitsSlot={fitsSlot}
               armed={armed}
               searchRef={searchRef}
               onQuery={setPartQuery}
               onShowLocked={setShowLocked}
+              onFitsSlot={setFitsSlot}
               onPick={choosePart}
               onFill={(part) => void fillFirst(part)}
+              onDetails={(part) => {
+                const text = `${part.name}. ${part.description}`;
+                setDetails(text);
+                setAnnounce(text);
+              }}
               onPointerDown={(part, event) => startPointer({ kind: "part", partId: part.id, name: part.name, slotType: part.slotType }, event)}
             />
           </div>
-          <section className="stage" aria-label="Hull">
+          <section className="view" aria-label="Design">
             {draft && hull ? (
               <>
-                <div className="name-row">
-                  <h2>{hull.name}</h2>
+                <div className="view-top">
+                  <PartIcon image={hull.image} size="tile" category={hull.category} />
                   <label>
                     Name
                     <input
@@ -539,61 +569,64 @@ export function ShipDesigner(props: { onClose: () => void }) {
                       }}
                     />
                   </label>
-                </div>
-                <HullSchematic
-                  hull={hull}
-                  slots={draft.slots}
-                  parts={catalog}
-                  selected={selectedSlot}
-                  armed={armed}
-                  drag={drag?.active ? { slotType: drag.source.slotType, over: drag.over } : null}
-                  onSelect={chooseSlot}
-                  onPlace={(index, mode) => {
-                    if (!armed) return;
-                    void place(index, armed, mode);
-                  }}
-                  onQuantity={changeQuantity}
-                  onRemove={removeAt}
-                  onSlotPointerDown={(index, event) => {
-                    const fitted = filled(draft.slots, index);
-                    const part = catalog.find((item) => item.id === fitted?.partId);
-                    if (!fitted?.partId || !part) return;
-                    startPointer({ kind: "slot", index, partId: fitted.partId, name: part.name, slotType: part.slotType }, event);
-                  }}
-                  onContext={(index, x, y) => {
-                    setSelectedSlot(index);
-                    setMenu({ index, x, y });
-                  }}
-                />
-                {kind === "starbase" ? (
-                  <label className="upgrade-from">
-                    Upgrade from
-                    <select aria-label="Upgrade from" value={upgradeFrom} onChange={(event) => setUpgradeFrom(event.target.value)}>
-                      <option value="">Choose a starbase</option>
-                      {designs.filter((item) => item.id !== draft.id).map((item) => (
-                        <option key={item.id} value={item.id}>{item.name}</option>
-                      ))}
-                    </select>
-                  </label>
-                ) : null}
-                {upgradeText ? <p className="details">{upgradeText}</p> : null}
-                {details ? <p className="details">{details}</p> : null}
-                <ul className="messages">
-                  {messages.map((message, index) => (
-                    <li key={`${message.code}-${index}`} className={message.level}>{message.level === "error" ? "Error" : "Warning"}: {message.message}</li>
-                  ))}
-                </ul>
-                <div className="row-actions">
-                  <button type="button" onClick={undo} disabled={!history || history.past.length === 0}>Undo</button>
-                  <button type="button" onClick={redo} disabled={!history || history.future.length === 0}>Redo</button>
+                  <button type="button" onClick={() => void save()} disabled={busy || locked || messages.some((message) => message.level === "error")}>{locked ? "Locked" : "Save"}</button>
                   <button type="button" onClick={cancel} disabled={busy}>Cancel</button>
-                  <button type="button" onClick={() => void save()} disabled={busy || locked}>{locked ? "Locked" : "Save"}</button>
+                </div>
+                <div className="view-body">
+                  <div className="schematic-column">
+                    <HullSchematic
+                      hull={hull}
+                      slots={draft.slots}
+                      parts={catalog}
+                      spec={spec}
+                      theme={theme}
+                      selected={selectedSlot}
+                      armed={armed}
+                      drag={drag?.active ? { slotType: drag.source.slotType, over: drag.over } : null}
+                      onSelect={chooseSlot}
+                      onPlace={(index, mode) => {
+                        if (!armed) return;
+                        void place(index, armed, mode);
+                      }}
+                      onQuantity={changeQuantity}
+                      onRemove={removeAt}
+                      onSlotPointerDown={(index, event) => {
+                        const fitted = filled(draft.slots, index);
+                        const part = catalog.find((item) => item.id === fitted?.partId);
+                        if (!fitted?.partId || !part) return;
+                        startPointer({ kind: "slot", index, partId: fitted.partId, name: part.name, slotType: part.slotType }, event);
+                      }}
+                      onContext={(index, x, y) => {
+                        setSelectedSlot(index);
+                        setMenu({ index, x, y });
+                      }}
+                    />
+                    {kind === "starbase" ? (
+                      <label className="upgrade-from">
+                        Upgrade from
+                        <select aria-label="Upgrade from" value={upgradeFrom} onChange={(event) => setUpgradeFrom(event.target.value)}>
+                          <option value="">Choose a starbase</option>
+                          {designs.filter((item) => item.id !== draft.id).map((item) => (
+                            <option key={item.id} value={item.id}>{item.name}</option>
+                          ))}
+                        </select>
+                      </label>
+                    ) : null}
+                    {upgradeText ? <p className="details">{upgradeText}</p> : null}
+                    {details ? <p className="details">{details}</p> : null}
+                    <ul className="messages">
+                      {messages.map((message, index) => (
+                        <li key={`${message.code}-${index}`} className={message.level}>{message.level === "error" ? "Error" : "Warning"}: {message.message}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <StatsPanel spec={spec} ghost={ghost} advice={spec?.isStarbase ? null : advice} />
                 </div>
               </>
             ) : <p>Choose a design or a hull.</p>}
           </section>
-          <StatsPanel spec={spec} ghost={ghost} />
         </div>
+        )}
         {picking ? <HullPicker hulls={hulls} kind={kind} onPick={startFrom} onClose={() => setPicking(false)} /> : null}
         {drag?.active ? (
           <div className="drag-ghost" data-drag-ghost="true" style={{ left: drag.x + 12, top: drag.y + 12 }}>
