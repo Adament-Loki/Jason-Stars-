@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <ellipse cx="512" cy="512" rx="440" ry="118" fill="none" stroke="#D0142B" stroke-width="132" transform="rotate(-26 512 512)"/>
+  <circle cx="512" cy="512" r="228" fill="#0245A1"/>
+  <g clip-path="url(#front)">
+    <ellipse cx="512" cy="512" rx="440" ry="118" fill="none" stroke="#D0142B" stroke-width="132" transform="rotate(-26 512 512)"/>
+  </g>
+  <defs>
+    <clipPath id="front">
+      <rect x="0" y="512" width="1024" height="512" transform="rotate(-26 512 512)"/>
+    </clipPath>
+  </defs>
+</svg>

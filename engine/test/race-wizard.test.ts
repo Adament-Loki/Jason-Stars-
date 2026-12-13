@@ -30,7 +30,9 @@ import {
   innate,
   integCluster,
   packageValue,
+  GENERIC_SIGIL_COUNT,
   RACE_ICON_COUNT,
+  SIGIL_COUNT,
   RACE_NAME_MAX_LENGTH,
   raceFromJson,
   raceIconId,
@@ -873,6 +875,9 @@ describe("16.6 validation, boundaries, and properties", () => {
   });
 
   it("maps sigil ids and falls back when an index is out of range", () => {
+    assert.equal(RACE_ICON_COUNT, 25);
+    assert.equal(GENERIC_SIGIL_COUNT, 20);
+    assert.equal(SIGIL_COUNT, 45);
     assert.equal(sigilId(0), "race-01");
     assert.equal(sigilId(24), "race-25");
     assert.equal(sigilId(25), "generic-01");
@@ -889,7 +894,9 @@ describe("16.6 validation, boundaries, and properties", () => {
     assert.equal(raceSigilIndex(7, 4), 7);
     assert.equal(raceSigilIndex(25, 4), 25);
     assert.equal(raceSigilIndex(44, 4), 44);
-    assert.equal(raceSigilIndex(45, 4), 0);
-    assert.equal(raceSigilIndex(8.5, 4), 0);
+    assert.equal(raceSigilIndex(45, 4), 4);
+    assert.equal(raceSigilIndex(8.5, 4), 4);
+    assert.equal(raceSigilIndex(-1, 7), 7);
+    assert.equal(raceSigilIndex(45, 40), 0);
   });
 });

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { RACE_ICON_COUNT, raceIconId, sigilId } from "@jason-stars/engine/race";
+import { GENERIC_SIGIL_COUNT, RACE_ICON_COUNT, SIGIL_COUNT, sigilId } from "@jason-stars/engine/race";
 
-const LAST = RACE_ICON_COUNT;
+const LAST = SIGIL_COUNT;
 
 function sigilUrl(id: string): string {
   return `/images/races/sigils/128/${id}.png`;
@@ -21,6 +21,35 @@ function step(current: number, key: string): number | null {
   return null;
 }
 
+function SigilButton({
+  index,
+  active,
+  selected,
+  buttonRef,
+  onChoose,
+}: {
+  index: number;
+  active: number;
+  selected: number | null;
+  buttonRef: (node: HTMLButtonElement | null) => void;
+  onChoose: (index: number) => void;
+}) {
+  const cursorIndex = index + 1;
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      role="radio"
+      aria-checked={selected === index}
+      aria-label={`Sigil ${index + 1}`}
+      className={cursorIndex === active ? "is-active" : ""}
+      onClick={() => onChoose(index)}
+    >
+      <img src={sigilUrl(sigilId(index))} alt="" width={32} height={32} />
+    </button>
+  );
+}
+
 export function SigilPicker({
   selected,
   onChoose,
@@ -33,7 +62,7 @@ export function SigilPicker({
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const initial = selected !== null && Number.isInteger(selected) && selected >= 0 && selected < RACE_ICON_COUNT ? selected + 1 : 0;
+  const initial = selected !== null && Number.isInteger(selected) && selected >= 0 && selected < SIGIL_COUNT ? selected + 1 : 0;
   const cursor = useRef(initial);
   const [active, setActive] = useState(initial);
 
@@ -87,25 +116,36 @@ export function SigilPicker({
         >
           Match portrait (default)
         </button>
+        <h3 className="picker-group">Paired sigils</h3>
         <div className="sigil-grid">
-          {Array.from({ length: RACE_ICON_COUNT }, (_, index) => {
-            const id = sigilId(index);
-            const cursorIndex = index + 1;
+          {Array.from({ length: RACE_ICON_COUNT }, (_, index) => (
+            <SigilButton
+              key={sigilId(index)}
+              index={index}
+              active={active}
+              selected={selected}
+              buttonRef={(node) => {
+                buttonRefs.current[index + 1] = node;
+              }}
+              onChoose={onChoose}
+            />
+          ))}
+        </div>
+        <h3 className="picker-group">Generic sigils</h3>
+        <div className="sigil-grid">
+          {Array.from({ length: GENERIC_SIGIL_COUNT }, (_, offset) => {
+            const index = RACE_ICON_COUNT + offset;
             return (
-              <button
-                key={id}
-                ref={(node) => {
-                  buttonRefs.current[cursorIndex] = node;
+              <SigilButton
+                key={sigilId(index)}
+                index={index}
+                active={active}
+                selected={selected}
+                buttonRef={(node) => {
+                  buttonRefs.current[index + 1] = node;
                 }}
-                type="button"
-                role="radio"
-                aria-checked={selected === index}
-                aria-label={`Sigil ${index + 1}`}
-                className={cursorIndex === active ? "is-active" : ""}
-                onClick={() => onChoose(index)}
-              >
-                <img src={sigilUrl(raceIconId(index))} alt="" width={32} height={32} />
-              </button>
+                onChoose={onChoose}
+              />
             );
           })}
         </div>

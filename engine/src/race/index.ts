@@ -86,7 +86,9 @@ export {
 } from "./points.js";
 export type { Term } from "./points.js";
 export {
+  GENERIC_SIGIL_COUNT,
   RACE_ICON_COUNT,
+  SIGIL_COUNT,
   cloneRace,
   defaultRace,
   raceFromJson,

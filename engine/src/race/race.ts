@@ -72,8 +72,14 @@ function tech6(value: Tech6): Tech6 {
   return [value[0], value[1], value[2], value[3], value[4], value[5]];
 }
 
-/** Portraits and sigils shipped in race-icons, race-01 through race-25. */
+/** Portraits and paired sigils shipped in race-icons, race-01 through race-25. */
 export const RACE_ICON_COUNT = 25;
+
+/** Original symbols generic-01 through generic-20. Sigils only, never portraits. */
+export const GENERIC_SIGIL_COUNT = 20;
+
+/** Paired sigils plus the generic set. Valid sigil indices are 0..44. */
+export const SIGIL_COUNT = RACE_ICON_COUNT + GENERIC_SIGIL_COUNT;
 
 /**
  * `race.icon` to `"race-01"`..`"race-25"`.
@@ -84,26 +90,28 @@ export function raceIconId(icon: number): string {
   return `race-${String(index + 1).padStart(2, "0")}`;
 }
 
-/** Last sigil index. 0..24 are paired; 25..44 are the generic sigils added in E2. */
-const SIGIL_INDEX_LAST = 44;
-
 /** Portrait index 0..24. Out of range falls back to 0, same as raceIconId. */
 export function racePortraitIndex(portrait: number): number {
   return Number.isInteger(portrait) && portrait >= 0 && portrait < RACE_ICON_COUNT ? portrait : 0;
 }
 
 /**
- * Null uses the portrait. A number uses that sigil index.
- * Out of range falls back to 0, same as raceIconId.
+ * Null uses the portrait. A number in 0..44 uses that sigil.
+ * Out of range falls back to the portrait's pair.
  */
 export function raceSigilIndex(sigil: number | null, portrait: number): number {
   if (sigil === null) return racePortraitIndex(portrait);
-  return Number.isInteger(sigil) && sigil >= 0 && sigil <= SIGIL_INDEX_LAST ? sigil : 0;
+  if (Number.isInteger(sigil) && sigil >= 0 && sigil < SIGIL_COUNT) return sigil;
+  return racePortraitIndex(portrait);
 }
 
-/** 0..24 is race-01..race-25. 25..44 is generic-01..generic-20. */
+/**
+ * 0..24 is race-01..race-25. 25..44 is generic-01..generic-20.
+ * An index passed here has no portrait, so an out-of-range value falls back to race-01.
+ * Callers that know the portrait resolve with raceSigilIndex first.
+ */
 export function sigilId(index: number): string {
-  const safe = Number.isInteger(index) && index >= 0 && index <= SIGIL_INDEX_LAST ? index : 0;
+  const safe = Number.isInteger(index) && index >= 0 && index < SIGIL_COUNT ? index : 0;
   if (safe < RACE_ICON_COUNT) return raceIconId(safe);
   return `generic-${String(safe - RACE_ICON_COUNT + 1).padStart(2, "0")}`;
 }
