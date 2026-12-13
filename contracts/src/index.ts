@@ -1,4 +1,4 @@
-import { parseRandomEventSettings, type RandomEventSettings } from "./events.js";
+import { parseRandomEventSettings, type Hazard, type RandomEventSettings, type WormholePair } from "./events.js";
 
 export const SCHEMA_VERSION = 1 as const;
 
@@ -97,6 +97,9 @@ export type Universe = {
   fleets: Fleet[];
   mysteryTraderFleets: MysteryTraderFleet[];
   mineFields: MineField[];
+  /** Present only when generation received event rates that are not all off. */
+  hazards?: Hazard[];
+  wormholePairs?: WormholePair[];
 };
 
 export type UniverseRequest = {
@@ -106,7 +109,7 @@ export type UniverseRequest = {
   seed: number;
   /** Players to seat. Omitted means the size's maxPlayers. */
   players?: number;
-  /** Omitted means no hazards. The generator ignores this until placement exists. */
+  /** Omitted, or every rate Off, leaves the universe document unchanged. */
   events?: RandomEventSettings;
 };
 

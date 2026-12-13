@@ -122,8 +122,9 @@ describe("universe api", () => {
     });
   });
 
-  it("accepts event rates and does not change the universe yet", async () => {
+  it("places hazards when event rates are on and leaves an all-off request unchanged", async () => {
     await withServer(async (base) => {
+      const plain = createUniverse({ size: "small", seed: 1, players: 3 }).toDocument();
       const events = eventPreset("allHigh");
       events.rates.asteroidField = "off";
       const response = await fetch(`${base}/api/universe`, {
@@ -139,7 +140,24 @@ describe("universe api", () => {
         }),
       });
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), createUniverse({ size: "small", seed: 1, players: 3 }).toDocument());
+      const body = (await response.json()) as { planets: unknown; hazards?: { kind: string }[]; wormholePairs?: unknown[] };
+      assert.deepEqual(body.planets, plain.planets);
+      assert.equal(body.hazards?.some((hazard) => hazard.kind === "asteroidField"), false);
+      assert.ok((body.wormholePairs?.length ?? 0) > 0);
+      const off = await fetch(`${base}/api/universe`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          schema: "universeRequest",
+          schemaVersion: 1,
+          size: "small",
+          seed: 1,
+          players: 3,
+          events: eventPreset("allOff"),
+        }),
+      });
+      assert.equal(off.status, 200);
+      assert.deepEqual(await off.json(), plain);
 
       const bad = await fetch(`${base}/api/universe`, {
         method: "POST",

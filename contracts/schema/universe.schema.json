@@ -18,11 +18,12 @@
     "size": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "x", "y", "wrapX", "wrapY"],
+      "required": ["name", "x", "y", "wrapX", "wrapY", "maxPlayers"],
       "properties": {
         "name": { "$ref": "#/$defs/sizeName" },
         "x": { "type": "number", "minimum": 0 },
         "y": { "type": "number", "minimum": 0 },
+        "maxPlayers": { "type": "integer", "minimum": 1 },
         "wrapX": {
           "type": "boolean",
           "description": "When true, the left and right edges are the same place."
@@ -149,7 +150,41 @@
         "wormholes": { "type": "array", "items": { "$ref": "#/$defs/located" } },
         "fleets": { "type": "array", "items": { "$ref": "#/$defs/located" } },
         "mysteryTraderFleets": { "type": "array", "items": { "$ref": "#/$defs/located" } },
-        "mineFields": { "type": "array", "items": { "$ref": "#/$defs/located" } }
+        "mineFields": { "type": "array", "items": { "$ref": "#/$defs/located" } },
+        "hazards": { "type": "array", "items": { "$ref": "#/$defs/hazard" } },
+        "wormholePairs": { "type": "array", "items": { "$ref": "#/$defs/wormholePair" } }
+      }
+    },
+    "hazardKind": { "type": "string", "enum": ["asteroidField", "ionicNebula", "methaneCloud"] },
+    "wormholeStability": {
+      "type": "string",
+      "enum": ["rockSolid", "stable", "mostlyStable", "average", "slightlyVolatile", "volatile", "extremelyVolatile"]
+    },
+    "hazard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "x", "y", "radius", "createdYear", "activeFromYear", "expiresYear"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "$ref": "#/$defs/hazardKind" },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "radius": { "type": "integer" },
+        "createdYear": { "type": "integer" },
+        "activeFromYear": { "type": "integer" },
+        "expiresYear": { "type": ["integer", "null"] }
+      }
+    },
+    "wormholePair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "a", "b", "stability", "yearsAtPosition"],
+      "properties": {
+        "id": { "type": "string" },
+        "a": { "type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": { "x": { "type": "number" }, "y": { "type": "number" } } },
+        "b": { "type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": { "x": { "type": "number" }, "y": { "type": "number" } } },
+        "stability": { "$ref": "#/$defs/wormholeStability" },
+        "yearsAtPosition": { "type": "number" }
       }
     },
     "universeCatalog": {
