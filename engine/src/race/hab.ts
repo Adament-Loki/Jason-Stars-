@@ -156,3 +156,34 @@ export function innate(input: HabitabilityInput): number {
 export function habitability(input: HabitabilityInput): number {
   return floorDiv(innate(input), HAB_DIVISOR);
 }
+
+/**
+ * Habitability percent of one world, using the same range centres as the race score.
+ * 100 at the centre, 0 on an edge, negative past an edge. An immune axis does not reduce it.
+ * The homeworld sits on the centres, so it is 100%.
+ */
+export function planetHabitability(input: HabitabilityInput, planet: Axis3): number {
+  let worst = 100;
+  for (let axis = 0; axis < 3; axis += 1) {
+    const lo = input.lo[axis];
+    const hi = input.hi[axis];
+    const immune = input.imm[axis];
+    const value = planet[axis];
+    if (lo === undefined || hi === undefined || immune === undefined || value === undefined) return 0;
+    if (immune) continue;
+    const centre = axisCentre(lo, hi);
+    if (!(lo <= value && value <= hi)) {
+      const edge = value < lo ? lo : hi;
+      const past = Math.abs(value - edge);
+      const span = Math.abs(centre - edge);
+      const negative = -Math.max(1, Math.trunc((past * 100) / (span === 0 ? 1 : span)));
+      if (negative < worst) worst = negative;
+      continue;
+    }
+    const rad = centre >= value ? centre - lo : hi - centre;
+    const distance = Math.abs(value - centre);
+    const closeness = rad === 0 ? 100 : 100 - Math.trunc((distance * 100) / rad);
+    if (closeness < worst) worst = closeness;
+  }
+  return worst;
+}

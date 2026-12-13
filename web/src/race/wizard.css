@@ -619,6 +619,137 @@ dialog.race-file-dialog[open] {
   color: var(--ink);
 }
 
+.pop-graph {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.pop-graph h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.pop-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pop-preview legend {
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pop-preview label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.pop-preview input[type="number"] {
+  width: 4.5rem;
+}
+
+.pop-showing,
+.pop-caption,
+.pop-legend {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pop-graph svg {
+  width: 100%;
+  height: auto;
+  background: #0c121e;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.pop-graph svg text {
+  fill: var(--muted);
+  font-size: 12px;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+.pop-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.pop-max {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.pop-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pop-readouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.pop-readouts div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pop-readouts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pop-readouts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pop-years {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pop-years caption {
+  text-align: left;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+.pop-years th,
+.pop-years td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.pop-years th:first-child,
+.pop-years td:first-child {
+  text-align: left;
+}
+
 .lrt-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
