@@ -102,5 +102,8 @@
     "ownedSafeYears": 20,
     "safeColonistCap": 5000
   },
-  "visibility": { "hazards": "scanned" }
+  "visibility": { "hazards": "scanned" },
+  "minefield": {
+    "standard": { "safeWarp": 4, "perLyChance": 0.003, "perHitDamage": 100, "placeholder": true }
+  }
 }

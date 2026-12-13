@@ -7,8 +7,8 @@ export type EventHook = {
   wired: boolean;
 };
 
-export const EVENT_HOOKS: readonly EventHook[] = step20HandlerIds().map((id) => ({
-  step: "20",
-  id,
-  wired: false,
-}));
+export const EVENT_HOOKS: readonly EventHook[] = [
+  ...step20HandlerIds().map((id) => ({ step: "20", id, wired: false })),
+  { step: "9", id: "resolveAsteroidHits", wired: false },
+  { step: "31", id: "detectHazards", wired: false },
+];
