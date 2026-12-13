@@ -819,7 +819,7 @@ dialog.race-file-dialog[open] {
 .wizard-research {
   position: relative;
   display: grid;
-  grid-template-columns: 9rem max-content max-content max-content minmax(0, 1fr);
+  grid-template-columns: max-content max-content max-content max-content minmax(0, 1fr);
   column-gap: 12px;
   align-items: center;
   min-width: 0;

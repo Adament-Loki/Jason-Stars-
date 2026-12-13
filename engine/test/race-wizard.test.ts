@@ -661,7 +661,7 @@ describe("16.6 validation, boundaries, and properties", () => {
 
     const weapons = defaultRace("WM");
     weapons.tech[1] = 7;
-    assert.deepEqual(validate(weapons), ["Weapons tech must stay within 3 levels of 6 (0-6)"]);
+    assert.deepEqual(validate(weapons), ["Weapons tech must be 0-6"]);
 
     const duplicate = defaultRace("JoAT");
     duplicate.lrts = ["AdvancedMinefields", "AdvancedMinefields"];
@@ -701,10 +701,12 @@ describe("16.6 validation, boundaries, and properties", () => {
     he.tech[0] = 4;
     assert.deepEqual(validate(he), []);
     he.tech[0] = 5;
-    assert.deepEqual(validate(he), ["Energy tech must stay within 3 levels of 1 (0-6)"]);
+    assert.deepEqual(validate(he), []);
+    he.tech[0] = 7;
+    assert.deepEqual(validate(he), ["Energy tech must be 0-6", "balance below 0"]);
     const il = defaultRace("IL");
     il.tech[5] = 7;
-    assert.deepEqual(validate(il), ["Biotechnology tech must stay within 3 levels of 6 (0-6)"]);
+    assert.deepEqual(validate(il), ["Biotechnology tech must be 0-6"]);
   });
 
   it("enforces width 40, accepts a full axis, and skips immune axes", () => {

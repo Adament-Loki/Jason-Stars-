@@ -1,5 +1,5 @@
 import type { CostFactorName, ResearchConfig } from "./config.js";
-import { FIELDS, emptyLevels, type Field } from "./fields.js";
+import { FIELD_LABEL, FIELDS, emptyLevels, type Field } from "./fields.js";
 
 const RATE_NAME: CostFactorName[] = ["cheap", "normal", "expensive"];
 
@@ -20,6 +20,9 @@ export function researchProfileFromRace(
     lrts: readonly string[];
     rates: readonly number[];
     tech: readonly number[];
+    /** Field display names, such as Miniaturization and Planetary/Orbital. */
+    rates8?: Readonly<Record<string, number>>;
+    tech8?: Readonly<Record<string, number>>;
     name?: string;
   },
   config: ResearchConfig,
@@ -29,14 +32,15 @@ export function researchProfileFromRace(
   const factors = emptyLevels(config.costFactors.normal);
   const startingTech = emptyLevels(0);
   FIELDS.forEach((field, index) => {
-    if (index < 6) {
-      const rate = input.rates[index];
-      const name = rate === 0 || rate === 1 || rate === 2 ? RATE_NAME[rate] : "normal";
-      factorNames[field] = name ?? "normal";
-      factors[field] = config.costFactors[factorNames[field]];
-      const level = input.tech[index];
-      startingTech[field] = typeof level === "number" ? Math.max(0, Math.min(config.maxLevel, Math.trunc(level))) : 0;
-    }
+    const label = FIELD_LABEL[field];
+    const namedRate = namedValue(input.rates8, label, field);
+    const rate = namedRate ?? (index < 6 ? input.rates[index] : 1);
+    const name = rate === 0 || rate === 1 || rate === 2 ? RATE_NAME[rate] : "normal";
+    factorNames[field] = name ?? "normal";
+    factors[field] = config.costFactors[factorNames[field]];
+    const namedLevel = namedValue(input.tech8, label, field);
+    const level = namedLevel ?? (index < 6 ? input.tech[index] : 0);
+    startingTech[field] = typeof level === "number" ? Math.max(0, Math.min(config.maxLevel, Math.trunc(level))) : 0;
   });
   return {
     ok: true,
@@ -51,6 +55,18 @@ export function researchProfileFromRace(
       name: input.name ?? input.prt,
     },
   };
+}
+
+function namedValue(
+  map: Readonly<Record<string, number>> | undefined,
+  label: string,
+  field: Field,
+): number | undefined {
+  if (!map) return undefined;
+  const byName = map[label];
+  if (typeof byName === "number") return byName;
+  const byId = map[field];
+  return typeof byId === "number" ? byId : undefined;
 }
 
 function emptyNames(): Record<Field, CostFactorName> {

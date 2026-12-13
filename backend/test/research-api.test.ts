@@ -90,6 +90,34 @@ describe("research api", () => {
       assert.match((await override.json()).message, /Generalized Research/);
     });
   });
+
+  it("accepts eight research fields", async () => {
+    await withServer(async (base) => {
+      const race = await fetch(`${base}/api/research/race`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          prt: "WM",
+          name: "WM",
+          lrts: [],
+          rates: [1, 1, 1, 1, 1, 1],
+          tech: [4, 0, 1, 1, 1, 1],
+          rates8: { Miniaturization: 0, "Planetary/Orbital": 2 },
+          tech8: { Miniaturization: 4, "Planetary/Orbital": 6 },
+        }),
+      });
+      assert.equal(race.status, 200);
+      const view = await json(race);
+      const mini = view.fields.find((field: { field: string }) => field.field === "miniaturization");
+      const planetary = view.fields.find((field: { field: string }) => field.field === "planetary");
+      const weapons = view.fields.find((field: { field: string }) => field.field === "weapons");
+      assert.equal(mini.costRate, "cheap");
+      assert.equal(mini.level, 4);
+      assert.equal(planetary.costRate, "expensive");
+      assert.equal(planetary.level, 6);
+      assert.equal(weapons.level, 0);
+    });
+  });
 });
 
 async function withServer(run: (base: string) => Promise<void>): Promise<void> {

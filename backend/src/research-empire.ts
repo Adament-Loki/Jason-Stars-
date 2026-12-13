@@ -50,7 +50,15 @@ export function createResearchEmpire(tech: TechLibrary): ResearchEmpire {
     if (!profile || !state) {
       const race = defaultRace("JoAT");
       const mapped = researchProfileFromRace(
-        { prt: race.prt, lrts: race.lrts, rates: race.rates, tech: race.tech, name: race.name },
+        {
+          prt: race.prt,
+          lrts: race.lrts,
+          rates: race.rates,
+          tech: race.tech,
+          name: race.name,
+          ...(race.rates8 ? { rates8: race.rates8 } : {}),
+          ...(race.tech8 ? { tech8: race.tech8 } : {}),
+        },
         registry.config,
       );
       if (!mapped.ok) return null;
@@ -140,6 +148,8 @@ export function createResearchEmpire(tech: TechLibrary): ResearchEmpire {
       if (!record || typeof record.prt !== "string" || !Array.isArray(record.lrts) || !Array.isArray(record.rates) || !Array.isArray(record.tech)) {
         return { ok: false, status: 400, message: "Race research settings are incomplete." };
       }
+      const rates8 = readNumberMap(record.rates8);
+      const tech8 = readNumberMap(record.tech8);
       const mapped = researchProfileFromRace(
         {
           prt: record.prt,
@@ -147,6 +157,8 @@ export function createResearchEmpire(tech: TechLibrary): ResearchEmpire {
           rates: record.rates.filter((item): item is number => typeof item === "number"),
           tech: record.tech.filter((item): item is number => typeof item === "number"),
           ...(typeof record.name === "string" ? { name: record.name } : {}),
+          ...(rates8 ? { rates8 } : {}),
+          ...(tech8 ? { tech8 } : {}),
         },
         current.registry.config,
       );
@@ -276,4 +288,14 @@ function label(field: Field): string {
 function asRecord(value: unknown): Record<string, unknown> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   return value as Record<string, unknown>;
+}
+
+function readNumberMap(value: unknown): Record<string, number> | null {
+  const record = asRecord(value);
+  if (!record) return null;
+  const out: Record<string, number> = {};
+  for (const [key, item] of Object.entries(record)) {
+    if (typeof item === "number" && Number.isFinite(item)) out[key] = item;
+  }
+  return out;
 }

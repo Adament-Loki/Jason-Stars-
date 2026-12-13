@@ -6,14 +6,13 @@ import {
   HANDICAP_CAP,
   LRT_PRICE,
   RACE_NAME_MAX_LENGTH,
-  TECH_FIELDS,
+  RESEARCH_FIELDS,
   TECH_MAX,
   TECH_MIN,
-  TECH_RANGE,
   type HandicapUse,
 } from "./data.js";
-import { balance, effectiveBaseline } from "./points.js";
-import type { Race } from "./race.js";
+import { balance } from "./points.js";
+import { researchFieldLevel, researchFieldRate, type Race } from "./race.js";
 
 export type Handicap = { points: number; use: HandicapUse; result: string };
 
@@ -43,6 +42,13 @@ function inRange(value: number, min: number, max: number): boolean {
   return Number.isInteger(value) && value >= min && value <= max;
 }
 
+/** Every field may start at any integer from 0 through 6. The race is unused; the window no longer follows the baseline. */
+export function startLevelRange(race: Race, fieldIndex: number): { min: number; max: number } {
+  void race;
+  void fieldIndex;
+  return { min: TECH_MIN, max: TECH_MAX };
+}
+
 /** Exact strings from the validation table, plus range checks for economy and rates. */
 export function validate(race: Race, knownBalance?: number): string[] {
   const errors: string[] = [];
@@ -60,21 +66,18 @@ export function validate(race: Race, knownBalance?: number): string[] {
   }
   if (!Number.isInteger(race.growth) || race.growth < 1 || race.growth > 20) errors.push("growth 1..20");
 
-  const baseline = effectiveBaseline(race);
-  for (let field = 0; field < TECH_FIELDS.length; field += 1) {
-    const level = race.tech[field];
-    const base = baseline[field] ?? 0;
-    const min = Math.max(TECH_MIN, base - TECH_RANGE);
-    const max = Math.min(TECH_MAX, base + TECH_RANGE);
-    if (level === undefined || !Number.isInteger(level) || level < min || level > max) {
-      const name = TECH_FIELDS[field];
-      errors.push(`${name} tech must stay within 3 levels of ${base} (0-6)`);
+  for (let field = 0; field < RESEARCH_FIELDS.length; field += 1) {
+    const level = researchFieldLevel(race, field);
+    const range = startLevelRange(race, field);
+    if (!Number.isInteger(level) || level < range.min || level > range.max) {
+      const name = RESEARCH_FIELDS[field];
+      errors.push(`${name} tech must be 0-6`);
     }
   }
-  for (let field = 0; field < TECH_FIELDS.length; field += 1) {
-    const rate = race.rates[field];
-    if (rate === undefined || !Number.isInteger(rate) || rate < 0 || rate > 2) {
-      errors.push(`${TECH_FIELDS[field]} rate out of 0..2`);
+  for (let field = 0; field < RESEARCH_FIELDS.length; field += 1) {
+    const rate = researchFieldRate(race, field);
+    if (!Number.isInteger(rate) || rate < 0 || rate > 2) {
+      errors.push(`${RESEARCH_FIELDS[field]} rate out of 0..2`);
     }
   }
 

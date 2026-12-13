@@ -1,6 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const FIELDS = ["Energy", "Weapons", "Propulsion", "Construction", "Electronics", "Biotechnology"] as const;
+const FIELDS = [
+  "Energy",
+  "Weapons",
+  "Propulsion",
+  "Construction",
+  "Electronics",
+  "Biotechnology",
+  "Miniaturization",
+  "Planetary/Orbital",
+] as const;
 
 /** One Cheap field costs tri(1) = 150. One level above baseline costs TECH_BASE = 50. */
 const CHEAP_PLUS_ONE_LEVEL = 200;
@@ -20,21 +29,24 @@ test("research page is one compact column and keeps the same costs", async ({ pa
   await page.setViewportSize({ width: 1280, height: 800 });
   await openResearch(page);
 
-  await expect(page.getByText("Cheap −50% cost, Expensive +75% cost. Start level stays within 3 of the baseline.")).toBeVisible();
   await expect(
-    page.getByText("Miniaturization and Planetary/Orbital start at 0 with the Normal cost factor. They are not priced on this step."),
+    page.getByText(
+      "Cheap −50% cost, Expensive +75% cost. Start level is 0 to 6 for every field; levels away from the baseline cost or refund advantage points.",
+    ),
   ).toBeVisible();
+  await expect(page.getByText("not priced on this step")).toHaveCount(0);
   await expect(page.getByRole("columnheader", { name: "Field" })).toBeVisible();
   await expect(page.getByRole("columnheader", { name: "Research cost" })).toBeVisible();
   await expect(page.getByRole("columnheader", { name: "Start level" })).toBeVisible();
   await expect(page.getByRole("columnheader", { name: "Allowed" })).toBeVisible();
-  await expect(page.getByRole("rowheader")).toHaveCount(6);
+  await expect(page.getByRole("rowheader")).toHaveCount(8);
 
-  await expect(fieldRow(page, "Weapons").locator(".wizard-research-range")).toHaveText("0–6");
-  await expect(fieldRow(page, "Propulsion").locator(".wizard-research-range")).toHaveText("2–6");
+  for (const field of FIELDS) {
+    await expect(fieldRow(page, field).locator(".wizard-research-range")).toHaveText("0–6");
+  }
 
   const heights = await page.locator(".wizard-research-row").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
-  expect(heights).toHaveLength(6);
+  expect(heights).toHaveLength(8);
   for (const height of heights) {
     expect(height).toBeGreaterThanOrEqual(36);
     expect(height).toBeLessThanOrEqual(40);
@@ -65,7 +77,7 @@ test("research page is one compact column and keeps the same costs", async ({ pa
     await expect(page.locator(":focus")).toHaveAccessibleName(`${field} starting tech level`);
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toHaveAccessibleName(`Increase ${field} starting tech level`);
-    if (field !== "Biotechnology") await page.keyboard.press("Tab");
+    if (field !== "Planetary/Orbital") await page.keyboard.press("Tab");
   }
 
   const points = page.locator(".race-points strong");

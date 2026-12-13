@@ -7,14 +7,11 @@ import {
   LRTS,
   PRTS,
   PRTS_BY_ID,
+  RESEARCH_FIELDS,
   TECH_FIELDS,
-  TECH_MAX,
-  TECH_MIN,
-  TECH_RANGE,
   axisCentre,
   RACE_NAME_MAX_LENGTH,
   defaultRace,
-  effectiveBaseline,
   raceFromJson,
   habitableIn,
   habitability,
@@ -23,16 +20,20 @@ import {
   racePortraitIndex,
   raceSigilIndex,
   raceToJson,
+  researchFieldLevel,
+  researchFieldRate,
   sigilId,
+  startLevelRange,
   terms,
   validate,
+  withResearchLevel,
+  withResearchRate,
   type Axis3,
   type EconKey,
   type Handicap,
   type HandicapUse,
   type PrtId,
   type Race,
-  type Tech6,
 } from "@jason-stars/engine/race";
 import { PopulationGraph } from "./PopulationGraph";
 import { PortraitPicker } from "./PortraitPicker";
@@ -89,10 +90,6 @@ function habKey(race: Race): string {
   return `${race.lo.join(",")}|${race.hi.join(",")}|${race.imm.map((flag) => (flag ? 1 : 0)).join(",")}`;
 }
 
-function copyTech(values: Tech6): Tech6 {
-  return [values[0], values[1], values[2], values[3], values[4], values[5]];
-}
-
 function copyAxis(values: Axis3): Axis3 {
   return [values[0], values[1], values[2]];
 }
@@ -133,17 +130,15 @@ function narrowBand(lo: number, hi: number, step: number): [number, number] {
   return [nextLo, nextHi];
 }
 
-function clampTechToBaseline(race: Race): Race {
-  const baseline = effectiveBaseline(race);
-  const tech = copyTech(race.tech);
-  for (let index = 0; index < 6; index += 1) {
-    const base = baseline[index] ?? 0;
-    const min = Math.max(TECH_MIN, base - TECH_RANGE);
-    const max = Math.min(TECH_MAX, base + TECH_RANGE);
-    const level = tech[index] ?? base;
-    tech[index] = Math.min(max, Math.max(min, level));
+function clampResearchLevels(race: Race): Race {
+  let next = race;
+  for (let index = 0; index < RESEARCH_FIELDS.length; index += 1) {
+    const range = startLevelRange(next, index);
+    const level = researchFieldLevel(next, index);
+    const clamped = Math.min(range.max, Math.max(range.min, level));
+    if (clamped !== level) next = withResearchLevel(next, index, clamped);
   }
-  return { ...race, tech };
+  return next;
 }
 
 function useHabScore(race: Race): { score: number; pending: boolean } {
@@ -1178,8 +1173,7 @@ const RESEARCH_RATES = [
 function ResearchPage({ editor }: { editor: Editor }) {
   return (
     <>
-      <p className="hint">Cheap −50% cost, Expensive +75% cost. Start level stays within 3 of the baseline.</p>
-      <p className="hint">Miniaturization and Planetary/Orbital start at 0 with the Normal cost factor. They are not priced on this step.</p>
+      <p className="hint">Cheap −50% cost, Expensive +75% cost. Start level is 0 to 6 for every field; levels away from the baseline cost or refund advantage points.</p>
       <div className="wizard-research" role="table" aria-label="Research fields">
         <div className="wizard-research-head" role="row">
           <div role="columnheader">Field</div>
@@ -1187,7 +1181,7 @@ function ResearchPage({ editor }: { editor: Editor }) {
           <div role="columnheader">Start level</div>
           <div role="columnheader">Allowed</div>
         </div>
-        {TECH_FIELDS.map((field, index) => (
+        {RESEARCH_FIELDS.map((field, index) => (
           <ResearchField key={field} field={field} index={index} editor={editor} />
         ))}
       </div>
@@ -1200,18 +1194,17 @@ function ResearchField({
   index,
   editor,
 }: {
-  field: (typeof TECH_FIELDS)[number];
+  field: (typeof RESEARCH_FIELDS)[number];
   index: number;
   editor: Editor;
 }) {
   const { race, setRace, errors } = editor;
   const errorId = useId();
-  const baseline = effectiveBaseline(race);
-  const base = baseline[index] ?? 0;
-  const min = Math.max(TECH_MIN, base - TECH_RANGE);
-  const max = Math.min(TECH_MAX, base + TECH_RANGE);
-  const level = race.tech[index] ?? base;
-  const rate = race.rates[index] ?? 1;
+  const range = startLevelRange(race, index);
+  const min = range.min;
+  const max = range.max;
+  const level = researchFieldLevel(race, index);
+  const rate = researchFieldRate(race, index);
   const techError = errors.find((error) => error.startsWith(`${field} tech`));
   const rateError = errors.find((error) => error.startsWith(`${field} rate`));
   const rowErrors = [techError, rateError].filter((error): error is string => error !== undefined);
@@ -1229,9 +1222,7 @@ function ResearchField({
                 type="button"
                 aria-pressed={rate === value}
                 onClick={() => {
-                  const rates = copyTech(race.rates);
-                  rates[index] = value;
-                  setRace(clampTechToBaseline({ ...race, rates }));
+                  setRace(clampResearchLevels(withResearchRate(race, index, value)));
                 }}
               >
                 {label}
@@ -1251,9 +1242,7 @@ function ResearchField({
             max={max}
             error={techError}
             onChange={(next) => {
-              const tech = copyTech(race.tech);
-              tech[index] = next;
-              setRace({ ...race, tech });
+              setRace(withResearchLevel(race, index, next));
             }}
           />
         </div>
