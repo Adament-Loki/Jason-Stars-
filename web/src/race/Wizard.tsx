@@ -19,7 +19,6 @@ import {
   raceIconId,
   racePortraitIndex,
   raceSigilIndex,
-  raceToJson,
   researchFieldLevel,
   researchFieldRate,
   sigilId,
@@ -38,7 +37,7 @@ import {
 import { PopulationGraph } from "./PopulationGraph";
 import { PortraitPicker } from "./PortraitPicker";
 import { SigilPicker } from "./SigilPicker";
-import { classifyRaceFile, isLockedRaceFile, lockRaceFile, unlockRaceFile, type LockedRaceFile } from "./race-file";
+import { classifyRaceFile, isLockedRaceFile, lockRaceFile, openRaceDocument, unlockRaceFile, writeUnlockedRaceFile, type LockedRaceFile } from "./race-file";
 import { DAMAGED_RACE_FILE, WRONG_RACE_PASSWORD } from "./race-crypto";
 import "./wizard.css";
 
@@ -228,9 +227,10 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
       return;
     }
     try {
-      setRace(raceFromJson(parsed));
+      const opened = openRaceDocument(parsed);
+      setRace(opened.race);
       setPage(0);
-      setNotice(null);
+      setNotice(opened.notice);
       setFileError(null);
     } catch (error) {
       setFileError(error instanceof Error && error.message ? error.message : "This file is not a race file.");
@@ -311,15 +311,14 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
       setNotice(blocked[0] ?? "This race cannot be saved.");
       return;
     }
-    const plain = JSON.stringify(raceToJson(saved), null, 2);
-    let body = plain;
-    if (filePassword) {
-      try {
-        body = JSON.stringify(await lockRaceFile(saved, filePassword, bought.points), null, 2);
-      } catch {
-        setNotice("The race file could not be encrypted.");
-        return;
-      }
+    let body: string;
+    try {
+      body = filePassword
+        ? JSON.stringify(await lockRaceFile(saved, filePassword), null, 2)
+        : JSON.stringify(writeUnlockedRaceFile(saved), null, 2);
+    } catch {
+      setNotice("The race file could not be saved.");
+      return;
     }
     localStorage.setItem(STORAGE_KEY, body);
     const blob = new Blob([body], { type: "application/json" });
@@ -354,6 +353,7 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
                 <div className="wizard-kicker">
                   <p className="eyebrow">Custom Race Wizard</p>
                   <p className="wizard-race-name">{race.name}</p>
+                  <p className="wizard-handicap">Handicap {Math.max(0, points)}</p>
                 </div>
                 <h2 id={titleId}>{pageTitle}</h2>
               </div>
@@ -1271,6 +1271,9 @@ function ReviewPage({ editor }: { editor: Editor }) {
   return (
     <>
       <p className="review-total">Race Points {points}</p>
+      <p className="review-handicap">
+        Handicap points: {Math.max(0, points)} (bragging rights: leftover advantage points carried with this race)
+      </p>
       {errors.length > 0 ? (
         <ul className="error-list">
           {errors.map((error) => (

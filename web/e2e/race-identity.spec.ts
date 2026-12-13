@@ -237,9 +237,16 @@ test("password, locked files, and old race files", async ({ page }) => {
   const plainFile = await plainDownload;
   const plainPath = await plainFile.path();
   if (!plainPath) throw new Error("Missing downloaded race file");
-  const plain = JSON.parse(await readFile(plainPath, "utf8")) as { icon: number; portrait: number; sigil: number | null; schema?: string };
-  expect(plain.schema).toBeUndefined();
-  expect(plain.icon).toBe(4);
-  expect(plain.portrait).toBe(4);
-  expect(plain.sigil).toBeNull();
+  const plain = JSON.parse(await readFile(plainPath, "utf8")) as {
+    schema: string;
+    meta: { locked: boolean; handicapPoints: number };
+    race: { icon: number; portrait: number; sigil: number | null; handicap_use: string };
+  };
+  expect(plain.schema).toBe("raceFile");
+  expect(plain.meta.locked).toBe(false);
+  expect(plain.meta.handicapPoints).toBe(300);
+  expect(plain.race.icon).toBe(4);
+  expect(plain.race.portrait).toBe(4);
+  expect(plain.race.sigil).toBeNull();
+  expect(plain.race.handicap_use).toBe("SurfaceMinerals");
 });

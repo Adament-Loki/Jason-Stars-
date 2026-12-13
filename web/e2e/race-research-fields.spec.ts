@@ -53,17 +53,22 @@ test("starting levels 0 to 6 are priced and saved on all eight fields", async ({
   const savedPath = await download.path();
   if (!savedPath) throw new Error("Missing downloaded race file");
   const saved = JSON.parse(await readFile(savedPath, "utf8")) as {
-    rates: number[];
-    tech: number[];
-    rates8: Record<string, number>;
-    tech8: Record<string, number>;
+    meta: { handicapPoints: number; locked: boolean };
+    race: {
+      rates: number[];
+      tech: number[];
+      rates8: Record<string, number>;
+      tech8: Record<string, number>;
+    };
   };
-  expect(saved.tech).toEqual([4, 0, 1, 1, 1, 1]);
-  expect(saved.rates).toEqual([1, 1, 1, 1, 1, 1]);
-  expect(saved.tech8.Weapons).toBe(0);
-  expect(saved.tech8.Miniaturization).toBe(0);
-  expect(saved.tech8["Planetary/Orbital"]).toBe(6);
-  expect(saved.rates8.Miniaturization).toBe(0);
-  expect(saved.rates8["Planetary/Orbital"]).toBe(1);
-  expect(saved.rates8.Energy).toBe(1);
+  expect(saved.meta.locked).toBe(false);
+  expect(saved.meta.handicapPoints).toBe(150);
+  expect(saved.race.tech).toEqual([4, 0, 1, 1, 1, 1]);
+  expect(saved.race.rates).toEqual([1, 1, 1, 1, 1, 1]);
+  expect(saved.race.tech8.Weapons).toBe(0);
+  expect(saved.race.tech8.Miniaturization).toBe(0);
+  expect(saved.race.tech8["Planetary/Orbital"]).toBe(6);
+  expect(saved.race.rates8.Miniaturization).toBe(0);
+  expect(saved.race.rates8["Planetary/Orbital"]).toBe(1);
+  expect(saved.race.rates8.Energy).toBe(1);
 });
