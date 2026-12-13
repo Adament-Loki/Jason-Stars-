@@ -221,7 +221,7 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    setNotice(`Saved ${saved.name}.`);
+    onClose();
   }
 
   const editor: Editor = { race, setRace, errors, score, points, bought };
