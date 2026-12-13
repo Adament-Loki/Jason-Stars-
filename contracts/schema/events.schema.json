@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Adament-Loki/Jason-Stars-/contracts/schema/events.schema.json",
+  "title": "Random universe event documents",
+  "description": "Settings and event records. Additional properties are rejected.",
+  "$defs": {
+    "eventRate": { "type": "string", "enum": ["off", "low", "medium", "high"] },
+    "randomEventKind": {
+      "type": "string",
+      "enum": [
+        "asteroidField",
+        "ionicNebula",
+        "methaneCloud",
+        "wormhole",
+        "asteroidCollision",
+        "mysteryTrader",
+        "artifactDiscovery",
+        "mineralDiscovery",
+        "cometStrike",
+        "planetaryChange"
+      ]
+    },
+    "hazardKind": { "type": "string", "enum": ["asteroidField", "ionicNebula", "methaneCloud"] },
+    "wormholeStability": {
+      "type": "string",
+      "enum": ["rockSolid", "stable", "mostlyStable", "average", "slightlyVolatile", "volatile", "extremelyVolatile"]
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+    },
+    "randomEventSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "schemaVersion", "rates"],
+      "properties": {
+        "schema": { "const": "randomEventSettings" },
+        "schemaVersion": { "const": 1 },
+        "rates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "asteroidField",
+            "ionicNebula",
+            "methaneCloud",
+            "wormhole",
+            "asteroidCollision",
+            "mysteryTrader",
+            "artifactDiscovery",
+            "mineralDiscovery",
+            "cometStrike",
+            "planetaryChange"
+          ],
+          "properties": {
+            "asteroidField": { "$ref": "#/$defs/eventRate" },
+            "ionicNebula": { "$ref": "#/$defs/eventRate" },
+            "methaneCloud": { "$ref": "#/$defs/eventRate" },
+            "wormhole": { "$ref": "#/$defs/eventRate" },
+            "asteroidCollision": { "$ref": "#/$defs/eventRate" },
+            "mysteryTrader": { "$ref": "#/$defs/eventRate" },
+            "artifactDiscovery": { "$ref": "#/$defs/eventRate" },
+            "mineralDiscovery": { "$ref": "#/$defs/eventRate" },
+            "cometStrike": { "$ref": "#/$defs/eventRate" },
+            "planetaryChange": { "$ref": "#/$defs/eventRate" }
+          }
+        }
+      }
+    },
+    "hazard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "x", "y", "radius", "createdYear", "activeFromYear", "expiresYear"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "$ref": "#/$defs/hazardKind" },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "radius": { "type": "integer" },
+        "createdYear": { "type": "integer" },
+        "activeFromYear": { "type": "integer" },
+        "expiresYear": { "type": ["integer", "null"] }
+      }
+    },
+    "wormholePair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "a", "b", "stability", "yearsAtPosition"],
+      "properties": {
+        "id": { "type": "string" },
+        "a": { "$ref": "#/$defs/point" },
+        "b": { "$ref": "#/$defs/point" },
+        "stability": { "$ref": "#/$defs/wormholeStability" },
+        "yearsAtPosition": { "type": "number" }
+      }
+    },
+    "scheduledEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "planetId", "scheduledYear", "impactYear"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "asteroidCollision" },
+        "planetId": { "type": "string" },
+        "scheduledYear": { "type": "integer" },
+        "impactYear": { "type": "integer" }
+      }
+    },
+    "hazardIntel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "x", "y", "radius", "firstSeenYear", "lastSeenYear", "stale"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "$ref": "#/$defs/hazardKind" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "radius": { "type": "number" },
+        "firstSeenYear": { "type": "integer" },
+        "lastSeenYear": { "type": "integer" },
+        "stale": { "type": "boolean" }
+      }
+    },
+    "wormholeIntel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mouths", "linked"],
+      "properties": {
+        "id": { "type": "string" },
+        "linked": { "type": "boolean" },
+        "mouths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["end", "x", "y", "seenYear"],
+            "properties": {
+              "end": { "enum": ["a", "b"] },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "seenYear": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "battleEnvironment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hazards", "shieldFactor", "torpedoesDisabled"],
+      "properties": {
+        "hazards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind"],
+            "properties": { "id": { "type": "string" }, "kind": { "$ref": "#/$defs/hazardKind" } }
+          }
+        },
+        "shieldFactor": { "type": "number" },
+        "torpedoesDisabled": { "type": "boolean" }
+      }
+    },
+    "messageType": {
+      "type": "string",
+      "enum": [
+        "hazardDetected",
+        "hazardGone",
+        "hazardDamage",
+        "hazardEntered",
+        "wormholeDetected",
+        "wormholeCollapsed",
+        "asteroidWarning",
+        "asteroidImpact",
+        "mineralDiscovery",
+        "artifactFound",
+        "cometStrike",
+        "planetaryChange",
+        "mtSpawned",
+        "mtAlreadyRewarded"
+      ]
+    }
+  },
+  "oneOf": [{ "$ref": "#/$defs/randomEventSettings" }]
+}

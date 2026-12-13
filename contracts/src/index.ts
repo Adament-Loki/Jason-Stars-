@@ -1,3 +1,5 @@
+import { parseRandomEventSettings, type RandomEventSettings } from "./events.js";
+
 export const SCHEMA_VERSION = 1 as const;
 
 /** Inclusive uint32 range. The generator feeds the seed to mulberry32. */
@@ -104,6 +106,8 @@ export type UniverseRequest = {
   seed: number;
   /** Players to seat. Omitted means the size's maxPlayers. */
   players?: number;
+  /** Omitted means no hazards. The generator ignores this until placement exists. */
+  events?: RandomEventSettings;
 };
 
 export type UniverseCatalog = {
@@ -164,7 +168,7 @@ export function parseUniverseRequest(
 ): { ok: true; value: UniverseRequest } | { ok: false; reason: RequestRejection } {
   if (!isRecord(input)) return { ok: false, reason: "bodyInvalid" };
 
-  const allowed = new Set(["schema", "schemaVersion", "size", "seed", "players"]);
+  const allowed = new Set(["schema", "schemaVersion", "size", "seed", "players", "events"]);
   for (const key of Object.keys(input)) {
     if (!allowed.has(key)) return { ok: false, reason: "bodyInvalid" };
   }
@@ -178,6 +182,13 @@ export function parseUniverseRequest(
   }
 
   if (!isSeed(input.seed)) return { ok: false, reason: "seedInvalid" };
+
+  let events: RandomEventSettings | undefined;
+  if (input.events !== undefined) {
+    const parsedEvents = parseRandomEventSettings(input.events);
+    if (!parsedEvents.ok) return { ok: false, reason: "bodyInvalid" };
+    events = parsedEvents.value;
+  }
 
   let players: number | undefined;
   if (input.players !== undefined) {
@@ -200,9 +211,32 @@ export function parseUniverseRequest(
       size: input.size,
       seed: input.seed,
       ...(players === undefined ? {} : { players }),
+      ...(events === undefined ? {} : { events }),
     },
   };
 }
+
+export type {
+  BattleEnvironment,
+  EventRate,
+  Hazard,
+  HazardIntel,
+  HazardKind,
+  RandomEventKind,
+  RandomEventMessageType,
+  RandomEventSettings,
+  ScheduledEvent,
+  WormholeIntel,
+  WormholePair,
+  WormholeStability,
+} from "./events.js";
+export {
+  EVENT_RATES,
+  RANDOM_EVENT_KINDS,
+  RANDOM_EVENT_MESSAGE_TYPES,
+  WORMHOLE_STABILITIES,
+  parseRandomEventSettings,
+} from "./events.js";
 
 export { BATTLE_SCHEMA_VERSION } from "./battle.js";
 export type {
