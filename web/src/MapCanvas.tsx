@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Planet, Universe } from "@jason-stars/contracts";
+import { hazardCopies, overlaysFromUniverse, wormholeSegments, type MapHazard } from "@jason-stars/engine/events/client";
 
 type View = {
   scale: number;
@@ -11,6 +12,38 @@ type SpacePoint = { x: number; y: number };
 
 const PAD = 36;
 const CLICK_SLOP = 4;
+const LAYER_KEY = "js.map.layers.v1";
+
+type Layers = {
+  asteroidField: boolean;
+  ionicNebula: boolean;
+  methaneCloud: boolean;
+  wormhole: boolean;
+};
+
+const LAYER_ITEMS: { id: keyof Layers; label: string }[] = [
+  { id: "asteroidField", label: "Asteroid fields" },
+  { id: "ionicNebula", label: "Ionic nebulae" },
+  { id: "methaneCloud", label: "Methane clouds" },
+  { id: "wormhole", label: "Wormholes" },
+];
+
+function readLayers(): Layers {
+  const fallback: Layers = { asteroidField: true, ionicNebula: true, methaneCloud: true, wormhole: true };
+  try {
+    const raw = localStorage.getItem(LAYER_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<Layers>;
+    return {
+      asteroidField: parsed.asteroidField !== false,
+      ionicNebula: parsed.ionicNebula !== false,
+      methaneCloud: parsed.methaneCloud !== false,
+      wormhole: parsed.wormhole !== false,
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 export function MapCanvas({
   universe,
@@ -31,6 +64,8 @@ export function MapCanvas({
   const drawRef = useRef<() => void>(() => {});
   const fitRef = useRef<() => void>(() => {});
   const dragRef = useRef<Drag | null>(null);
+  const [layers, setLayers] = useState<Layers>(readLayers);
+  const [note, setNote] = useState<string | null>(null);
 
   drawRef.current = () => {
     const canvas = canvasRef.current;
@@ -50,7 +85,7 @@ export function MapCanvas({
     }
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(context, width, height, universe, viewRef.current, selectedId, selectedPoint);
+    paint(context, width, height, universe, viewRef.current, selectedId, selectedPoint, layers);
   };
 
   useEffect(() => {
@@ -99,7 +134,7 @@ export function MapCanvas({
 
   useEffect(() => {
     drawRef.current();
-  }, [selectedId, selectedPoint]);
+  }, [selectedId, selectedPoint, layers]);
 
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
@@ -137,7 +172,13 @@ export function MapCanvas({
         onPointerMove={(event) => {
           const drag = dragRef.current;
           const canvas = canvasRef.current;
-          if (!drag || !canvas || drag.id !== event.pointerId) return;
+          if (!canvas) return;
+          if (!drag || drag.id !== event.pointerId) {
+            const hazard = hazardAt(canvas, universe, viewRef.current, layers, event.clientX, event.clientY);
+            const next = hazard ? hazardNote(hazard) : null;
+            setNote((current) => (current === next ? current : next));
+            return;
+          }
           if (!drag.moved) {
             const dx = event.clientX - drag.originX;
             const dy = event.clientY - drag.originY;
@@ -150,6 +191,7 @@ export function MapCanvas({
           drag.y = event.clientY;
           clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
           drawRef.current();
+          return;
         }}
         onPointerUp={(event) => {
           const drag = dragRef.current;
@@ -162,10 +204,19 @@ export function MapCanvas({
           if (!point) return;
           const planet = planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
           if (planet) {
+            setNote(null);
             onSelect(planet);
             onSelectPoint({ x: planet.x, y: planet.y });
             return;
           }
+          const hazard = hazardAt(canvas, universe, viewRef.current, layers, event.clientX, event.clientY);
+          if (hazard) {
+            setNote(hazardNote(hazard));
+            onSelect(null);
+            onSelectPoint({ x: hazard.x, y: hazard.y });
+            return;
+          }
+          setNote(null);
           onSelect(null);
           onSelectPoint(point);
         }}
@@ -173,6 +224,24 @@ export function MapCanvas({
           if (dragRef.current?.id === event.pointerId) dragRef.current = null;
         }}
       />
+      <div className="map-layers" role="group" aria-label="Map layers">
+        <span className="map-layers-title">Layers</span>
+        {LAYER_ITEMS.map((item) => (
+          <label key={item.id}>
+            <input
+              type="checkbox"
+              checked={layers[item.id]}
+              onChange={(event) => {
+                const next = { ...layers, [item.id]: event.target.checked };
+                setLayers(next);
+                localStorage.setItem(LAYER_KEY, JSON.stringify(next));
+              }}
+            />
+            {item.label}
+          </label>
+        ))}
+      </div>
+      {note ? <p className="map-note">{note}</p> : null}
       <div className="zoom">
         <button type="button" onClick={() => zoomFromCenter(1.25)}>
           Zoom in
@@ -289,8 +358,97 @@ function clampView(view: View, width: number, height: number, extentX: number, e
   else view.offsetY = Math.min(0, Math.max(height - mapHeight, view.offsetY));
 }
 
+function paintOverlays(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  view: View,
+  layers: Layers,
+  project: (x: number, y: number) => { sx: number; sy: number },
+): void {
+  const overlays = overlaysFromUniverse(universe, false);
+  const edge = universe.size.x;
+  for (const hazard of overlays.hazards) {
+    if (!layers[hazard.kind]) continue;
+    const style = hazard.kind === "asteroidField"
+      ? { fill: "rgba(228, 220, 200, 0.2)", stroke: "#e4dcc8", dash: [5, 4] }
+      : hazard.kind === "ionicNebula"
+        ? { fill: "rgba(120, 90, 220, 0.28)", stroke: "#b9a6ff", dash: [] }
+        : { fill: "rgba(70, 160, 120, 0.24)", stroke: "#8ee0bf", dash: [] };
+    context.fillStyle = style.fill;
+    context.strokeStyle = style.stroke;
+    context.lineWidth = 1.5;
+    for (const copy of hazardCopies(hazard, edge)) {
+      const point = project(copy.x, copy.y);
+      const radius = Math.max(6, hazard.radius * view.scale);
+      context.beginPath();
+      context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+      context.fill();
+      context.setLineDash([]);
+      context.stroke();
+      if (style.dash.length > 0) {
+        context.setLineDash(style.dash);
+        context.stroke();
+      }
+    }
+  }
+  context.setLineDash([]);
+  if (layers.wormhole) {
+    context.strokeStyle = "#f0c14a";
+    context.fillStyle = "#f0c14a";
+    context.lineWidth = 1.25;
+    context.setLineDash([2, 3]);
+    for (const pair of overlays.wormholes) {
+      for (const [from, to] of wormholeSegments(pair.a, pair.b, edge)) {
+        const start = project(from.x, from.y);
+        const end = project(to.x, to.y);
+        context.beginPath();
+        context.moveTo(start.sx, start.sy);
+        context.lineTo(end.sx, end.sy);
+        context.stroke();
+      }
+      for (const mouth of [pair.a, pair.b]) {
+        const point = project(mouth.x, mouth.y);
+        context.beginPath();
+        context.arc(point.sx, point.sy, 3, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+    context.setLineDash([]);
+  }
+}
+
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+function hazardNote(hazard: MapHazard): string {
+  const label = hazard.kind === "asteroidField" ? "Asteroid field" : hazard.kind === "ionicNebula" ? "Ionic nebula" : "Methane cloud";
+  return `${label} ${hazard.id}, ${hazard.radius} ly across, near (${hazard.x}, ${hazard.y}).`;
+}
+
+function hazardAt(
+  canvas: HTMLCanvasElement,
+  universe: Universe,
+  view: View,
+  layers: Layers,
+  clientX: number,
+  clientY: number,
+): MapHazard | null {
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const overlays = overlaysFromUniverse(universe, false);
+  for (const hazard of overlays.hazards) {
+    if (!layers[hazard.kind]) continue;
+    const reach = hazard.radius * view.scale;
+    for (const copy of hazardCopies(hazard, universe.size.x)) {
+      const point = toScreen(copy.x, copy.y, universe.size.y, view);
+      const dx = point.sx - x;
+      const dy = point.sy - y;
+      if (dx * dx + dy * dy <= reach * reach) return hazard;
+    }
+  }
+  return null;
 }
 
 function paint(
@@ -301,6 +459,7 @@ function paint(
   view: View,
   selectedId: string | null,
   selectedPoint: SpacePoint | null,
+  layers: Layers,
 ): void {
   const extentX = universe.size.x;
   const extentY = universe.size.y;
@@ -336,6 +495,8 @@ function paint(
     context.lineTo(to.sx, to.sy);
   }
   context.stroke();
+
+  paintOverlays(context, universe, view, layers, project);
 
   const radius = planetRadius(view);
   let selected: { sx: number; sy: number } | null = null;
