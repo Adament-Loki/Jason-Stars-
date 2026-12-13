@@ -119,5 +119,5 @@ export {
   projectHomeworld,
 } from "./growth.js";
 export type { AppliedModifier, HomeworldStartMode, HomeworldYear, PopulationFactors, PopulationModifier } from "./growth.js";
-export { handicap, handicapResult, startLevelRange, validate } from "./rules.js";
-export type { Handicap } from "./rules.js";
+export { handicap, handicapResult, racePublicSummary, startLevelRange, validate } from "./rules.js";
+export type { Handicap, RacePublicSummary } from "./rules.js";

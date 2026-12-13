@@ -10,9 +10,10 @@ import {
   TECH_MAX,
   TECH_MIN,
   type HandicapUse,
+  type PrtId,
 } from "./data.js";
 import { balance } from "./points.js";
-import { researchFieldLevel, researchFieldRate, type Race } from "./race.js";
+import { racePortraitIndex, raceSigilIndex, researchFieldLevel, researchFieldRate, type Race } from "./race.js";
 
 export type Handicap = { points: number; use: HandicapUse; result: string };
 
@@ -28,6 +29,30 @@ export function handicapResult(use: HandicapUse, points: number): string {
   if (use === "Factories") return `${Math.floor(points / 5)} factories`;
   if (use === "Defenses") return `${Math.floor((points + 5) / 10)} defenses`;
   return "";
+}
+
+export type RacePublicSummary = {
+  name: string;
+  plural: string;
+  prt: PrtId;
+  portrait: number;
+  sigil: number;
+  handicapPoints: number;
+};
+
+/**
+ * Public facts for a later screen. handicapPoints is the leftover advantage,
+ * max(0, balance), and is not capped at the amount that can be spent.
+ */
+export function racePublicSummary(race: Race): RacePublicSummary {
+  return {
+    name: race.name,
+    plural: race.plural,
+    prt: race.prt,
+    portrait: racePortraitIndex(race.portrait),
+    sigil: raceSigilIndex(race.sigil, race.portrait),
+    handicapPoints: Math.max(0, balance(race)),
+  };
 }
 
 export function handicap(race: Race, knownBalance?: number): Handicap {
