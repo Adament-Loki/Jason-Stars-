@@ -469,6 +469,13 @@ dialog.race-file-dialog[open] {
   text-align: left;
 }
 
+.picker-group {
+  margin: 12px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .portrait-grid button[aria-checked="true"],
 .sigil-grid button[aria-checked="true"],
 .picker-match[aria-checked="true"],

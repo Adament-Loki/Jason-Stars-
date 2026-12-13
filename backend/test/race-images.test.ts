@@ -35,6 +35,23 @@ describe("race images", () => {
       assert.equal(outside.status, 404);
       const escaped = await fetch(`${base}/images/races/portraits/../manifest.json`);
       assert.equal(escaped.status, 404);
+
+      for (const path of [
+        "/images/races/sigils/generic-01.png",
+        "/images/races/sigils/128/generic-20.png",
+        "/images/races/sigils/32/generic-10.png",
+        "/images/races/sigils/16/generic-09.png",
+      ]) {
+        const generic = await fetch(`${base}${path}`);
+        assert.equal(generic.status, 200, path);
+        assert.equal(generic.headers.get("content-type"), "image/png");
+      }
+      const pastTheSet = await fetch(`${base}/images/races/sigils/generic-21.png`);
+      assert.equal(pastTheSet.status, 404);
+      const genericPortrait = await fetch(`${base}/images/races/portraits/generic-01.png`);
+      assert.equal(genericPortrait.status, 404);
+      const genericPortraitTile = await fetch(`${base}/images/races/portraits/128/generic-01.png`);
+      assert.equal(genericPortraitTile.status, 404);
     } finally {
       server.closeAllConnections();
       server.close();

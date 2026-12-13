@@ -255,7 +255,7 @@ async function readBody(request: IncomingMessage): Promise<string> {
 }
 
 const TECH_IMAGE = /^\/images\/(?:components|hulls)(?:\/128)?\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
-const RACE_IMAGE = /^\/images\/races\/(?:portraits|sigils)(?:\/(?:128|32|16))?\/race-(?:0[1-9]|1\d|2[0-5])\.png$/;
+const RACE_IMAGE = /^\/images\/races\/(?:(?:portraits|sigils)(?:\/(?:128|32|16))?\/race-(?:0[1-9]|1\d|2[0-5])|sigils(?:\/(?:128|32|16))?\/generic-(?:0[1-9]|1[0-9]|20))\.png$/;
 
 function raceImageDir(): string {
   return resolve(dirname(fileURLToPath(import.meta.url)), "../../race-icons/images");
