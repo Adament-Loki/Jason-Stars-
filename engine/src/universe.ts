@@ -8,8 +8,10 @@ import {
   type Planet,
   type Size,
   type SizeName,
+  type Hazard,
   type Universe as UniverseDocument,
   type Wormhole,
+  type WormholePair,
 } from "@jason-stars/contracts";
 import { Cluster } from "./cluster.js";
 import { edgeFor, homeworldCap } from "./sizes.js";
@@ -24,6 +26,8 @@ export type UniverseParts = {
   seed: number;
   planets: readonly Planet[];
   clusters: readonly Cluster[];
+  /** Present only when generation received event rates that are not all off. */
+  events?: { hazards: readonly Hazard[]; wormholePairs: readonly WormholePair[] };
 };
 
 /**
@@ -41,6 +45,9 @@ export class Universe {
   readonly #fleets: readonly Fleet[];
   readonly #mysteryTraderFleets: readonly MysteryTraderFleet[];
   readonly #mineFields: readonly MineField[];
+  readonly #hazards: readonly Hazard[];
+  readonly #wormholePairs: readonly WormholePair[];
+  readonly #includeEvents: boolean;
 
   /**
    * Assembles a universe from a finished layout.
@@ -68,6 +75,13 @@ export class Universe {
     this.#fleets = Object.freeze([]);
     this.#mysteryTraderFleets = Object.freeze([]);
     this.#mineFields = Object.freeze([]);
+    this.#includeEvents = parts.events !== undefined;
+    this.#hazards = Object.freeze((parts.events?.hazards ?? []).map((hazard) => Object.freeze({ ...hazard })));
+    this.#wormholePairs = Object.freeze(
+      (parts.events?.wormholePairs ?? []).map((pair) =>
+        Object.freeze({ ...pair, a: Object.freeze({ ...pair.a }), b: Object.freeze({ ...pair.b }) }),
+      ),
+    );
   }
 
   /** Map name and edge length in light years. */
@@ -110,6 +124,16 @@ export class Universe {
     return this.#mineFields;
   }
 
+  /** Natural hazards. Empty unless this universe was generated with event rates. */
+  get hazards(): readonly Hazard[] {
+    return this.#hazards;
+  }
+
+  /** Wormhole pairs. Empty unless this universe was generated with event rates. */
+  get wormholePairs(): readonly WormholePair[] {
+    return this.#wormholePairs;
+  }
+
   /**
    * The universe document the server stores and the client draws.
    * Clusters are left out. The returned planets are copies.
@@ -125,6 +149,12 @@ export class Universe {
       fleets: [...this.#fleets],
       mysteryTraderFleets: [...this.#mysteryTraderFleets],
       mineFields: [...this.#mineFields],
+      ...(this.#includeEvents
+        ? {
+            hazards: this.#hazards.map((hazard) => ({ ...hazard })),
+            wormholePairs: this.#wormholePairs.map((pair) => ({ ...pair, a: { ...pair.a }, b: { ...pair.b } })),
+          }
+        : {}),
     };
   }
 }

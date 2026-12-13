@@ -1,4 +1,4 @@
-import { isSeed, isSizeName, type Planet, type SizeName } from "@jason-stars/contracts";
+import { isSeed, isSizeName, type Planet, type RandomEventSettings, type SizeName } from "@jason-stars/contracts";
 import { wrapCoordinate } from "./board.js";
 import { placeClusterCenters } from "./cluster-layout.js";
 import { Cluster } from "./cluster.js";
@@ -6,6 +6,8 @@ import { MAX_CLUSTER_RADIUS, MIN_CLUSTER_RADIUS } from "./layout-rules.js";
 import { designateHomeworlds } from "./homeworlds.js";
 import { describePlanet } from "./planet-details.js";
 import { CLUSTER_SHAPES, placeClusterPlanets } from "./planet-layout.js";
+import { defaultEventsConfig } from "./events/config.js";
+import { eventsChangeTheMap, placeInitialHazards } from "./events/place-hazards.js";
 import { createRng } from "./rng.js";
 import { clusterRange, edgeFor, homeworldCap } from "./sizes.js";
 import { Universe } from "./universe.js";
@@ -24,7 +26,12 @@ import { UniverseInputError } from "./universe-input-error.js";
  * A size, seed, or player count outside the contract throws
  * {@link UniverseInputError} before any placement runs.
  */
-export function createUniverse(input: { size: SizeName; seed: number; players?: number }): Universe {
+export function createUniverse(input: {
+  size: SizeName;
+  seed: number;
+  players?: number;
+  events?: RandomEventSettings;
+}): Universe {
   if (!isSizeName(input.size)) throw new UniverseInputError("sizeUnknown");
   if (!isSeed(input.seed)) throw new UniverseInputError("seedInvalid");
   const cap = homeworldCap(input.size);
@@ -66,6 +73,23 @@ export function createUniverse(input: { size: SizeName; seed: number; players?: 
   const taken = new Set<string>();
   const detailed = placed.map((planet) => ({ ...planet, ...describePlanet(rng, taken) }));
   const planets = designateHomeworlds(detailed, players, rng, edge, edge);
+  const events =
+    input.events && eventsChangeTheMap(input.events)
+      ? placeInitialHazards({
+          seed: input.seed,
+          edge,
+          planets,
+          homeworlds: planets.filter((planet) => planet.homeworld),
+          settings: input.events,
+          config: defaultEventsConfig,
+        })
+      : undefined;
 
-  return new Universe({ size: input.size, seed: input.seed, planets, clusters });
+  return new Universe({
+    size: input.size,
+    seed: input.seed,
+    planets,
+    clusters,
+    ...(events === undefined ? {} : { events }),
+  });
 }

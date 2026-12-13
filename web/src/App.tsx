@@ -289,7 +289,7 @@ function GameApp() {
         )}
         <p className="status">
           {universe
-            ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · edges connect · ${universe.planets.length.toLocaleString("en-US")} planets · ${universe.planets.filter((planet) => planet.homeworld).length} homeworlds · seed ${universe.seed}.`
+            ? `${labelFor(universe.size.name)} · ${universe.size.x.toLocaleString("en-US")} × ${universe.size.y.toLocaleString("en-US")} ly · edges connect · ${universe.planets.length.toLocaleString("en-US")} planets · ${universe.planets.filter((planet) => planet.homeworld).length} homeworlds${hazardSummary(universe)} · seed ${universe.seed}.`
             : "No planets yet. Clusters are not drawn."}
         </p>
       </section> : null}
@@ -311,6 +311,15 @@ function SpacePoint({ point }: { point: { x: number; y: number } }) {
 
 function formatLy(value: number): string {
   return value.toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 0 });
+}
+
+function hazardSummary(universe: Universe): string {
+  if (universe.hazards === undefined && universe.wormholePairs === undefined) return "";
+  const hazards = universe.hazards ?? [];
+  const count = (kind: "asteroidField" | "ionicNebula" | "methaneCloud") =>
+    hazards.filter((hazard) => hazard.kind === kind).length;
+  const pairs = universe.wormholePairs?.length ?? 0;
+  return ` · ${count("asteroidField")} asteroid fields · ${count("ionicNebula")} ionic nebulae · ${count("methaneCloud")} methane clouds · ${pairs} wormholes`;
 }
 
 function labelFor(name: string): string {
