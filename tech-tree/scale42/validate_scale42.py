@@ -183,7 +183,7 @@ for i, v in {**comps, **hulls}.items():
             elif not 0 <= lv <= 42: problems.append(f"{i}: techByPRT[{prt}].{f} out of range")
 for i, v in {**comps, **hulls}.items():
     if v.get("origin") == "invented" and v.get("verified") is not False: problems.append(f"{i}: invented items must be verified=false")
-    if v.get("origin") not in ("stars-derived", "invented"): problems.append(f"{i}: missing origin")
+    if v.get("origin") not in ("stars-derived", "invented", "custom"): problems.append(f"{i}: missing origin")
     if v.get("mtOnly") is not False and v.get("mtOnly") is not True: problems.append(f"{i}: mtOnly must be a boolean (default false)")
     if v.get("mtOnly") and v.get("acquisition") != "mysteryTrader": warnings.append(f"{i}: mtOnly=true on a non-Mystery-Trader part")
 cfgp = root / "research.config.json"

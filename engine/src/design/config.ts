@@ -23,6 +23,17 @@ export type DesignConfig = {
   featureFlags: { FEATURE_BALANCE_SANDBOX: boolean };
   raceModifiers: Readonly<Record<string, unknown>>;
   ui: { undoLimit: number; longPressMs: number; tileScaleMin: number; tileScaleMax: number };
+  designCaps: {
+    standalone: { ship: number; starbase: number };
+    base: { ship: number; starbase: number };
+    construction: readonly { level: number; ship: number; starbase: number }[];
+    continueEvery: number;
+    continueThrough: number;
+    continueShip: number;
+    continueStarbase: number;
+  };
+  engineAdvice: { targetMq: number; usableFloorMq: number };
+  hullBuilder: { enabled: boolean };
 };
 
 export function parseDesignConfig(document: unknown): { ok: true; config: DesignConfig } | { ok: false; problems: string[] } {
@@ -37,6 +48,13 @@ export function parseDesignConfig(document: unknown): { ok: true; config: Design
   const weights = sandbox ? asRecord(sandbox.mineralWeights) : null;
   const flags = asRecord(source.featureFlags);
   const ui = asRecord(source.ui);
+  const designCaps = asRecord(source.designCaps);
+  const standaloneCaps = designCaps ? asRecord(designCaps.standalone) : null;
+  const baseCaps = designCaps ? asRecord(designCaps.base) : null;
+  const engineAdvice = asRecord(source.engineAdvice);
+  const hullBuilder = asRecord(source.hullBuilder);
+  const constructionRows = Array.isArray(designCaps?.construction) ? designCaps.construction : null;
+  if (!constructionRows) problems.push("design.config.json: designCaps.construction must be an array");
   const numberAt = (record: Record<string, unknown> | null, key: string, label: string) => {
     const value = record?.[key];
     if (typeof value !== "number") {
@@ -98,6 +116,37 @@ export function parseDesignConfig(document: unknown): { ok: true; config: Design
       tileScaleMin: numberAt(ui, "tileScaleMin", "ui.tileScaleMin"),
       tileScaleMax: numberAt(ui, "tileScaleMax", "ui.tileScaleMax"),
     },
+    designCaps: {
+      standalone: {
+        ship: numberAt(standaloneCaps, "ship", "designCaps.standalone.ship"),
+        starbase: numberAt(standaloneCaps, "starbase", "designCaps.standalone.starbase"),
+      },
+      base: {
+        ship: numberAt(baseCaps, "ship", "designCaps.base.ship"),
+        starbase: numberAt(baseCaps, "starbase", "designCaps.base.starbase"),
+      },
+      construction: (constructionRows ?? []).flatMap((row) => {
+        const record = asRecord(row);
+        if (!record) {
+          problems.push("design.config.json: designCaps.construction rows must be objects");
+          return [];
+        }
+        return [{
+          level: numberAt(record, "level", "designCaps.construction.level"),
+          ship: numberAt(record, "ship", "designCaps.construction.ship"),
+          starbase: numberAt(record, "starbase", "designCaps.construction.starbase"),
+        }];
+      }),
+      continueEvery: numberAt(designCaps, "continueEvery", "designCaps.continueEvery"),
+      continueThrough: numberAt(designCaps, "continueThrough", "designCaps.continueThrough"),
+      continueShip: numberAt(designCaps, "continueShip", "designCaps.continueShip"),
+      continueStarbase: numberAt(designCaps, "continueStarbase", "designCaps.continueStarbase"),
+    },
+    engineAdvice: {
+      targetMq: numberAt(engineAdvice, "targetMq", "engineAdvice.targetMq"),
+      usableFloorMq: numberAt(engineAdvice, "usableFloorMq", "engineAdvice.usableFloorMq"),
+    },
+    hullBuilder: { enabled: hullBuilder?.enabled !== false },
   };
   if (problems.length > 0) return { ok: false, problems };
   return { ok: true, config };

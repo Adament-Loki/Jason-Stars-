@@ -251,9 +251,17 @@ export type {
   DesignSlot,
   DesignSpec,
   DesignSummary,
+  DesignerSession,
   DesignWeapon,
+  EngineAdvice,
+  FieldCode,
+  HullPack,
+  HullPackHull,
   RaceDesignModifiers,
+  Requirements,
   ShipDesign,
+  ShipDesignFile,
+  StatRow,
   TechLevels,
 } from "./design.js";
 export { foldRecord, lastSeq } from "./battle-fold.js";

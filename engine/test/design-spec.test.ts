@@ -227,7 +227,7 @@ describe("design spec", () => {
     const noScan = validateDesignFull(ship("fuel-transport", "Tanker", [
       { slotIndex: 0, partId: "quick-jump-5", quantity: 1 },
     ]), registry, open, config);
-    assert.equal(noScan.some((message) => message.code === "W3"), true);
+    assert.equal(noScan.some((message) => message.message === "No scanner."), false);
     const armed = validateDesignFull(ship("scout", "Armed", [
       { slotIndex: 0, partId: "quick-jump-5", quantity: 1 },
       { slotIndex: 2, partId: "laser", quantity: 1 },

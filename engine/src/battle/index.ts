@@ -1,5 +1,6 @@
 export { defaultBattleConfig, parityBattleConfig, resolveConfig } from "./config.js";
 export { buildDesign, starsMq } from "./design-stats.js";
+export { fromShipDesignFile, toShipDesignFile } from "./design-file.js";
 export type { BuiltDesign, CatalogPart, DesignCatalog } from "./design-stats.js";
 export { attacksPlayer, buildHostility, relationBetween } from "./hostility.js";
 export { applyArmorDamage, attractiveness, beamDamageAtDistance, chebyshev, getMovesForRound, torpedoAccuracy } from "./math.js";

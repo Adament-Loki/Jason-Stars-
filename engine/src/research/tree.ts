@@ -264,6 +264,7 @@ export function partAvailability(
     lookup: (id: string) => TechPart | undefined;
     held: ReadonlySet<string>;
     ignoreTech?: boolean;
+    ignoreTraits?: boolean;
   },
 ): { available: boolean; missing: Record<Field, number>; reason: string | null } {
   const required = requirementLevels(part, options.lookup, options.prt);
@@ -275,7 +276,7 @@ export function partAvailability(
     missingLevels += gap;
   }
   const gates = combinedTraitGates(part, options.lookup);
-  const gate = gateReason(part, gates, options.prt, options.codes);
+  const gate = options.ignoreTraits ? null : gateReason(part, gates, options.prt, options.codes);
   const researchable = isResearchable(part, options.config);
   const held = options.held.has(part.id);
   if (!researchable && !held) {

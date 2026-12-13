@@ -774,7 +774,8 @@
         "origin": {
           "enum": [
             "stars-derived",
-            "invented"
+            "invented",
+            "custom"
           ],
           "description": "stars-derived = adapted from the original tech tree; invented = new part added for this game (always verified=false until reviewed)."
         },
@@ -1631,7 +1632,7 @@
             },
             "cargo": { "$ref": "#/$defs/layoutRect" },
             "spaceDock": { "$ref": "#/$defs/layoutRect" },
-            "source": { "enum": ["craig-stars", "invented"] }
+            "source": { "enum": ["craig-stars", "invented", "custom"] }
           }
         },
         "slots": {
@@ -1658,7 +1659,8 @@
         "origin": {
           "enum": [
             "stars-derived",
-            "invented"
+            "invented",
+            "custom"
           ],
           "description": "stars-derived = adapted from the original tech tree; invented = new part added for this game (always verified=false until reviewed)."
         },

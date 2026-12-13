@@ -10,7 +10,8 @@
     "./research/client": "./src/research/client.ts",
     "./events/client": "./src/events/client.ts",
     "./battle": "./src/battle/index.ts",
-    "./design": "./src/design/index.ts"
+    "./design": "./src/design/index.ts",
+    "./design/client": "./src/design/client.ts"
   },
   "dependencies": {
     "@jason-stars/contracts": "*",

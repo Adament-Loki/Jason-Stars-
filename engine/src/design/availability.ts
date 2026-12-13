@@ -35,7 +35,7 @@ export function isAvailable(
   if (ctx.unlockHulls === true && (part.category === "ShipHull" || part.category === "StarbaseHull")) {
     return { available: true, missing: {}, reason: null };
   }
-  return partAvailability(part, {
+  const access = partAvailability(part, {
     prt: ctx.prt,
     codes: raceCodes(ctx.lrts, registry.traitMap),
     levels: ctx.techLevels,
@@ -43,5 +43,10 @@ export function isAvailable(
     lookup: (id) => registry.parts.get(id),
     held: new Set(ctx.ownedMtParts),
     ignoreTech: ctx.ignoreTech === true,
+    ignoreTraits: ctx.ignoreTraits === true,
   });
+  if (ctx.ignoreTech === true && !access.available && access.reason === "Mystery Trader only") {
+    return { available: true, missing: access.missing, reason: null };
+  }
+  return access;
 }

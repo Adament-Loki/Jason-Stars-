@@ -116,9 +116,10 @@ export type DesignCode =
   | "E9"
   | "E10"
   | "E11"
+  | "E12"
+  | "E13"
   | "W1"
   | "W2"
-  | "W3"
   | "W4"
   | "W5";
 
@@ -145,7 +146,77 @@ export type DesignContext = {
   ignoreTech?: boolean;
   /** Designer editor: every hull can be opened, regardless of tech. Parts stay gated. */
   unlockHulls?: boolean;
+  /** Skip PRT and LRT gates. Tech levels still apply unless ignoreTech is set. */
+  ignoreTraits?: boolean;
   raceModifiers: RaceDesignModifiers;
+};
+
+export type FieldCode = keyof TechLevels;
+
+export type StatRow = {
+  label: string;
+  value: string;
+};
+
+export type Requirements = {
+  techLevel: TechLevels;
+  requiresPRT: string[];
+  bannedPRT: string[];
+  requiresLRT: string[];
+  bannedLRT: string[];
+};
+
+export type EngineAdvice = {
+  idealSpeed: number | null;
+  engineMass: number;
+  currentCount: number;
+  currentMq: number;
+  targetMq: number;
+  usableFloorMq: number;
+  nMin: number | null;
+  nUsable: number | null;
+  slotCapacity: number;
+  meetsTarget: boolean;
+  meetsFloor: boolean;
+};
+
+export type DesignerSession = {
+  host: "standalone" | "empire";
+  shipCap: number;
+  starbaseCap: number;
+  hullBuilder: boolean;
+  unlockHulls: boolean;
+  ignoreTech: boolean;
+  ignoreTraits: boolean;
+  prt: string;
+  lrts: string[];
+  techLevels: TechLevels;
+  construction: number;
+};
+
+export type HullPackHull = {
+  id: string;
+  name: string;
+  document: unknown;
+};
+
+export type HullPack = {
+  id: string;
+  name: string;
+  hulls: HullPackHull[];
+};
+
+export type ShipDesignFile = {
+  kind: "ship-design";
+  version: 1;
+  owner: 1;
+  design: {
+    id: string;
+    owner: 1;
+    name: string;
+    hullId: string;
+    slots: { slotIndex: number; componentId: string; count: number }[];
+  };
 };
 
 export type DesignSummary = ShipDesign & {

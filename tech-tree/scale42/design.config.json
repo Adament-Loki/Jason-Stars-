@@ -16,5 +16,24 @@
   "sandbox": { "mineralWeights": { "ironium": 1, "boranium": 1, "germanium": 1 }, "fleetBudgetDefault": 10000, "maxDesignsPerSet": 24 },
   "featureFlags": { "FEATURE_BALANCE_SANDBOX": false },
   "raceModifiers": {},
-  "ui": { "undoLimit": 100, "longPressMs": 300, "tileScaleMin": 48, "tileScaleMax": 80 }
+  "ui": { "undoLimit": 100, "longPressMs": 300, "tileScaleMin": 48, "tileScaleMax": 80 },
+  "designCaps": {
+    "standalone": { "ship": 100, "starbase": 100 },
+    "base": { "ship": 12, "starbase": 4 },
+    "construction": [
+      { "level": 4, "ship": 2, "starbase": 2 },
+      { "level": 8, "ship": 2, "starbase": 2 },
+      { "level": 12, "ship": 2, "starbase": 2 },
+      { "level": 16, "ship": 2, "starbase": 2 },
+      { "level": 20, "ship": 2, "starbase": 2 },
+      { "level": 24, "ship": 2, "starbase": 2 },
+      { "level": 26, "ship": 2, "starbase": 2 }
+    ],
+    "continueEvery": 4,
+    "continueThrough": 42,
+    "continueShip": 1,
+    "continueStarbase": 1
+  },
+  "engineAdvice": { "targetMq": 8, "usableFloorMq": 4 },
+  "hullBuilder": { "enabled": true }
 }
