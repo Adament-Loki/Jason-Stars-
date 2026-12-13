@@ -30,4 +30,10 @@ ASSUMPTION: Initial hazards and wormhole pairs are placed at year 2400 on their 
 
 ASSUMPTION: Step 31 ionicCloakScan is unwired. Cloak detection is cloakDetectionWithIonic until a scan step exists. A battle with no environment is unchanged.
 
+## What is in the repo
+
+Settings, placement, asteroid crossings, ionic shields, methane torpedoes, wormhole collapse and spawn, collision, mineral discovery, artifacts, Mystery Trader spawn rolls, comet and planetary chances, the map layers, and the route estimates are pure functions or battle changes. The year-by-year hooks stay unwired. There is no turn pipeline, so a 100-year soak is not run here. `engine/test/golden/events-year-2410.json` locks one seeded snapshot of those pure functions.
+
+ASSUMPTION: A 100-year game soak waits until generateTurn exists. The golden covers the pure rolls only.
+
 No open questions. The defaults above are the ones this work records.
