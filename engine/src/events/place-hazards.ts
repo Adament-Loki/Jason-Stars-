@@ -96,7 +96,7 @@ export function placeHazard(
   return null;
 }
 
-function placeWormhole(
+export function placeWormhole(
   rng: () => number,
   input: { edge: number; planets: readonly Point[]; homeworlds: readonly Point[]; config: EventsConfig },
 ): Omit<WormholePair, "id"> | null {
