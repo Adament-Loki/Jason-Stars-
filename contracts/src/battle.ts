@@ -4,6 +4,8 @@
  * `docs/specs/battle-screen-spec.md`.
  */
 
+import type { BattleEnvironment } from "./events.js";
+
 export const BATTLE_SCHEMA_VERSION = 1 as const;
 
 export type Tactic =
@@ -225,6 +227,7 @@ export type BattleSetup = {
   starbase?: { owner: number; designId: string; planId?: string };
   plans: { owner: number; plan: BattlePlan }[];
   options?: { recordDecisions?: boolean };
+  environment?: BattleEnvironment;
 };
 
 export type BattleSetupPlayer = {
@@ -385,6 +388,7 @@ export type BattleRecord = {
   engineVersion: string;
   configHash: string;
   seed: number;
+  banner?: string;
   board: { width: number; height: number };
   scale: { range: number; movement: number };
   /**

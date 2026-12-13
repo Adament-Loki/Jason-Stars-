@@ -14,6 +14,7 @@ import type {
   RetreatCondition,
   Tactic,
 } from "@jason-stars/contracts";
+import { ionicBanner, ionicShieldsPerShip } from "../events/nebula.js";
 import { createRng } from "../rng.js";
 import { shuffle } from "../shuffle.js";
 import { resolveConfig } from "./config.js";
@@ -167,6 +168,7 @@ export function runBattle(
   });
 
   const rng = createRng(setup.seed >>> 0);
+  const shieldFactor = setup.environment?.shieldFactor ?? 1;
   const lives: Live[] = [];
   let nextId = 1;
   const dampener = Math.max(
@@ -192,7 +194,7 @@ export function runBattle(
         { designId: design.designId, hullId: design.hullId, hullType: design.hullType, has },
         design.hasWeapons,
       );
-      lives.push(makeLive(nextId, fleet.owner, fleet.id, fleet.fleetNum, design, anchor, token, movementQb, mass, cargo, plan));
+      lives.push(makeLive(nextId, fleet.owner, fleet.id, fleet.fleetNum, design, anchor, token, movementQb, mass, cargo, plan, shieldFactor));
       nextId += 1;
     }
   }
@@ -217,6 +219,7 @@ export function runBattle(
         starbaseDesign.mass,
         { ironium: 0, boranium: 0, germanium: 0, colonists: 0 },
         plan,
+        shieldFactor,
       ),
     );
   }
@@ -375,7 +378,9 @@ function makeLive(
   mass: number,
   cargo: Cargo,
   plan: BattlePlan,
+  shieldFactor = 1,
 ): Live {
+  const perShip = ionicShieldsPerShip(design.shields, shieldFactor);
   return {
     id,
     player,
@@ -387,8 +392,8 @@ function makeLive(
     quantity: token.quantity,
     quantityDamaged: token.quantityDamaged,
     damage: token.damagePerShip,
-    shieldPool: design.shields * token.quantity,
-    shieldMax: design.shields * token.quantity,
+    shieldPool: perShip * token.quantity,
+    shieldMax: perShip * token.quantity,
     movementQb,
     mass,
     cargo,
@@ -1089,11 +1094,13 @@ function finish(
   }
   const present = new Set(lives.filter((token) => token.gone !== "destroyed").map((token) => token.player));
   const destroyedDesigns = [...new Set(lives.filter((token) => lostQty(token) > 0).map((token) => token.design.designId))];
+  const banner = ionicBanner(setup.environment?.shieldFactor ?? 1);
   return {
     schemaVersion: 1,
     engineVersion: "battle-1.0.0",
     configHash: `fnv1a:${hash32(canonicalJson(cfg)).toString(16)}`,
     seed: setup.seed,
+    ...(banner ? { banner } : {}),
     board: { width: cfg.board.width, height: cfg.board.height },
     scale: { range: cfg.scale.range, movement: cfg.scale.movement },
     rounds: { max: cfg.rounds.max, log: rounds },
