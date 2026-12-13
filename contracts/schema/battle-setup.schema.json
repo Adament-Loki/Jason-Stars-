@@ -32,9 +32,31 @@
       "type": "array",
       "items": { "$ref": "#/$defs/ownedPlan" }
     },
-    "options": { "$ref": "#/$defs/options" }
+    "options": { "$ref": "#/$defs/options" },
+    "environment": { "$ref": "#/$defs/environment" }
   },
   "$defs": {
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hazards", "shieldFactor", "torpedoesDisabled"],
+      "properties": {
+        "hazards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "shieldFactor": { "type": "number", "minimum": 0, "maximum": 1 },
+        "torpedoesDisabled": { "type": "boolean" }
+      }
+    },
     "location": {
       "oneOf": [
         {

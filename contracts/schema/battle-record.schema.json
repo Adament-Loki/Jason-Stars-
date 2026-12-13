@@ -23,6 +23,7 @@
     "engineVersion": { "type": "string", "minLength": 1 },
     "configHash": { "type": "string", "minLength": 1 },
     "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "banner": { "type": "string", "minLength": 1 },
     "board": {
       "type": "object",
       "additionalProperties": false,

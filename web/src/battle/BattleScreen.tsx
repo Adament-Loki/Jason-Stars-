@@ -71,6 +71,7 @@ export function BattleScreen({ record }: { record: BattleRecord }) {
 
   return (
     <div className="battle-screen">
+      {record.banner ? <p className="battle-banner">{record.banner}</p> : null}
       <section className="battle-stage" aria-label="Battle board">
         <div className="battle-board" role="img" aria-label={`${record.board.width} by ${record.board.height} battle board, round ${folded.round}`}>
           {Array.from({ length: record.board.width * record.board.height }, (_, index) => {
