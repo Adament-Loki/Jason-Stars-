@@ -257,7 +257,15 @@ export function createDesignStore(tech: TechLibrary): DesignStore {
 function empireContext(registry: TechRegistry): DesignContext {
   const race = defaultRace("JoAT");
   const mapped = researchProfileFromRace(
-    { prt: race.prt, lrts: race.lrts, rates: race.rates, tech: race.tech, name: race.name },
+    {
+      prt: race.prt,
+      lrts: race.lrts,
+      rates: race.rates,
+      tech: race.tech,
+      name: race.name,
+      ...(race.rates8 ? { rates8: race.rates8 } : {}),
+      ...(race.tech8 ? { tech8: race.tech8 } : {}),
+    },
     registry.config,
   );
   const starting = mapped.ok ? mapped.profile.startingTech : undefined;

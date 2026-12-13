@@ -43,8 +43,22 @@ export const TECH_FIELDS = [
   "Biotechnology",
 ] as const;
 
+/** The six priced fields plus Miniaturization and Planetary/Orbital. */
+export const RESEARCH_FIELDS = [
+  "Energy",
+  "Weapons",
+  "Propulsion",
+  "Construction",
+  "Electronics",
+  "Biotechnology",
+  "Miniaturization",
+  "Planetary/Orbital",
+] as const;
+
 export type TechField = (typeof TECH_FIELDS)[number];
+export type ResearchFieldName = (typeof RESEARCH_FIELDS)[number];
 export type Tech6 = [number, number, number, number, number, number];
+export type Tech8 = Record<ResearchFieldName, number>;
 export type Axis3 = [number, number, number];
 export type Imm3 = [boolean, boolean, boolean];
 

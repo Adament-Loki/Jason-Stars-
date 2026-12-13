@@ -20,6 +20,7 @@ import {
   type EconKey,
   type PrtId,
   type Tech6,
+  type Tech8,
 } from "./data.js";
 import { habitability } from "./hab.js";
 import { floorDiv, roundHalfAway, truncDiv } from "./int.js";
@@ -181,6 +182,13 @@ export function expensiveBaselineRaise(race: Race): number {
   return raise;
 }
 
+const EXTRA_RESEARCH = ["Miniaturization", "Planetary/Orbital"] as const;
+
+function extraNumber(map: Tech8 | undefined, name: (typeof EXTRA_RESEARCH)[number], fallback: number): number {
+  const value = map?.[name];
+  return typeof value === "number" ? value : fallback;
+}
+
 export function terms(race: Race, knownScore?: number): Term[] {
   const rows: Term[] = [{ label: `Starting pool (${race.prt})`, points: PRTS_BY_ID[race.prt].pool }];
   rows.push({
@@ -195,8 +203,13 @@ export function terms(race: Race, knownScore?: number): Term[] {
   } else {
     rows.push(...economyTerms(race));
   }
-  const cheap = race.rates.filter((rate) => rate === 0).length;
-  const expensive = race.rates.filter((rate) => rate === 2).length;
+  let cheap = race.rates.filter((rate) => rate === 0).length;
+  let expensive = race.rates.filter((rate) => rate === 2).length;
+  for (const name of EXTRA_RESEARCH) {
+    const rate = extraNumber(race.rates8, name, 1);
+    if (rate === 0) cheap += 1;
+    if (rate === 2) expensive += 1;
+  }
   rows.push({ label: "Research rates", points: tri(expensive) - tri(cheap) });
   const baseline = effectiveBaseline(race);
   if (race.exp_tech3) {
@@ -205,6 +218,10 @@ export function terms(race: Race, knownScore?: number): Term[] {
   let tech = 0;
   for (let i = 0; i < 6; i += 1) {
     tech += techCurve((race.tech[i] ?? 0) - (baseline[i] ?? 0));
+  }
+  // The two new fields use baseline 0. exp_tech3 does not move that baseline.
+  for (const name of EXTRA_RESEARCH) {
+    tech += techCurve(extraNumber(race.tech8, name, 0));
   }
   rows.push({ label: "Starting tech vs PRT baseline", points: -tech });
   const lrt = -(escalatedLrt(race.lrts) - escalatedLrt(PRTS_BY_ID[race.prt].baked));

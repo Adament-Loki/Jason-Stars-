@@ -3,11 +3,15 @@ import {
   ECONOMY,
   HANDICAP_USES,
   PRTS_BY_ID,
+  RATE_NORMAL,
+  RESEARCH_FIELDS,
   type Axis3,
   type HandicapUse,
   type Imm3,
   type PrtId,
+  type ResearchFieldName,
   type Tech6,
+  type Tech8,
   isHandicapUse,
   isPrt,
 } from "./data.js";
@@ -37,6 +41,10 @@ export type Race = {
   ar_res: number;
   rates: Tech6;
   tech: Tech6;
+  /** All eight research rates, keyed by field name. Absent on an old in-memory race. */
+  rates8?: Tech8;
+  /** All eight starting levels, keyed by field name. Absent on an old in-memory race. */
+  tech8?: Tech8;
   exp_tech3: boolean;
   handicap_use: HandicapUse;
 };
@@ -64,12 +72,102 @@ export type RaceJson = {
   ar_res: number;
   rates: Tech6;
   tech: Tech6;
+  rates8: Tech8;
+  tech8: Tech8;
   exp_tech3: boolean;
   handicap_use: HandicapUse;
 };
 
 function tech6(value: Tech6): Tech6 {
   return [value[0], value[1], value[2], value[3], value[4], value[5]];
+}
+
+const EXTRA_FIELDS = ["Miniaturization", "Planetary/Orbital"] as const satisfies readonly ResearchFieldName[];
+
+function blankTech8(rates: Tech6, tech: Tech6): { rates8: Tech8; tech8: Tech8 } {
+  const rates8 = {} as Tech8;
+  const tech8 = {} as Tech8;
+  for (let index = 0; index < RESEARCH_FIELDS.length; index += 1) {
+    const name = RESEARCH_FIELDS[index];
+    if (!name) continue;
+    if (index < 6) {
+      rates8[name] = rates[index] ?? RATE_NORMAL;
+      tech8[name] = tech[index] ?? 0;
+    } else {
+      rates8[name] = RATE_NORMAL;
+      tech8[name] = 0;
+    }
+  }
+  return { rates8, tech8 };
+}
+
+function copyTech8(value: Tech8): Tech8 {
+  const next = {} as Tech8;
+  for (const name of RESEARCH_FIELDS) next[name] = value[name];
+  return next;
+}
+
+/**
+ * Eight rates and levels. The first six follow the arrays so an edit of
+ * `rates` or `tech` still scores. The two new fields follow the maps,
+ * or Normal and 0 when a race has no maps.
+ */
+export function researchMaps(race: Race): { rates8: Tech8; tech8: Tech8 } {
+  const next = blankTech8(race.rates, race.tech);
+  for (const name of EXTRA_FIELDS) {
+    const rate = race.rates8?.[name];
+    const level = race.tech8?.[name];
+    if (typeof rate === "number") next.rates8[name] = rate;
+    if (typeof level === "number") next.tech8[name] = level;
+  }
+  return next;
+}
+
+function storedMaps(race: Race): { rates8: Tech8; tech8: Tech8 } {
+  const maps = researchMaps(race);
+  return { rates8: copyTech8(maps.rates8), tech8: copyTech8(maps.tech8) };
+}
+
+export function researchFieldLevel(race: Race, index: number): number {
+  const name = RESEARCH_FIELDS[index];
+  if (!name) return 0;
+  if (index < 6) return race.tech[index] ?? 0;
+  const level = race.tech8?.[name];
+  return typeof level === "number" ? level : 0;
+}
+
+export function researchFieldRate(race: Race, index: number): number {
+  const name = RESEARCH_FIELDS[index];
+  if (!name) return RATE_NORMAL;
+  if (index < 6) return race.rates[index] ?? RATE_NORMAL;
+  const rate = race.rates8?.[name];
+  return typeof rate === "number" ? rate : RATE_NORMAL;
+}
+
+export function withResearchLevel(race: Race, index: number, level: number): Race {
+  const name = RESEARCH_FIELDS[index];
+  if (!name) return race;
+  const maps = researchMaps(race);
+  maps.tech8[name] = level;
+  if (index < 6) {
+    const tech = tech6(race.tech);
+    tech[index] = level;
+    return { ...race, tech, rates8: maps.rates8, tech8: maps.tech8 };
+  }
+  return { ...race, rates8: maps.rates8, tech8: maps.tech8 };
+}
+
+export function withResearchRate(race: Race, index: number, rate: number): Race {
+  const name = RESEARCH_FIELDS[index];
+  if (!name) return race;
+  const maps = researchMaps(race);
+  maps.rates8[name] = rate;
+  if (index < 6) {
+    const rates = tech6(race.rates);
+    rates[index] = rate;
+    return { ...race, rates, rates8: maps.rates8, tech8: maps.tech8 };
+  }
+  return { ...race, rates8: maps.rates8, tech8: maps.tech8 };
 }
 
 /** Portraits and paired sigils shipped in race-icons, race-01 through race-25. */
@@ -141,6 +239,7 @@ export function defaultRace(prt: PrtId = "JoAT"): Race {
     ar_res: AR_RES_DEFAULT,
     rates: [1, 1, 1, 1, 1, 1],
     tech: tech6(def.baseline),
+    ...blankTech8([1, 1, 1, 1, 1, 1], tech6(def.baseline)),
     exp_tech3: false,
     handicap_use: "SurfaceMinerals",
   };
@@ -155,6 +254,7 @@ export function cloneRace(race: Race): Race {
     imm: [race.imm[0], race.imm[1], race.imm[2]],
     rates: tech6(race.rates),
     tech: tech6(race.tech),
+    ...storedMaps(race),
   };
 }
 
@@ -183,6 +283,7 @@ export function raceToJson(race: Race): RaceJson {
     ar_res: race.ar_res,
     rates: tech6(race.rates),
     tech: tech6(race.tech),
+    ...storedMaps(race),
     exp_tech3: race.exp_tech3,
     handicap_use: race.handicap_use,
   };
@@ -252,6 +353,62 @@ function readTech(source: Record<string, unknown>, key: string): Tech6 {
   return [nums[0] ?? 0, nums[1] ?? 0, nums[2] ?? 0, nums[3] ?? 0, nums[4] ?? 0, nums[5] ?? 0];
 }
 
+/** Known field names only. Unknown keys are ignored. A missing object means the caller keeps the arrays. */
+function readFieldMap(source: Record<string, unknown>, key: string): Record<string, number> | null {
+  if (!Object.hasOwn(source, key)) return null;
+  const value = source[key];
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const out: Record<string, number> = {};
+  for (const [name, item] of Object.entries(value)) {
+    if (typeof item === "number" && Number.isFinite(item)) out[name] = item;
+  }
+  return out;
+}
+
+/**
+ * rates8 and tech8 win for every field they name.
+ * Without them, the six arrays stand and Miniaturization and Planetary/Orbital are Normal at 0.
+ */
+function readResearch(source: Record<string, unknown>): { rates: Tech6; tech: Tech6; rates8: Tech8; tech8: Tech8 } {
+  const rates = readTech(source, "rates");
+  const tech = readTech(source, "tech");
+  const maps = blankTech8(rates, tech);
+  const rawRates = readFieldMap(source, "rates8");
+  const rawTech = readFieldMap(source, "tech8");
+  if (rawRates) {
+    for (const name of RESEARCH_FIELDS) {
+      const value = rawRates[name];
+      if (typeof value === "number") maps.rates8[name] = value;
+    }
+  }
+  if (rawTech) {
+    for (const name of RESEARCH_FIELDS) {
+      const value = rawTech[name];
+      if (typeof value === "number") maps.tech8[name] = value;
+    }
+  }
+  return {
+    rates: [
+      maps.rates8.Energy,
+      maps.rates8.Weapons,
+      maps.rates8.Propulsion,
+      maps.rates8.Construction,
+      maps.rates8.Electronics,
+      maps.rates8.Biotechnology,
+    ],
+    tech: [
+      maps.tech8.Energy,
+      maps.tech8.Weapons,
+      maps.tech8.Propulsion,
+      maps.tech8.Construction,
+      maps.tech8.Electronics,
+      maps.tech8.Biotechnology,
+    ],
+    rates8: maps.rates8,
+    tech8: maps.tech8,
+  };
+}
+
 function readSigil(source: Record<string, unknown>): number | null {
   if (!Object.hasOwn(source, "sigil") || source.sigil === null) return null;
   return readNumber(source, "sigil");
@@ -268,6 +425,8 @@ function readLrts(source: Record<string, unknown>): string[] {
 /**
  * Load a race. Missing plural and icon use the defaults.
  * portrait defaults to icon, then 0. A missing sigil stays null so it follows the portrait.
+ * rates8 and tech8, when present, set every field they name. Otherwise the six arrays stand
+ * and Miniaturization and Planetary/Orbital are Normal at level 0.
  * Names are kept as stored, including ones longer than the limit. Any stored balance is ignored.
  */
 export function raceFromJson(value: unknown): Race {
@@ -279,6 +438,7 @@ export function raceFromJson(value: unknown): Race {
     throw new RaceJsonError(`handicap_use must be one of ${HANDICAP_USES.join(", ")}`);
   }
   const icon = readNumber(source, "icon", 0);
+  const research = readResearch(source);
   const race: Race = {
     name: readString(source, "name"),
     plural: readString(source, "plural", "New races"),
@@ -300,8 +460,10 @@ export function raceFromJson(value: unknown): Race {
     mcost: readNumber(source, "mcost"),
     mop: readNumber(source, "mop"),
     ar_res: readNumber(source, "ar_res"),
-    rates: readTech(source, "rates"),
-    tech: readTech(source, "tech"),
+    rates: research.rates,
+    tech: research.tech,
+    rates8: research.rates8,
+    tech8: research.tech8,
     exp_tech3: readBoolean(source, "exp_tech3"),
     handicap_use: handicap,
   };

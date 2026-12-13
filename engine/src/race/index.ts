@@ -41,6 +41,7 @@ export {
   REF_GPRIME,
   TECH3_FACTOR,
   TECH_BASE,
+  RESEARCH_FIELDS,
   TECH_FIELDS,
   TECH_MAX,
   TECH_MIN,
@@ -61,7 +62,9 @@ export type {
   LrtDef,
   PrtDef,
   PrtId,
+  ResearchFieldName,
   Tech6,
+  Tech8,
   TechField,
 } from "./data.js";
 export { axisCentre, clusterWeight, habitability, innate, integCluster, planetHabitability } from "./hab.js";
@@ -96,7 +99,11 @@ export {
   racePortraitIndex,
   raceSigilIndex,
   raceToJson,
+  researchFieldLevel,
+  researchFieldRate,
   sigilId,
+  withResearchLevel,
+  withResearchRate,
   RaceJsonError,
 } from "./race.js";
 export type { Race, RaceJson } from "./race.js";
@@ -112,5 +119,5 @@ export {
   projectHomeworld,
 } from "./growth.js";
 export type { AppliedModifier, HomeworldStartMode, HomeworldYear, PopulationFactors, PopulationModifier } from "./growth.js";
-export { handicap, handicapResult, validate } from "./rules.js";
+export { handicap, handicapResult, startLevelRange, validate } from "./rules.js";
 export type { Handicap } from "./rules.js";
