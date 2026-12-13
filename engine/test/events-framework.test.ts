@@ -110,10 +110,10 @@ describe("step 20 framework", () => {
     runRandomEvents(ctx);
     assert.deepEqual(ctx, { year: 2401, seedKey: "game:2401" });
     assert.deepEqual(
-      EVENT_HOOKS.map((hook) => hook.id),
+      EVENT_HOOKS.filter((hook) => hook.step === "20").map((hook) => hook.id),
       step20HandlerIds(),
     );
-    assert.equal(EVENT_HOOKS.every((hook) => hook.wired === false && hook.step === "20"), true);
+    assert.equal(EVENT_HOOKS.every((hook) => hook.wired === false), true);
   });
 });
 

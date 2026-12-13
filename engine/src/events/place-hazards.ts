@@ -75,7 +75,7 @@ function placedCount(perMly2: number, edge: number, mly2: number): number {
   return Math.round((perMly2 * edge * edge) / mly2);
 }
 
-function placeHazard(
+export function placeHazard(
   rng: () => number,
   input: { edge: number; homeworlds: readonly Point[]; config: EventsConfig },
   radiusLy: readonly [number, number],

@@ -84,6 +84,7 @@ export type EventsConfig = {
   cometStrike: { perYear: RateTable; firstYearOffset: number; ownedSafeYears: number };
   planetaryChange: { perYear: RateTable; ownedSafeYears: number; safeColonistCap: number };
   visibility: { hazards: "scanned" };
+  minefield: { standard: { safeWarp: number; perLyChance: number; perHitDamage: number; placeholder: boolean } };
 };
 
 export const defaultEventsConfig: EventsConfig = {
@@ -191,6 +192,7 @@ export const defaultEventsConfig: EventsConfig = {
     safeColonistCap: 5000,
   },
   visibility: { hazards: "scanned" },
+  minefield: { standard: { safeWarp: 4, perLyChance: 0.003, perHitDamage: 100, placeholder: true } },
 };
 
 /** Deep-merge a partial config over the defaults. Arrays and nulls replace. */
