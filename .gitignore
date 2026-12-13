@@ -311,6 +311,7 @@ FakesAssemblies/
 # Node.js Tools for Visual Studio
 .ntvs_analysis.dat
 node_modules/
+data/hull-packs/
 
 # TypeScript and Vite
 dist/

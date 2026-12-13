@@ -17,7 +17,7 @@ describe("client boundary", () => {
     for (const file of walk(join(root, "src"))) {
       const source = readFileSync(file, "utf8");
       assert.equal(source.includes("createUniverse"), false, file);
-      assert.equal(/@jason-stars\/engine(?!\/(race|research\/client|events\/client))/.test(source), false, file);
+      assert.equal(/@jason-stars\/engine(?!\/(race|research\/client|events\/client|design\/client))/.test(source), false, file);
     }
   });
 });

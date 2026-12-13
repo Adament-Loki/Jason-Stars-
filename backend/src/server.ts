@@ -19,6 +19,7 @@ import { handleBattle, stamp } from "./battle-http.js";
 import { BattleStore, loadPlanTemplates } from "./battle-store.js";
 import { sendJson } from "./http.js";
 import { createDesignStore, type DesignStore } from "./design-store.js";
+import { openHullPacks } from "./hull-pack-store.js";
 import { handleDesigns } from "./design-http.js";
 import { createResearchEmpire, type ResearchEmpire } from "./research-empire.js";
 import { handleResearch } from "./research-http.js";
@@ -53,6 +54,8 @@ export function createUniverseServer(
     battleLab?: boolean;
     sandboxEnv?: NodeJS.ProcessEnv;
     sandboxDir?: string;
+    hullPackDir?: string;
+    hullBuilderEnv?: NodeJS.ProcessEnv;
   } = {},
 ) {
   const store = options.store ?? new UniverseStore();
@@ -66,7 +69,11 @@ export function createUniverseServer(
   const techEditorEnabled = resolveTechEditorFlag(tech.state().registry, options.techEditorEnv ?? process.env);
   const techEditorToken = createEditorToken();
   const battle = openBattle(tech.root, options.battleLab);
-  const designs = createDesignStore(tech);
+  const hullPackDir = options.hullPackDir ?? join(dirname(tech.root), "..", "data", "hull-packs");
+  const hullBuilder = (options.hullBuilderEnv ?? process.env).FEATURE_HULL_BUILDER !== "false"
+    && tech.state().registry?.designConfig?.hullBuilder.enabled !== false;
+  const designs = createDesignStore(tech, { host: "standalone", hullPacks: openHullPacks(resolve(hullPackDir)), hullBuilder });
+  const empireDesigns = createDesignStore(tech, { host: "empire", hullBuilder: false });
   const sandboxEnabled = resolveSandboxFlag(tech.state().registry?.designConfig?.featureFlags.FEATURE_BALANCE_SANDBOX === true, options.sandboxEnv ?? process.env);
   const sandboxDir = options.sandboxDir ?? join(dirname(tech.root), "sandbox-sets");
   const registry = tech.state().registry;
@@ -88,7 +95,7 @@ export function createUniverseServer(
   }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken, battle, designs, sandboxEnabled, sandboxDir).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -101,7 +108,7 @@ export function createUniverseServer(
     });
   });
 
-  return { server, store, tech, techEditorEnabled, battleLab: battle.battleLab, designs, sandboxEnabled };
+  return { server, store, tech, techEditorEnabled, battleLab: battle.battleLab, designs, empireDesigns, sandboxEnabled };
 }
 
 async function handle(
@@ -115,6 +122,7 @@ async function handle(
   techEditorToken: string,
   battle: OpenBattle,
   designs: DesignStore,
+  empireDesigns: DesignStore,
   sandboxEnabled: boolean,
   sandboxDir: string,
 ): Promise<void> {
@@ -126,8 +134,11 @@ async function handle(
   if (path.startsWith("/api/research")) {
     if (await handleResearch(request, response, path, tech, empire)) return;
   }
-  if (path.startsWith("/api/designs")) {
+  if (path.startsWith("/api/empire/designs") || path.startsWith("/api/designs")) {
     try {
+      if (path.startsWith("/api/empire/designs")) {
+        if (await handleDesigns(request, response, path, empireDesigns, "/api/empire/designs")) return;
+      }
       if (await handleDesigns(request, response, path, designs)) return;
     } catch (error) {
       const detail = error instanceof Error && error.message ? error.message : "The designer could not load.";
@@ -176,6 +187,7 @@ async function handle(
   }
 
   if (request.method === "GET" || request.method === "HEAD") {
+    if (await servePackImage(request, response, designs, path)) return;
     if (await serveTechImage(request, response, tech.root, path)) return;
     if (await serveRaceImage(request, response, path)) return;
   }
@@ -254,11 +266,29 @@ async function readBody(request: IncomingMessage): Promise<string> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+const PACK_IMAGE = /^\/images\/hull-packs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?\.png)$/;
 const TECH_IMAGE = /^\/images\/(?:components|hulls)(?:\/128)?\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
 const RACE_IMAGE = /^\/images\/races\/(?:(?:portraits|sigils)(?:\/(?:128|32|16))?\/race-(?:0[1-9]|1\d|2[0-5])|sigils(?:\/(?:128|32|16))?\/generic-(?:0[1-9]|1[0-9]|20))\.png$/;
 
 function raceImageDir(): string {
   return resolve(dirname(fileURLToPath(import.meta.url)), "../../race-icons/images");
+}
+
+async function servePackImage(
+  request: IncomingMessage,
+  response: ServerResponse,
+  designs: DesignStore,
+  pathname: string,
+): Promise<boolean> {
+  const match = PACK_IMAGE.exec(pathname);
+  if (!match) return false;
+  const body = designs.readArt(match[1] ?? "", match[2] ?? "");
+  if (!body) {
+    sendJson(response, 404, errorDocument("invalidMessage", "notFound"));
+    return true;
+  }
+  writeBytes(response, request.method === "HEAD", body, "image/png", "private, max-age=30");
+  return true;
 }
 
 async function serveTechImage(
