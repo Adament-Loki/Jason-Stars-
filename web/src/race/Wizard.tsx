@@ -725,70 +725,110 @@ function EconomyPage({ editor }: { editor: Editor }) {
   );
 }
 
+const RESEARCH_RATES = [
+  [0, "Cheap"],
+  [1, "Normal"],
+  [2, "Expensive"],
+] as const;
+
 function ResearchPage({ editor }: { editor: Editor }) {
-  const { race, setRace, errors } = editor;
-  const baseline = effectiveBaseline(race);
   return (
     <>
-      <p className="hint">Cheap is a 50% discount. Expensive is a 75% surcharge.</p>
+      <p className="hint">Cheap −50% cost, Expensive +75% cost. Start level stays within 3 of the baseline.</p>
       <p className="hint">Miniaturization and Planetary/Orbital start at 0 with the Normal cost factor. They are not priced on this step.</p>
-      <div className="research-list">
-        {TECH_FIELDS.map((field, index) => {
-          const base = baseline[index] ?? 0;
-          const min = Math.max(TECH_MIN, base - TECH_RANGE);
-          const max = Math.min(TECH_MAX, base + TECH_RANGE);
-          const level = race.tech[index] ?? base;
-          const rate = race.rates[index] ?? 1;
-          return (
-            <section key={field} className="research-card">
-              <h3>{field}</h3>
-              <div className="segment" role="radiogroup" aria-label={`${field} research rate`}>
-                {(
-                  [
-                    [0, "Cheap"],
-                    [1, "Normal"],
-                    [2, "Expensive"],
-                  ] as const
-                ).map(([value, label]) => (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-pressed={rate === value}
-                    onClick={() => {
-                      const rates = copyTech(race.rates);
-                      rates[index] = value;
-                      setRace(clampTechToBaseline({ ...race, rates }));
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <ClampNumber
-                compact
-                label="Your race will start the game with Tech Level"
-                value={level}
-                min={min}
-                max={max}
-                error={errors.find((error) => error.startsWith(`${field} tech`))}
-                onChange={(next) => {
-                  const tech = copyTech(race.tech);
-                  tech[index] = next;
-                  setRace({ ...race, tech });
-                }}
-              />
-            </section>
-          );
-        })}
-      </div>
-      {errors
-        .filter((error) => error.includes("rate out of"))
-        .map((error) => (
-          <p key={error} className="field-error" role="alert">
-            {error}
-          </p>
+      <div className="wizard-research" role="table" aria-label="Research fields">
+        <div className="wizard-research-head" role="row">
+          <div role="columnheader">Field</div>
+          <div role="columnheader">Research cost</div>
+          <div role="columnheader">Start level</div>
+          <div role="columnheader">Allowed</div>
+        </div>
+        {TECH_FIELDS.map((field, index) => (
+          <ResearchField key={field} field={field} index={index} editor={editor} />
         ))}
+      </div>
     </>
+  );
+}
+
+function ResearchField({
+  field,
+  index,
+  editor,
+}: {
+  field: (typeof TECH_FIELDS)[number];
+  index: number;
+  editor: Editor;
+}) {
+  const { race, setRace, errors } = editor;
+  const errorId = useId();
+  const baseline = effectiveBaseline(race);
+  const base = baseline[index] ?? 0;
+  const min = Math.max(TECH_MIN, base - TECH_RANGE);
+  const max = Math.min(TECH_MAX, base + TECH_RANGE);
+  const level = race.tech[index] ?? base;
+  const rate = race.rates[index] ?? 1;
+  const techError = errors.find((error) => error.startsWith(`${field} tech`));
+  const rateError = errors.find((error) => error.startsWith(`${field} rate`));
+  const rowErrors = [techError, rateError].filter((error): error is string => error !== undefined);
+  return (
+    <div role="rowgroup">
+      <div className="wizard-research-row" role="row">
+        <div className="wizard-research-name" role="rowheader">
+          {field}
+        </div>
+        <div className="wizard-research-cost" role="cell">
+          <div className="wizard-research-rate" role="radiogroup" aria-label={`${field} research rate`}>
+            {RESEARCH_RATES.map(([value, label]) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={rate === value}
+                onClick={() => {
+                  const rates = copyTech(race.rates);
+                  rates[index] = value;
+                  setRace(clampTechToBaseline({ ...race, rates }));
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="wizard-research-level" role="cell">
+          <ClampNumber
+            compact
+            labelHidden
+            omitError
+            errorId={errorId}
+            label={`${field} starting tech level`}
+            value={level}
+            min={min}
+            max={max}
+            error={techError}
+            onChange={(next) => {
+              const tech = copyTech(race.tech);
+              tech[index] = next;
+              setRace({ ...race, tech });
+            }}
+          />
+        </div>
+        <div className="wizard-research-allowed" role="cell">
+          <span className="wizard-research-range">{`${min}\u2013${max}`}</span>
+        </div>
+      </div>
+      {rowErrors.length > 0 ? (
+        <div className="wizard-research-error" role="row">
+          <div role="cell">
+            {rowErrors.map((error) => (
+              <p key={error} id={error === techError ? errorId : undefined} className="field-error" role="alert">
+                {error}
+              </p>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -837,6 +877,9 @@ function ClampNumber({
   error,
   suffix,
   compact,
+  labelHidden,
+  omitError,
+  errorId: errorIdProp,
 }: {
   label: string;
   value: number;
@@ -846,10 +889,15 @@ function ClampNumber({
   error: string | undefined;
   suffix?: string;
   compact?: boolean;
+  labelHidden?: boolean;
+  omitError?: boolean;
+  errorId?: string;
 }) {
   const [text, setText] = useState(String(value));
   const shown = useRef(value);
-  const errorId = useId();
+  const generatedErrorId = useId();
+  const errorId = errorIdProp ?? generatedErrorId;
+  const labelId = useId();
   useEffect(() => {
     shown.current = value;
     setText(String(value));
@@ -872,7 +920,9 @@ function ClampNumber({
 
   return (
     <div className="wizard-field">
-      <span>{label}</span>
+      <span id={labelHidden ? labelId : undefined} className={labelHidden ? "sr-only" : undefined}>
+        {label}
+      </span>
       <div className={compact ? "stepper stepper-sm" : "stepper"}>
         <button type="button" aria-label={`Decrease ${label}`} onClick={() => bump(-1)}>
           −
@@ -881,6 +931,7 @@ function ClampNumber({
           inputMode="numeric"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
+          aria-labelledby={labelHidden ? labelId : undefined}
           value={text}
           onChange={(event) => {
             const nextText = event.target.value;
@@ -898,7 +949,7 @@ function ClampNumber({
         </button>
         {suffix ? <span>{suffix}</span> : null}
       </div>
-      {error ? (
+      {error && !omitError ? (
         <p id={errorId} className="field-error" role="alert">
           {error}
         </p>
