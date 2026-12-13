@@ -14,7 +14,7 @@ import type {
   RetreatCondition,
   Tactic,
 } from "@jason-stars/contracts";
-import { ionicBanner, ionicShieldsPerShip } from "../events/nebula.js";
+import { battleBanner, ionicShieldsPerShip } from "../events/nebula.js";
 import { createRng } from "../rng.js";
 import { shuffle } from "../shuffle.js";
 import { resolveConfig } from "./config.js";
@@ -55,6 +55,7 @@ type Live = {
   gone: "none" | "destroyed" | "retreated";
   challenged: boolean;
   startQuantity: number;
+  silencedTorpedoes: BuiltDesign["weaponSlots"];
 };
 
 type Slot = {
@@ -188,23 +189,25 @@ export function runBattle(
       const mass = design.mass + (dump ? 0 : cargoMass);
       const movementQb = battleMovement(design, mass, dump, dampener, cfg);
       const anchor = anchorOf.get(fleet.owner) ?? [0, 0];
-      const has = traitSet(design);
+      const quiet = setup.environment?.torpedoesDisabled ? silenceTorpedoes(design) : { design, silenced: [] };
+      const has = traitSet(quiet.design);
       const plan = resolveTokenPlan(
         planFor(fleet.owner, fleet.planId),
-        { designId: design.designId, hullId: design.hullId, hullType: design.hullType, has },
-        design.hasWeapons,
+        { designId: quiet.design.designId, hullId: quiet.design.hullId, hullType: quiet.design.hullType, has },
+        quiet.design.hasWeapons,
       );
-      lives.push(makeLive(nextId, fleet.owner, fleet.id, fleet.fleetNum, design, anchor, token, movementQb, mass, cargo, plan, shieldFactor));
+      lives.push(makeLive(nextId, fleet.owner, fleet.id, fleet.fleetNum, quiet.design, anchor, token, movementQb, mass, cargo, plan, shieldFactor, quiet.silenced));
       nextId += 1;
     }
   }
   if (setup.starbase && starbaseDesign && starbasePlan && participants.has(setup.starbase.owner)) {
     const anchor = anchorOf.get(setup.starbase.owner) ?? [0, 0];
-    const has = traitSet(starbaseDesign);
+    const quietBase = setup.environment?.torpedoesDisabled ? silenceTorpedoes(starbaseDesign) : { design: starbaseDesign, silenced: [] };
+    const has = traitSet(quietBase.design);
     const plan = resolveTokenPlan(
       starbasePlan,
-      { designId: starbaseDesign.designId, hullId: starbaseDesign.hullId, hullType: starbaseDesign.hullType, has },
-      starbaseDesign.hasWeapons,
+      { designId: quietBase.design.designId, hullId: quietBase.design.hullId, hullType: quietBase.design.hullType, has },
+      quietBase.design.hasWeapons,
     );
     lives.push(
       makeLive(
@@ -212,7 +215,7 @@ export function runBattle(
         setup.starbase.owner,
         `starbase-${setup.starbase.owner}`,
         0,
-        starbaseDesign,
+        quietBase.design,
         anchor,
         { quantity: 1, quantityDamaged: 0, damagePerShip: 0 },
         0,
@@ -220,6 +223,7 @@ export function runBattle(
         { ironium: 0, boranium: 0, germanium: 0, colonists: 0 },
         plan,
         shieldFactor,
+        quietBase.silenced,
       ),
     );
   }
@@ -379,6 +383,7 @@ function makeLive(
   cargo: Cargo,
   plan: BattlePlan,
   shieldFactor = 1,
+  silencedTorpedoes: BuiltDesign["weaponSlots"] = [],
 ): Live {
   const perShip = ionicShieldsPerShip(design.shields, shieldFactor);
   return {
@@ -404,7 +409,37 @@ function makeLive(
     gone: "none",
     challenged: false,
     startQuantity: token.quantity,
+    silencedTorpedoes,
   };
+}
+
+function recordWeapons(token: Live, cfg: BattleConfig): BattleRecord["tokens"][number]["weapons"] {
+  const live = token.design.weaponSlots.map((slot) => weaponRecord(token, slot, cfg, false));
+  const silenced = token.silencedTorpedoes.map((slot) => weaponRecord(token, slot, cfg, true));
+  return [...live, ...silenced];
+}
+
+function weaponRecord(token: Live, slot: BuiltDesign["weaponSlots"][number], cfg: BattleConfig, disabled: boolean): BattleRecord["tokens"][number]["weapons"][number] {
+  return {
+    slot: slot.slotIndex,
+    componentId: slot.componentId,
+    count: slot.count,
+    rangeB: scaledRange(slot.rangeS, token, cfg),
+    initiative: Math.min(cfg.initiative.max, token.design.initiative + slot.initiative),
+    power: slot.power,
+    kind: slot.kind,
+    ...(disabled ? { disabled: true } : {}),
+    ...(slot.accuracy !== undefined ? { accuracy: slot.accuracy } : {}),
+    ...(slot.gatling ? { gatling: true } : {}),
+    ...(slot.sapper ? { sapper: true } : {}),
+    ...(slot.capitalMissile ? { capitalMissile: true } : {}),
+  };
+}
+
+function silenceTorpedoes(design: BuiltDesign): { design: BuiltDesign; silenced: BuiltDesign["weaponSlots"] } {
+  const silenced = design.weaponSlots.filter((slot) => slot.kind === "torpedo");
+  const weaponSlots = design.weaponSlots.filter((slot) => slot.kind !== "torpedo");
+  return { design: { ...design, weaponSlots, hasWeapons: weaponSlots.length > 0 }, silenced };
 }
 
 function battleMovement(design: BuiltDesign, mass: number, dump: boolean, dampener: number, cfg: BattleConfig): number {
@@ -1094,7 +1129,7 @@ function finish(
   }
   const present = new Set(lives.filter((token) => token.gone !== "destroyed").map((token) => token.player));
   const destroyedDesigns = [...new Set(lives.filter((token) => lostQty(token) > 0).map((token) => token.design.designId))];
-  const banner = ionicBanner(setup.environment?.shieldFactor ?? 1);
+  const banner = battleBanner(setup.environment);
   return {
     schemaVersion: 1,
     engineVersion: "battle-1.0.0",
@@ -1130,19 +1165,7 @@ function finish(
       movementQb: token.movementQb,
       mass: token.mass,
       isStarbase: token.design.isStarbase,
-      weapons: token.design.weaponSlots.map((slot) => ({
-        slot: slot.slotIndex,
-        componentId: slot.componentId,
-        count: slot.count,
-        rangeB: scaledRange(slot.rangeS, token, cfg),
-        initiative: Math.min(cfg.initiative.max, token.design.initiative + slot.initiative),
-        power: slot.power,
-        kind: slot.kind,
-        ...(slot.accuracy !== undefined ? { accuracy: slot.accuracy } : {}),
-        ...(slot.gatling ? { gatling: true } : {}),
-        ...(slot.sapper ? { sapper: true } : {}),
-        ...(slot.capitalMissile ? { capitalMissile: true } : {}),
-      })),
+      weapons: recordWeapons(token, cfg),
       plan: {
         tactic: token.plan.tactic,
         targets: token.plan.targets,

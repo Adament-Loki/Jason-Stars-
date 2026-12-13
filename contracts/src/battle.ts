@@ -285,6 +285,7 @@ export type RecordWeapon = {
   gatling?: boolean;
   sapper?: boolean;
   capitalMissile?: boolean;
+  disabled?: boolean;
 };
 
 export type RecordToken = {
