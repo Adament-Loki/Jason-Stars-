@@ -172,7 +172,8 @@
         "accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
         "gatling": { "type": "boolean" },
         "sapper": { "type": "boolean" },
-        "capitalMissile": { "type": "boolean" }
+        "capitalMissile": { "type": "boolean" },
+        "disabled": { "type": "boolean" }
       }
     },
     "resolvedPlan": {

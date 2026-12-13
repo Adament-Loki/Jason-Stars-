@@ -11,6 +11,7 @@ export function BattleScreen({ record }: { record: BattleRecord }) {
   const [speed, setSpeed] = useState(1);
   const folded = useMemo(() => foldRecord(record, seq), [record, seq]);
   const events = useMemo(() => record.rounds.log.flatMap((round) => round.events.map((event) => ({ round: round.round, event }))), [record]);
+  const disabledWeapons = record.tokens.flatMap((token) => token.weapons.filter((weapon) => weapon.disabled).map((weapon) => `${token.designName} ${weapon.componentId}`));
 
   useEffect(() => {
     if (!playing) return undefined;
@@ -72,6 +73,7 @@ export function BattleScreen({ record }: { record: BattleRecord }) {
   return (
     <div className="battle-screen">
       {record.banner ? <p className="battle-banner">{record.banner}</p> : null}
+      {disabledWeapons.length > 0 ? <p className="battle-disabled">{disabledWeapons.join(", ")} cannot fire.</p> : null}
       <section className="battle-stage" aria-label="Battle board">
         <div className="battle-board" role="img" aria-label={`${record.board.width} by ${record.board.height} battle board, round ${folded.round}`}>
           {Array.from({ length: record.board.width * record.board.height }, (_, index) => {

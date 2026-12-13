@@ -12,3 +12,11 @@ export function ionicBanner(shieldFactor: number): string | undefined {
   if (shieldFactor >= 1) return undefined;
   return "Ionic nebula: shields are halved and cloaked ships are easier to see.";
 }
+
+export function battleBanner(environment?: { shieldFactor: number; torpedoesDisabled: boolean }): string | undefined {
+  const parts: string[] = [];
+  const ionic = ionicBanner(environment?.shieldFactor ?? 1);
+  if (ionic) parts.push(ionic);
+  if (environment?.torpedoesDisabled) parts.push("Methane cloud: torpedoes are disabled.");
+  return parts.length > 0 ? parts.join(" ") : undefined;
+}

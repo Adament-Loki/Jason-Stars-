@@ -14,6 +14,16 @@
   margin: 0 auto;
 }
 
+.battle-banner,
+.battle-disabled {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.battle-disabled {
+  color: #8a8478;
+}
+
 .battle-screen {
   display: grid;
   grid-template-columns: 554px minmax(0, 360px);
