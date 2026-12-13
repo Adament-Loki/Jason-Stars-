@@ -26,4 +26,6 @@ ASSUMPTION: Wormhole pairs can open and collapse during the game. Jump, jiggle, 
 
 ASSUMPTION: The Mystery Trader message names between mtSpawned and mtAlreadyRewarded are not in this repo yet, so the message union lists those two ends until that section is present.
 
-No open questions. The defaults above are the ones this step records.
+ASSUMPTION: Initial hazards and wormhole pairs are placed at year 2400 on their own streams, so planet positions stay the same. A site that fails 50 tries is skipped.
+
+No open questions. The defaults above are the ones this work records.
