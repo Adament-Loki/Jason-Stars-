@@ -72,8 +72,23 @@ export function validateDesignFull(
   }
   const fits = readFits(design, hull, registry);
   const travel = fits.filter((fit) => fit.part.engineRole === "travel").flatMap((fit) => Array.from({ length: fit.quantity }, () => fit.part));
+  const starbase = hull.category === "StarbaseHull";
   if (hull.category === "ShipHull" && travel.length === 0) {
     messages.push(error("E7", "A ship needs at least one travel engine."));
+  }
+  if (!starbase) {
+    for (let index = 0; index < hull.slots.length; index += 1) {
+      const hullSlot = hull.slots[index];
+      if (!hullSlot) continue;
+      const filled = design.slots.find((slot) => slot.slotIndex === index && slot.partId && slot.quantity > 0);
+      const quantity = filled?.quantity ?? 0;
+      if (hullSlot.type === "Engine" && quantity !== hullSlot.count) {
+        messages.push(error("E12", `Engine slot ${index + 1} must be full (${quantity} of ${hullSlot.count}).`));
+      }
+      if (hullSlot.type === "ManeuverEngine" && quantity > 0 && quantity < hullSlot.count) {
+        messages.push(error("E13", `Maneuver engine slot must be empty or full (${quantity} of ${hullSlot.count}).`));
+      }
+    }
   }
   const warp = shipMaxWarp(travel);
   const speeds = new Set(travel.map((part) => numberStat(part.stats.maxSafeSpeed)));
@@ -90,8 +105,6 @@ export function validateDesignFull(
     messages.push(warning("W2", "No maneuver engine: battle speed is the hull base."));
   }
   const spec = computeDesignSpec(design, registry, ctx, config);
-  const hasScanner = spec.scanRange > 0 || hull.stats.builtInScanner === true;
-  if (!hasScanner) messages.push(warning("W3", "No scanner."));
   const mountedProtection = fits.some((fit) => fit.part.category === "Armor" || fit.part.category === "Shield");
   if (spec.hasWeapons && !mountedProtection) {
     messages.push(warning("W4", "Armed ship with no armor and no shields."));
@@ -124,4 +137,14 @@ function error(code: DesignMessage["code"], message: string): DesignMessage {
 
 function warning(code: DesignMessage["code"], message: string): DesignMessage {
   return { level: "warning", code, message };
+}
+
+export function designValidity(messages: readonly DesignMessage[]): {
+  valid: boolean;
+  errors: DesignMessage[];
+  warnings: DesignMessage[];
+} {
+  const errors = messages.filter((message) => message.level === "error");
+  const warnings = messages.filter((message) => message.level === "warning");
+  return { valid: errors.length === 0, errors, warnings };
 }

@@ -43,7 +43,7 @@ function GameApp() {
   const [wizardOpen, setWizardOpen] = useState(false);
   const [eventsOpen, setEventsOpen] = useState(false);
   const [events, setEvents] = useState<RandomEventSettings>(() => defaultEventSettings());
-  const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer" | "sandbox">("universe");
+  const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer" | "editor" | "sandbox">("universe");
   const [battleLab, setBattleLab] = useState(false);
   const [sandboxOn, setSandboxOn] = useState(false);
 
@@ -174,7 +174,7 @@ function GameApp() {
       <header className="top">
         <div>
           <p className="eyebrow">Jason Stars</p>
-          <h1>{view === "research" ? "Research" : view === "designer" ? "Ship Designer" : view === "sandbox" ? "Balance Sandbox" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
+          <h1>{view === "research" ? "Research" : view === "designer" ? "Ship Designer" : view === "editor" ? "Ship Editor" : view === "sandbox" ? "Balance Sandbox" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
           <nav className="view-nav" aria-label="Main">
             <button type="button" aria-current={view === "universe" ? "page" : undefined} onClick={() => setView("universe")}>
               Universe
@@ -184,6 +184,9 @@ function GameApp() {
             </button>
             <button type="button" aria-current={view === "designer" ? "page" : undefined} onClick={() => setView("designer")}>
               Ship Designer
+            </button>
+            <button type="button" aria-current={view === "editor" ? "page" : undefined} onClick={() => setView("editor")}>
+              Ship Editor
             </button>
             <button type="button" aria-current={view === "battle" ? "page" : undefined} onClick={() => setView("battle")}>
               Battle
@@ -264,7 +267,8 @@ function GameApp() {
       ) : null}
 
       {view === "research" ? <ResearchScreen /> : null}
-      {view === "designer" ? <ShipDesigner onClose={() => setView("universe")} /> : null}
+      {view === "designer" ? <ShipDesigner host="empire" onClose={() => setView("universe")} /> : null}
+      {view === "editor" ? <ShipDesigner host="standalone" onClose={() => setView("universe")} /> : null}
       {view === "sandbox" ? <SandboxWindow onClose={() => setView("universe")} /> : null}
       {view === "battle" ? <BattlePage /> : null}
       {view === "lab" && battleLab ? <BattleLab /> : null}

@@ -77,6 +77,7 @@ export default defineConfig({
       "@jason-stars/engine/race": path.join(here, "../engine/src/race/index.ts"),
       "@jason-stars/engine/research/client": path.join(here, "../engine/src/research/client.ts"),
       "@jason-stars/engine/events/client": path.join(here, "../engine/src/events/client.ts"),
+      "@jason-stars/engine/design/client": path.join(here, "../engine/src/design/client.ts"),
     },
   },
   server: {

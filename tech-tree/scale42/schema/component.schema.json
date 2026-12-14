@@ -768,7 +768,8 @@
         "origin": {
           "enum": [
             "stars-derived",
-            "invented"
+            "invented",
+            "custom"
           ],
           "description": "stars-derived = adapted from the original tech tree; invented = new part added for this game (always verified=false until reviewed)."
         },
@@ -1622,7 +1623,8 @@
         "origin": {
           "enum": [
             "stars-derived",
-            "invented"
+            "invented",
+            "custom"
           ],
           "description": "stars-derived = adapted from the original tech tree; invented = new part added for this game (always verified=false until reviewed)."
         },

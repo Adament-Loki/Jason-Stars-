@@ -23,8 +23,8 @@ common = {
     "$schema": {"type": "string"},
     "techSource": {"enum": ["edited-doc", "extrapolated", "new-engine-rework", "invented", "manual"],
                    "description": "Where the levels came from: Jason's edited doc, extrapolated from his edits, new engine rework, invented to fill late-game gaps, or set by hand in the editor."},
-    "origin": {"enum": ["stars-derived", "invented"],
-               "description": "stars-derived = adapted from the original tech tree; invented = new part added for this game (always verified=false until reviewed)."},
+    "origin": {"enum": ["stars-derived", "invented", "custom"],
+               "description": "stars-derived = adapted from the original tech tree; invented = new part added for this game (always verified=false until reviewed); custom = a hull-pack hull, never written into scale42."},
     "mtOnly": {"type": "boolean", "default": False,
                "description": "If true the part is NOT researchable (only obtainable via the Mystery Trader) but keeps its tech requirements. Default false. Config research.config.json mysteryTraderOnly=true applies this to every part with acquisition=mysteryTrader."},
     "techByPRT": {"type": "object", "minProperties": 1, "additionalProperties": False,
@@ -86,6 +86,21 @@ hull["properties"]["maneuverEngineSlot"] = {"type": "boolean",
     "description": "If true this ship hull has exactly one ManeuverEngine (battle) slot plus its travel Engine slots. True for capital-size warships and owner-named capital ships (Meta Morph, Galleon). False for freighters, miners, utility, bombers, and mid-size warships."}
 hull["properties"]["stats"]["properties"]["battleSpeedBase"] = {
     "type": "number", "description": "Ship hulls: base battle speed before maneuver engines and parts."}
+hull["properties"]["layout"] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["unit", "slotPositions", "source"],
+    "properties": {
+        "unit": {"const": "cell"},
+        "slotPositions": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": False, "required": ["x", "y"],
+            "properties": {"x": {"type": "number"}, "y": {"type": "number"}},
+        }},
+        "cargo": {"type": ["object", "null"]},
+        "spaceDock": {"type": ["object", "null"]},
+        "source": {"enum": ["craig-stars", "invented", "custom"]},
+    },
+}
 slot = defs["slot"]["properties"]["type"]
 slot["enum"] = slot["enum"] + [slot_enum_add]
 

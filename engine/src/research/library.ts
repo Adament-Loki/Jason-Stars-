@@ -64,7 +64,7 @@ export type HullLayout = {
   slotPositions: readonly { x: number; y: number }[];
   cargo: { x: number; y: number; w: number; h: number; round: boolean } | null;
   spaceDock: { x: number; y: number; w: number; h: number; round: boolean } | null;
-  source: "craig-stars" | "invented";
+  source: "craig-stars" | "invented" | "custom";
 };
 
 export type TechRegistry = {
@@ -360,7 +360,7 @@ function readLayout(value: unknown, id: string, problems: string[]): HullLayout 
   if (value === undefined) return null;
   const source = asRecord(value);
   const positions = source && Array.isArray(source.slotPositions) ? source.slotPositions : null;
-  const sourceName = source?.source === "craig-stars" || source?.source === "invented" ? source.source : null;
+  const sourceName = source?.source === "craig-stars" || source?.source === "invented" || source?.source === "custom" ? source.source : null;
   if (!source || source.unit !== "cell" || !positions || !sourceName) {
     problems.push(`${id}: layout must set unit, slotPositions, and source`);
     return null;
@@ -531,7 +531,7 @@ function checkHullSlots(hull: TechPart, slotTypes: Record<string, readonly strin
 }
 
 function checkBookkeeping(part: TechPart, problems: string[], warnings: string[]): void {
-  if (part.origin !== "stars-derived" && part.origin !== "invented") problems.push(`${part.id}: missing origin`);
+  if (part.origin !== "stars-derived" && part.origin !== "invented" && part.origin !== "custom") problems.push(`${part.id}: missing origin`);
   if (part.origin === "invented" && part.verified) problems.push(`${part.id}: invented items must be verified=false`);
   const raw = asRecord(part.document);
   if (raw && raw.mtOnly !== false && raw.mtOnly !== true) problems.push(`${part.id}: mtOnly must be a boolean (default false)`);

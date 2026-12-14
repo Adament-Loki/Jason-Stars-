@@ -607,3 +607,18 @@ Use hand-computed expectations in the test file (show the arithmetic in a commen
 - Undo history 100, long-press 300 ms, slot tile scale 48-80 px.
 - Starter design contents (§12).
 - Name length 32 (Stars!-like; craig-stars allows 80).
+
+---
+
+## 17. Overhaul notes
+
+The ship designer overhaul (see `docs/ship-designer-overhaul-plan.md`) adds a second host, engine-count advice, stricter engine-slot validity, and local hull packs.
+
+This repository has no `game-engine-spec` file. The notes that prompt asked to put there live in this section instead.
+
+- Ship Designer (`/api/empire/designs`) uses the demo race. Ship Editor (`/api/designs`) ignores tech and traits and unlocks every hull.
+- Standalone caps are 100 ship designs and 100 starbase designs. In a game the caps start at 12 and 4 and follow the Construction table in `design.config.json`, continuing every 4 levels through 42 (30 and 22).
+- A ship design is invalid, and cannot be saved, when an Engine slot is not full (E12) or a ManeuverEngine slot is partly filled (E13). Starbases do not use those rules. Warnings do not block a save.
+- Engine advice reuses the battle `starsMq` kernel. The target is 8 mq and the usable floor is 4 mq. Advice does not change warp or fuel.
+- Custom hulls live in hull packs under `data/hull-packs/`, never in `tech-tree/scale42`. The pack hash is `hullPackHash`. Pinning a pack into a real game is later work.
+- The client may import `@jason-stars/engine/design/client` for design files and hull-document checks. It still does not import the server design engine.

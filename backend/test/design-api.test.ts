@@ -41,26 +41,18 @@ describe("design api", () => {
       const parts = await json(await fetch(`${base}/api/designs/parts?hullId=scout&slotIndex=0`));
       assert.ok(parts.parts.some((part: { id: string }) => part.id === "cinder-drive"));
       assert.equal(parts.parts.some((part: { id: string }) => part.id === "laser"), false);
+      const session = await json(await fetch(`${base}/api/designs/session`));
+      assert.equal(session.shipCap, 100);
+      assert.equal(session.starbaseCap, 100);
+      assert.equal(session.host, "standalone");
+      const hullResponse = await fetch(`${base}/api/designs/hulls`);
+      assert.equal(hullResponse.headers.get("cache-control"), "private, max-age=30");
       let latest = scout;
-      while (ships.designs.length < 16) {
-        const copy = await fetch(`${base}/api/designs/${latest.id}/copy`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-        assert.equal(copy.status, 201);
-        latest = await copy.json();
-        ships.designs.push(latest);
-      }
-      const overflow = await fetch(`${base}/api/designs/${latest.id}/copy`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-      assert.equal(overflow.status, 409);
-      assert.match((await overflow.json()).message, /limit/);
-
-      let baseDesign = bases.designs[0];
-      while (bases.designs.length < 10) {
-        const copy = await fetch(`${base}/api/designs/${baseDesign.id}/copy`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-        assert.equal(copy.status, 201, await copy.clone().text());
-        baseDesign = await copy.json();
-        bases.designs.push(baseDesign);
-      }
-      const eleventh = await fetch(`${base}/api/designs/${baseDesign.id}/copy`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-      assert.equal(eleventh.status, 409);
+      const extra = await fetch(`${base}/api/designs/${latest.id}/copy`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      assert.equal(extra.status, 201);
+      latest = await extra.json();
+      const stillOpen = await fetch(`${base}/api/designs/${latest.id}/copy`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      assert.equal(stillOpen.status, 201);
     });
   });
 
@@ -94,6 +86,24 @@ describe("design api", () => {
       assert.equal(removed.status, 409);
       const confirmed = await fetch(`${base}/api/designs/${scout.id}?confirm=destroy`, { method: "DELETE" });
       assert.equal(confirmed.status, 200);
+    });
+  });
+
+  it("keeps empire caps and hides the hull builder", async () => {
+    await withServer({}, async (base) => {
+      const session = await json(await fetch(`${base}/api/empire/designs/session`));
+      assert.equal(session.host, "empire");
+      assert.equal(session.hullBuilder, false);
+      assert.ok(session.shipCap < 100);
+      assert.ok(session.starbaseCap < 100);
+      const hulls = await json(await fetch(`${base}/api/empire/designs/hulls`));
+      const leviathan = hulls.hulls.find((hull: { id: string }) => hull.id === "leviathan");
+      assert.equal(leviathan?.available, false);
+      const packs = await fetch(`${base}/api/empire/designs/hull-packs`);
+      assert.equal(packs.status, 404);
+      assert.equal((await packs.json()).reason, "hullBuilderDisabledInGame");
+      const editor = await json(await fetch(`${base}/api/designs/session`));
+      assert.equal(editor.hullBuilder, true);
     });
   });
 

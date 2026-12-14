@@ -27,8 +27,14 @@ npm start
 - `contracts` — universe JSON documents
 - `engine` — pure generator and research rules, no I/O
 - `backend` — HTTP API, the committed universe, and research state
-- `web` — React map, race wizard, and research screen
+- `web` — React map, race wizard, research screen, and ship designer
 - `tech-tree/scale42` — 42-level research tech tree (250 components, 41 hulls). Player docs: `docs/research-tree.md`. Validate with `npm run validate-tech`.
 - `race-icons` — 25 original race portraits and matching sigils. Players name their own races.
 
-The web client imports `@jason-stars/engine/race` and `@jason-stars/engine/research/client` only. Accounts, WebSockets, and PostgreSQL are not part of this slice.
+The web client imports `@jason-stars/engine/race`, `@jason-stars/engine/research/client`, `@jason-stars/engine/events/client`, and `@jason-stars/engine/design/client` only. Accounts, WebSockets, and PostgreSQL are not part of this slice.
+
+## Ship designer
+
+Two hosts share one designer. **Ship Designer** is the empire host (`/api/empire/designs`): the demo race's research, hulls locked until the tech tree says so, and design caps from Construction. **Ship Editor** is the standalone host (`/api/designs`): every part and hull, caps of 100, and the Hull Builder when `FEATURE_HULL_BUILDER` is not `false`.
+
+`npm run design:balance -- <design-file.json>` prints a saved design's stats. Hull packs and design files are described in `docs/hull-packs.md` and `docs/design-files.md`. The overhaul plan is `docs/ship-designer-overhaul-plan.md`.
