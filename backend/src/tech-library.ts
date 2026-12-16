@@ -134,12 +134,6 @@ export function openTechLibrary(root: string, options: { watch?: boolean; cache?
   return library;
 }
 
-export function resolveTechEditorFlag(registry: TechRegistry | null, env: NodeJS.ProcessEnv): boolean {
-  if (env.FEATURE_TECH_EDITOR === "true") return true;
-  if (env.FEATURE_TECH_EDITOR === "false") return false;
-  return registry?.config.featureFlags.FEATURE_TECH_EDITOR ?? false;
-}
-
 function errorText(error: unknown): string {
   return error instanceof Error ? error.message : "watch failed";
 }

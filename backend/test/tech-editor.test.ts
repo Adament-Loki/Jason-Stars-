@@ -11,43 +11,59 @@ import { createUniverseServer } from "../src/server.js";
 
 const seed = join(import.meta.dirname, "../../tech-tree/scale42");
 
-describe("tech editor flag", () => {
-  it("warns when a production process enables the editor", () => {
+describe("tech editor", () => {
+  it("starts in production without a feature flag and still reads scale42", async () => {
     const warnings: unknown[][] = [];
     const original = console.warn;
     console.warn = (...args: unknown[]) => {
       warnings.push(args);
     };
     try {
-      createUniverseServer({ nodeEnv: "production", techEditorEnv: { FEATURE_TECH_EDITOR: "true" } });
+      await withServer({ nodeEnv: "production" }, async (base) => {
+        assert.equal((await fetch(`${base}/api/tech-editor/session`)).status, 403);
+        const session = await fetch(`${base}/api/tech-editor/session`, { headers: { "x-role": "admin" } });
+        assert.equal(session.status, 200);
+        const body = (await session.json()) as { files: { path: string }[] };
+        assert.ok(body.files.some((file) => file.path === "components/engine/cinder-drive.json"));
+      });
     } finally {
       console.warn = original;
     }
-    assert.match(String(warnings[0]?.[0] ?? ""), /FEATURE_TECH_EDITOR/);
+    assert.equal(
+      warnings.some((args) => String(args[0] ?? "").includes("FEATURE_TECH_EDITOR")),
+      false,
+    );
   });
 
-  it("omits the editor from a production web build", () => {
+  it("includes the editor in a production web build with no flag set", () => {
     const out = mkdtempSync(join(tmpdir(), "web-build-"));
+    const env = { ...process.env };
+    delete env.FEATURE_TECH_EDITOR;
     try {
       const result = spawnSync("npx", ["vite", "build", "--outDir", out, "--emptyOutDir"], {
         cwd: join(import.meta.dirname, "../../web"),
-        env: { ...process.env, FEATURE_TECH_EDITOR: "false" },
+        env,
         encoding: "utf8",
       });
       assert.equal(result.status, 0, result.stderr);
       const found = spawnSync("grep", ["-R", "data-tech-editor-root", out], { encoding: "utf8" });
-      assert.notEqual(found.status, 0);
+      assert.equal(found.status, 0, found.stderr);
     } finally {
       rmSync(out, { recursive: true, force: true });
     }
   });
 
-  it("answers 404 for anonymous, player, and admin when the flag is off", async () => {
+  it("serves the scale42 library to an admin and refuses other roles", async () => {
     await withServer({}, async (base) => {
-      for (const headers of [{}, { "x-role": "player" }, { "x-role": "admin" }]) {
+      for (const headers of [{}, { "x-role": "player" }]) {
         const response = await fetch(`${base}/api/tech-editor/session`, { headers });
-        assert.equal(response.status, 404);
+        assert.equal(response.status, 403);
       }
+      const session = await fetch(`${base}/api/tech-editor/session`, { headers: { "x-role": "admin" } });
+      assert.equal(session.status, 200);
+      const body = (await session.json()) as { csrf: string; files: { path: string }[] };
+      assert.equal(typeof body.csrf, "string");
+      assert.ok(body.files.some((file) => file.path === "components/engine/cinder-drive.json"));
     });
   });
 
@@ -55,7 +71,7 @@ describe("tech editor flag", () => {
     const root = mkdtempSync(join(tmpdir(), "tech-editor-"));
     cpSync(seed, root, { recursive: true });
     try {
-      await withServer({ techRoot: root, techEditorEnv: { FEATURE_TECH_EDITOR: "true" } }, async (base) => {
+      await withServer({ techRoot: root }, async (base) => {
         assert.equal((await fetch(`${base}/api/tech-editor/session`)).status, 403);
         const session = await (await fetch(`${base}/api/tech-editor/session`, { headers: { "x-role": "admin" } })).json() as {
           csrf: string;
@@ -105,7 +121,7 @@ describe("tech editor flag", () => {
     const root = mkdtempSync(join(tmpdir(), "tech-editor-sort-"));
     cpSync(seed, root, { recursive: true });
     try {
-      await withServer({ techRoot: root, techEditorEnv: { FEATURE_TECH_EDITOR: "true" } }, async (base) => {
+      await withServer({ techRoot: root }, async (base) => {
         const session = (await (await fetch(`${base}/api/tech-editor/session`, { headers: { "x-role": "admin" } })).json()) as {
           csrf: string;
           files: { path: string; text: string; hash: string }[];
@@ -136,7 +152,7 @@ describe("tech editor flag", () => {
     const root = mkdtempSync(join(tmpdir(), "tech-editor-id-"));
     cpSync(seed, root, { recursive: true });
     try {
-      await withServer({ techRoot: root, techEditorEnv: { FEATURE_TECH_EDITOR: "true" } }, async (base) => {
+      await withServer({ techRoot: root }, async (base) => {
         const session = (await (await fetch(`${base}/api/tech-editor/session`, { headers: { "x-role": "admin" } })).json()) as {
           csrf: string;
           files: { path: string; text: string; hash: string }[];
@@ -176,7 +192,7 @@ describe("tech editor flag", () => {
 });
 
 async function withServer(
-  options: { techRoot?: string; techEditorEnv?: NodeJS.ProcessEnv },
+  options: { techRoot?: string; nodeEnv?: string },
   run: (base: string) => Promise<void>,
 ): Promise<void> {
   const { server } = createUniverseServer(options);

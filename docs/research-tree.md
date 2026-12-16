@@ -36,14 +36,11 @@ Numbers that change the feel of research belong in `research.config.json`.
 - `researchBudget.defaultPct` is the starting share of empire resources (15). The demo empire has `demo.resourcesPerTurn` resources each research turn.
 - `techFeeCoefficient` is the per-level fee added inside the cost formula.
 - `miniaturization.discountPerLevel` and `maxDiscount` discount build costs. List prices in the part files stay as written.
-- `featureFlags.FEATURE_TECH_EDITOR` stays `false` in this file.
+## Tech editor
 
-## Feature flag
+`npm run dev` from the repo root starts the tech editor. No feature flag is required. The editor reads the library at `tech-tree/scale42`.
 
-`FEATURE_TECH_EDITOR` is off unless the environment variable `FEATURE_TECH_EDITOR=true` is set when the server and the web build start. The environment overrides the config file. The server reads the flag once at startup.
-
-- Flag off: `/api/tech-editor` routes return 404 for everyone, including an admin. The production web build does not contain the editor.
-- Flag on: the Tech editor button opens the editor in its own browser tab. Highlighting a part on the tech tree selects that part in the editor tab. `GET /api/tech-editor/session` requires the header `x-role: admin`. Writes also require the `x-csrf` token from that session. A production process that starts with the flag on prints a startup warning.
+The Tech editor button opens the editor in its own browser tab (`?tech-editor=1`). Highlighting a part on the tech tree selects that part in the editor tab. `GET /api/tech-editor/session` requires the header `x-role: admin`. Writes also require the `x-csrf` token from that session.
 
 ## Add a part
 

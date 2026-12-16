@@ -41,7 +41,6 @@ export async function handleResearch(
         primaryLabel: formatWeight(weights.energy),
         otherLabel: formatWeight(weights.weapons),
       },
-      featureFlags: registry.config.featureFlags,
       resourcesPerTurn: registry.config.demo.resourcesPerTurn,
     });
     return true;

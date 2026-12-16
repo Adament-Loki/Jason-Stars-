@@ -194,7 +194,6 @@ else:
     tot = gr["grPrimaryPct"] + 7 * gr["grOtherPct"]
     if tot != 100 and not gr["grNormalizeTo100"]: problems.append(f"GR shares sum to {tot} and grNormalizeTo100 is false")
     if not isinstance(cfg.get("mysteryTraderOnly"), bool): problems.append("config.mysteryTraderOnly must be boolean")
-    if cfg["featureFlags"].get("FEATURE_TECH_EDITOR") is not False: problems.append("FEATURE_TECH_EDITOR must default to false")
     if cfg["propulsion"]["heFreePropulsion"] != 0: problems.append("HE free propulsion must be 0")
     if cfg["propulsion"]["startingEngineId"] not in comps: problems.append("starting engine id unknown")
 check_design_config(root, problems)
