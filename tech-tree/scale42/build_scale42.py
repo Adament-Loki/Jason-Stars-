@@ -722,7 +722,6 @@ def main():
         "mysteryTraderOnly": False,
         "propulsion": {"startingEngineId": "cinder-drive", "heFreePropulsion": 0},
         "techFeeCoefficient": FEE, "costFactors": {"cheap": CHEAP, "normal": 1.0, "expensive": EXPENSIVE}, "slowTechMultiplier": 2,
-        "featureFlags": {"FEATURE_TECH_EDITOR": False},
     }, indent=2) + "\n", encoding="utf-8")
     (HERE / "prt-gates.json").write_text(json.dumps({
         "policy": "All PRT requires/bans removed except on engines (Jason, t55u). Re-introduce gating with techByPRT overrides or race rules.",

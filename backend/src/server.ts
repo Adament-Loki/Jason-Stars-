@@ -26,7 +26,7 @@ import { handleResearch } from "./research-http.js";
 import { handleSandbox, resolveSandboxFlag } from "./sandbox-http.js";
 import { createEditorToken, handleTechEditor } from "./tech-editor-http.js";
 import { UniverseStore } from "./store.js";
-import { defaultTechRoot, openTechLibrary, resolveTechEditorFlag, type TechLibrary } from "./tech-library.js";
+import { defaultTechRoot, openTechLibrary, type TechLibrary } from "./tech-library.js";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -50,7 +50,6 @@ export function createUniverseServer(
     techRoot?: string;
     nodeEnv?: string;
     watchTech?: boolean;
-    techEditorEnv?: NodeJS.ProcessEnv;
     battleLab?: boolean;
     sandboxEnv?: NodeJS.ProcessEnv;
     sandboxDir?: string;
@@ -66,7 +65,6 @@ export function createUniverseServer(
     cache: options.techRoot === undefined && options.watchTech !== true,
   });
   const empire = createResearchEmpire(tech);
-  const techEditorEnabled = resolveTechEditorFlag(tech.state().registry, options.techEditorEnv ?? process.env);
   const techEditorToken = createEditorToken();
   const battle = openBattle(tech.root, options.battleLab);
   const hullPackDir = options.hullPackDir ?? join(dirname(tech.root), "..", "data", "hull-packs");
@@ -90,12 +88,9 @@ export function createUniverseServer(
   if (nodeEnv === "production" && !tech.state().ready) {
     throw new Error(`tech library failed to load:\n${tech.state().problems.join("\n")}`);
   }
-  if (nodeEnv === "production" && techEditorEnabled) {
-    console.warn("WARNING: FEATURE_TECH_EDITOR is enabled in production. The tech editor can write part files.");
-  }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire, techEditorEnabled, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -108,7 +103,7 @@ export function createUniverseServer(
     });
   });
 
-  return { server, store, tech, techEditorEnabled, battleLab: battle.battleLab, designs, empireDesigns, sandboxEnabled };
+  return { server, store, tech, battleLab: battle.battleLab, designs, empireDesigns, sandboxEnabled };
 }
 
 async function handle(
@@ -118,7 +113,6 @@ async function handle(
   staticRoot: string | undefined,
   tech: TechLibrary,
   empire: ResearchEmpire,
-  techEditorEnabled: boolean,
   techEditorToken: string,
   battle: OpenBattle,
   designs: DesignStore,
@@ -129,7 +123,7 @@ async function handle(
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
 
   if (path.startsWith("/api/tech-editor")) {
-    if (await handleTechEditor(request, response, path, techEditorEnabled, techEditorToken, tech)) return;
+    if (await handleTechEditor(request, response, path, techEditorToken, tech)) return;
   }
   if (path.startsWith("/api/research")) {
     if (await handleResearch(request, response, path, tech, empire)) return;

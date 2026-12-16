@@ -11,9 +11,9 @@ The spec is `docs/research-tree-cursor-prompt.md`. Seed data already lives at `t
 | Client-safe helpers (field order, pool, slider redistribution, labels) | `@jason-stars/engine/research/client` | Same boundary as the race wizard (`@jason-stars/engine/race`). The web does not import the engine root. |
 | Read the library, hot reload, `validate-tech` CLI, research and editor HTTP | `backend/src/tech-library.ts`, `backend/src/validate-tech.ts`, `backend/src/research-http.ts` | The server is the only process that touches the disk and the only writer of research state. |
 | Research screen and tech tree | `web/src/research/` | React, same styling tokens as the map. |
-| Tech editor | `web/src/editor/`, loaded with a dynamic import behind `__FEATURE_TECH_EDITOR__` | Tree-shaken out of production builds while the flag is off. |
+| Tech editor | `web/src/editor/`, loaded with a dynamic import | Always in the web build. `npm run dev` opens it with no feature flag. |
 | Tests | `engine/test/research-*.test.ts`, `backend/test/research-*.test.ts`, `backend/test/validate-tech.test.ts` | `node:test` via `tsx`, matching the rest of the repo. |
-| Player docs | `docs/research-tree.md` (phase 8) | Data format, config, flag, and how to add a part. |
+| Player docs | `docs/research-tree.md` (phase 8) | Data format, config, the tech editor, and how to add a part. |
 
 `ASSUMPTION:` The spec's suggested `data/tech/` directory is the same layout already checked in at `tech-tree/scale42/`. The files stay there so the seed is not duplicated and the data-only commit is not rewritten. `npm run validate-tech` reads that directory.
 
@@ -21,7 +21,7 @@ The spec is `docs/research-tree-cursor-prompt.md`. Seed data already lives at `t
 
 `ASSUMPTION:` There is no empire economy and no existing "percent of resources to research" setting. Research is empire-wide, not per planet. `getEmpireResources` reads `resourcesPerTurn` on the server-held empire (demo default 1,000, from config `demo.resourcesPerTurn`). A research turn spends that pool and records a refund; it does not run the rest of a game turn. One in-memory empire is the system of record until a match exists.
 
-`ASSUMPTION:` There is no account system. With the editor flag on, admin is the request header `x-role: admin`. Writes also require the CSRF token from `GET /api/tech-editor/session`. With the flag off those routes return 404 and no write handler runs. The flag is read once at process start from `FEATURE_TECH_EDITOR` (env overrides the config file). A runtime toggle is not exposed.
+`ASSUMPTION:` There is no account system. The tech editor always starts. Admin is the request header `x-role: admin`. Writes also require the CSRF token from `GET /api/tech-editor/session`. The library is `tech-tree/scale42`.
 
 `ASSUMPTION:` The race wizard still prices the original six fields (levels 0–6, cheap/normal/expensive) with the existing point model. Research starting levels copy `race.tech` onto energy, weapons, propulsion, construction, electronics, and biotechnology. Miniaturization and Planetary/Orbital start at 0 with the Normal cost factor. `propulsion.heFreePropulsion` stays 0 and is never added on top. Hyper Expansion can already pick Propulsion 2 on the existing research step because that step's range includes 2. The wizard shows Miniaturization and Planetary/Orbital as fixed until they are priced.
 

@@ -17,15 +17,10 @@ export async function handleTechEditor(
   request: IncomingMessage,
   response: ServerResponse,
   path: string,
-  enabled: boolean,
   token: string,
   tech: TechLibrary,
 ): Promise<boolean> {
   if (!path.startsWith("/api/tech-editor")) return false;
-  if (!enabled) {
-    sendJson(response, 404, { schema: "researchError", message: "Not found." });
-    return true;
-  }
   if (request.headers["x-role"] !== "admin") {
     sendJson(response, 403, { schema: "researchError", message: "Admin role required." });
     return true;

@@ -17,7 +17,6 @@ export type ResearchConfig = {
   techFeeCoefficient: number;
   costFactors: { cheap: number; normal: number; expensive: number };
   slowTechMultiplier: number;
-  featureFlags: { FEATURE_TECH_EDITOR: boolean };
   maxedFieldPolicy: MaxedFieldPolicy;
   miniaturization: { discountPerLevel: number; maxDiscount: number };
   availableSoonThreshold: number;
@@ -46,8 +45,6 @@ export function parseResearchConfig(document: unknown): ConfigParse {
   if (!propulsion) problems.push("config.propulsion must be an object");
   const factors = asRecord(source.costFactors);
   if (!factors) problems.push("config.costFactors must be an object");
-  const flags = asRecord(source.featureFlags);
-  if (!flags) problems.push("config.featureFlags must be an object");
 
   const grPrimaryPct = gr ? readNumber(gr, "grPrimaryPct", problems, "config.generalizedResearch") : null;
   const grOtherPct = gr ? readNumber(gr, "grOtherPct", problems, "config.generalizedResearch") : null;
@@ -91,7 +88,6 @@ export function parseResearchConfig(document: unknown): ConfigParse {
   const normal = factors ? readNumber(factors, "normal", problems, "config.costFactors") : null;
   const expensive = factors ? readNumber(factors, "expensive", problems, "config.costFactors") : null;
   const slowTechMultiplier = readNumber(source, "slowTechMultiplier", problems, "config");
-  const editorFlag = flags ? readBoolean(flags, "FEATURE_TECH_EDITOR", problems, "config.featureFlags") : null;
 
   const maxedRaw = source.maxedFieldPolicy ?? "redistribute";
   let maxedFieldPolicy: MaxedFieldPolicy = "redistribute";
@@ -173,7 +169,6 @@ export function parseResearchConfig(document: unknown): ConfigParse {
     normal === null ||
     expensive === null ||
     slowTechMultiplier === null ||
-    editorFlag === null ||
     discountPerLevel === null ||
     maxDiscount === null ||
     availableSoonThreshold === null ||
@@ -197,7 +192,6 @@ export function parseResearchConfig(document: unknown): ConfigParse {
     techFeeCoefficient,
     costFactors: { cheap, normal, expensive },
     slowTechMultiplier,
-    featureFlags: { FEATURE_TECH_EDITOR: editorFlag },
     maxedFieldPolicy,
     miniaturization: { discountPerLevel, maxDiscount },
     availableSoonThreshold,

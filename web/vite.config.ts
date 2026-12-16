@@ -68,9 +68,6 @@ function techImages(): Plugin {
 
 export default defineConfig({
   plugins: [techImages(), react()],
-  define: {
-    __FEATURE_TECH_EDITOR__: JSON.stringify(process.env.FEATURE_TECH_EDITOR === "true"),
-  },
   resolve: {
     alias: {
       "@jason-stars/contracts": path.join(here, "../contracts/src/index.ts"),

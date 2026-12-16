@@ -12,7 +12,7 @@ npm test
 npm run dev
 ```
 
-Vite serves the map and proxies `/api` to the backend on port 3001.
+Vite serves the map and proxies `/api` to the backend on port 3001. `npm run dev` also starts the tech editor. Open it from the Tech editor button. It reads `tech-tree/scale42`. No feature flag is required.
 
 ```bash
 npm run typecheck
@@ -27,7 +27,7 @@ npm start
 - `contracts` — universe JSON documents
 - `engine` — pure generator and research rules, no I/O
 - `backend` — HTTP API, the committed universe, and research state
-- `web` — React map, race wizard, research screen, and ship designer
+- `web` — React map, race wizard, research screen, tech editor, and ship designer
 - `tech-tree/scale42` — 42-level research tech tree (250 components, 41 hulls). Player docs: `docs/research-tree.md`. Validate with `npm run validate-tech`.
 - `race-icons` — 25 original race portraits and matching sigils. Players name their own races.
 

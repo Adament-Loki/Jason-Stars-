@@ -4,7 +4,6 @@ import { currentSelection, publishSelection } from "./selection";
 type EditorProps = { onClose: () => void };
 
 export function TechEditorGate() {
-  if (!__FEATURE_TECH_EDITOR__) return null;
   return (
     <button type="button" className="secondary" onClick={openTechEditor}>
       Tech editor
@@ -24,11 +23,9 @@ export function TechEditorWindow() {
   }, []);
 
   useEffect(() => {
-    if (!__FEATURE_TECH_EDITOR__) return;
     void import("./TechEditor").then((module) => setEditor(() => module.TechEditor));
   }, []);
 
-  if (!__FEATURE_TECH_EDITOR__) return <p>The tech editor is off. Start the app with FEATURE_TECH_EDITOR=true.</p>;
   if (!Editor) return <p>Loading the tech editor.</p>;
   return (
     <main className="tech-editor-window">

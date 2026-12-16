@@ -33,9 +33,6 @@
     "expensive": 1.75
   },
   "slowTechMultiplier": 2,
-  "featureFlags": {
-    "FEATURE_TECH_EDITOR": false
-  },
   "maxedFieldPolicy": "redistribute",
   "miniaturization": {
     "discountPerLevel": 0.04,
