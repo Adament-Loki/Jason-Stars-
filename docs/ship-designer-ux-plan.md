@@ -11,8 +11,8 @@ Each step is its own pull request into `feature/ship-designer-ux`. The final cum
 | UX0 setup | `cursor/sdux-00-setup-55bf` | [#62](https://github.com/Adament-Loki/Jason-Stars-/pull/62) | merged |
 | UX1 compact frame | `cursor/sdux-01-compact-frame-55bf` | [#63](https://github.com/Adament-Loki/Jason-Stars-/pull/63) | merged |
 | UX2 compact palette | `cursor/sdux-02-compact-palette-55bf` | [#64](https://github.com/Adament-Loki/Jason-Stars-/pull/64) | merged |
-| UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | [#65](https://github.com/Adament-Loki/Jason-Stars-/pull/65) | open |
-| UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | | not started |
+| UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | [#65](https://github.com/Adament-Loki/Jason-Stars-/pull/65) | merged |
+| UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | | in progress |
 | UX5 drag and drop | `cursor/sdux-05-drag-drop-55bf` | | not started |
 | UX6 dialogs | `cursor/sdux-06-dialogs-55bf` | | not started |
 | UX7 Hull Builder shell | `cursor/sdux-07-builder-shell-55bf` | | not started |
@@ -67,6 +67,18 @@ ASSUMPTION: Turning the Fits selected slot chip off is remembered. Selecting ano
 ASSUMPTION: Name sort still shows mass in the value column. Other sorts show that column's value.
 
 ASSUMPTION: The Fits selected slot chip and Show locked sit on the Components header so the sort headers do not drop the palette below 16 visible rows at 1280×720. The header shows "Fits" and "Locked". The accessible names stay "Fits selected slot" and "Show locked".
+
+ASSUMPTION: UX4 changes click placement only. Drag amounts stay as they are until UX5. A plain click with a part armed adds 1 on a normal slot and fills an Engine or ManeuverEngine slot.
+
+ASSUMPTION: The slot-action test uses a new Battleship design, because the default Scout has no Weapon slot and every Scout slot holds at most 1.
+
+ASSUMPTION: Arrow-key focus selects a slot and does not place the armed part. Placement happens on click.
+
+ASSUMPTION: Esc clears the armed part and the selected slot, so the next part click arms the part instead of placing it on the previously selected slot.
+
+ASSUMPTION: The context menu labels a move target with the slot type and its 1-based hull index. On a Battleship the second Weapon slot is "Weapon slot 6".
+
+ASSUMPTION: Closing a context-menu action returns focus to the slot, so Ctrl+Z still reaches the designer.
 
 ## Baseline at 1280×720
 

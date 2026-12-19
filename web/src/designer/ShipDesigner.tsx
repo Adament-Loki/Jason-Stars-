@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import type { DesignMessage, DesignSpec, DesignerSession, EngineAdvice, DesignSummary, ShipDesign } from "@jason-stars/contracts";
 import { ApiError } from "../api";
 import { PartIcon } from "../research/icon";
@@ -7,8 +7,10 @@ import { DesignList } from "./DesignList";
 import { DesignerToolbar } from "./DesignerToolbar";
 import { clampLeft, clampStats, readLayout, writeLayout, type DesignerLayout } from "./designerLayout";
 import {
+  clickMode,
   designSignature,
   dropOntoSlot,
+  isEngineSlot,
   filled,
   firstOpenSlot,
   freeName,
@@ -64,7 +66,9 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   const [announce, setAnnounce] = useState("");
   const [help, setHelp] = useState(false);
   const [details, setDetails] = useState<string | null>(null);
-  const [menu, setMenu] = useState<{ index: number; x: number; y: number } | null>(null);
+  const [menu, setMenu] = useState<{ index: number; x: number; y: number; moveOpen: boolean } | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [menuPos, setMenuPos] = useState({ left: 0, top: 0 });
   const [upgradeFrom, setUpgradeFrom] = useState("");
   const [upgradeText, setUpgradeText] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -241,18 +245,41 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     return window.confirm("Discard unsaved changes?");
   }
 
+  function focusSlot(index: number) {
+    document.querySelector<HTMLElement>(`[data-slot-index="${index}"]`)?.focus();
+  }
+
   function chooseSlot(index: number) {
+    setSelectedSlot(index);
+    setMenu(null);
+  }
+
+  function clickSlot(index: number, click: { shiftKey: boolean; ctrlKey: boolean }) {
     if (takeSwallowedClick()) return;
     setSelectedSlot(index);
     setMenu(null);
-    if (!armed || !draft || !hull || locked) return;
-    void place(index, armed, "fill");
+    if (!draft || !hull || locked) return;
+    const slot = hull.slots[index];
+    if (!slot) return;
+    if (armed) {
+      void place(index, armed, clickMode(slot.type, click.shiftKey, click.ctrlKey));
+      return;
+    }
+    const fitted = filled(draft.slots, index);
+    if (!fitted?.partId) return;
+    if (click.ctrlKey) {
+      removeAt(index, "fill");
+      return;
+    }
+    if (click.shiftKey) void place(index, fitted.partId, "fill");
   }
 
-  function choosePart(part: PartCard) {
+  function choosePart(part: PartCard, modifiers?: { shiftKey: boolean; ctrlKey: boolean }) {
     if (!draft || !hull || !part.available || locked) return;
     if (selectedSlot !== null) {
-      void place(selectedSlot, part.id, "fill");
+      const slot = hull.slots[selectedSlot];
+      if (!slot) return;
+      void place(selectedSlot, part.id, clickMode(slot.type, modifiers?.shiftKey ?? false, modifiers?.ctrlKey ?? false));
       setArmed(null);
       return;
     }
@@ -465,6 +492,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     }
     if (event.key === "Escape") {
       setArmed(null);
+      setSelectedSlot(null);
       setHelp(false);
       setMenu(null);
       setDetails(null);
@@ -491,6 +519,33 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   }
 
   const menuPart = menu && draft ? catalog.find((item) => item.id === filled(draft.slots, menu.index)?.partId) : undefined;
+
+  useLayoutEffect(() => {
+    if (!menu || !menuRef.current) return;
+    const box = menuRef.current.getBoundingClientRect();
+    const left = Math.min(Math.max(4, menu.x), Math.max(4, window.innerWidth - box.width - 4));
+    const top = Math.min(Math.max(4, menu.y), Math.max(4, window.innerHeight - box.height - 4));
+    setMenuPos((current) => (current.left === left && current.top === top ? current : { left, top }));
+  }, [menu]);
+
+  useEffect(() => {
+    if (!menu) return;
+    const close = (event: Event) => {
+      if (event.target instanceof Node && menuRef.current?.contains(event.target)) return;
+      setMenu(null);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenu(null);
+    };
+    window.addEventListener("pointerdown", close);
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerdown", close);
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
   const errorCount = messages.filter((message) => message.level === "error").length;
   const warningCount = messages.filter((message) => message.level === "warning").length;
   const leftWidth = layout.leftCollapsed ? 40 : layout.left;
@@ -517,7 +572,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   }
 
   return (
-    <div className="designer" data-host={host} data-ship-cap={session?.shipCap ?? ""} onKeyDown={onKey}>
+    <div className="designer" data-host={host} data-ship-cap={session?.shipCap ?? ""} tabIndex={-1} onKeyDown={onKey}>
       <div className="designer-frame">
         <DesignerToolbar
           kind={kind}
@@ -635,6 +690,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                       armed={armed}
                       drag={drag?.active ? { slotType: drag.source.slotType, over: drag.over } : null}
                       onSelect={chooseSlot}
+                      onSlotClick={clickSlot}
                       onPlace={(index, mode) => {
                         if (!armed) return;
                         void place(index, armed, mode);
@@ -649,7 +705,8 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                       }}
                       onContext={(index, x, y) => {
                         setSelectedSlot(index);
-                        setMenu({ index, x, y });
+                        setMenu({ index, x, y, moveOpen: false });
+                        setMenuPos({ left: x, top: y });
                       }}
                     />
                     {kind === "starbase" ? (
@@ -716,11 +773,27 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
           </div>
         ) : null}
         {menu ? (
-          <div className="context-menu" style={{ left: menu.x, top: menu.y }} role="menu">
-            <button type="button" disabled={!menuPart} onClick={() => { if (menuPart) void place(menu.index, menuPart.id, "fill"); setMenu(null); }}>Fill</button>
-            <button type="button" disabled={!menuPart} onClick={() => { removeAt(menu.index, "fill"); setMenu(null); }}>Remove all</button>
+          <div ref={menuRef} className="context-menu" style={{ left: menuPos.left, top: menuPos.top }} role="menu">
+            <button type="button" role="menuitem" disabled={!menuPart} onClick={() => { if (menuPart) void place(menu.index, menuPart.id, "fill"); setMenu(null); focusSlot(menu.index); }}>Fill</button>
+            <button type="button" role="menuitem" disabled={!menuPart} onClick={() => { document.getElementById("slot-quantity")?.focus(); setMenu(null); }}>Set quantity…</button>
+            <button type="button" role="menuitem" disabled={!menuPart} onClick={() => {
+              if (!menuPart || !hull) return;
+              const slot = hull.slots[menu.index];
+              if (slot && isEngineSlot(slot.type)) void place(menu.index, menuPart.id, "fill");
+              else changeQuantity(menu.index, (filled(draft?.slots ?? [], menu.index)?.quantity ?? 0) + 1);
+              setMenu(null);
+              focusSlot(menu.index);
+            }}>Add 1</button>
+            <button type="button" role="menuitem" disabled={!menuPart} onClick={() => {
+              const slot = hull?.slots[menu.index];
+              removeAt(menu.index, slot && isEngineSlot(slot.type) ? "fill" : "one");
+              setMenu(null);
+              focusSlot(menu.index);
+            }}>Remove 1</button>
+            <button type="button" role="menuitem" disabled={!menuPart} onClick={() => { removeAt(menu.index, "fill"); setMenu(null); focusSlot(menu.index); }}>Remove all</button>
             <button
               type="button"
+              role="menuitem"
               disabled={!menuPart}
               onClick={() => {
                 if (!menuPart) return;
@@ -728,10 +801,33 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                 setDetails(text);
                 setAnnounce(text);
                 setMenu(null);
+                focusSlot(menu.index);
               }}
             >
               Part details
             </button>
+            <button type="button" role="menuitem" disabled={!menuPart} onClick={() => setMenu((current) => current ? { ...current, moveOpen: !current.moveOpen } : current)}>Move to…</button>
+            {menu.moveOpen && menuPart && hull ? hull.slots.map((slot, index) => {
+              if (index === menu.index || !slotAcceptsType(slot.type, menuPart.slotType)) return null;
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    const source = hull.slots[menu.index];
+                    const current = historyRef.current?.present;
+                    if (!source || !current) return;
+                    commit({ ...current, slots: moveStack(current.slots, menu.index, index, source.count, slot.count) });
+                    setSelectedSlot(index);
+                    setMenu(null);
+                    focusSlot(index);
+                  }}
+                >
+                  {slot.type} slot {index + 1}
+                </button>
+              );
+            }) : null}
           </div>
         ) : null}
         {help ? (

@@ -32,6 +32,16 @@ export function quantityMode(shiftKey: boolean, ctrlKey: boolean): QuantityMode 
   return "one";
 }
 
+export function isEngineSlot(slotType: string): boolean {
+  return slotType === "Engine" || slotType === "ManeuverEngine";
+}
+
+/** Click placement. Engine slots fill. Other slots use the modifier, and a plain click adds one. */
+export function clickMode(slotType: string, shiftKey: boolean, ctrlKey: boolean): QuantityMode {
+  if (isEngineSlot(slotType)) return "fill";
+  return quantityMode(shiftKey, ctrlKey);
+}
+
 export function freeName(base: string, used: readonly string[], max: number): string {
   const trimmed = base.trim().slice(0, max);
   const taken = (name: string) => used.some((other) => other.trim().toLowerCase() === name.trim().toLowerCase());
