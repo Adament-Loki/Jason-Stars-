@@ -549,11 +549,32 @@
   overflow: auto;
 }
 
+.status-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 24px;
+  min-width: 0;
+}
+
 .status-toggle {
-  width: 100%;
+  width: auto;
+  flex: 0 0 auto;
   border: 0;
   border-radius: 0;
   text-align: left;
+}
+
+.status-notice {
+  min-width: 0;
+  overflow: hidden;
+  color: #15803D;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-notice.error {
+  color: #B91C1C;
 }
 
 .messages .error { color: #B91C1C; }
@@ -575,27 +596,111 @@
   align-items: stretch;
 }
 
-.picker {
-  margin-top: 8px;
-  background: #FFFFFF;
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.32);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(960px, calc(100vw - 48px));
+  max-height: min(640px, calc(100vh - 48px));
+  overflow: auto;
   padding: 8px;
+  background: #FFFFFF;
+  color: #1B2430;
   border: 1px solid #D3D9E1;
   border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+}
+
+.dialog.confirm-dialog {
+  width: min(360px, calc(100vw - 48px));
+  gap: 8px;
+}
+
+.dialog.confirm-dialog p {
+  margin: 0;
+}
+
+.dialog-header,
+.dialog-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+}
+
+.dialog h2,
+.help-sheet h2,
+.help-sheet h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .picker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
 }
 
-.hull-card {
+.designer .hull-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
-  min-height: 96px;
+  gap: 2px;
+  min-height: 104px;
   height: auto;
+  padding: 4px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.designer .hull-card .part-icon-frame {
+  position: static;
+}
+
+.designer .hull-card strong,
+.designer .hull-card span:not(.part-icon-frame) {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.help-sheet {
+  position: fixed;
+  top: 40px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(320px, calc(100vw - 16px));
+  overflow: auto;
+  padding: 8px;
+  background: #FFFFFF;
+  color: #1B2430;
+  border: 1px solid #D3D9E1;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+}
+
+.help-sheet p {
+  margin: 0;
 }
 
 .need { color: #B91C1C; }
@@ -643,8 +748,7 @@
 }
 
 .drag-ghost,
-.context-menu,
-.help {
+.context-menu {
   position: fixed;
   z-index: 40;
   display: flex;
@@ -662,17 +766,9 @@
   pointer-events: none;
 }
 
-.context-menu,
-.help {
+.context-menu {
   display: grid;
   z-index: 30;
-}
-
-.help {
-  top: 48px;
-  left: 50%;
-  width: min(420px, calc(100% - 32px));
-  transform: translateX(-50%);
 }
 
 .ghost-badge,

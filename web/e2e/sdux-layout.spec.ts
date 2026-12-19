@@ -81,8 +81,8 @@ test("design search, flat style, and design switching stay available", async ({ 
   await expect(designs.getByRole("button", { name: /Colony Ship/ })).toBeVisible();
 
   await page.getByLabel("Design name").fill("Scout edited");
-  page.once("dialog", (dialog) => dialog.accept());
   await designs.getByRole("button", { name: /Colony Ship/ }).click();
+  await page.getByRole("dialog", { name: "Discard changes" }).getByRole("button", { name: "Discard" }).click();
   await expect(page.getByLabel("Design name")).toHaveValue("Colony Ship");
 });
 
