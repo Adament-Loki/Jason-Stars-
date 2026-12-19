@@ -93,7 +93,7 @@ test("delete confirm keeps the ships-destroyed text", async ({ page }) => {
 
 test("help is a side sheet and save notices stay in the status bar", async ({ page }) => {
   await openHost(page, "Ship Editor", { width: 1440, height: 900 });
-  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("menuitem", { name: "Help" }).click();
   const help = page.getByRole("complementary", { name: "Designer help" });
   await expect(help).toBeVisible();

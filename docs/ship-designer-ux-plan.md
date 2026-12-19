@@ -92,6 +92,8 @@ ASSUMPTION: Help is a non-blocking side sheet named Designer help. It does not u
 
 ASSUMPTION: Save results and load errors appear in the status bar. The earlier banner above the designer is gone.
 
+ASSUMPTION: The Help test opens the toolbar button named More with an exact match, because the palette also has a More categories button.
+
 ## Baseline at 1280×720
 
 Recorded by `web/e2e/sdux-baseline.spec.ts` on the UX0 branch, after the first part row is visible. The page itself did not scroll. Only 2 part rows intersected the components list.
