@@ -15,7 +15,8 @@ test("baseline screenshots of both designer hosts and the Hull Builder at 1280x7
   const designer = await recordLayout(page, "Ship Designer");
   await page.screenshot({ path: `${ARTIFACTS}/sdux-baseline-designer-1280.png` });
 
-  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Close" }).click();
   await page.getByRole("button", { name: "Ship Editor", exact: true }).click();
   await expect(page.locator(".designer")).toHaveAttribute("data-host", "standalone");
   await expect(page.getByLabel("Design name")).toHaveValue("Scout", { timeout: 15_000 });
@@ -23,7 +24,8 @@ test("baseline screenshots of both designer hosts and the Hull Builder at 1280x7
   const editor = await recordLayout(page, "Ship Editor");
   await page.screenshot({ path: `${ARTIFACTS}/sdux-baseline-editor-1280.png` });
 
-  await page.getByRole("button", { name: "Hull Builder", exact: true }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Hull Builder" }).click();
   await expect(page.getByRole("region", { name: "Hull Builder" })).toBeVisible();
   const builder = await page.evaluate(() => ({
     scrollHeight: document.documentElement.scrollHeight,

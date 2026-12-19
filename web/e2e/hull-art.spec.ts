@@ -5,7 +5,8 @@ import { openDesigner } from "./designer-helpers";
 test("hull art is cropped after an attestation", async ({ page }) => {
   writeFileSync("/tmp/hull-art.png", Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64"));
   await openDesigner(page);
-  await page.getByRole("button", { name: "Hull Builder" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Hull Builder" }).click();
   await page.getByLabel("Pack name").fill("Art pack");
   await page.getByRole("button", { name: "Create pack" }).click();
   await page.getByRole("button", { name: "Art pack" }).click();

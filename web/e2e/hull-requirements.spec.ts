@@ -3,8 +3,10 @@ import { openDesigner } from "./designer-helpers";
 
 test("requirements chips write into the hull JSON", async ({ page }) => {
   await openDesigner(page);
-  await page.getByRole("button", { name: "Hull Builder" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Hull Builder" }).click();
   await expect(page.getByRole("group", { name: "Requirements" })).toHaveCount(0);
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("checkbox", { name: "Preview as" }).check();
   await expect(page.getByRole("group", { name: "Requirements" })).toBeVisible();
   await page.getByRole("button", { name: "HE", exact: true }).click();

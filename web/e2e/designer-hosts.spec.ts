@@ -9,13 +9,15 @@ test("ship designer is the empire host and ship editor is standalone", async ({ 
   const empireCap = await page.locator(".designer").getAttribute("data-ship-cap");
   expect(Number(empireCap)).toBeGreaterThan(0);
   expect(Number(empireCap)).toBeLessThan(100);
-  await expect(page.getByRole("button", { name: "Hull Builder" })).toHaveCount(0);
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await expect(page.getByRole("menuitem", { name: "Hull Builder" })).toHaveCount(0);
   await expect(page.getByText("Preview as")).toHaveCount(0);
-  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("menuitem", { name: "Close" }).click();
   await page.getByRole("button", { name: "Ship Editor", exact: true }).click();
   await expect(page.locator(".designer")).toHaveAttribute("data-host", "standalone");
   await expect(page.locator(".designer")).toHaveAttribute("data-ship-cap", "100");
-  await expect(page.getByRole("button", { name: "Hull Builder" })).toBeVisible();
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await expect(page.getByRole("menuitem", { name: "Hull Builder" })).toBeVisible();
   await expect(page.getByText("Preview as")).toBeVisible();
   await page.screenshot({ path: "/opt/cursor/artifacts/designer-hosts-1440.png", fullPage: true });
 });
