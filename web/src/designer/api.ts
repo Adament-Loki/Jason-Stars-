@@ -45,6 +45,7 @@ export type PartCard = {
   description: string;
   sortNumber: number;
   headline: string;
+  keyStat?: number | null;
   statRows: StatRow[];
   techLevel: TechLevels;
   missing: Record<string, number>;
@@ -66,7 +67,7 @@ export async function fetchDesigns(kind: "ship" | "starbase", base = "/api/desig
 }
 
 export async function fetchHulls(base = "/api/designs"): Promise<HullCard[]> {
-  const body = await getJson(`${base}/hulls`);
+  const body = await getJson(`${base}/hulls`, { cache: "no-store" });
   return body.hulls as HullCard[];
 }
 
@@ -178,8 +179,8 @@ async function sendJson(path: string, payload: unknown, method: "POST" | "PUT" =
   return body;
 }
 
-async function getJson(path: string): Promise<Record<string, unknown>> {
-  const response = await fetch(path);
+async function getJson(path: string, init?: RequestInit): Promise<Record<string, unknown>> {
+  const response = await fetch(path, init);
   const body = await read(response);
   if (!response.ok) throw new ApiError(text(body, "The designer could not load."));
   return body;
