@@ -10,8 +10,8 @@ Each step is its own pull request into `feature/ship-designer-ux`. The final cum
 | --- | --- | --- | --- |
 | UX0 setup | `cursor/sdux-00-setup-55bf` | [#62](https://github.com/Adament-Loki/Jason-Stars-/pull/62) | merged |
 | UX1 compact frame | `cursor/sdux-01-compact-frame-55bf` | [#63](https://github.com/Adament-Loki/Jason-Stars-/pull/63) | merged |
-| UX2 compact palette | `cursor/sdux-02-compact-palette-55bf` | [#64](https://github.com/Adament-Loki/Jason-Stars-/pull/64) | open |
-| UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | | not started |
+| UX2 compact palette | `cursor/sdux-02-compact-palette-55bf` | [#64](https://github.com/Adament-Loki/Jason-Stars-/pull/64) | merged |
+| UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | | in progress |
 | UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | | not started |
 | UX5 drag and drop | `cursor/sdux-05-drag-drop-55bf` | | not started |
 | UX6 dialogs | `cursor/sdux-06-dialogs-55bf` | | not started |
@@ -55,6 +55,18 @@ ASSUMPTION: UX2 keeps the Sort control on the Components header so "Fits selecte
 ASSUMPTION: Grid tiles show the part name, and rows keep the existing headline so `designer.spec.ts` can still find `Laser ·`.
 
 ASSUMPTION: A category that does not fit on the chip row moves into the More categories menu. The menu opens below the chip row.
+
+ASSUMPTION: Tech sort uses the highest required tech level, then `sortNumber`. The previous designer sorted tech by `sortNumber` only.
+
+ASSUMPTION: With no category selected, key-stat sort groups parts by category and then orders each group by that category's key stat. A missing key stat falls back to `sortNumber`.
+
+ASSUMPTION: Scanner range, cargo bonus, bomb kill rate, mine rates, and packet speed are not on the current part card. The parts response adds an optional `keyStat` number for those values. Design rules are unchanged.
+
+ASSUMPTION: Turning the Fits selected slot chip off is remembered. Selecting another slot does not turn the chip back on until the user turns it on again.
+
+ASSUMPTION: Name sort still shows mass in the value column. Other sorts show that column's value.
+
+ASSUMPTION: The Fits selected slot chip and Show locked sit on the Components header so the sort headers do not drop the palette below 16 visible rows at 1280×720. The header shows "Fits" and "Locked". The accessible names stay "Fits selected slot" and "Show locked".
 
 ## Baseline at 1280×720
 

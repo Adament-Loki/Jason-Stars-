@@ -582,6 +582,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                   query={partQuery}
                   showLocked={showLocked}
                   fitsSlot={fitsSlot}
+                  selectedSlot={selectedSlot}
                   armed={armed}
                   searchRef={searchRef}
                   onQuery={setPartQuery}

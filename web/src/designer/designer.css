@@ -299,11 +299,46 @@
 
 .palette-head h2 {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-head .fits-chip,
+.palette-head .lock-toggle {
+  flex: 0 0 auto;
+}
+
+.palette-head {
+  overflow: hidden;
 }
 
 .part-list input[aria-label="Search parts"] {
   width: 100%;
   flex: 0 0 24px;
+}
+
+.part-columns {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 24px;
+  min-height: 24px;
+}
+
+.part-columns button {
+  flex: 1;
+  min-width: 0;
+  padding: 0 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fits-chip[aria-pressed="true"] {
+  background: #E3ECFD;
+  border-color: #2563EB;
 }
 
 .part-rows,
