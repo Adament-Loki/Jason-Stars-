@@ -12,8 +12,8 @@ Each step is its own pull request into `feature/ship-designer-ux`. The final cum
 | UX1 compact frame | `cursor/sdux-01-compact-frame-55bf` | [#63](https://github.com/Adament-Loki/Jason-Stars-/pull/63) | merged |
 | UX2 compact palette | `cursor/sdux-02-compact-palette-55bf` | [#64](https://github.com/Adament-Loki/Jason-Stars-/pull/64) | merged |
 | UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | [#65](https://github.com/Adament-Loki/Jason-Stars-/pull/65) | merged |
-| UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | [#66](https://github.com/Adament-Loki/Jason-Stars-/pull/66) | open |
-| UX5 drag and drop | `cursor/sdux-05-drag-drop-55bf` | | not started |
+| UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | [#66](https://github.com/Adament-Loki/Jason-Stars-/pull/66) | merged |
+| UX5 drag and drop | `cursor/sdux-05-drag-drop-55bf` | | in progress |
 | UX6 dialogs | `cursor/sdux-06-dialogs-55bf` | | not started |
 | UX7 Hull Builder shell | `cursor/sdux-07-builder-shell-55bf` | | not started |
 | UX8 Hull Builder canvas | `cursor/sdux-08-builder-canvas-55bf` | | not started |
@@ -79,6 +79,12 @@ ASSUMPTION: Esc clears the armed part and the selected slot, so the next part cl
 ASSUMPTION: The context menu labels a move target with the slot type and its 1-based hull index. On a Battleship the second Weapon slot is "Weapon slot 6".
 
 ASSUMPTION: Closing a context-menu action returns focus to the slot, so Ctrl+Z still reaches the designer.
+
+ASSUMPTION: A plain drag off a filled slot removes the whole stack. Ctrl removes 1 and Shift removes 4 on a normal slot. An engine slot always clears.
+
+ASSUMPTION: The empire designer test uses Space Station for a Weapon slot larger than 4, and Scout for the engine fill, because Battleship is not available in that host. The standalone test uses Battleship.
+
+ASSUMPTION: Keyboard grab announces the slot type and its 1-based hull index. Enter and Space both place by the shared placement rule.
 
 ## Baseline at 1280×720
 

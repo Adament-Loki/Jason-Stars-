@@ -7,6 +7,7 @@ import {
   moveStack,
   pushHistory,
   clickMode,
+  placementAmount,
   quantityMode,
   redoHistory,
   removeFromSlot,
@@ -53,12 +54,23 @@ describe("designer edits", () => {
   it("adds, replaces, and clamps", () => {
     assert.equal(slotAcceptsType("Weapon", "Beam"), true);
     assert.equal(slotAcceptsType("Weapon", "Engine"), false);
-    const added = dropOntoSlot([], 1, "laser", 6, "four");
+    const added = dropOntoSlot([], 1, "laser", 6, true, false, "Weapon");
     assert.deepEqual(added, [{ slotIndex: 1, partId: "laser", quantity: 4 }]);
-    const more = dropOntoSlot(added, 1, "laser", 6, "four");
+    const more = dropOntoSlot(added, 1, "laser", 6, true, false, "Weapon");
     assert.equal(more[0]?.quantity, 6);
-    const replaced = dropOntoSlot(more, 1, "phaser", 3, "one");
-    assert.deepEqual(replaced, [{ slotIndex: 1, partId: "phaser", quantity: 3 }]);
+    const replaced = dropOntoSlot(more, 1, "phaser", 3, false, false, "Weapon");
+    assert.deepEqual(replaced, [{ slotIndex: 1, partId: "phaser", quantity: 1 }]);
+  });
+
+  it("places by the shared amount", () => {
+    assert.equal(placementAmount({ slotType: "Engine", capacity: 3, current: 0, samePart: false, shift: false, ctrl: false }), 3);
+    assert.equal(placementAmount({ slotType: "ManeuverEngine", capacity: 1, current: 0, samePart: false, shift: true, ctrl: false }), 1);
+    assert.equal(placementAmount({ slotType: "Engine", capacity: 2, current: 0, samePart: false, shift: false, ctrl: true }), 2);
+    assert.equal(placementAmount({ slotType: "Weapon", capacity: 6, current: 0, samePart: false, shift: false, ctrl: false }), 1);
+    assert.equal(placementAmount({ slotType: "Weapon", capacity: 6, current: 1, samePart: true, shift: true, ctrl: false }), 5);
+    assert.equal(placementAmount({ slotType: "Weapon", capacity: 6, current: 5, samePart: true, shift: true, ctrl: false }), 6);
+    assert.equal(placementAmount({ slotType: "Weapon", capacity: 6, current: 2, samePart: true, shift: false, ctrl: true }), 6);
+    assert.equal(placementAmount({ slotType: "Weapon", capacity: 6, current: 4, samePart: false, shift: false, ctrl: false }), 1);
   });
 
   it("removes one, four, or the stack and swaps slots", () => {

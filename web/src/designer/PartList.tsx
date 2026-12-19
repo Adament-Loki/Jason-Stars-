@@ -22,6 +22,7 @@ export function PartList(props: {
   onFill: (part: PartCard) => void;
   onDetails: (part: PartCard) => void;
   onPointerDown: (part: PartCard, event: ReactPointerEvent<HTMLButtonElement>) => void;
+  grabbing?: boolean;
   searchRef?: Ref<HTMLInputElement>;
 }) {
   const list = useRef<HTMLUListElement>(null);
@@ -145,6 +146,7 @@ export function PartList(props: {
       pin(part);
       return;
     }
+    if (props.grabbing) return;
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     const buttons = [...(list.current?.querySelectorAll("button.part-row") ?? [])] as HTMLButtonElement[];
     const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
@@ -157,7 +159,7 @@ export function PartList(props: {
   const hiddenChips = categories.slice(visibleChips);
 
   return (
-    <section className="part-list" aria-label="Components">
+    <section className="part-list" aria-label="Components" data-drop-zone="palette">
       <header className="palette-head">
         {view === "rows" ? <h2>Components</h2> : null}
         {view === "grid" ? (

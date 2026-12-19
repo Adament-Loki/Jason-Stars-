@@ -14,10 +14,10 @@ export function HullSchematic(props: {
   spec: DesignSpec | null;
   selected: number | null;
   armed: string | null;
-  drag: { slotType: string | null; over: number | null } | null;
+  drag: { slotType: string | null; over: number | null; ghost: number | null } | null;
   onSelect: (index: number) => void;
   onSlotClick: (index: number, click: SlotClick) => void;
-  onPlace: (index: number, mode: QuantityMode) => void;
+  onPlace: (index: number, shift: boolean, ctrl: boolean) => void;
   onQuantity: (index: number, quantity: number, coalesce?: boolean) => void;
   onRemove: (index: number, mode: QuantityMode) => void;
   onSlotPointerDown: (index: number, event: ReactPointerEvent<HTMLButtonElement>) => void;
@@ -84,14 +84,9 @@ export function HullSchematic(props: {
       focusSlot(spatialNeighbor(positions, current, direction));
       return;
     }
-    if (event.key === "Enter") {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      props.onPlace(current, "fill");
-      return;
-    }
-    if (event.key === " ") {
-      event.preventDefault();
-      props.onPlace(current, event.shiftKey ? "four" : "one");
+      props.onPlace(current, event.shiftKey, event.ctrlKey || event.metaKey);
       return;
     }
     if (event.key === "Delete" || event.key === "Backspace") {
@@ -215,7 +210,7 @@ export function HullSchematic(props: {
               <span className="marker">{paint.marker}</span>
               {part ? <PartIcon image={part.image} size="tile" category={part.category} /> : null}
               <span className={slot.required && !filled ? "tile-count need" : "tile-count"}>
-                {filled ? `${filled.quantity} of ${slot.count}` : slot.required ? `needs ${slot.count}` : `up to ${slot.count}`}
+                {props.drag?.over === index && props.drag.ghost !== null ? `${props.drag.ghost} of ${slot.count}` : filled ? `${filled.quantity} of ${slot.count}` : slot.required ? `needs ${slot.count}` : `up to ${slot.count}`}
               </span>
             </button>
           );
