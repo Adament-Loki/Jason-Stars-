@@ -12,6 +12,8 @@ test("a palette drag snaps a slot onto the hull canvas", async ({ page }) => {
   await expect(canvas.getByRole("button", { name: "Engine" })).toBeVisible();
   await expect(page.getByText("Hull needs at least one slot.")).toHaveCount(0);
   await page.keyboard.press("Control+z");
+  await expect(canvas.getByRole("button", { name: "Engine" })).toHaveCount(0);
+  await page.keyboard.press("Control+y");
   await expect(canvas.getByRole("button", { name: "Engine" })).toBeVisible();
   await canvas.hover();
   await page.mouse.wheel(0, -120);

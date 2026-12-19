@@ -14,8 +14,8 @@ Each step is its own pull request into `feature/ship-designer-ux`. The final cum
 | UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | [#65](https://github.com/Adament-Loki/Jason-Stars-/pull/65) | merged |
 | UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | [#66](https://github.com/Adament-Loki/Jason-Stars-/pull/66) | merged |
 | UX5 drag and drop | `cursor/sdux-05-drag-drop-55bf` | [#67](https://github.com/Adament-Loki/Jason-Stars-/pull/67) | merged |
-| UX6 dialogs | `cursor/sdux-06-dialogs-55bf` | [#68](https://github.com/Adament-Loki/Jason-Stars-/pull/68) | open |
-| UX7 Hull Builder shell | `cursor/sdux-07-builder-shell-55bf` | | not started |
+| UX6 dialogs | `cursor/sdux-06-dialogs-55bf` | [#68](https://github.com/Adament-Loki/Jason-Stars-/pull/68), [#69](https://github.com/Adament-Loki/Jason-Stars-/pull/69) | merged |
+| UX7 Hull Builder shell | `cursor/sdux-07-builder-shell-55bf` | | open |
 | UX8 Hull Builder canvas | `cursor/sdux-08-builder-canvas-55bf` | | not started |
 | UX9 docs and acceptance | `cursor/sdux-09-docs-acceptance-55bf` | | not started |
 
@@ -93,6 +93,18 @@ ASSUMPTION: Help is a non-blocking side sheet named Designer help. It does not u
 ASSUMPTION: Save results and load errors appear in the status bar. The earlier banner above the designer is gone.
 
 ASSUMPTION: The Help test opens the toolbar button named More with an exact match, because the palette also has a More categories button.
+
+ASSUMPTION: UX7 keeps the Hull Builder palette drag, zoom, pan, and arrow-key nudge as they are. Canvas move, resize, paint, and zoom-aware drop maths stay in UX8.
+
+ASSUMPTION: Hull JSON still restores only the name, slots, tech, and requirements. The Hull tab writes size class, size rank, cargo, fuel, and cost into the saved document. Loading a pack hull restores those fields.
+
+ASSUMPTION: Changing size class also sets size rank from the library map: small 1, medium 2, cruiser 3, large 4, capital 5. Size rank stays editable.
+
+ASSUMPTION: Pack create, rename, delete, save to file, and load from file sit in the builder Pack actions menu. The pack and hull selectors stay on the toolbar.
+
+ASSUMPTION: Requirements stay available without Preview as. The requirements test still ticks Preview as, and it opens the Requirements and Advanced tabs.
+
+ASSUMPTION: Builder Ctrl+Z, Ctrl+Y, and Ctrl+Shift+Z run on the window while the Hull Builder is open, and they stop the designer undo handler.
 
 ## Baseline at 1280×720
 
