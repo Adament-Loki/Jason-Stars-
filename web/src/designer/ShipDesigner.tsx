@@ -493,6 +493,15 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     setArmed(null);
   }
 
+  async function openPicker() {
+    try {
+      setHulls(await fetchHulls(base));
+    } catch {
+      setNotice({ text: "Hull list could not be refreshed.", level: "error" });
+    }
+    setPicking(true);
+  }
+
   function onKey(event: ReactKeyboardEvent<HTMLDivElement>) {
     const typing = event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
@@ -665,7 +674,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
           onCancel={cancel}
           onCopy={() => void copy()}
           onDelete={() => void remove()}
-          onNew={() => { void guard().then((ok) => { if (ok) setPicking(true); }); }}
+          onNew={() => { void guard().then((ok) => { if (ok) void openPicker(); }); }}
           onPreviewAs={setPreviewAs}
           onToggleBuilder={() => setMode((current) => (current === "design" ? "builder" : "design"))}
           onHelp={() => setHelp(true)}
@@ -693,7 +702,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                     void guard().then((ok) => { if (ok) adopt(design); });
                   }}
                   onNew={() => {
-                    void guard().then((ok) => { if (ok) setPicking(true); });
+                    void guard().then((ok) => { if (ok) void openPicker(); });
                   }}
                   onCopy={() => void copy()}
                   onDelete={() => void remove()}

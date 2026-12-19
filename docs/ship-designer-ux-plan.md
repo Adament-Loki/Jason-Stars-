@@ -15,8 +15,8 @@ Each step is its own pull request into `feature/ship-designer-ux`. The final cum
 | UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | [#66](https://github.com/Adament-Loki/Jason-Stars-/pull/66) | merged |
 | UX5 drag and drop | `cursor/sdux-05-drag-drop-55bf` | [#67](https://github.com/Adament-Loki/Jason-Stars-/pull/67) | merged |
 | UX6 dialogs | `cursor/sdux-06-dialogs-55bf` | [#68](https://github.com/Adament-Loki/Jason-Stars-/pull/68), [#69](https://github.com/Adament-Loki/Jason-Stars-/pull/69) | merged |
-| UX7 Hull Builder shell | `cursor/sdux-07-builder-shell-55bf` | | open |
-| UX8 Hull Builder canvas | `cursor/sdux-08-builder-canvas-55bf` | | not started |
+| UX7 Hull Builder shell | `cursor/sdux-07-builder-shell-55bf` | [#70](https://github.com/Adament-Loki/Jason-Stars-/pull/70) | merged |
+| UX8 Hull Builder canvas | `cursor/sdux-08-builder-canvas-55bf` | [#71](https://github.com/Adament-Loki/Jason-Stars-/pull/71) | open |
 | UX9 docs and acceptance | `cursor/sdux-09-docs-acceptance-55bf` | | not started |
 
 ## Rebase log
@@ -105,6 +105,14 @@ ASSUMPTION: Pack create, rename, delete, save to file, and load from file sit in
 ASSUMPTION: Requirements stay available without Preview as. The requirements test still ticks Preview as, and it opens the Requirements and Advanced tabs.
 
 ASSUMPTION: Builder Ctrl+Z, Ctrl+Y, and Ctrl+Shift+Z run on the window while the Hull Builder is open, and they stop the designer undo handler.
+
+ASSUMPTION: UX8 keeps the builder tile size at 96 by 48 px and the existing cell origin, and draws each slot with its tint, marker, and count. Pointer positions convert through the current zoom and pan before the quarter-cell snap.
+
+ASSUMPTION: Plain wheel pans the builder canvas. Ctrl+wheel and the zoom buttons change zoom. The earlier hull builder test now holds Control while wheeling.
+
+ASSUMPTION: A plain drag on empty canvas starts a marquee. Pan uses the middle button or Space+drag. Clicking an armed palette type, then the canvas, places that type. Enter on a focused palette type places it at the canvas centre.
+
+ASSUMPTION: New design refreshes the hull list, so a hull saved in the Hull Builder appears in the picker without reloading the editor. The hull list request bypasses the browser cache, because `GET /hulls` is marked cacheable for 30 seconds and a just-saved hull would otherwise be missing.
 
 ## Baseline at 1280×720
 

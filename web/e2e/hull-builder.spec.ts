@@ -16,7 +16,9 @@ test("a palette drag snaps a slot onto the hull canvas", async ({ page }) => {
   await page.keyboard.press("Control+y");
   await expect(canvas.getByRole("button", { name: "Engine" })).toBeVisible();
   await canvas.hover();
+  await page.keyboard.down("Control");
   await page.mouse.wheel(0, -120);
+  await page.keyboard.up("Control");
   await expect(canvas).not.toHaveAttribute("data-zoom", "1");
   await page.getByRole("button", { name: "Open in Design mode" }).click();
   await expect(page.getByLabel("Design name")).toBeVisible();
