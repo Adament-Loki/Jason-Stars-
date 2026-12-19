@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type WheelEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import type { HullPack, TechLevels } from "@jason-stars/contracts";
 import { validateHullDocument } from "@jason-stars/engine/design/client";
 import { createPack, deletePack, fetchPacks, importPack, renamePack, saveArt, saveHull } from "./api";
 import { cropSquare } from "./crop";
+import { alignMove, cellToLayer, clampZoom, pointerToCell, resizeBox, snapCell } from "./builderCanvas";
 import { pushHistory, redoHistory, resetHistory, undoHistory, type History } from "./edits";
-import { SLOT_TYPES } from "./slotStyle";
+import { SLOT_TYPES, slotPaint } from "./slotStyle";
 
 const FIELDS = ["energy", "weapons", "propulsion", "construction", "electronics", "biotechnology", "miniaturization", "planetary"] as const;
 const PRTS = ["HE", "AR", "JoAT", "IL", "WM"];
@@ -48,6 +49,14 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
   const [packName, setPackName] = useState("");
   const [history, setHistory] = useState<History<HullDraft>>(() => resetHistory(blank("Courier")));
   const [selected, setSelected] = useState<number | null>(null);
+  const [selectedSlots, setSelectedSlots] = useState<number[]>([]);
+  const [selectedArea, setSelectedArea] = useState<"cargo" | "dock" | null>(null);
+  const [armedType, setArmedType] = useState<string | null>(null);
+  const [paint, setPaint] = useState(false);
+  const [preview, setPreview] = useState<{ type: string; x: number; y: number } | null>(null);
+  const [guides, setGuides] = useState<{ x: number | null; y: number | null }>({ x: null, y: null });
+  const [marquee, setMarquee] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [spaceHeld, setSpaceHeld] = useState(false);
   const [tab, setTab] = useState<Tab>("Hull");
   const [problems, setProblems] = useState<string[]>([]);
   const [statusOpen, setStatusOpen] = useState(false);
@@ -61,6 +70,8 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
   const packFile = useRef<HTMLInputElement>(null);
   const packMenuRef = useRef<HTMLDivElement>(null);
   const draft = history.present;
+  const live = useRef({ draft, pan, zoom, selectedSlots, armedType, paint, spaceHeld });
+  live.current = { draft, pan, zoom, selectedSlots, armedType, paint, spaceHeld };
   const document = useMemo(() => toDocument(draft), [draft]);
   const pack = packs.find((item) => item.id === packId) ?? null;
 
@@ -93,6 +104,10 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
 
   useEffect(() => {
     function onWindowKey(event: KeyboardEvent) {
+      if (event.code === "Space" && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLTextAreaElement)) {
+        if (event.type === "keydown") setSpaceHeld(true);
+        if (event.type === "keyup") setSpaceHeld(false);
+      }
       if (!(event.ctrlKey || event.metaKey)) return;
       const key = event.key.toLowerCase();
       if (key !== "z" && key !== "y") return;
@@ -100,8 +115,30 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
       event.stopPropagation();
       setHistory((current) => (key === "y" || event.shiftKey ? redoHistory(current) : undoHistory(current)));
     }
+    function onWindowUp(event: KeyboardEvent) {
+      if (event.code === "Space") setSpaceHeld(false);
+    }
     window.addEventListener("keydown", onWindowKey, true);
-    return () => window.removeEventListener("keydown", onWindowKey, true);
+    window.addEventListener("keyup", onWindowUp, true);
+    return () => {
+      window.removeEventListener("keydown", onWindowKey, true);
+      window.removeEventListener("keyup", onWindowUp, true);
+    };
+  }, []);
+
+  useEffect(() => {
+    const host = canvas.current;
+    if (!host) return;
+    function onWheel(event: globalThis.WheelEvent) {
+      event.preventDefault();
+      if (event.ctrlKey || event.metaKey) {
+        setZoom((current) => clampZoom(current + (event.deltaY < 0 ? 0.25 : -0.25)));
+        return;
+      }
+      setPan((current) => ({ x: current.x - event.deltaX, y: current.y - event.deltaY }));
+    }
+    host.addEventListener("wheel", onWheel, { passive: false });
+    return () => host.removeEventListener("wheel", onWheel);
   }, []);
 
   async function refresh(nextId?: string) {
@@ -117,57 +154,141 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
   function replace(next: HullDraft) {
     setHistory(resetHistory(next));
     setSelected(null);
+    setSelectedSlots([]);
+    setSelectedArea(null);
   }
 
-  function snap(value: number): number {
-    return Math.round(value * 4) / 4;
+  function cellAt(clientX: number, clientY: number) {
+    const host = canvas.current;
+    if (!host) return null;
+    const rect = host.getBoundingClientRect();
+    return pointerToCell(clientX, clientY, rect, live.current.pan, live.current.zoom);
+  }
+
+  function placeType(type: string, x: number, y: number) {
+    setHistory((current) => {
+      const present = current.present;
+      const nextDraft = type === "Cargo"
+        ? { ...present, cargoBox: { x, y, w: 2, h: 1 } }
+        : type === "SpaceDock"
+          ? { ...present, dock: { x, y, w: 1, h: 1, round: true } }
+          : { ...present, slots: [...present.slots, { type, count: 1, required: type === "Engine", x, y }] };
+      return pushHistory(current, nextDraft, sameDraft, false);
+    });
+    if (type !== "Cargo" && type !== "SpaceDock") {
+      setSelected(live.current.draft.slots.length);
+      setSelectedSlots([live.current.draft.slots.length]);
+      setSelectedArea(null);
+      setTab("Slot");
+    } else {
+      setSelected(null);
+      setSelectedSlots([]);
+      setSelectedArea(type === "Cargo" ? "cargo" : "dock");
+    }
+  }
+
+  function paintSlots(type: string, indexes: number[]) {
+    if (indexes.length === 0 || type === "Cargo" || type === "SpaceDock") return;
+    commit({
+      ...live.current.draft,
+      slots: live.current.draft.slots.map((slot, index) => indexes.includes(index) ? { ...slot, type } : slot),
+    });
+  }
+
+  function slotAt(clientX: number, clientY: number): number | null {
+    const host = canvas.current;
+    if (!host) return null;
+    const node = window.document.elementFromPoint(clientX, clientY);
+    const tile = node instanceof Element ? node.closest("[data-builder-slot]") : null;
+    if (!tile || !host.contains(tile)) return null;
+    const index = Number(tile.getAttribute("data-builder-slot"));
+    return Number.isInteger(index) ? index : null;
   }
 
   function dropAt(type: string, event: ReactPointerEvent<HTMLButtonElement>) {
     const host = canvas.current;
     if (!host) return;
     event.currentTarget.setPointerCapture(event.pointerId);
+    setArmedType(type);
     const start = { x: event.clientX, y: event.clientY };
+    let moved = false;
     const move = (next: PointerEvent) => {
       if (Math.hypot(next.clientX - start.x, next.clientY - start.y) < 4) return;
+      moved = true;
+      const cell = cellAt(next.clientX, next.clientY);
+      const rect = host.getBoundingClientRect();
+      const inside = next.clientX >= rect.left && next.clientX <= rect.right && next.clientY >= rect.top && next.clientY <= rect.bottom;
+      setPreview(inside && cell ? { type, x: cell.x, y: cell.y } : null);
     };
     const up = (next: PointerEvent) => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      setPreview(null);
       const rect = host.getBoundingClientRect();
       if (next.clientX < rect.left || next.clientX > rect.right || next.clientY < rect.top || next.clientY > rect.bottom) return;
-      const x = snap((next.clientX - rect.left) / 32 - 4);
-      const y = snap((next.clientY - rect.top) / 32 - 4);
-      setHistory((current) => {
-        const present = current.present;
-        const nextDraft = type === "Cargo"
-          ? { ...present, cargoBox: { x, y, w: 2, h: 1 } }
-          : type === "SpaceDock"
-            ? { ...present, dock: { x, y, w: 1, h: 1, round: true } }
-            : { ...present, slots: [...present.slots, { type, count: 1, required: type === "Engine", x, y }] };
-        return pushHistory(current, nextDraft, sameDraft, false);
-      });
+      const painting = live.current.paint || next.altKey;
+      const hit = slotAt(next.clientX, next.clientY);
+      if (painting && hit !== null) {
+        paintSlots(type, [hit]);
+        return;
+      }
+      if (!moved && hit !== null) return;
+      const cell = cellAt(next.clientX, next.clientY);
+      if (!cell) return;
+      placeType(type, cell.x, cell.y);
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
   }
 
+  function placeArmedAtCentre() {
+    const host = canvas.current;
+    const type = live.current.armedType;
+    if (!host || !type) return;
+    const rect = host.getBoundingClientRect();
+    const cell = pointerToCell(rect.left + rect.width / 2, rect.top + rect.height / 2, rect, live.current.pan, live.current.zoom);
+    placeType(type, cell.x, cell.y);
+  }
+
   function onKey(event: ReactKeyboardEvent<HTMLDivElement>) {
-    if (selected === null) return;
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) return;
+    if (event.key === "Enter" && live.current.armedType) {
+      event.preventDefault();
+      placeArmedAtCentre();
+      return;
+    }
+    const moving = live.current.selectedSlots;
+    if (moving.length === 0 && selectedArea === null) return;
     const step = event.shiftKey ? 1 : 0.25;
     const delta = event.key === "ArrowLeft" ? [-step, 0] : event.key === "ArrowRight" ? [step, 0] : event.key === "ArrowUp" ? [0, -step] : event.key === "ArrowDown" ? [0, step] : null;
     if (delta) {
       event.preventDefault();
-      commit({
-        ...draft,
-        slots: draft.slots.map((slot, index) => index === selected ? { ...slot, x: snap(slot.x + (delta[0] ?? 0)), y: snap(slot.y + (delta[1] ?? 0)) } : slot),
-      });
+      const dx = delta[0] ?? 0;
+      const dy = delta[1] ?? 0;
+      if (moving.length > 0) {
+        commit({
+          ...draft,
+          slots: draft.slots.map((slot, index) => moving.includes(index) ? { ...slot, x: snapCell(slot.x + dx), y: snapCell(slot.y + dy) } : slot),
+        });
+      } else if (selectedArea === "cargo" && draft.cargoBox) {
+        commit({ ...draft, cargoBox: { ...draft.cargoBox, x: snapCell(draft.cargoBox.x + dx), y: snapCell(draft.cargoBox.y + dy) } });
+      } else if (selectedArea === "dock" && draft.dock) {
+        commit({ ...draft, dock: { ...draft.dock, x: snapCell(draft.dock.x + dx), y: snapCell(draft.dock.y + dy) } });
+      }
     }
     if (event.key === "Delete" || event.key === "Backspace") {
       event.preventDefault();
-      commit({ ...draft, slots: draft.slots.filter((_, index) => index !== selected) });
-      setSelected(null);
+      if (moving.length > 0) {
+        commit({ ...draft, slots: draft.slots.filter((_, index) => !moving.includes(index)) });
+        setSelected(null);
+        setSelectedSlots([]);
+      } else if (selectedArea === "cargo") {
+        commit({ ...draft, cargoBox: null });
+        setSelectedArea(null);
+      } else if (selectedArea === "dock") {
+        commit({ ...draft, dock: null });
+        setSelectedArea(null);
+      }
     }
   }
 
@@ -224,9 +345,107 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
     replace(draftFromDocument(hull.document as Record<string, unknown>, hull.id, hull.name));
   }
 
-  function chooseSlot(index: number) {
+  function chooseSlot(index: number, shiftKey = false) {
+    setSelectedArea(null);
     setSelected(index);
+    setSelectedSlots((current) => {
+      if (!shiftKey) return [index];
+      return current.includes(index) ? current.filter((item) => item !== index) : [...current, index];
+    });
     setTab("Slot");
+  }
+
+  function startSlotDrag(index: number, event: ReactPointerEvent<HTMLButtonElement>) {
+    if (event.button !== 0) return;
+    event.stopPropagation();
+    const painting = live.current.paint || event.altKey;
+    if (painting && live.current.armedType) {
+      paintSlots(live.current.armedType, live.current.selectedSlots.includes(index) ? live.current.selectedSlots : [index]);
+      return;
+    }
+    chooseSlot(index, event.shiftKey);
+    const origin = cellAt(event.clientX, event.clientY);
+    if (!origin) return;
+    const moving = event.shiftKey
+      ? (live.current.selectedSlots.includes(index) ? live.current.selectedSlots : [...live.current.selectedSlots, index])
+      : [index];
+    const startSlots = live.current.draft.slots.map((slot) => ({ ...slot }));
+    const move = (next: PointerEvent) => {
+      const cell = cellAt(next.clientX, next.clientY);
+      if (!cell) return;
+      const dx = cell.x - origin.x;
+      const dy = cell.y - origin.y;
+      const neighbours = startSlots.filter((_, slotIndex) => !moving.includes(slotIndex)).map((slot) => ({ x: slot.x, y: slot.y }));
+      const lead = startSlots[index];
+      if (!lead) return;
+      const aligned = alignMove({ x: snapCell(lead.x + dx), y: snapCell(lead.y + dy) }, neighbours);
+      const adjX = aligned.point.x - lead.x;
+      const adjY = aligned.point.y - lead.y;
+      setGuides({ x: aligned.guideX, y: aligned.guideY });
+      setHistory((current) => ({
+        ...current,
+        present: {
+          ...current.present,
+          slots: current.present.slots.map((slot, slotIndex) => moving.includes(slotIndex) && startSlots[slotIndex]
+            ? { ...slot, x: snapCell(startSlots[slotIndex]!.x + adjX), y: snapCell(startSlots[slotIndex]!.y + adjY) }
+            : slot),
+        },
+      }));
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      setGuides({ x: null, y: null });
+      setHistory((current) => {
+        const before = { ...current.present, slots: startSlots };
+        if (sameDraft(before, current.present)) return current;
+        return pushHistory({ ...current, present: before }, current.present, sameDraft, false);
+      });
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }
+
+  function startAreaDrag(area: "cargo" | "dock", event: ReactPointerEvent<HTMLElement>, resize: boolean) {
+    if (event.button !== 0) return;
+    event.stopPropagation();
+    setSelected(null);
+    setSelectedSlots([]);
+    setSelectedArea(area);
+    const box = area === "cargo" ? live.current.draft.cargoBox : live.current.draft.dock;
+    const origin = cellAt(event.clientX, event.clientY);
+    if (!box || !origin) return;
+    const start = { ...box };
+    const move = (next: PointerEvent) => {
+      const cell = cellAt(next.clientX, next.clientY);
+      if (!cell) return;
+      setHistory((current) => {
+        const present = current.present;
+        if (resize) {
+          const nextBox = resizeBox(start, start.w + (cell.x - origin.x), start.h + (cell.y - origin.y));
+          return area === "cargo"
+            ? { ...current, present: { ...present, cargoBox: nextBox } }
+            : { ...current, present: { ...present, dock: present.dock ? { ...nextBox, round: present.dock.round } : null } };
+        }
+        const moved = { ...start, x: snapCell(start.x + (cell.x - origin.x)), y: snapCell(start.y + (cell.y - origin.y)) };
+        return area === "cargo"
+          ? { ...current, present: { ...present, cargoBox: moved } }
+          : { ...current, present: { ...present, dock: present.dock ? { ...moved, round: present.dock.round } : null } };
+      });
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      setHistory((current) => {
+        const before = area === "cargo"
+          ? { ...current.present, cargoBox: start }
+          : { ...current.present, dock: current.present.dock ? { ...start, round: current.present.dock.round } : null };
+        if (sameDraft(before, current.present)) return current;
+        return pushHistory({ ...current, present: before }, current.present, sameDraft, false);
+      });
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
   }
 
   function focusProblem(problem: string) {
@@ -274,6 +493,8 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
         <button type="button" disabled={!packId || problems.length > 0} onClick={() => void saveHull(props.base, packId, document).then(() => {
           setHistory((current) => ({ ...current, present: { ...current.present, saved: true, id: current.present.id } }));
           void refresh(packId);
+        }).catch((error: unknown) => {
+          setProblems([error instanceof Error ? error.message : "Hull could not be saved."]);
         })}>Save hull</button>
         <button type="button" onClick={props.onOpenDesign}>Open in Design mode</button>
         <div className="toolbar-more" ref={packMenuRef}>
@@ -297,45 +518,172 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
       </div>
       <div className="builder-main">
         <div className="palette" aria-label="Slot palette">
+          <button type="button" aria-pressed={paint} onClick={() => setPaint((current) => !current)}>Paint</button>
           {[...SLOT_TYPES.filter((type) => !AREAS.includes(type as "Cargo")), ...AREAS].map((type) => (
-            <button key={type} type="button" onPointerDown={(event) => dropAt(type, event)}>{type}</button>
+            <button
+              key={type}
+              type="button"
+              aria-pressed={armedType === type}
+              onClick={() => setArmedType(type)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter") return;
+                event.preventDefault();
+                setArmedType(type);
+                const host = canvas.current;
+                if (!host) return;
+                const rect = host.getBoundingClientRect();
+                const cell = pointerToCell(rect.left + rect.width / 2, rect.top + rect.height / 2, rect, pan, zoom);
+                placeType(type, cell.x, cell.y);
+              }}
+              onPointerDown={(event) => dropAt(type, event)}
+            >{type}</button>
           ))}
         </div>
         <div
           ref={canvas}
-          className="builder-canvas"
+          className={spaceHeld ? "builder-canvas panning" : "builder-canvas"}
           data-builder-canvas="true"
           data-zoom={zoom}
+          data-pan-x={pan.x}
+          data-pan-y={pan.y}
           tabIndex={0}
-          onWheel={(event: WheelEvent<HTMLDivElement>) => {
-            event.preventDefault();
-            setZoom((current) => Math.min(2, Math.max(0.5, Math.round((current + (event.deltaY < 0 ? 0.25 : -0.25)) * 4) / 4)));
-          }}
           onPointerDown={(event) => {
-            if (event.target !== event.currentTarget) return;
-            const origin = { x: event.clientX, y: event.clientY, panX: pan.x, panY: pan.y };
-            const move = (next: PointerEvent) => setPan({ x: origin.panX + next.clientX - origin.x, y: origin.panY + next.clientY - origin.y });
-            const up = () => {
+            const panGesture = event.button === 1 || spaceHeld;
+            if (panGesture) {
+              event.preventDefault();
+              const origin = { x: event.clientX, y: event.clientY, panX: pan.x, panY: pan.y };
+              const move = (next: PointerEvent) => setPan({ x: origin.panX + next.clientX - origin.x, y: origin.panY + next.clientY - origin.y });
+              const up = () => {
+                window.removeEventListener("pointermove", move);
+                window.removeEventListener("pointerup", up);
+              };
+              window.addEventListener("pointermove", move);
+              window.addEventListener("pointerup", up);
+              return;
+            }
+            if (event.button !== 0) return;
+            if (event.target !== event.currentTarget && !(event.target instanceof Element && event.target.classList.contains("builder-layer"))) return;
+            const start = cellAt(event.clientX, event.clientY);
+            if (!start) return;
+            const origin = { x: event.clientX, y: event.clientY };
+            let dragged = false;
+            const move = (next: PointerEvent) => {
+              if (Math.hypot(next.clientX - origin.x, next.clientY - origin.y) < 4) return;
+              dragged = true;
+              const cell = cellAt(next.clientX, next.clientY);
+              if (!cell) return;
+              setMarquee({
+                x: Math.min(start.x, cell.x),
+                y: Math.min(start.y, cell.y),
+                w: Math.abs(cell.x - start.x),
+                h: Math.abs(cell.y - start.y),
+              });
+            };
+            const up = (next: PointerEvent) => {
               window.removeEventListener("pointermove", move);
               window.removeEventListener("pointerup", up);
+              const cell = cellAt(next.clientX, next.clientY);
+              setMarquee(null);
+              if (dragged && cell) {
+                const box = {
+                  x: Math.min(start.x, cell.x),
+                  y: Math.min(start.y, cell.y),
+                  w: Math.abs(cell.x - start.x),
+                  h: Math.abs(cell.y - start.y),
+                };
+                const hits = draft.slots.flatMap((slot, index) => (
+                  slot.x >= box.x - 0.5 && slot.x <= box.x + box.w + 0.5 && slot.y >= box.y - 0.5 && slot.y <= box.y + box.h + 0.5 ? [index] : []
+                ));
+                setSelectedSlots(hits);
+                setSelected(hits[0] ?? null);
+                setSelectedArea(null);
+                if (hits.length > 0) setTab("Slot");
+                return;
+              }
+              if (armedType && cell) placeType(armedType, cell.x, cell.y);
+              else {
+                setSelected(null);
+                setSelectedSlots([]);
+                setSelectedArea(null);
+              }
             };
             window.addEventListener("pointermove", move);
             window.addEventListener("pointerup", up);
           }}
         >
+          <div className="builder-zoom">
+            <button type="button" aria-label="Zoom out" onClick={() => setZoom((current) => clampZoom(current - 0.25))}>−</button>
+            <button type="button" aria-label="Zoom in" onClick={() => setZoom((current) => clampZoom(current + 0.25))}>+</button>
+          </div>
           <div className="builder-layer" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
-            {draft.slots.map((item, index) => (
+            {draft.cargoBox ? (
               <button
-                key={`${item.type}-${index}`}
                 type="button"
-                className="tile filled"
-                aria-pressed={selected === index}
-                style={{ left: (item.x + 4) * 32, top: (item.y + 4) * 32 }}
-                onClick={() => chooseSlot(index)}
+                className="builder-area"
+                aria-label="Cargo"
+                aria-pressed={selectedArea === "cargo"}
+                data-builder-area="cargo"
+                data-w={draft.cargoBox.w}
+                data-h={draft.cargoBox.h}
+                style={{ left: cellToLayer(draft.cargoBox.x, draft.cargoBox.y).x, top: cellToLayer(draft.cargoBox.x, draft.cargoBox.y).y, width: draft.cargoBox.w * 32, height: draft.cargoBox.h * 32, background: slotPaint("Cargo").fill, color: slotPaint("Cargo").ink }}
+                onPointerDown={(event) => startAreaDrag("cargo", event, false)}
               >
-                {item.type}
+                <span className="marker">{slotPaint("Cargo").marker}</span>
+                Cargo
+                <span className="builder-handle" aria-label="Resize cargo" onPointerDown={(event) => startAreaDrag("cargo", event, true)} />
               </button>
-            ))}
+            ) : null}
+            {draft.dock ? (
+              <button
+                type="button"
+                className="builder-area"
+                aria-label="Space dock"
+                aria-pressed={selectedArea === "dock"}
+                data-builder-area="dock"
+                data-w={draft.dock.w}
+                data-h={draft.dock.h}
+                style={{ left: cellToLayer(draft.dock.x, draft.dock.y).x, top: cellToLayer(draft.dock.x, draft.dock.y).y, width: draft.dock.w * 32, height: draft.dock.h * 32, background: slotPaint("SpaceDock").fill, color: slotPaint("SpaceDock").ink }}
+                onPointerDown={(event) => startAreaDrag("dock", event, false)}
+              >
+                <span className="marker">{slotPaint("SpaceDock").marker}</span>
+                Dock
+                <span className="builder-handle" aria-label="Resize dock" onPointerDown={(event) => startAreaDrag("dock", event, true)} />
+              </button>
+            ) : null}
+            {draft.slots.map((item, index) => {
+              const paintStyle = slotPaint(item.type);
+              const point = cellToLayer(item.x, item.y);
+              return (
+                <button
+                  key={`${item.type}-${index}`}
+                  type="button"
+                  className="tile filled"
+                  data-builder-slot={index}
+                  data-slot-x={item.x}
+                  data-slot-y={item.y}
+                  aria-label={item.type}
+                  aria-pressed={selectedSlots.includes(index)}
+                  style={{ left: point.x, top: point.y, background: paintStyle.fill, color: paintStyle.ink, ["--tile-fill" as string]: paintStyle.fill }}
+                  onPointerDown={(event) => startSlotDrag(index, event)}
+                >
+                  <span className="marker">{paintStyle.marker}</span>
+                  <span className="tile-count">{item.required ? `needs ${item.count}` : `up to ${item.count}`}</span>
+                </button>
+              );
+            })}
+            {preview ? (
+              <div
+                className="tile builder-preview"
+                data-builder-preview="true"
+                style={{ left: cellToLayer(preview.x, preview.y).x, top: cellToLayer(preview.x, preview.y).y, background: slotPaint(preview.type).fill, color: slotPaint(preview.type).ink }}
+              >
+                <span className="marker">{slotPaint(preview.type).marker}</span>
+                <span className="tile-count">up to 1</span>
+              </div>
+            ) : null}
+            {guides.x !== null ? <div className="builder-guide vertical" style={{ left: cellToLayer(guides.x, 0).x }} /> : null}
+            {guides.y !== null ? <div className="builder-guide horizontal" style={{ top: cellToLayer(0, guides.y).y }} /> : null}
+            {marquee ? <div className="builder-marquee" style={{ left: cellToLayer(marquee.x, marquee.y).x, top: cellToLayer(marquee.x, marquee.y).y, width: Math.max(4, marquee.w * 32), height: Math.max(4, marquee.h * 32) }} /> : null}
           </div>
         </div>
         <form className="inspector" aria-label="Hull inspector" onSubmit={(event) => event.preventDefault()}>
@@ -408,11 +756,11 @@ export function HullBuilder(props: { base: string; previewAs: boolean; onOpenDes
                     <input aria-label="Slot required" type="checkbox" checked={slot.required} onChange={(event) => commit({ ...draft, slots: draft.slots.map((item, index) => index === selected ? { ...item, required: event.target.checked } : item) })} />
                     Required
                   </label>
-                  <label>X <input aria-label="Slot x" type="number" step={0.25} value={slot.x} onChange={(event) => commit({ ...draft, slots: draft.slots.map((item, index) => index === selected ? { ...item, x: snap(Number(event.target.value)) } : item) })} /></label>
-                  <label>Y <input aria-label="Slot y" type="number" step={0.25} value={slot.y} onChange={(event) => commit({ ...draft, slots: draft.slots.map((item, index) => index === selected ? { ...item, y: snap(Number(event.target.value)) } : item) })} /></label>
+                  <label>X <input aria-label="Slot x" type="number" step={0.25} value={slot.x} onChange={(event) => commit({ ...draft, slots: draft.slots.map((item, index) => index === selected ? { ...item, x: snapCell(Number(event.target.value)) } : item) })} /></label>
+                  <label>Y <input aria-label="Slot y" type="number" step={0.25} value={slot.y} onChange={(event) => commit({ ...draft, slots: draft.slots.map((item, index) => index === selected ? { ...item, y: snapCell(Number(event.target.value)) } : item) })} /></label>
                   <div className="row-actions">
                     <button type="button" onClick={() => {
-                      commit({ ...draft, slots: [...draft.slots, { ...slot, x: snap(slot.x + 1) }] });
+                      commit({ ...draft, slots: [...draft.slots, { ...slot, x: snapCell(slot.x + 1) }] });
                       setSelected(draft.slots.length);
                     }}>Duplicate</button>
                     <button type="button" onClick={() => {
