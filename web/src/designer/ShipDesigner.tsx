@@ -5,6 +5,8 @@ import { PartIcon } from "../research/icon";
 import { copyDesign, createDesign, deleteDesign, fetchDesigns, fetchHulls, fetchParts, fetchSession, previewDesign, updateDesign, upgradeQuote, type HullCard, type PartCard } from "./api";
 import { DesignList } from "./DesignList";
 import { DesignerToolbar } from "./DesignerToolbar";
+import { ConfirmDialog } from "./Dialog";
+import { HelpSheet } from "./HelpSheet";
 import { clampLeft, clampStats, readLayout, writeLayout, type DesignerLayout } from "./designerLayout";
 import {
   designSignature,
@@ -62,7 +64,8 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   const [partQuery, setPartQuery] = useState("");
   const [showLocked, setShowLocked] = useState(false);
   const [picking, setPicking] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ text: string; level: "ok" | "error" } | null>(null);
+  const [confirm, setConfirm] = useState<{ label: string; message: string; confirmLabel: string; resolve: (ok: boolean) => void } | null>(null);
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState<DragSession | null>(null);
   const [grab, setGrab] = useState<{ partId: string; name: string; slotType: string | null; over: number } | null>(null);
@@ -108,7 +111,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
           await new Promise((resolve) => window.setTimeout(resolve, 400));
         }
       }
-      if (!cancelled) setError(messageOf(reason));
+      if (!cancelled) setNotice({ text: messageOf(reason), level: "error" });
     }
     void load();
     return () => {
@@ -128,7 +131,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
           setAdvice(result.engineAdvice);
         })
         .catch((reason: unknown) => {
-          if (!cancelled) setError(messageOf(reason));
+          if (!cancelled) setNotice({ text: messageOf(reason), level: "error" });
         });
     }, 150);
     return () => {
@@ -182,7 +185,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
         if (!cancelled) setParts(next);
       })
       .catch((reason: unknown) => {
-        if (!cancelled) setError(messageOf(reason));
+        if (!cancelled) setNotice({ text: messageOf(reason), level: "error" });
       });
     return () => {
       cancelled = true;
@@ -218,7 +221,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     setMessages(design.messages);
     setSelectedSlot(null);
     setArmed(null);
-    setError(null);
+    setNotice(null);
     setMenu(null);
     setDetails(null);
   }
@@ -243,9 +246,20 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     setAnnounce("Redid the last change");
   }
 
-  function guard(): boolean {
+  function askConfirm(label: string, message: string, confirmLabel: string): Promise<boolean> {
+    return new Promise((resolve) => {
+      setConfirm({ label, message, confirmLabel, resolve });
+    });
+  }
+
+  function closeConfirm(ok: boolean) {
+    confirm?.resolve(ok);
+    setConfirm(null);
+  }
+
+  async function guard(): Promise<boolean> {
     if (!draft || designSignature(draft) === baseline) return true;
-    return window.confirm("Discard unsaved changes?");
+    return askConfirm("Discard changes", "Discard unsaved changes?", "Discard");
   }
 
   function focusSlot(index: number) {
@@ -396,17 +410,19 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     const current = historyRef.current?.present;
     if (!current || locked) return;
     setBusy(true);
-    setError(null);
+    setNotice(null);
     try {
       const exists = designs.some((design) => design.id === current.id);
       const saved = exists ? await updateDesign(current, base) : await createDesign({ ...current, id: "" }, base);
       const next = await fetchDesigns(kind, base);
       setDesigns(next);
       adopt(saved);
+      setNotice({ text: `Saved ${saved.name}`, level: "ok" });
       setAnnounce(`Saved ${saved.name}`);
     } catch (reason) {
-      setError(messageOf(reason));
-      setAnnounce(messageOf(reason));
+      const text = messageOf(reason);
+      setNotice({ text, level: "error" });
+      setAnnounce(text);
     } finally {
       setBusy(false);
     }
@@ -420,14 +436,14 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   }
 
   async function copy() {
-    if (!draft?.id || !guard()) return;
+    if (!draft?.id || !(await guard())) return;
     setBusy(true);
     try {
       const saved = await copyDesign(draft.id, base);
       setDesigns(await fetchDesigns(kind, base));
       adopt(saved);
     } catch (reason) {
-      setError(messageOf(reason));
+      setNotice({ text: messageOf(reason), level: "error" });
     } finally {
       setBusy(false);
     }
@@ -438,7 +454,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     const summary = designs.find((design) => design.id === draft.id);
     const ships = summary?.existing ?? 0;
     const text = ships > 0 ? `Delete ${draft.name}? This destroys ${ships} ships and recovers no minerals.` : `Delete ${draft.name}?`;
-    if (!window.confirm(text)) return;
+    if (!(await askConfirm("Delete design", text, "Delete"))) return;
     setBusy(true);
     try {
       await deleteDesign(draft.id, ships > 0, base);
@@ -447,7 +463,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
       if (next[0]) adopt(next[0]);
       else setHistory(null);
     } catch (reason) {
-      setError(messageOf(reason));
+      setNotice({ text: messageOf(reason), level: "error" });
     } finally {
       setBusy(false);
     }
@@ -511,6 +527,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
       setHelp(false);
       setMenu(null);
       setDetails(null);
+      setPicking(false);
       return;
     }
     if (grab && hull && draft) {
@@ -637,7 +654,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
           cancelDisabled={busy || !draft}
           copyDisabled={busy || !draft?.id}
           deleteDisabled={busy || !draft?.id}
-          onKind={(next) => { if (guard()) setKind(next); }}
+          onKind={(next) => { void guard().then((ok) => { if (ok) setKind(next); }); }}
           onName={(value) => {
             if (!draft) return;
             commit({ ...draft, name: value }, naming.current);
@@ -648,13 +665,12 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
           onCancel={cancel}
           onCopy={() => void copy()}
           onDelete={() => void remove()}
-          onNew={() => { if (guard()) setPicking(true); }}
+          onNew={() => { void guard().then((ok) => { if (ok) setPicking(true); }); }}
           onPreviewAs={setPreviewAs}
           onToggleBuilder={() => setMode((current) => (current === "design" ? "builder" : "design"))}
           onHelp={() => setHelp(true)}
           onClose={props.onClose}
         />
-        {error ? <p className="banner" role="alert">{error}</p> : null}
         {mode === "builder" && host === "standalone" ? <HullBuilder base={base} previewAs={previewAs} onOpenDesign={() => setMode("design")} /> : (
         <div
           className="designer-grid"
@@ -674,10 +690,10 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                   onHidden={(hidden) => setLayout((current) => ({ ...current, designsHidden: hidden }))}
                   onQuery={setQuery}
                   onSelect={(design) => {
-                    if (guard()) adopt(design);
+                    void guard().then((ok) => { if (ok) adopt(design); });
                   }}
                   onNew={() => {
-                    if (guard()) setPicking(true);
+                    void guard().then((ok) => { if (ok) setPicking(true); });
                   }}
                   onCopy={() => void copy()}
                   onDelete={() => void remove()}
@@ -775,18 +791,21 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                     {details ? <p className="details">{details}</p> : null}
                   </div>
                 </div>
-                <div className={statusOpen ? "status-bar open" : "status-bar"}>
-                  <button type="button" className="status-toggle" aria-expanded={statusOpen} onClick={() => setStatusOpen((current) => !current)}>
-                    {errorCount === 0 && warningCount === 0 ? "No problems" : `${errorCount} error${errorCount === 1 ? "" : "s"}, ${warningCount} warning${warningCount === 1 ? "" : "s"}`}
-                  </button>
-                  <ul className="messages">
-                    {messages.map((message, index) => (
-                      <li key={`${message.code}-${index}`} className={message.level}>{message.level === "error" ? "Error" : "Warning"}: {message.message}</li>
-                    ))}
-                  </ul>
-                </div>
+                <StatusBar
+                  open={statusOpen}
+                  errorCount={errorCount}
+                  warningCount={warningCount}
+                  messages={messages}
+                  notice={notice}
+                  onToggle={() => setStatusOpen((current) => !current)}
+                />
               </>
-            ) : <p>Choose a design or a hull.</p>}
+            ) : (
+              <>
+                <p>Choose a design or a hull.</p>
+                <StatusBar open={false} errorCount={0} warningCount={0} messages={[]} notice={notice} onToggle={() => undefined} />
+              </>
+            )}
           </section>
           <div
             className="splitter"
@@ -882,12 +901,15 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
             }) : null}
           </div>
         ) : null}
-        {help ? (
-          <div className="help" role="dialog" aria-label="Designer help">
-            <h2>Keyboard</h2>
-            <p>Arrows move across the hull. Enter fills the armed part, Space adds one, Shift+Space adds four. Delete clears a slot. Type a number to set the quantity. Ctrl+Z undoes, Ctrl+Shift+Z or Ctrl+Y redoes, Ctrl+S saves. Slash focuses the part search. Esc cancels an armed part.</p>
-            <button type="button" onClick={() => setHelp(false)}>Close</button>
-          </div>
+        {help ? <HelpSheet onClose={() => setHelp(false)} /> : null}
+        {confirm ? (
+          <ConfirmDialog
+            label={confirm.label}
+            message={confirm.message}
+            confirmLabel={confirm.confirmLabel}
+            onConfirm={() => closeConfirm(true)}
+            onCancel={() => closeConfirm(false)}
+          />
         ) : null}
         <div className="sr-only" aria-live="polite">{announce}</div>
       </div>
@@ -995,6 +1017,35 @@ function strip(design: DesignSummary): ShipDesign {
     ownerKind: design.ownerKind,
     obsolete: design.obsolete,
   };
+}
+
+function StatusBar(props: {
+  open: boolean;
+  errorCount: number;
+  warningCount: number;
+  messages: DesignMessage[];
+  notice: { text: string; level: "ok" | "error" } | null;
+  onToggle: () => void;
+}) {
+  return (
+    <div className={props.open ? "status-bar open" : "status-bar"}>
+      <div className="status-line">
+        <button type="button" className="status-toggle" aria-expanded={props.open} onClick={props.onToggle}>
+          {props.errorCount === 0 && props.warningCount === 0 ? "No problems" : `${props.errorCount} error${props.errorCount === 1 ? "" : "s"}, ${props.warningCount} warning${props.warningCount === 1 ? "" : "s"}`}
+        </button>
+        {props.notice ? (
+          <span className={props.notice.level === "error" ? "status-notice error" : "status-notice"} role={props.notice.level === "error" ? "alert" : "status"}>
+            {props.notice.text}
+          </span>
+        ) : null}
+      </div>
+      <ul className="messages">
+        {props.messages.map((message, index) => (
+          <li key={`${message.code}-${index}`} className={message.level}>{message.level === "error" ? "Error" : "Warning"}: {message.message}</li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function messageOf(reason: unknown): string {
