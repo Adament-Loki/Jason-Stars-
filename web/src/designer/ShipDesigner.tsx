@@ -7,21 +7,23 @@ import { DesignList } from "./DesignList";
 import { DesignerToolbar } from "./DesignerToolbar";
 import { clampLeft, clampStats, readLayout, writeLayout, type DesignerLayout } from "./designerLayout";
 import {
-  clickMode,
   designSignature,
+  dragOffMode,
   dropOntoSlot,
   isEngineSlot,
   filled,
   firstOpenSlot,
   freeName,
-  modeLabel,
   moveStack,
+  placementAmount,
+  placementBadge,
   pushHistory,
   withSlot,
   redoHistory,
   removeFromSlot,
   resetHistory,
   slotAcceptsType,
+  spatialNeighbor,
   undoHistory,
   type History,
   type QuantityMode,
@@ -30,7 +32,7 @@ import { HullPicker } from "./HullPicker";
 import { HullSchematic } from "./HullSchematic";
 import { PartList } from "./PartList";
 import { StatsPanel } from "./StatsPanel";
-import { beginDrag, takeSwallowedClick, type DragSession } from "./useDrag";
+import { beginDrag, cancelDrag, takeSwallowedClick, type DragSession } from "./useDrag";
 import { HullBuilder } from "./HullBuilder";
 import "./designer.css";
 
@@ -63,6 +65,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState<DragSession | null>(null);
+  const [grab, setGrab] = useState<{ partId: string; name: string; slotType: string | null; over: number } | null>(null);
   const [announce, setAnnounce] = useState("");
   const [help, setHelp] = useState(false);
   const [details, setDetails] = useState<string | null>(null);
@@ -262,7 +265,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     const slot = hull.slots[index];
     if (!slot) return;
     if (armed) {
-      void place(index, armed, clickMode(slot.type, click.shiftKey, click.ctrlKey));
+      void place(index, armed, click.shiftKey, click.ctrlKey);
       return;
     }
     const fitted = filled(draft.slots, index);
@@ -271,7 +274,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
       removeAt(index, "fill");
       return;
     }
-    if (click.shiftKey) void place(index, fitted.partId, "fill");
+    if (click.shiftKey) void place(index, fitted.partId, false, true);
   }
 
   function choosePart(part: PartCard, modifiers?: { shiftKey: boolean; ctrlKey: boolean }) {
@@ -279,7 +282,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     if (selectedSlot !== null) {
       const slot = hull.slots[selectedSlot];
       if (!slot) return;
-      void place(selectedSlot, part.id, clickMode(slot.type, modifiers?.shiftKey ?? false, modifiers?.ctrlKey ?? false));
+      void place(selectedSlot, part.id, modifiers?.shiftKey ?? false, modifiers?.ctrlKey ?? false);
       setArmed(null);
       return;
     }
@@ -287,7 +290,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
     setAnnounce(part.id === armed ? "Disarmed" : `${part.name} armed`);
   }
 
-  async function place(index: number, partId: string, mode: QuantityMode) {
+  async function place(index: number, partId: string, shift: boolean, ctrl: boolean) {
     const current = historyRef.current?.present;
     const currentHull = hulls.find((item) => item.id === current?.hullId) ?? null;
     if (!current || !currentHull || locked) return;
@@ -303,7 +306,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
       return;
     }
     const latest = historyRef.current?.present ?? current;
-    const slots = dropOntoSlot(latest.slots, index, partId, slot.count, mode);
+    const slots = dropOntoSlot(latest.slots, index, partId, slot.count, shift, ctrl, slot.type);
     commit({ ...latest, slots });
     const quantity = slots.find((item) => item.slotIndex === index)?.quantity ?? 0;
     setSelectedSlot(index);
@@ -341,16 +344,18 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
       setAnnounce(`${part.name} has no open slot`);
       return;
     }
-    await place(index, part.id, "fill");
+    await place(index, part.id, false, false);
   }
 
   async function finishDrag(session: DragSession) {
     const current = historyRef.current?.present;
     if (!current || !hull || locked) return;
     if (session.source.kind === "slot" && session.over === null) {
-      const slots = removeFromSlot(current.slots, session.source.index, session.mode);
+      const sourceSlot = hull.slots[session.source.index];
+      const mode = dragOffMode(sourceSlot?.type ?? "", session.shift, session.ctrl);
+      const slots = removeFromSlot(current.slots, session.source.index, mode);
       commit({ ...current, slots });
-      setAnnounce(session.mode === "fill" ? `Removed ${session.source.name}` : `Removed ${modeLabel(session.mode)} ${session.source.name}`);
+      setAnnounce(mode === "fill" ? `Removed ${session.source.name}` : `Removed from ${session.source.name}`);
       return;
     }
     if (session.over === null) return;
@@ -360,7 +365,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
       return;
     }
     if (session.source.kind === "part") {
-      await place(session.over, session.source.partId, session.mode);
+      await place(session.over, session.source.partId, session.shift, session.ctrl);
       return;
     }
     if (session.source.index === session.over) return;
@@ -491,6 +496,16 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
       return;
     }
     if (event.key === "Escape") {
+      if (drag?.active) {
+        cancelDrag();
+        setDrag(null);
+        return;
+      }
+      if (grab) {
+        setGrab(null);
+        setAnnounce("Cancelled the grab");
+        return;
+      }
       setArmed(null);
       setSelectedSlot(null);
       setHelp(false);
@@ -498,7 +513,42 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
       setDetails(null);
       return;
     }
+    if (grab && hull && draft) {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === "ArrowUp" || event.key === "ArrowDown") {
+        event.preventDefault();
+        const direction = event.key === "ArrowLeft" ? "left" : event.key === "ArrowRight" ? "right" : event.key === "ArrowUp" ? "up" : "down";
+        const positions = hull.layout?.slotPositions ?? hull.slots.map((_, index) => ({ x: index, y: 0 }));
+        const next = nextCompatible(hull, grab.slotType, positions, grab.over, direction);
+        setGrab({ ...grab, over: next });
+        setSelectedSlot(next);
+        setAnnounce(grabAnnouncement(hull, draft.slots, grab, next, event.shiftKey, event.ctrlKey || event.metaKey));
+        return;
+      }
+      if (event.key === "Enter") {
+        event.preventDefault();
+        void place(grab.over, grab.partId, event.shiftKey, event.ctrlKey || event.metaKey);
+        setGrab(null);
+        return;
+      }
+    }
     if (typing) return;
+    if ((event.key === "g" || event.key === "G") && hull) {
+      const host = event.target instanceof HTMLElement ? event.target.closest("[data-part-id]") : null;
+      const partId = host instanceof HTMLElement ? host.dataset.partId : null;
+      const part = parts.find((item) => item.id === partId) ?? catalog.find((item) => item.id === partId);
+      if (!part?.available) return;
+      const positions = hull.layout?.slotPositions ?? hull.slots.map((_, index) => ({ x: index, y: 0 }));
+      const over = firstCompatible(hull, part.slotType, positions);
+      if (over === null) {
+        setAnnounce(`${part.name} has no compatible slot`);
+        return;
+      }
+      event.preventDefault();
+      setGrab({ partId: part.id, name: part.name, slotType: part.slotType, over });
+      setSelectedSlot(over);
+      setAnnounce(grabAnnouncement(hull, draft?.slots ?? [], { partId: part.id, name: part.name }, over, false, false));
+      return;
+    }
     if (event.key === "/") {
       event.preventDefault();
       searchRef.current?.focus();
@@ -650,6 +700,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                     setDetails(text);
                     setAnnounce(text);
                   }}
+                  grabbing={grab !== null}
                   onPointerDown={(part, event) => startPointer({ kind: "part", partId: part.id, name: part.name, slotType: part.slotType }, event)}
                 />
                 <button type="button" className="pane-collapse" onClick={() => setLayout((current) => ({ ...current, leftCollapsed: true }))}>Collapse palette</button>
@@ -688,12 +739,12 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                       spec={spec}
                       selected={selectedSlot}
                       armed={armed}
-                      drag={drag?.active ? { slotType: drag.source.slotType, over: drag.over } : null}
+                      drag={drag?.active ? { slotType: drag.source.slotType, over: drag.over, ghost: ghostCount(draft, hull, drag) } : grab ? { slotType: grab.slotType, over: grab.over, ghost: ghostCount(draft, hull, { source: { kind: "part", partId: grab.partId, name: grab.name, slotType: grab.slotType }, over: grab.over, shift: false, ctrl: false }) } : null}
                       onSelect={chooseSlot}
                       onSlotClick={clickSlot}
-                      onPlace={(index, mode) => {
+                      onPlace={(index, shift, ctrl) => {
                         if (!armed) return;
-                        void place(index, armed, mode);
+                        void place(index, armed, shift, ctrl);
                       }}
                       onQuantity={changeQuantity}
                       onRemove={removeAt}
@@ -768,18 +819,19 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
         {picking ? <HullPicker hulls={hulls} kind={kind} onPick={startFrom} onClose={() => setPicking(false)} /> : null}
         {drag?.active ? (
           <div className="drag-ghost" data-drag-ghost="true" style={{ left: drag.x + 12, top: drag.y + 12 }}>
+            <PartIcon image={catalog.find((item) => item.id === drag.source.partId)?.image} size="sm" />
             <span>{drag.source.name}</span>
-            <span className="ghost-badge">{modeLabel(drag.mode)}</span>
+            <span className="ghost-badge">{ghostBadge(hull, drag)}</span>
           </div>
         ) : null}
         {menu ? (
           <div ref={menuRef} className="context-menu" style={{ left: menuPos.left, top: menuPos.top }} role="menu">
-            <button type="button" role="menuitem" disabled={!menuPart} onClick={() => { if (menuPart) void place(menu.index, menuPart.id, "fill"); setMenu(null); focusSlot(menu.index); }}>Fill</button>
+            <button type="button" role="menuitem" disabled={!menuPart} onClick={() => { if (menuPart) void place(menu.index, menuPart.id, false, true); setMenu(null); focusSlot(menu.index); }}>Fill</button>
             <button type="button" role="menuitem" disabled={!menuPart} onClick={() => { document.getElementById("slot-quantity")?.focus(); setMenu(null); }}>Set quantity…</button>
             <button type="button" role="menuitem" disabled={!menuPart} onClick={() => {
               if (!menuPart || !hull) return;
               const slot = hull.slots[menu.index];
-              if (slot && isEngineSlot(slot.type)) void place(menu.index, menuPart.id, "fill");
+              if (slot && isEngineSlot(slot.type)) void place(menu.index, menuPart.id, false, true);
               else changeQuantity(menu.index, (filled(draft?.slots ?? [], menu.index)?.quantity ?? 0) + 1);
               setMenu(null);
               focusSlot(menu.index);
@@ -843,19 +895,88 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   );
 }
 
-function previewOf(design: ShipDesign, hull: HullCard, session: DragSession): ShipDesign | null {
+function previewOf(design: ShipDesign, hull: HullCard, session: Pick<DragSession, "source" | "over" | "shift" | "ctrl">): ShipDesign | null {
   if (session.over === null) {
     if (session.source.kind !== "slot") return null;
-    return { ...design, slots: removeFromSlot(design.slots, session.source.index, session.mode) };
+    const source = hull.slots[session.source.index];
+    return { ...design, slots: removeFromSlot(design.slots, session.source.index, dragOffMode(source?.type ?? "", session.shift, session.ctrl)) };
   }
   const dest = hull.slots[session.over];
   if (!dest || !slotAcceptsType(dest.type, session.source.slotType)) return null;
   if (session.source.kind === "part") {
-    return { ...design, slots: dropOntoSlot(design.slots, session.over, session.source.partId, dest.count, session.mode) };
+    return { ...design, slots: dropOntoSlot(design.slots, session.over, session.source.partId, dest.count, session.shift, session.ctrl, dest.type) };
   }
   const source = hull.slots[session.source.index];
   if (!source || session.source.index === session.over) return null;
   return { ...design, slots: moveStack(design.slots, session.source.index, session.over, source.count, dest.count) };
+}
+
+function ghostBadge(hull: HullCard | null, session: DragSession): string {
+  if (session.source.kind === "slot" && session.over === null) return "remove";
+  if (!hull || session.over === null) return session.ctrl ? "fill" : session.shift ? "+4" : "+1";
+  const slot = hull.slots[session.over];
+  if (!slot) return "+1";
+  return placementBadge(slot.type, slot.count, session.shift, session.ctrl);
+}
+
+function ghostCount(design: ShipDesign, hull: HullCard, session: Pick<DragSession, "source" | "over" | "shift" | "ctrl">): number | null {
+  if (session.over === null || session.source.kind !== "part") return null;
+  const slot = hull.slots[session.over];
+  if (!slot || !slotAcceptsType(slot.type, session.source.slotType)) return null;
+  const current = filled(design.slots, session.over);
+  return placementAmount({
+    slotType: slot.type,
+    capacity: slot.count,
+    current: current?.quantity ?? 0,
+    samePart: current?.partId === session.source.partId,
+    shift: session.shift,
+    ctrl: session.ctrl,
+  });
+}
+
+function firstCompatible(hull: HullCard, slotType: string | null, positions: { x: number; y: number }[]): number | null {
+  const index = hull.slots.findIndex((slot) => slotAcceptsType(slot.type, slotType));
+  return index >= 0 ? index : null;
+}
+
+function nextCompatible(
+  hull: HullCard,
+  slotType: string | null,
+  positions: { x: number; y: number }[],
+  current: number,
+  direction: "left" | "right" | "up" | "down",
+): number {
+  let cursor = current;
+  for (let step = 0; step < hull.slots.length; step += 1) {
+    const next = spatialNeighbor(positions, cursor, direction);
+    if (next === cursor) return current;
+    cursor = next;
+    if (slotAcceptsType(hull.slots[cursor]?.type ?? "", slotType)) return cursor;
+  }
+  return current;
+}
+
+function grabAnnouncement(
+  hull: HullCard,
+  slots: ShipDesign["slots"],
+  grab: { partId: string; name: string },
+  over: number,
+  shift: boolean,
+  ctrl: boolean,
+): string {
+  const slot = hull.slots[over];
+  if (!slot) return grab.name;
+  const current = filled(slots, over);
+  const quantity = placementAmount({
+    slotType: slot.type,
+    capacity: slot.count,
+    current: current?.quantity ?? 0,
+    samePart: current?.partId === grab.partId,
+    shift,
+    ctrl,
+  });
+  const action = isEngineSlot(slot.type) || ctrl ? `drop fills ${quantity} of ${slot.count}` : `drop adds ${shift ? 4 : 1}: ${quantity} of ${slot.count}`;
+  return `${grab.name} over ${slot.type} slot ${over + 1}, ${action}`;
 }
 
 function strip(design: DesignSummary): ShipDesign {

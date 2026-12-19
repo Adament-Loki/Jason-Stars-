@@ -42,6 +42,38 @@ export function clickMode(slotType: string, shiftKey: boolean, ctrlKey: boolean)
   return quantityMode(shiftKey, ctrlKey);
 }
 
+export type PlacementInput = {
+  slotType: string;
+  capacity: number;
+  current: number;
+  samePart: boolean;
+  shift: boolean;
+  ctrl: boolean;
+};
+
+/** Resulting quantity for a drop, click, double-click, or keyboard placement. */
+export function placementAmount(input: PlacementInput): number {
+  const capacity = Math.max(0, Math.trunc(input.capacity));
+  if (capacity <= 0) return 0;
+  if (isEngineSlot(input.slotType) || input.ctrl) return capacity;
+  const step = input.shift ? 4 : 1;
+  const base = input.samePart ? Math.max(0, Math.trunc(input.current)) : 0;
+  return Math.min(capacity, base + step);
+}
+
+export function placementBadge(slotType: string, capacity: number, shift: boolean, ctrl: boolean): string {
+  if (isEngineSlot(slotType) || ctrl) return `fill ${capacity}`;
+  if (shift) return "+4";
+  return "+1";
+}
+
+/** Plain drag-off removes the stack. Ctrl removes 1 and Shift removes 4 on normal slots. Engine slots always clear. */
+export function dragOffMode(slotType: string, shift: boolean, ctrl: boolean): QuantityMode {
+  if (isEngineSlot(slotType) || (!shift && !ctrl)) return "fill";
+  if (ctrl) return "one";
+  return "four";
+}
+
 export function freeName(base: string, used: readonly string[], max: number): string {
   const trimmed = base.trim().slice(0, max);
   const taken = (name: string) => used.some((other) => other.trim().toLowerCase() === name.trim().toLowerCase());
@@ -81,15 +113,18 @@ export function clampQuantity(capacity: number, quantity: number): number {
   return Math.max(0, Math.min(capacity, Math.trunc(quantity)));
 }
 
-/** Add onto an empty slot or the same part. A different part is replaced and keeps its quantity, clamped. */
-export function dropOntoSlot(slots: DesignSlot[], index: number, partId: string, capacity: number, mode: QuantityMode): DesignSlot[] {
+/** Place a part with the shared placement amount. A different part is replaced by that amount. */
+export function dropOntoSlot(slots: DesignSlot[], index: number, partId: string, capacity: number, shift: boolean, ctrl: boolean, slotType: string): DesignSlot[] {
   const current = filled(slots, index);
-  if (!current?.partId || current.partId === partId) {
-    const base = current?.partId === partId ? current.quantity : 0;
-    const added = mode === "fill" ? capacity : Math.min(capacity, base + (mode === "four" ? 4 : 1));
-    return withSlot(slots, index, partId, added);
-  }
-  return withSlot(slots, index, partId, clampQuantity(capacity, current.quantity));
+  const quantity = placementAmount({
+    slotType,
+    capacity,
+    current: current?.quantity ?? 0,
+    samePart: current?.partId === partId,
+    shift,
+    ctrl,
+  });
+  return withSlot(slots, index, partId, quantity);
 }
 
 export function removeFromSlot(slots: DesignSlot[], index: number, mode: QuantityMode): DesignSlot[] {
