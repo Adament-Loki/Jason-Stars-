@@ -13,8 +13,8 @@ test("compact palette shows at least 16 rows and a stable tooltip", async ({ pag
   await expect(page.locator("button.part-row").first()).toBeVisible();
   await page.getByRole("button", { name: "Rows" }).click();
   await expect(page.getByRole("button", { name: "More categories" })).toBeVisible();
-  await expect(page.getByText("Fits selected slot")).toBeVisible();
-  await expect(page.getByText("Show locked")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Fits selected slot" })).toBeVisible();
+  await expect(page.getByLabel("Show locked")).toBeVisible();
 
   const visible = await page.locator(".part-list ul").evaluate((list) => {
     const bounds = list.getBoundingClientRect();

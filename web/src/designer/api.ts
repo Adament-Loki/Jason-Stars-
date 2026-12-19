@@ -45,6 +45,7 @@ export type PartCard = {
   description: string;
   sortNumber: number;
   headline: string;
+  keyStat?: number | null;
   statRows: StatRow[];
   techLevel: TechLevels;
   missing: Record<string, number>;

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type Ref } from "react";
 import { PartIcon } from "../research/icon";
 import type { PartCard } from "./api";
-import { filterParts, partCategories, type PartSort } from "./partFilter";
+import { filterParts, keyStatValue, partCategories, techLevel, type PartSort, type SortDirection } from "./partFilter";
 import { slotMarker } from "./slotStyle";
 import { placeTooltip } from "./tooltipPlace";
 
@@ -14,6 +14,7 @@ export function PartList(props: {
   showLocked: boolean;
   armed: string | null;
   fitsSlot: boolean;
+  selectedSlot: number | null;
   onQuery: (value: string) => void;
   onShowLocked: (value: boolean) => void;
   onFitsSlot: (value: boolean) => void;
@@ -29,6 +30,8 @@ export function PartList(props: {
   const hoverTimer = useRef(0);
   const [category, setCategory] = useState<string | null>(null);
   const [sort, setSort] = useState<PartSort>("name");
+  const [direction, setDirection] = useState<SortDirection>("asc");
+  const [fitsOverride, setFitsOverride] = useState<boolean | null>(null);
   const [view, setView] = useState<"rows" | "grid">("rows");
   const [tipPart, setTipPart] = useState<PartCard | null>(null);
   const [tipAnchor, setTipAnchor] = useState<DOMRect | null>(null);
@@ -37,26 +40,39 @@ export function PartList(props: {
   const [pinOpen, setPinOpen] = useState(false);
   const [overflowOpen, setOverflowOpen] = useState(false);
   const [visibleChips, setVisibleChips] = useState(99);
-  const shown = filterParts(props.parts, { query: props.query, category, sort });
+  const [ready, setReady] = useState(false);
+  const shown = filterParts(props.parts, { query: props.query, category, sort, direction });
   const categories = partCategories(props.parts);
 
   useEffect(() => {
     const raw = window.localStorage.getItem(STORAGE);
-    if (!raw) return;
+    if (!raw) {
+      setReady(true);
+      return;
+    }
     try {
-      const saved = JSON.parse(raw) as { category?: string | null; sort?: PartSort; showLocked?: boolean; view?: "rows" | "grid" };
+      const saved = JSON.parse(raw) as { category?: string | null; sort?: PartSort; direction?: SortDirection; fitsOverride?: boolean | null; showLocked?: boolean; view?: "rows" | "grid" };
       if (saved.category) setCategory(saved.category);
       if (saved.sort) setSort(saved.sort);
+      if (saved.direction === "asc" || saved.direction === "desc") setDirection(saved.direction);
+      if (saved.fitsOverride === true || saved.fitsOverride === false || saved.fitsOverride === null) setFitsOverride(saved.fitsOverride);
       if (saved.view === "grid" || saved.view === "rows") setView(saved.view);
       if (typeof saved.showLocked === "boolean") props.onShowLocked(saved.showLocked);
     } catch {
       window.localStorage.removeItem(STORAGE);
     }
+    setReady(true);
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE, JSON.stringify({ category, sort, showLocked: props.showLocked, view }));
-  }, [category, sort, props.showLocked, view]);
+    if (!ready) return;
+    window.localStorage.setItem(STORAGE, JSON.stringify({ category, sort, direction, fitsOverride, showLocked: props.showLocked, view }));
+  }, [ready, category, sort, direction, fitsOverride, props.showLocked, view]);
+
+  useEffect(() => {
+    const next = fitsOverride ?? props.selectedSlot !== null;
+    if (next !== props.fitsSlot) props.onFitsSlot(next);
+  }, [fitsOverride, props.selectedSlot, props.fitsSlot, props.onFitsSlot]);
 
   useLayoutEffect(() => {
     const node = chips.current;
@@ -143,13 +159,36 @@ export function PartList(props: {
   return (
     <section className="part-list" aria-label="Components">
       <header className="palette-head">
-        <h2>Components</h2>
-        <select aria-label="Sort parts" value={sort} onChange={(event) => setSort(event.target.value as PartSort)}>
-          <option value="name">Name</option>
-          <option value="mass">Mass</option>
-          <option value="tech">Tech</option>
-          <option value="cost">Cost</option>
-        </select>
+        {view === "rows" ? <h2>Components</h2> : null}
+        {view === "grid" ? (
+          <>
+            <select aria-label="Sort parts" value={sort} onChange={(event) => setSort(event.target.value as PartSort)}>
+              <option value="name">Name</option>
+              <option value="mass">Mass</option>
+              <option value="tech">Tech</option>
+              <option value="cost">Cost</option>
+              <option value="keyStat">Key stat</option>
+            </select>
+            <button type="button" aria-label="Sort direction" onClick={() => setDirection((current) => current === "asc" ? "desc" : "asc")}>{direction === "asc" ? "▴" : "▾"}</button>
+          </>
+        ) : null}
+        <button
+          type="button"
+          className="fits-chip"
+          aria-label="Fits selected slot"
+          aria-pressed={props.fitsSlot}
+          onClick={() => {
+            const next = !props.fitsSlot;
+            setFitsOverride(next);
+            props.onFitsSlot(next);
+          }}
+        >
+          Fits
+        </button>
+        <label className="lock-toggle">
+          <input type="checkbox" aria-label="Show locked" checked={props.showLocked} onChange={(event) => props.onShowLocked(event.target.checked)} />
+          Locked
+        </label>
         <div className="view-toggle" role="group" aria-label="Palette view">
           <button type="button" aria-pressed={view === "rows"} aria-label="Rows" onClick={() => setView("rows")}>≡</button>
           <button type="button" aria-pressed={view === "grid"} aria-label="Grid" onClick={() => setView("grid")}>▦</button>
@@ -191,16 +230,33 @@ export function PartList(props: {
         </div>
       ) : null}
       </div>
-      <div className="filter-row">
-        <label className="lock-toggle">
-          <input type="checkbox" checked={props.fitsSlot} onChange={(event) => props.onFitsSlot(event.target.checked)} />
-          Fits selected slot
-        </label>
-        <label className="lock-toggle">
-          <input type="checkbox" checked={props.showLocked} onChange={(event) => props.onShowLocked(event.target.checked)} />
-          Show locked
-        </label>
-      </div>
+      {view === "rows" ? (
+        <div className="part-columns" role="row">
+          {([
+            ["name", "Name"],
+            ["mass", "Mass"],
+            ["cost", "Cost"],
+            ["tech", "Tech"],
+            ["keyStat", "Key stat"],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-label={`Sort by ${label}`}
+              aria-pressed={sort === key}
+              onClick={() => {
+                if (sort === key) setDirection((current) => current === "asc" ? "desc" : "asc");
+                else {
+                  setSort(key);
+                  setDirection("asc");
+                }
+              }}
+            >
+              {label}{sort === key ? (direction === "asc" ? " ▴" : " ▾") : ""}
+            </button>
+          ))}
+        </div>
+      ) : null}
       <ul ref={list} className={view === "grid" ? "part-grid" : "part-rows"} onKeyDown={move} onScroll={hideTip}>
         {shown.map((part) => (
           <li key={part.id}>
@@ -268,7 +324,8 @@ export function PartList(props: {
 
 function valueOf(part: PartCard, sort: PartSort): string {
   if (sort === "cost") return `Re ${part.discounted.resources}`;
-  if (sort === "tech") return `Tech ${Math.max(0, ...Object.values(part.techLevel))}`;
+  if (sort === "tech") return `Tech ${techLevel(part)}`;
+  if (sort === "keyStat") return String(keyStatValue(part));
   return `${part.mass} kT`;
 }
 
