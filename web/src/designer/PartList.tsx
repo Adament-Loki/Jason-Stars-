@@ -18,7 +18,7 @@ export function PartList(props: {
   onQuery: (value: string) => void;
   onShowLocked: (value: boolean) => void;
   onFitsSlot: (value: boolean) => void;
-  onPick: (part: PartCard) => void;
+  onPick: (part: PartCard, modifiers?: { shiftKey: boolean; ctrlKey: boolean }) => void;
   onFill: (part: PartCard) => void;
   onDetails: (part: PartCard) => void;
   onPointerDown: (part: PartCard, event: ReactPointerEvent<HTMLButtonElement>) => void;
@@ -267,7 +267,7 @@ export function PartList(props: {
               disabled={!part.available}
               onClick={(event) => {
                 if (event.detail > 1) return;
-                props.onPick(part);
+                props.onPick(part, { shiftKey: event.shiftKey, ctrlKey: event.ctrlKey || event.metaKey });
               }}
               onDoubleClick={() => props.onFill(part)}
               onFocus={(event) => scheduleTip(part, event.currentTarget)}

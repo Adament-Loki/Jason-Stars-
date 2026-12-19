@@ -6,6 +6,7 @@ import {
   firstOpenSlot,
   moveStack,
   pushHistory,
+  clickMode,
   quantityMode,
   redoHistory,
   removeFromSlot,
@@ -103,6 +104,15 @@ describe("designer edits", () => {
     named = pushHistory(named, { ...named.present, name: "Sc" }, (left, right) => designSignature(left) === designSignature(right), true);
     assert.equal(named.past.length, 1);
     assert.equal(undoHistory(named).present.name, "Scout");
+  });
+
+  it("fills engine slots on click and uses the modifier on other slots", () => {
+    assert.equal(clickMode("Engine", false, false), "fill");
+    assert.equal(clickMode("ManeuverEngine", true, false), "fill");
+    assert.equal(clickMode("Weapon", false, false), "one");
+    assert.equal(clickMode("Weapon", true, false), "four");
+    assert.equal(clickMode("Weapon", false, true), "fill");
+    assert.equal(clickMode("General", true, true), "fill");
   });
 
   it("moves to the nearest slot in that direction", () => {
