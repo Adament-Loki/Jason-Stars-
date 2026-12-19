@@ -11,7 +11,7 @@ Each step is its own pull request into `feature/ship-designer-ux`. The final cum
 | UX0 setup | `cursor/sdux-00-setup-55bf` | [#62](https://github.com/Adament-Loki/Jason-Stars-/pull/62) | merged |
 | UX1 compact frame | `cursor/sdux-01-compact-frame-55bf` | [#63](https://github.com/Adament-Loki/Jason-Stars-/pull/63) | merged |
 | UX2 compact palette | `cursor/sdux-02-compact-palette-55bf` | [#64](https://github.com/Adament-Loki/Jason-Stars-/pull/64) | merged |
-| UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | | in progress |
+| UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | [#65](https://github.com/Adament-Loki/Jason-Stars-/pull/65) | open |
 | UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | | not started |
 | UX5 drag and drop | `cursor/sdux-05-drag-drop-55bf` | | not started |
 | UX6 dialogs | `cursor/sdux-06-dialogs-55bf` | | not started |
