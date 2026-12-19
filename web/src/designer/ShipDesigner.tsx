@@ -4,6 +4,8 @@ import { ApiError } from "../api";
 import { PartIcon } from "../research/icon";
 import { copyDesign, createDesign, deleteDesign, fetchDesigns, fetchHulls, fetchParts, fetchSession, previewDesign, updateDesign, upgradeQuote, type HullCard, type PartCard } from "./api";
 import { DesignList } from "./DesignList";
+import { DesignerToolbar } from "./DesignerToolbar";
+import { clampLeft, clampStats, readLayout, writeLayout, type DesignerLayout } from "./designerLayout";
 import {
   designSignature,
   dropOntoSlot,
@@ -34,8 +36,9 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   const host = props.host ?? "empire";
   const base = host === "empire" ? "/api/empire/designs" : "/api/designs";
   const [kind, setKind] = useState<"ship" | "starbase">("ship");
-  const [theme, setTheme] = useState<"classic" | "dark">("classic");
   const [designs, setDesigns] = useState<DesignSummary[]>([]);
+  const [layout, setLayout] = useState<DesignerLayout>(() => readLayout());
+  const [statusOpen, setStatusOpen] = useState(false);
   const [hulls, setHulls] = useState<HullCard[]>([]);
   const [parts, setParts] = useState<PartCard[]>([]);
   const [catalog, setCatalog] = useState<PartCard[]>([]);
@@ -65,6 +68,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   const [upgradeFrom, setUpgradeFrom] = useState("");
   const [upgradeText, setUpgradeText] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const dragPane = useRef<"left" | "stats" | null>(null);
   const naming = useRef(false);
   const historyRef = useRef(history);
   historyRef.current = history;
@@ -72,6 +76,10 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   const draft = history?.present ?? null;
   const hull = hulls.find((item) => item.id === draft?.hullId) ?? null;
   const locked = designs.find((design) => design.id === draft?.id)?.locked === true;
+
+  useEffect(() => {
+    writeLayout(layout);
+  }, [layout]);
 
   useEffect(() => {
     let cancelled = false;
@@ -483,103 +491,145 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   }
 
   const menuPart = menu && draft ? catalog.find((item) => item.id === filled(draft.slots, menu.index)?.partId) : undefined;
+  const errorCount = messages.filter((message) => message.level === "error").length;
+  const warningCount = messages.filter((message) => message.level === "warning").length;
+  const leftWidth = layout.leftCollapsed ? 40 : layout.left;
+  const statsWidth = layout.statsCollapsed ? 40 : layout.stats;
+
+  function startSplit(which: "left" | "stats", event: ReactPointerEvent<HTMLDivElement>) {
+    event.preventDefault();
+    const startX = event.clientX;
+    const start = which === "left" ? layout.left : layout.stats;
+    dragPane.current = which;
+    function move(next: PointerEvent) {
+      const delta = next.clientX - startX;
+      setLayout((current) => which === "left"
+        ? { ...current, left: clampLeft(start + delta), leftCollapsed: false }
+        : { ...current, stats: clampStats(start - delta), statsCollapsed: false });
+    }
+    function up() {
+      dragPane.current = null;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    }
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }
 
   return (
-    <div className={`designer ${theme}`} data-host={host} data-ship-cap={session?.shipCap ?? ""} onKeyDown={onKey}>
+    <div className="designer" data-host={host} data-ship-cap={session?.shipCap ?? ""} onKeyDown={onKey}>
       <div className="designer-frame">
-        <header className="designer-title">
-          <h1>Ship & Starbase Designer</h1>
-          <div className="title-actions">
-            <button type="button" aria-pressed={kind === "ship"} onClick={() => guard() && setKind("ship")}>Ships</button>
-            <button type="button" aria-pressed={kind === "starbase"} onClick={() => guard() && setKind("starbase")}>Starbases</button>
-            <button type="button" onClick={() => setTheme((current) => (current === "classic" ? "dark" : "classic"))}>
-              {theme === "classic" ? "Dark" : "Classic"}
-            </button>
-            {host === "standalone" && session?.hullBuilder ? (
-              <button type="button" aria-pressed={mode === "builder"} onClick={() => setMode((current) => (current === "design" ? "builder" : "design"))}>
-                {mode === "design" ? "Hull Builder" : "Design"}
-              </button>
-            ) : null}
-            {host === "standalone" ? (
-              <label className="preview-as">
-                <input type="checkbox" checked={previewAs} onChange={(event) => setPreviewAs(event.target.checked)} />
-                Preview as
-              </label>
-            ) : null}
-            <button type="button" onClick={() => setHelp(true)}>Help</button>
-            <button type="button" onClick={props.onClose}>Close</button>
-          </div>
-        </header>
+        <DesignerToolbar
+          kind={kind}
+          host={host}
+          hullBuilder={session?.hullBuilder === true}
+          builder={mode === "builder"}
+          previewAs={previewAs}
+          name={draft?.name ?? ""}
+          nameDisabled={!draft || locked}
+          saveDisabled={busy || locked || !draft || messages.some((message) => message.level === "error")}
+          saveLabel={locked ? "Locked" : "Save"}
+          cancelDisabled={busy || !draft}
+          copyDisabled={busy || !draft?.id}
+          deleteDisabled={busy || !draft?.id}
+          onKind={(next) => { if (guard()) setKind(next); }}
+          onName={(value) => {
+            if (!draft) return;
+            commit({ ...draft, name: value }, naming.current);
+            naming.current = true;
+          }}
+          onNameBlur={() => { naming.current = false; }}
+          onSave={() => void save()}
+          onCancel={cancel}
+          onCopy={() => void copy()}
+          onDelete={() => void remove()}
+          onNew={() => { if (guard()) setPicking(true); }}
+          onPreviewAs={setPreviewAs}
+          onToggleBuilder={() => setMode((current) => (current === "design" ? "builder" : "design"))}
+          onHelp={() => setHelp(true)}
+          onClose={props.onClose}
+        />
         {error ? <p className="banner" role="alert">{error}</p> : null}
         {mode === "builder" && host === "standalone" ? <HullBuilder base={base} previewAs={previewAs} onOpenDesign={() => setMode("design")} /> : (
-        <div className="designer-grid">
-          <div className="designer-side">
-            <DesignList
-              designs={designs}
-              limit={kind === "ship" ? session?.shipCap ?? 0 : session?.starbaseCap ?? 0}
-              selectedId={draft?.id ?? ""}
-              query={query}
-              onQuery={setQuery}
-              onSelect={(design) => {
-                if (guard()) adopt(design);
-              }}
-              onNew={() => {
-                if (guard()) setPicking(true);
-              }}
-              onCopy={() => void copy()}
-              onDelete={() => void remove()}
-            />
-            <PartList
-              parts={parts}
-              query={partQuery}
-              showLocked={showLocked}
-              fitsSlot={fitsSlot}
-              armed={armed}
-              searchRef={searchRef}
-              onQuery={setPartQuery}
-              onShowLocked={setShowLocked}
-              onFitsSlot={setFitsSlot}
-              onPick={choosePart}
-              onFill={(part) => void fillFirst(part)}
-              onDetails={(part) => {
-                const text = `${part.name}. ${part.description}`;
-                setDetails(text);
-                setAnnounce(text);
-              }}
-              onPointerDown={(part, event) => startPointer({ kind: "part", partId: part.id, name: part.name, slotType: part.slotType }, event)}
-            />
+        <div
+          className="designer-grid"
+          style={{ gridTemplateColumns: `${leftWidth}px 6px minmax(0, 1fr) 6px ${statsWidth}px` }}
+        >
+          <div className={layout.leftCollapsed ? "designer-side collapsed" : "designer-side"}>
+            {layout.leftCollapsed ? (
+              <button type="button" className="pane-expand" onClick={() => setLayout((current) => ({ ...current, leftCollapsed: false }))}>Show palette</button>
+            ) : (
+              <>
+                <DesignList
+                  designs={designs}
+                  limit={kind === "ship" ? session?.shipCap ?? 0 : session?.starbaseCap ?? 0}
+                  selectedId={draft?.id ?? ""}
+                  query={query}
+                  hidden={layout.designsHidden}
+                  onHidden={(hidden) => setLayout((current) => ({ ...current, designsHidden: hidden }))}
+                  onQuery={setQuery}
+                  onSelect={(design) => {
+                    if (guard()) adopt(design);
+                  }}
+                  onNew={() => {
+                    if (guard()) setPicking(true);
+                  }}
+                  onCopy={() => void copy()}
+                  onDelete={() => void remove()}
+                />
+                <PartList
+                  parts={parts}
+                  query={partQuery}
+                  showLocked={showLocked}
+                  fitsSlot={fitsSlot}
+                  armed={armed}
+                  searchRef={searchRef}
+                  onQuery={setPartQuery}
+                  onShowLocked={setShowLocked}
+                  onFitsSlot={setFitsSlot}
+                  onPick={choosePart}
+                  onFill={(part) => void fillFirst(part)}
+                  onDetails={(part) => {
+                    const text = `${part.name}. ${part.description}`;
+                    setDetails(text);
+                    setAnnounce(text);
+                  }}
+                  onPointerDown={(part, event) => startPointer({ kind: "part", partId: part.id, name: part.name, slotType: part.slotType }, event)}
+                />
+                <button type="button" className="pane-collapse" onClick={() => setLayout((current) => ({ ...current, leftCollapsed: true }))}>Collapse palette</button>
+              </>
+            )}
           </div>
+          <div
+            className="splitter"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize palette"
+            aria-valuenow={leftWidth}
+            tabIndex={0}
+            onPointerDown={(event) => startSplit("left", event)}
+            onDoubleClick={() => setLayout((current) => ({ ...current, leftCollapsed: !current.leftCollapsed }))}
+            onKeyDown={(event) => {
+              if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+              event.preventDefault();
+              const step = event.key === "ArrowRight" ? 8 : -8;
+              setLayout((current) => ({ ...current, left: clampLeft(current.left + step), leftCollapsed: false }));
+            }}
+          />
           <section className="view" aria-label="Design">
             {draft && hull ? (
               <>
-                <div className="view-top">
-                  <PartIcon image={hull.image} size="tile" category={hull.category} />
-                  <label>
-                    Name
-                    <input
-                      aria-label="Design name"
-                      value={draft.name}
-                      disabled={locked}
-                      onChange={(event) => {
-                        commit({ ...draft, name: event.target.value }, naming.current);
-                        naming.current = true;
-                      }}
-                      onBlur={() => {
-                        naming.current = false;
-                      }}
-                    />
-                  </label>
-                  <button type="button" onClick={() => void save()} disabled={busy || locked || messages.some((message) => message.level === "error")}>{locked ? "Locked" : "Save"}</button>
-                  <button type="button" onClick={cancel} disabled={busy}>Cancel</button>
-                </div>
                 <div className="view-body">
                   <div className="schematic-column">
+                    <div className="view-top">
+                      <PartIcon image={hull.image} size="tile" category={hull.category} />
+                      <span>{hull.name}</span>
+                    </div>
                     <HullSchematic
                       hull={hull}
                       slots={draft.slots}
                       parts={catalog}
                       spec={spec}
-                      theme={theme}
                       selected={selectedSlot}
                       armed={armed}
                       drag={drag?.active ? { slotType: drag.source.slotType, over: drag.over } : null}
@@ -614,17 +664,47 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
                     ) : null}
                     {upgradeText ? <p className="details">{upgradeText}</p> : null}
                     {details ? <p className="details">{details}</p> : null}
-                    <ul className="messages">
-                      {messages.map((message, index) => (
-                        <li key={`${message.code}-${index}`} className={message.level}>{message.level === "error" ? "Error" : "Warning"}: {message.message}</li>
-                      ))}
-                    </ul>
                   </div>
-                  <StatsPanel spec={spec} ghost={ghost} advice={spec?.isStarbase ? null : advice} />
+                </div>
+                <div className={statusOpen ? "status-bar open" : "status-bar"}>
+                  <button type="button" className="status-toggle" aria-expanded={statusOpen} onClick={() => setStatusOpen((current) => !current)}>
+                    {errorCount === 0 && warningCount === 0 ? "No problems" : `${errorCount} error${errorCount === 1 ? "" : "s"}, ${warningCount} warning${warningCount === 1 ? "" : "s"}`}
+                  </button>
+                  <ul className="messages">
+                    {messages.map((message, index) => (
+                      <li key={`${message.code}-${index}`} className={message.level}>{message.level === "error" ? "Error" : "Warning"}: {message.message}</li>
+                    ))}
+                  </ul>
                 </div>
               </>
             ) : <p>Choose a design or a hull.</p>}
           </section>
+          <div
+            className="splitter"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize stats"
+            aria-valuenow={statsWidth}
+            tabIndex={0}
+            onPointerDown={(event) => startSplit("stats", event)}
+            onDoubleClick={() => setLayout((current) => ({ ...current, statsCollapsed: !current.statsCollapsed }))}
+            onKeyDown={(event) => {
+              if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+              event.preventDefault();
+              const step = event.key === "ArrowLeft" ? 8 : -8;
+              setLayout((current) => ({ ...current, stats: clampStats(current.stats + step), statsCollapsed: false }));
+            }}
+          />
+          <div className={layout.statsCollapsed ? "stats-pane collapsed" : "stats-pane"}>
+            {layout.statsCollapsed ? (
+              <button type="button" className="pane-expand" onClick={() => setLayout((current) => ({ ...current, statsCollapsed: false }))}>Show stats</button>
+            ) : (
+              <>
+                <button type="button" className="pane-collapse" onClick={() => setLayout((current) => ({ ...current, statsCollapsed: true }))}>Collapse stats</button>
+                <StatsPanel spec={spec} ghost={ghost} advice={spec?.isStarbase ? null : advice} />
+              </>
+            )}
+          </div>
         </div>
         )}
         {picking ? <HullPicker hulls={hulls} kind={kind} onPick={startFrom} onClose={() => setPicking(false)} /> : null}

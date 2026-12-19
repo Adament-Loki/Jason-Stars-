@@ -8,8 +8,8 @@ Each step is its own pull request into `feature/ship-designer-ux`. The final cum
 
 | Step | Branch | PR | Status |
 | --- | --- | --- | --- |
-| UX0 setup | `cursor/sdux-00-setup-55bf` | [#62](https://github.com/Adament-Loki/Jason-Stars-/pull/62) | open |
-| UX1 compact frame | `cursor/sdux-01-compact-frame-55bf` | | not started |
+| UX0 setup | `cursor/sdux-00-setup-55bf` | [#62](https://github.com/Adament-Loki/Jason-Stars-/pull/62) | merged |
+| UX1 compact frame | `cursor/sdux-01-compact-frame-55bf` | | in progress |
 | UX2 compact palette | `cursor/sdux-02-compact-palette-55bf` | | not started |
 | UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | | not started |
 | UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | | not started |
@@ -41,6 +41,14 @@ ASSUMPTION: `web/e2e/sdux-baseline.spec.ts` records page scroll size and the cou
 ASSUMPTION: UX0 does not change designer or Hull Builder behavior. The baseline is the designer on `main` at `bbc0a40`.
 
 ASSUMPTION: The baseline spec creates `/opt/cursor/artifacts` when it is missing, so the same spec can run in CI.
+
+ASSUMPTION: UX1 moves Help, Close, Preview as, and Hull Builder into the toolbar overflow menu named More. Existing specs that clicked those controls now open More first.
+
+ASSUMPTION: The designer frame uses the full window width. The earlier 1440 px cap is gone so the three panes can fit at 1280×720.
+
+ASSUMPTION: A saved Classic or Dark choice was never written by this designer. UX1 still clears `designer.theme` if that key is present.
+
+ASSUMPTION: Clicking a validation message does not focus a slot today, so the status bar only expands the message list.
 
 ## Baseline at 1280×720
 

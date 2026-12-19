@@ -3,7 +3,8 @@ import { openDesigner } from "./designer-helpers";
 
 test("a palette drag snaps a slot onto the hull canvas", async ({ page }) => {
   await openDesigner(page);
-  await page.getByRole("button", { name: "Hull Builder" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Hull Builder" }).click();
   await expect(page.getByRole("region", { name: "Hull Builder" })).toBeVisible();
   await expect(page.getByText("Hull needs at least one slot.")).toBeVisible();
   const canvas = page.locator("[data-builder-canvas]");

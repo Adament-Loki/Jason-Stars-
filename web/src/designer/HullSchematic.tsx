@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import type { DesignSlot, DesignSpec } from "@jason-stars/contracts";
 import { PartIcon } from "../research/icon";
 import type { HullCard, PartCard } from "./api";
@@ -10,7 +10,6 @@ export function HullSchematic(props: {
   slots: DesignSlot[];
   parts: PartCard[];
   spec: DesignSpec | null;
-  theme: "classic" | "dark";
   selected: number | null;
   armed: string | null;
   drag: { slotType: string | null; over: number | null } | null;
@@ -22,12 +21,26 @@ export function HullSchematic(props: {
   onContext: (index: number, x: number, y: number) => void;
 }) {
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
+  const wrap = useRef<HTMLDivElement>(null);
   const digits = useRef("");
   const digitTimer = useRef(0);
   const layout = props.hull.layout;
   const positions = layout?.slotPositions ?? props.hull.slots.map((_, index) => ({ x: index, y: 0 }));
   const bounds = measure(positions, layout?.cargo ?? null, layout?.spaceDock ?? null);
-  const tile = Math.max(48, Math.min(80, Math.floor(520 / Math.max(bounds.width, 1))));
+  const [tile, setTile] = useState(48);
+
+  useEffect(() => {
+    const node = wrap.current;
+    if (!node) return;
+    const observer = new ResizeObserver(() => {
+      const width = Math.max(1, node.clientWidth - 8);
+      const height = Math.max(1, node.clientHeight - 8);
+      const next = Math.floor(Math.min(width / Math.max(bounds.width, 1), height / Math.max(bounds.height, 1)));
+      setTile(Math.max(40, Math.min(80, next)));
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [bounds.width, bounds.height]);
   const selected = props.selected === null ? null : props.slots.find((slot) => slot.slotIndex === props.selected) ?? null;
   const capacity = props.selected === null ? 0 : props.hull.slots[props.selected]?.count ?? 0;
 
@@ -86,7 +99,7 @@ export function HullSchematic(props: {
   }
 
   return (
-    <div className="schematic-wrap">
+    <div className="schematic-wrap" ref={wrap}>
       <div
         className="schematic"
         role="grid"
@@ -96,15 +109,15 @@ export function HullSchematic(props: {
         onKeyDown={onKey}
       >
         {layout?.cargo ? (
-          <div className="area" data-area="cargo" style={boxStyle(layout.cargo, bounds, tile, slotPaint("Cargo", props.theme))}>
-            <span className="marker">{slotPaint("Cargo", props.theme).marker}</span>
+          <div className="area" data-area="cargo" style={boxStyle(layout.cargo, bounds, tile, slotPaint("Cargo"))}>
+            <span className="marker">{slotPaint("Cargo").marker}</span>
             <span>Cargo</span>
             <span>{formatKt(props.spec?.cargo ?? 0)}</span>
           </div>
         ) : null}
         {layout?.spaceDock ? (
-          <div className={`area${layout.spaceDock.round ? " round" : ""}`} data-area="dock" style={boxStyle(layout.spaceDock, bounds, tile, slotPaint("SpaceDock", props.theme))}>
-            <span className="marker">{slotPaint("SpaceDock", props.theme).marker}</span>
+          <div className={`area${layout.spaceDock.round ? " round" : ""}`} data-area="dock" style={boxStyle(layout.spaceDock, bounds, tile, slotPaint("SpaceDock"))}>
+            <span className="marker">{slotPaint("SpaceDock").marker}</span>
             <span>Space Dock</span>
             <span>{dockText(props.spec?.utility.dockCapacity ?? null)}</span>
           </div>
@@ -113,7 +126,7 @@ export function HullSchematic(props: {
           const point = positions[index] ?? { x: index, y: 0 };
           const filled = props.slots.find((item) => item.slotIndex === index && item.partId && item.quantity > 0);
           const part = filled?.partId ? props.parts.find((item) => item.id === filled.partId) : undefined;
-          const paint = slotPaint(slot.type, props.theme);
+          const paint = slotPaint(slot.type);
           const accepts = props.drag ? slotAcceptsType(slot.type, props.drag.slotType) : false;
           const className = [
             "tile",
