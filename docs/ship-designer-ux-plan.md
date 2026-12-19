@@ -9,8 +9,8 @@ Each step is its own pull request into `feature/ship-designer-ux`. The final cum
 | Step | Branch | PR | Status |
 | --- | --- | --- | --- |
 | UX0 setup | `cursor/sdux-00-setup-55bf` | [#62](https://github.com/Adament-Loki/Jason-Stars-/pull/62) | merged |
-| UX1 compact frame | `cursor/sdux-01-compact-frame-55bf` | [#63](https://github.com/Adament-Loki/Jason-Stars-/pull/63) | open |
-| UX2 compact palette | `cursor/sdux-02-compact-palette-55bf` | | not started |
+| UX1 compact frame | `cursor/sdux-01-compact-frame-55bf` | [#63](https://github.com/Adament-Loki/Jason-Stars-/pull/63) | merged |
+| UX2 compact palette | `cursor/sdux-02-compact-palette-55bf` | | in progress |
 | UX3 sorting and filters | `cursor/sdux-03-sorting-55bf` | | not started |
 | UX4 slot actions | `cursor/sdux-04-slot-actions-55bf` | | not started |
 | UX5 drag and drop | `cursor/sdux-05-drag-drop-55bf` | | not started |
@@ -49,6 +49,12 @@ ASSUMPTION: The designer frame uses the full window width. The earlier 1440 px c
 ASSUMPTION: A saved Classic or Dark choice was never written by this designer. UX1 still clears `designer.theme` if that key is present.
 
 ASSUMPTION: Clicking a validation message does not focus a slot today, so the status bar only expands the message list.
+
+ASSUMPTION: UX2 keeps the Sort control on the Components header so "Fits selected slot" and "Show locked" stay on one 24 px row. The select keeps the accessible name "Sort parts".
+
+ASSUMPTION: Grid tiles show the part name, and rows keep the existing headline so `designer.spec.ts` can still find `Laser ·`.
+
+ASSUMPTION: A category that does not fit on the chip row moves into the More categories menu. The menu opens below the chip row.
 
 ## Baseline at 1280×720
 
