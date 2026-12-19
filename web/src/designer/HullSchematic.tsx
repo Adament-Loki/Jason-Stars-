@@ -1,33 +1,71 @@
-import { useRef, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import type { DesignSlot, DesignSpec } from "@jason-stars/contracts";
 import { PartIcon } from "../research/icon";
 import type { HullCard, PartCard } from "./api";
 import { slotAcceptsType, spatialNeighbor, type QuantityMode } from "./edits";
 import { dockText, formatKt, slotPaint } from "./slotStyle";
 
+export type SlotClick = { shiftKey: boolean; ctrlKey: boolean };
+
 export function HullSchematic(props: {
   hull: HullCard;
   slots: DesignSlot[];
   parts: PartCard[];
   spec: DesignSpec | null;
-  theme: "classic" | "dark";
   selected: number | null;
   armed: string | null;
-  drag: { slotType: string | null; over: number | null } | null;
+  drag: { slotType: string | null; over: number | null; ghost: number | null } | null;
   onSelect: (index: number) => void;
-  onPlace: (index: number, mode: QuantityMode) => void;
+  onSlotClick: (index: number, click: SlotClick) => void;
+  onPlace: (index: number, shift: boolean, ctrl: boolean) => void;
   onQuantity: (index: number, quantity: number, coalesce?: boolean) => void;
   onRemove: (index: number, mode: QuantityMode) => void;
   onSlotPointerDown: (index: number, event: ReactPointerEvent<HTMLButtonElement>) => void;
   onContext: (index: number, x: number, y: number) => void;
 }) {
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
+  const wrap = useRef<HTMLDivElement>(null);
   const digits = useRef("");
   const digitTimer = useRef(0);
   const layout = props.hull.layout;
   const positions = layout?.slotPositions ?? props.hull.slots.map((_, index) => ({ x: index, y: 0 }));
   const bounds = measure(positions, layout?.cargo ?? null, layout?.spaceDock ?? null);
-  const tile = Math.max(48, Math.min(80, Math.floor(520 / Math.max(bounds.width, 1))));
+  const [tile, setTile] = useState(48);
+  const propsRef = useRef(props);
+  propsRef.current = props;
+
+  useEffect(() => {
+    const node = wrap.current;
+    if (!node) return;
+    const observer = new ResizeObserver(() => {
+      const width = Math.max(1, node.clientWidth - 8);
+      const height = Math.max(1, node.clientHeight - 8);
+      const next = Math.floor(Math.min(width / Math.max(bounds.width, 1), height / Math.max(bounds.height, 1)));
+      setTile(Math.max(40, Math.min(80, next)));
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [bounds.width, bounds.height]);
+
+  useEffect(() => {
+    const nodes = buttons.current.filter((node): node is HTMLButtonElement => node !== null);
+    const onWheel = (event: WheelEvent) => {
+      const node = event.currentTarget;
+      if (!(node instanceof HTMLElement)) return;
+      const index = Number(node.dataset.slotIndex);
+      const current = propsRef.current;
+      const fitted = current.slots.find((slot) => slot.slotIndex === index && slot.partId && slot.quantity > 0);
+      if (!fitted) return;
+      event.preventDefault();
+      current.onSelect(index);
+      const step = event.shiftKey ? 4 : 1;
+      current.onQuantity(index, fitted.quantity + (event.deltaY < 0 ? step : -step));
+    };
+    for (const node of nodes) node.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      for (const node of nodes) node.removeEventListener("wheel", onWheel);
+    };
+  }, [props.hull.id, props.hull.slots.length]);
   const selected = props.selected === null ? null : props.slots.find((slot) => slot.slotIndex === props.selected) ?? null;
   const capacity = props.selected === null ? 0 : props.hull.slots[props.selected]?.count ?? 0;
 
@@ -46,14 +84,9 @@ export function HullSchematic(props: {
       focusSlot(spatialNeighbor(positions, current, direction));
       return;
     }
-    if (event.key === "Enter") {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      props.onPlace(current, "fill");
-      return;
-    }
-    if (event.key === " ") {
-      event.preventDefault();
-      props.onPlace(current, event.shiftKey ? "four" : "one");
+      props.onPlace(current, event.shiftKey, event.ctrlKey || event.metaKey);
       return;
     }
     if (event.key === "Delete" || event.key === "Backspace") {
@@ -86,7 +119,8 @@ export function HullSchematic(props: {
   }
 
   return (
-    <div className="schematic-wrap">
+    <>
+    <div className="schematic-wrap" ref={wrap}>
       <div
         className="schematic"
         role="grid"
@@ -96,15 +130,15 @@ export function HullSchematic(props: {
         onKeyDown={onKey}
       >
         {layout?.cargo ? (
-          <div className="area" data-area="cargo" style={boxStyle(layout.cargo, bounds, tile, slotPaint("Cargo", props.theme))}>
-            <span className="marker">{slotPaint("Cargo", props.theme).marker}</span>
+          <div className="area" data-area="cargo" style={boxStyle(layout.cargo, bounds, tile, slotPaint("Cargo"))}>
+            <span className="marker">{slotPaint("Cargo").marker}</span>
             <span>Cargo</span>
             <span>{formatKt(props.spec?.cargo ?? 0)}</span>
           </div>
         ) : null}
         {layout?.spaceDock ? (
-          <div className={`area${layout.spaceDock.round ? " round" : ""}`} data-area="dock" style={boxStyle(layout.spaceDock, bounds, tile, slotPaint("SpaceDock", props.theme))}>
-            <span className="marker">{slotPaint("SpaceDock", props.theme).marker}</span>
+          <div className={`area${layout.spaceDock.round ? " round" : ""}`} data-area="dock" style={boxStyle(layout.spaceDock, bounds, tile, slotPaint("SpaceDock"))}>
+            <span className="marker">{slotPaint("SpaceDock").marker}</span>
             <span>Space Dock</span>
             <span>{dockText(props.spec?.utility.dockCapacity ?? null)}</span>
           </div>
@@ -113,7 +147,7 @@ export function HullSchematic(props: {
           const point = positions[index] ?? { x: index, y: 0 };
           const filled = props.slots.find((item) => item.slotIndex === index && item.partId && item.quantity > 0);
           const part = filled?.partId ? props.parts.find((item) => item.id === filled.partId) : undefined;
-          const paint = slotPaint(slot.type, props.theme);
+          const paint = slotPaint(slot.type);
           const accepts = props.drag ? slotAcceptsType(slot.type, props.drag.slotType) : false;
           const className = [
             "tile",
@@ -144,42 +178,69 @@ export function HullSchematic(props: {
                 ["--tile-fill" as string]: paint.fill,
                 color: paint.ink,
               }}
-              onClick={() => props.onSelect(index)}
+              onClick={(event) => props.onSlotClick(index, { shiftKey: event.shiftKey, ctrlKey: event.ctrlKey || event.metaKey })}
               onPointerDown={(event) => props.onSlotPointerDown(index, event)}
               onContextMenu={(event) => {
                 event.preventDefault();
                 props.onContext(index, event.clientX, event.clientY);
               }}
-              onWheel={(event) => {
-                if (props.selected !== index || !filled) return;
-                event.preventDefault();
-                props.onQuantity(index, filled.quantity + (event.deltaY < 0 ? 1 : -1));
-              }}
             >
+              {filled && tile >= 56 ? (
+                <>
+                  <span
+                    className="tile-step minus"
+                    role="button"
+                    aria-label={`Remove one from ${slot.type} slot`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      props.onQuantity(index, filled.quantity - 1);
+                    }}
+                  >−</span>
+                  <span
+                    className="tile-step plus"
+                    role="button"
+                    aria-label={`Add one to ${slot.type} slot`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      props.onQuantity(index, filled.quantity + 1);
+                    }}
+                  >+</span>
+                </>
+              ) : null}
               <span className="marker">{paint.marker}</span>
               {part ? <PartIcon image={part.image} size="tile" category={part.category} /> : null}
               <span className={slot.required && !filled ? "tile-count need" : "tile-count"}>
-                {filled ? `${filled.quantity} of ${slot.count}` : slot.required ? `needs ${slot.count}` : `up to ${slot.count}`}
+                {props.drag?.over === index && props.drag.ghost !== null ? `${props.drag.ghost} of ${slot.count}` : filled ? `${filled.quantity} of ${slot.count}` : slot.required ? `needs ${slot.count}` : `up to ${slot.count}`}
               </span>
             </button>
           );
         })}
       </div>
-      {selected?.partId && props.selected !== null ? (
-        <div className="qty" aria-label="Quantity">
-          <button type="button" onClick={() => props.onQuantity(props.selected!, selected.quantity - 1)}>-</button>
-          <input
-            aria-label="Quantity"
-            inputMode="numeric"
-            value={selected.quantity}
-            onChange={(event) => props.onQuantity(props.selected!, Number(event.target.value))}
-          />
-          <button type="button" onClick={() => props.onQuantity(props.selected!, selected.quantity + 1)}>+</button>
-          <span>of {capacity}</span>
-        </div>
-      ) : null}
-      {props.armed ? <p className="armed">Click a highlighted slot to fill it. Enter fills, Space adds one, Shift+Space adds four.</p> : null}
     </div>
+      <div className="slot-bar" aria-label="Slot bar">
+        {selected?.partId && props.selected !== null ? (
+          <>
+            <span>{props.hull.slots[props.selected]?.type}</span>
+            <span>{props.parts.find((item) => item.id === selected.partId)?.name ?? selected.partId}</span>
+            <button type="button" aria-label="Decrease quantity" onClick={() => props.onQuantity(props.selected!, selected.quantity - 1)}>−</button>
+            <input
+              id="slot-quantity"
+              aria-label="Quantity"
+              inputMode="numeric"
+              value={selected.quantity}
+              onChange={(event) => props.onQuantity(props.selected!, Number(event.target.value))}
+            />
+            <button type="button" aria-label="Increase quantity" onClick={() => props.onQuantity(props.selected!, selected.quantity + 1)}>+</button>
+            <span>of {capacity}</span>
+            <button type="button" onClick={() => props.onQuantity(props.selected!, capacity)}>Fill</button>
+            <button type="button" onClick={() => props.onRemove(props.selected!, "fill")}>Remove</button>
+          </>
+        ) : (
+          <span className="slot-bar-hint">{props.selected === null ? "Select a slot" : "Empty slot"}</span>
+        )}
+      </div>
+      {props.armed ? <p className="armed">Click a slot to place the armed part. Engine slots fill. Shift adds four. Ctrl fills.</p> : null}
+    </>
   );
 }
 

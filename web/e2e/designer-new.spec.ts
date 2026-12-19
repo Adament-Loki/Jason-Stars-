@@ -3,7 +3,7 @@ import { openDesigner } from "./designer-helpers";
 
 test("new design asks for a hull and a free name", async ({ page }) => {
   await openDesigner(page);
-  const button = page.getByRole("button", { name: "New design..." });
+  const button = page.locator(".designer-toolbar").getByRole("button", { name: "New design..." });
   await expect(button).toHaveAttribute("title", "Start a design from a hull");
   await button.click();
   await page.getByLabel("Search hulls").fill("Scout");

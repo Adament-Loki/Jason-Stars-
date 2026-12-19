@@ -167,6 +167,7 @@ export function createDesignStore(
           description: brief.description,
           sortNumber: brief.sortNumber,
           headline: brief.headline,
+          keyStat: partKeyStat(part),
           statRows: brief.statRows,
           techLevel: brief.techLevel,
           missing: access.missing,
@@ -548,4 +549,26 @@ function readDesign(body: unknown, id: string): { ok: true; value: ShipDesign } 
       obsolete: false,
     },
   };
+}
+
+const KEY_STAT: Record<string, string> = {
+  Engine: "idealSpeed",
+  BeamWeapon: "power",
+  Torpedo: "power",
+  Shield: "shield",
+  Armor: "armor",
+  Scanner: "scanRange",
+  Electrical: "cloakUnits",
+  Mechanical: "cargoBonus",
+  Bomb: "killRate",
+  MineLayer: "mineLayingRate",
+  MineRobot: "miningRate",
+  Orbital: "packetSpeed",
+};
+
+function partKeyStat(part: { category: string; stats: Readonly<Record<string, unknown>> }): number | null {
+  const key = KEY_STAT[part.category];
+  if (!key) return null;
+  const value = part.stats[key];
+  return typeof value === "number" ? value : null;
 }
