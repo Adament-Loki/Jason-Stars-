@@ -14,6 +14,7 @@ import { TechTreeWindow } from "./research/TechTree";
 import { ShipDesigner } from "./designer/ShipDesigner";
 import { SandboxWindow } from "./sandbox/SandboxWindow";
 import { adminRedirect, matchRoute, navigate, splitPath, usePath } from "./router";
+import { Launcher } from "./launcher/Launcher";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -38,7 +39,7 @@ export function App() {
     if (params.get("tech-tree") === "1") return <TechTreeWindow />;
     return <GameApp />;
   }
-  if (route.name === "launcher") return <LauncherPlaceholder />;
+  if (route.name === "launcher") return <Launcher />;
   if (route.name === "new") return <RoutePlaceholder title={newTitle(route.step)} />;
   if (route.name === "game") return <RoutePlaceholder title="Game" />;
   return <NotFound />;
@@ -48,21 +49,6 @@ function newTitle(step: "editor" | "players" | "parameters"): string {
   if (step === "editor") return "Game Editor";
   if (step === "players") return "Players";
   return "Game parameters";
-}
-
-function LauncherPlaceholder() {
-  return (
-    <div className="route-page">
-      <main>
-        <p className="eyebrow">Jason Stars</p>
-        <h1>Launcher</h1>
-        <p>Continue, Open, and New Game will live here.</p>
-      </main>
-      <footer className="route-footer">
-        <a href="/admin" onClick={(event) => { event.preventDefault(); navigate("/admin"); }}>Admin tools</a>
-      </footer>
-    </div>
-  );
 }
 
 function RoutePlaceholder({ title }: { title: string }) {

@@ -14,8 +14,8 @@ Each step is its own pull request into `feature/game-engine`. The final cumulati
 | GL1 admin route | `cursor/gl-01-admin-route-55bf` | #75 | merged `428d79c` |
 | GL2 local database | `cursor/gl-02-local-db-55bf` | #76 | merged `c0cfb72` |
 | GL3 game contracts | `cursor/gl-03-game-contracts-55bf` | #77 | merged `29e1747` |
-| GL4 games API | `cursor/gl-04-games-api-55bf` | | open |
-| GL5 launcher | `cursor/gl-05-launcher-55bf` | | pending |
+| GL4 games API | `cursor/gl-04-games-api-55bf` | #78 | merged `78cd67e` |
+| GL5 launcher | `cursor/gl-05-launcher-55bf` | | open |
 | GL6 universe options | `cursor/gl-06-universe-options-55bf` | | pending |
 | GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | | pending |
 | GL8 race library | `cursor/gl-08-race-library-55bf` | | pending |
@@ -62,3 +62,5 @@ ASSUMPTION: Seat `raceSnapshot` is stored as a plaintext object in GL3. GL4 re-v
 ASSUMPTION: GL4 calls `createUniverse` with size, seed, player count, and event rates. Density and player positions stay in settings until GL6 adds them to the generator.
 
 ASSUMPTION: Homeworlds stay marked on the universe. Seat order uses the homeworld planets sorted by id.
+
+ASSUMPTION: With an empty database, Continue is disabled and Open stays available so a game file can be imported. New Game stays available. Import adds the game without marking it opened, so Continue stays disabled until that game is opened.
