@@ -1,0 +1,57 @@
+# Game engine plan
+
+Feature branch `feature/game-engine`, cut from `main` at `38fda345bbb3a407ca12b075ba3ea4fc76747dac` ("Ship Designer and Hull Editor UX redesign (cumulative, 10 steps) (#73)").
+
+The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part B runs E0 to E15. Each step is its own pull request into `feature/game-engine`. The final cumulative pull request from that branch into `main` is left unmerged.
+
+`feature/game-launcher` does not exist. The launcher is built here.
+
+## Steps
+
+| Step | Branch | PR | Status |
+| --- | --- | --- | --- |
+| GL0 setup | `cursor/gl-00-setup-55bf` | | open |
+| GL1 admin route | `cursor/gl-01-admin-route-55bf` | | pending |
+| GL2 local database | `cursor/gl-02-local-db-55bf` | | pending |
+| GL3 game contracts | `cursor/gl-03-game-contracts-55bf` | | pending |
+| GL4 games API | `cursor/gl-04-games-api-55bf` | | pending |
+| GL5 launcher | `cursor/gl-05-launcher-55bf` | | pending |
+| GL6 universe options | `cursor/gl-06-universe-options-55bf` | | pending |
+| GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | | pending |
+| GL8 race library | `cursor/gl-08-race-library-55bf` | | pending |
+| GL9 Players | `cursor/gl-09-players-55bf` | | pending |
+| GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | | pending |
+| GL11 game window | `cursor/gl-11-game-window-55bf` | | pending |
+| GL12 docs and full flow | `cursor/gl-12-docs-55bf` | | pending |
+| E0 setup and designer patch | `cursor/ge-00-setup-55bf` | | pending |
+| E1 contracts | `cursor/ge-01-contracts-55bf` | | pending |
+| E2 create game | `cursor/ge-02-create-game-55bf` | | pending |
+| E3 turn economy | `cursor/ge-03-turn-economy-55bf` | | pending |
+| E4 fleets | `cursor/ge-04-fleets-55bf` | | pending |
+| E5 combat | `cursor/ge-05-combat-55bf` | | pending |
+| E6 space and events | `cursor/ge-06-space-events-55bf` | | pending |
+| E7 scan and fog | `cursor/ge-07-scan-fog-55bf` | | pending |
+| E8 turn service | `cursor/ge-08-turn-service-55bf` | | pending |
+| E9 planet, research, designer | `cursor/ge-09-planet-research-designer-55bf` | | pending |
+| E10 fleet, reports, history | `cursor/ge-10-fleet-reports-55bf` | | pending |
+| E11 victory | `cursor/ge-11-victory-55bf` | | pending |
+| E12 race rules | `cursor/ge-12-race-rules-55bf` | | pending |
+| E13 AI baseline | `cursor/ge-13-ai-baseline-55bf` | | pending |
+| E14 AI full | `cursor/ge-14-ai-full-55bf` | | pending |
+| E15 acceptance | `cursor/ge-15-acceptance-55bf` | | pending |
+
+## Rebase log
+
+None. The feature branch has not been rebased.
+
+## Decisions
+
+Decided by Jason. Local play uses SQLite through `GameStore`. Turns generate on the local server. Exactly one human seat per local game. Continue, Open, and the three-screen New Game flow. `/admin` stays open on localhost. The race library lives in the database. A team is permanent and teammates win together. An alliance is a breakable starting friendship. All seven victory conditions, at least 1 criterion, minimum 50 years, last team standing always on. A turn generates only when every active seat has submitted. No AI takeover. AI is always full strength and fair, with a persona per AI seat. Random events use Off / Low / Medium / High per kind, default Medium. All 8 research fields may start at 0 to 6. Homeworld starts at 45,000 colonists. Design caps are 12/4 in a game, growing +2/+2 at Construction 10, 14, … 42. Google Drive play-by-file, the Cloud Function runner, the hosted server, PostgreSQL, and SSE are deferred.
+
+## Assumptions
+
+ASSUMPTION: Step branches use the suffix `-55bf` required for this run. The feature branch name stays `feature/game-engine`.
+
+ASSUMPTION: The launcher is missing from `main`, so Part A runs before E0. GL11's game window stays the read-only shell until E8.
+
+ASSUMPTION: GL0 does not change app behavior. It records the feature branch, the attached specs, and this plan.
