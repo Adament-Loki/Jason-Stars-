@@ -18,12 +18,14 @@ export function placeClusterCenters(
   clusterCount: number,
   rng: () => number,
 ): Point[] {
+  const separation = separationForCount(edge, clusterCount);
   const centers = relaxCenters(
-    shuffle(hexLattice(edge), rng)
+    shuffle(hexLattice(edge, separation), rng)
       .slice(0, clusterCount)
       .map((center) => ({ x: center.x, y: center.y })),
     edge,
     rng,
+    separation,
   );
 
   if (centers.length !== clusterCount) {
@@ -36,8 +38,8 @@ export function placeClusterCenters(
 /**
  * Builds the hex lattice of legal center slots for one map edge.
  */
-function hexLattice(edge: number): Point[] {
-  const columns = Math.floor(edge / MIN_CENTER_SEPARATION);
+function hexLattice(edge: number, separation: number): Point[] {
+  const columns = Math.floor(edge / separation);
   if (columns < 1) throw new Error("map is too narrow for a cluster");
   const columnSpacing = edge / columns;
   const idealRow = (columnSpacing * Math.sqrt(3)) / 2;
@@ -59,12 +61,27 @@ function hexLattice(edge: number): Point[] {
 }
 
 /**
+ * Largest center gap, at most the normal 58 ly, whose lattice can hold `count`.
+ * Counts that already fit keep 58, so a normal map is unchanged.
+ */
+function separationForCount(edge: number, count: number): number {
+  let separation = MIN_CENTER_SEPARATION;
+  while (separation > 1 && hexLattice(edge, separation).length < count) {
+    separation -= 1;
+  }
+  if (hexLattice(edge, separation).length < count) {
+    throw new Error(`map cannot hold ${count} clusters`);
+  }
+  return separation;
+}
+
+/**
  * Nudges centers off the lattice without breaking the 58 ly gap.
  * A step that crosses a seam comes back in on the other side.
  * Centers are updated in place.
  */
-function relaxCenters(centers: Point[], edge: number, rng: () => number): Point[] {
-  const index = new CenterIndex(edge);
+function relaxCenters(centers: Point[], edge: number, rng: () => number, separation: number): Point[] {
+  const index = new CenterIndex(edge, separation);
   for (const center of centers) index.insert(center);
 
   for (let round = 0; round < RELAX_ROUNDS; round += 1) {
@@ -91,6 +108,7 @@ function relaxCenters(centers: Point[], edge: number, rng: () => number): Point[
  */
 class CenterIndex {
   readonly #edge: number;
+  readonly #separation: number;
   readonly #cell: number;
   readonly #cols: number;
   readonly #rows: number;
@@ -100,9 +118,11 @@ class CenterIndex {
    * Builds empty cells that cover one map edge.
    * Columns and rows continue across the seams.
    */
-  constructor(edge: number) {
+
+  constructor(edge: number, separation: number) {
     this.#edge = edge;
-    this.#cell = MIN_CENTER_SEPARATION / Math.SQRT2;
+    this.#separation = separation;
+    this.#cell = separation / Math.SQRT2;
     this.#cols = Math.max(1, Math.ceil(edge / this.#cell));
     this.#rows = Math.max(1, Math.ceil(edge / this.#cell));
     this.#buckets = Array.from({ length: this.#cols * this.#rows }, () => []);
@@ -140,7 +160,7 @@ class CenterIndex {
     const wrappedY = wrapCoordinate(y, this.#edge);
     const col = Math.floor(wrappedX / this.#cell);
     const row = Math.floor(wrappedY / this.#cell);
-    const min2 = MIN_CENTER_SEPARATION * MIN_CENTER_SEPARATION;
+    const min2 = this.#separation * this.#separation;
 
     for (let dj = -3; dj <= 3; dj += 1) {
       const j = mod(row + dj, this.#rows);
