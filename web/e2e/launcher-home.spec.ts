@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { withGamesLock } from "./games-lock";
 
 test("launcher continue, open, delete, and import", async ({ page, request }) => {
+  await withGamesLock(async () => {
   const existing = await request.get("/api/games");
   const games = await existing.json() as { id: string }[];
   for (const game of games) {
@@ -62,6 +64,7 @@ test("launcher continue, open, delete, and import", async ({ page, request }) =>
   await page.getByRole("button", { name: "New Game" }).focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/new\/editor$/);
+  });
 });
 
 async function importFixture(): Promise<unknown> {
