@@ -1,0 +1,40 @@
+{
+  "schema": "gameConfig",
+  "schemaVersion": 1,
+  "nameMax": 40,
+  "homeworldCaps": { "small": 10, "medium": 16, "large": 24, "huge": 30 },
+  "densityFactors": { "sparse": 0.6, "normal": 1, "dense": 1.35, "packed": 1.7 },
+  "positionFactors": { "close": 0.8, "moderate": 1, "farther": 1.15, "distant": 1.3 },
+  "defaults": {
+    "density": "normal",
+    "playerPositions": "moderate",
+    "publicPlayerScores": false,
+    "computerAlliances": false,
+    "slowTech": false,
+    "startMode": "normal",
+    "maxMinerals": false
+  },
+  "victoryDefaults": {
+    "ownPlanetsPct": 60,
+    "attainTech": { "level": 35, "fields": 4 },
+    "exceedScore": 11000,
+    "exceedSecondPlacePct": 100,
+    "productionCapacityK": 100,
+    "capitalShips": 100,
+    "highestScoreAfterYears": 100,
+    "criteriaRequired": 1,
+    "minYears": 50
+  },
+  "victoryRanges": {
+    "ownPlanetsPct": { "min": 20, "max": 100 },
+    "attainTechLevel": { "min": 13, "max": 42 },
+    "attainTechFields": { "min": 2, "max": 8 },
+    "exceedScore": { "min": 1000, "max": 20000 },
+    "exceedSecondPlacePct": { "min": 20, "max": 300 },
+    "productionCapacityK": { "min": 10, "max": 500 },
+    "capitalShips": { "min": 10, "max": 300 },
+    "highestScoreAfterYears": { "min": 30, "max": 900 },
+    "criteriaRequired": { "min": 1, "max": 7 },
+    "minYears": { "min": 50, "max": 500 }
+  }
+}

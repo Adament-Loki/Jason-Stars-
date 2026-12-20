@@ -1,0 +1,246 @@
+import type { SizeName } from "../index.js";
+import { parseRandomEventSettings } from "../events.js";
+import { PERSONA_PRESETS, RESEARCH_FIELDS, type AiPersona } from "./ai.js";
+import {
+  DENSITIES,
+  PLAYER_POSITIONS,
+  type FieldProblem,
+  type GameConfig,
+  type GameSettings,
+  type Range,
+} from "./settings.js";
+import { ALLIANCE_LABELS, TEAM_LABELS, type Seat } from "./seat.js";
+import type { VictoryConditions } from "./victory.js";
+
+export function parseGameConfig(input: unknown): { ok: true; value: GameConfig } | { ok: false; problems: FieldProblem[] } {
+  const problems: FieldProblem[] = [];
+  if (!isRecord(input)) return { ok: false, problems: [{ path: "gameConfig", message: "Game config must be an object." }] };
+  if (input.schema !== "gameConfig" || input.schemaVersion !== 1) {
+    problems.push({ path: "schema", message: "Game config schema must be gameConfig version 1." });
+  }
+  const nameMax = positiveInt(input.nameMax, "nameMax", problems);
+  const homeworldCaps = sizeMap(input.homeworldCaps, "homeworldCaps", problems);
+  const densityFactors = namedNumbers(input.densityFactors, DENSITIES, "densityFactors", problems);
+  const positionFactors = namedNumbers(input.positionFactors, PLAYER_POSITIONS, "positionFactors", problems);
+  if (problems.length > 0 || nameMax === undefined || !homeworldCaps || !densityFactors || !positionFactors) {
+    return { ok: false, problems };
+  }
+  return {
+    ok: true,
+    value: input as GameConfig,
+  };
+}
+
+export function validateGameSettings(input: unknown, config: GameConfig): FieldProblem[] {
+  const problems: FieldProblem[] = [];
+  if (!isRecord(input)) return [{ path: "settings", message: "Game settings must be an object." }];
+  if (input.schema !== "gameSettings" || input.schemaVersion !== 1) {
+    problems.push({ path: "schema", message: "Settings schema must be gameSettings version 1." });
+  }
+  if (typeof input.name !== "string" || input.name.trim().length < 1 || input.name.length > config.nameMax) {
+    problems.push({ path: "name", message: `Name must be 1 to ${config.nameMax} characters.` });
+  }
+  if (typeof input.size !== "string" || !isSize(input.size)) {
+    problems.push({ path: "size", message: "Size must be small, medium, large, or huge." });
+  }
+  if (!includes(DENSITIES, input.density)) problems.push({ path: "density", message: "Density must be sparse, normal, dense, or packed." });
+  if (!includes(PLAYER_POSITIONS, input.playerPositions)) {
+    problems.push({ path: "playerPositions", message: "Player positions must be close, moderate, farther, or distant." });
+  }
+  if (!isSeedValue(input.seed)) problems.push({ path: "seed", message: "Seed must be a whole number from 0 to 4294967295." });
+  const cap = typeof input.size === "string" && isSize(input.size) ? config.homeworldCaps[input.size] : 1;
+  if (!Number.isInteger(input.maxPlayers) || (input.maxPlayers as number) < 1 || (input.maxPlayers as number) > cap) {
+    problems.push({ path: "maxPlayers", message: `Player count must be 1 to ${cap} for this size.` });
+  }
+  const events = parseRandomEventSettings(input.randomEvents);
+  if (!events.ok) problems.push({ path: "randomEvents", message: "Random event rates are invalid." });
+  for (const key of ["publicPlayerScores", "computerAlliances", "slowTech", "maxMinerals"] as const) {
+    if (typeof input[key] !== "boolean") problems.push({ path: key, message: `${key} must be true or false.` });
+  }
+  if (input.startMode !== "normal" && input.startMode !== "accelerated") {
+    problems.push({ path: "startMode", message: "Start mode must be normal or accelerated." });
+  }
+  if (input.mode !== "local") problems.push({ path: "mode", message: "This version only stores local games." });
+  if (input.teamsWinTogether !== true) problems.push({ path: "teamsWinTogether", message: "Teammates always win together." });
+  problems.push(...validateVictory(input.victory, config));
+  return problems;
+}
+
+export function validateSeats(settings: GameSettings, seats: unknown): FieldProblem[] {
+  const problems: FieldProblem[] = [];
+  if (!Array.isArray(seats)) return [{ path: "seats", message: "Seats must be a list." }];
+  if (seats.length !== settings.maxPlayers) {
+    problems.push({ path: "seats", message: `Expected ${settings.maxPlayers} seats.` });
+  }
+  const parsed: Seat[] = [];
+  seats.forEach((seat, index) => {
+    const path = `seats.${index}`;
+    if (!isRecord(seat)) {
+      problems.push({ path, message: "Each seat must be an object." });
+      return;
+    }
+    if (seat.num !== index + 1) problems.push({ path: `${path}.num`, message: "Seat numbers must run from 1 in order." });
+    if (seat.kind !== "human" && seat.kind !== "ai") problems.push({ path: `${path}.kind`, message: "Seat kind must be human or ai." });
+    if (seat.kind === "human" && seat.ai !== null) problems.push({ path: `${path}.ai`, message: "A human seat has no AI persona." });
+    if (seat.kind === "ai") problems.push(...validatePersona(seat.ai, `${path}.ai`));
+    if (seat.team !== null && !includes(TEAM_LABELS, seat.team)) {
+      problems.push({ path: `${path}.team`, message: "Team must be A through H, or none." });
+    }
+    if (seat.alliance !== null && !includes(ALLIANCE_LABELS, seat.alliance)) {
+      problems.push({ path: `${path}.alliance`, message: "Alliance must be 1 through 8, or none." });
+    }
+    if (typeof seat.color !== "string" || seat.color.length === 0) {
+      problems.push({ path: `${path}.color`, message: "Each seat needs a color." });
+    }
+    parsed.push(seat as Seat);
+  });
+  const humans = parsed.filter((seat) => seat.kind === "human").length;
+  if (humans !== 1) problems.push({ path: "seats.humanCount", message: "A local game needs exactly one human seat." });
+  problems.push(...teamAllianceProblems(parsed));
+  return problems;
+}
+
+export function seatWarnings(seats: readonly Seat[]): FieldProblem[] {
+  const warnings: FieldProblem[] = [];
+  for (const label of TEAM_LABELS) {
+    if (seats.filter((seat) => seat.team === label).length === 1) {
+      warnings.push({ path: "seats.team", message: `Team ${label} has one member and has no effect.` });
+    }
+  }
+  for (const label of ALLIANCE_LABELS) {
+    if (seats.filter((seat) => seat.alliance === label).length === 1) {
+      warnings.push({ path: "seats.alliance", message: `Alliance ${label} has one member and has no effect.` });
+    }
+  }
+  return warnings;
+}
+
+function teamAllianceProblems(seats: readonly Seat[]): FieldProblem[] {
+  const problems: FieldProblem[] = [];
+  for (const team of TEAM_LABELS) {
+    const alliances = new Set(
+      seats.filter((seat) => seat.team === team && seat.alliance !== null).map((seat) => seat.alliance),
+    );
+    if (alliances.size > 1) {
+      problems.push({ path: "seats.alliance", message: `Team ${team} cannot name two different alliance groups.` });
+    }
+  }
+  return problems;
+}
+
+function validateVictory(input: unknown, config: GameConfig): FieldProblem[] {
+  if (!isRecord(input) || !isRecord(input.enabled)) {
+    return [{ path: "victory", message: "Victory conditions must be an object." }];
+  }
+  const problems: FieldProblem[] = [];
+  const enabled = input.enabled;
+  const ranges = config.victoryRanges;
+  checkOptional(enabled.ownPlanetsPct, ranges.ownPlanetsPct, "victory.enabled.ownPlanetsPct", problems);
+  if (enabled.attainTech !== undefined) {
+    if (!isRecord(enabled.attainTech)) problems.push({ path: "victory.enabled.attainTech", message: "Tech victory needs a level and a field count." });
+    else {
+      checkOptional(enabled.attainTech.level, ranges.attainTechLevel, "victory.enabled.attainTech.level", problems);
+      checkOptional(enabled.attainTech.fields, ranges.attainTechFields, "victory.enabled.attainTech.fields", problems);
+    }
+  }
+  checkOptional(enabled.exceedScore, ranges.exceedScore, "victory.enabled.exceedScore", problems);
+  checkOptional(enabled.exceedSecondPlacePct, ranges.exceedSecondPlacePct, "victory.enabled.exceedSecondPlacePct", problems);
+  checkOptional(enabled.productionCapacityK, ranges.productionCapacityK, "victory.enabled.productionCapacityK", problems);
+  checkOptional(enabled.capitalShips, ranges.capitalShips, "victory.enabled.capitalShips", problems);
+  checkOptional(enabled.highestScoreAfterYears, ranges.highestScoreAfterYears, "victory.enabled.highestScoreAfterYears", problems);
+  const count = Object.values(enabled).filter((value) => value !== undefined).length;
+  if (count < 1) problems.push({ path: "victory.enabled", message: "Turn on at least one victory condition." });
+  if (!inRange(input.criteriaRequired, ranges.criteriaRequired)) {
+    problems.push({ path: "victory.criteriaRequired", message: `Criteria required must be ${ranges.criteriaRequired.min} to ${ranges.criteriaRequired.max}.` });
+  } else if (typeof input.criteriaRequired === "number" && input.criteriaRequired > count) {
+    problems.push({ path: "victory.criteriaRequired", message: "Criteria required cannot exceed the conditions that are on." });
+  }
+  if (!inRange(input.minYears, ranges.minYears)) {
+    problems.push({ path: "victory.minYears", message: `Minimum years must be ${ranges.minYears.min} to ${ranges.minYears.max}.` });
+  }
+  if (input.lastPlayerStanding !== true) {
+    problems.push({ path: "victory.lastPlayerStanding", message: "Last team standing is always on." });
+  }
+  return problems;
+}
+
+function validatePersona(input: unknown, path: string): FieldProblem[] {
+  if (!isRecord(input) || !isRecord(input.persona)) return [{ path, message: "An AI seat needs a persona." }];
+  const persona = input.persona as Partial<AiPersona>;
+  const problems: FieldProblem[] = [];
+  const choices = [...PERSONA_PRESETS, "random", "custom"];
+  if (!choices.includes(persona.choice as string)) problems.push({ path: `${path}.persona.choice`, message: "Persona choice is unknown." });
+  if (!isRecord(persona.axes) || !axis(persona.axes.research) || !axis(persona.axes.expansion) || !axis(persona.axes.aggression)) {
+    problems.push({ path: `${path}.persona.axes`, message: "Persona axes must be whole numbers from 0 to 100." });
+  }
+  if (persona.researchFieldWeights !== undefined) {
+    if (!isRecord(persona.researchFieldWeights)) {
+      problems.push({ path: `${path}.persona.researchFieldWeights`, message: "Research weights must be an object." });
+    } else {
+      for (const [field, weight] of Object.entries(persona.researchFieldWeights)) {
+        if (!RESEARCH_FIELDS.includes(field as (typeof RESEARCH_FIELDS)[number]) || typeof weight !== "number" || weight < 0 || weight > 3) {
+          problems.push({ path: `${path}.persona.researchFieldWeights.${field}`, message: "Research weights must be 0 to 3 on a known field." });
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+function checkOptional(value: unknown, range: Range, path: string, problems: FieldProblem[]): void {
+  if (value === undefined) return;
+  if (!inRange(value, range)) problems.push({ path, message: `Must be a whole number from ${range.min} to ${range.max}.` });
+}
+
+function inRange(value: unknown, range: Range): boolean {
+  return typeof value === "number" && Number.isInteger(value) && value >= range.min && value <= range.max;
+}
+
+function axis(value: unknown): boolean {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 100;
+}
+
+function positiveInt(value: unknown, path: string, problems: FieldProblem[]): number | undefined {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1) {
+    problems.push({ path, message: `${path} must be a positive whole number.` });
+    return undefined;
+  }
+  return value;
+}
+
+function sizeMap(value: unknown, path: string, problems: FieldProblem[]): Record<SizeName, number> | undefined {
+  if (!isRecord(value)) {
+    problems.push({ path, message: `${path} must be an object.` });
+    return undefined;
+  }
+  return value as Record<SizeName, number>;
+}
+
+function namedNumbers<T extends string>(value: unknown, names: readonly T[], path: string, problems: FieldProblem[]): Record<T, number> | undefined {
+  if (!isRecord(value)) {
+    problems.push({ path, message: `${path} must be an object.` });
+    return undefined;
+  }
+  for (const name of names) {
+    if (typeof value[name] !== "number") problems.push({ path: `${path}.${name}`, message: `${path}.${name} must be a number.` });
+  }
+  return value as Record<T, number>;
+}
+
+function includes(list: readonly string[], value: unknown): boolean {
+  return typeof value === "string" && list.includes(value);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isSize(value: string): value is SizeName {
+  return value === "small" || value === "medium" || value === "large" || value === "huge";
+}
+
+function isSeedValue(value: unknown): boolean {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 0xffffffff;
+}
+
+export type { GameSettings, VictoryConditions };

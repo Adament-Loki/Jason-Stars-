@@ -312,6 +312,38 @@ export type {
   TokenRole,
 } from "./battle.js";
 
+export type {
+  AiPersona,
+  Field8,
+  PersonaAxes,
+  PersonaChoice,
+  PersonaPreset,
+  SeatAi,
+} from "./game/ai.js";
+export { PERSONA_AXES, PERSONA_PRESETS, RESEARCH_FIELDS, personaFor } from "./game/ai.js";
+export type { InitialDiplomacy, InitialRelation, Relation } from "./game/diplomacy.js";
+export { buildInitialDiplomacy } from "./game/diplomacy.js";
+export type { GameStatus, GameSummary } from "./game/game.js";
+export type { RaceMeta, RaceSnapshot, RaceSource, Seat, SeatKind } from "./game/seat.js";
+export { ALLIANCE_LABELS, TEAM_LABELS } from "./game/seat.js";
+export type {
+  Density,
+  FieldProblem,
+  GameConfig,
+  GameSettings,
+  PlayerPositions,
+  Range,
+} from "./game/settings.js";
+export {
+  DENSITIES,
+  PLAYER_POSITIONS,
+  defaultGameSettings,
+  defaultRandomEvents,
+  defaultVictory,
+} from "./game/settings.js";
+export type { VictoryConditions } from "./game/victory.js";
+export { parseGameConfig, seatWarnings, validateGameSettings, validateSeats } from "./game/validate.js";
+
 export function isSeed(value: unknown): value is number {
   return (
     typeof value === "number" &&

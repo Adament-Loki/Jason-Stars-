@@ -30,6 +30,8 @@ import { openDatabase } from "./db/open.js";
 import { migrate } from "./db/migrate.js";
 import { SqliteGameStore, type GameStore } from "./db/store.js";
 import { defaultTechRoot, openTechLibrary, type TechLibrary } from "./tech-library.js";
+import { loadGameConfig } from "./game-config.js";
+import type { GameConfig } from "@jason-stars/contracts";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -60,12 +62,14 @@ export function createUniverseServer(
     hullBuilderEnv?: NodeJS.ProcessEnv;
     dbPath?: string;
     gameStore?: GameStore;
+    gameConfig?: GameConfig;
   } = {},
 ) {
   const store = options.store ?? new UniverseStore();
   const db = options.gameStore ? undefined : openDatabase(options.dbPath ?? ":memory:");
   if (db) migrate(db);
   const gameStore = options.gameStore ?? new SqliteGameStore(db!);
+  const gameConfig = options.gameConfig ?? loadGameConfig(options.techRoot ?? defaultTechRoot());
   const staticRoot = options.staticRoot === undefined ? undefined : resolve(options.staticRoot);
   const nodeEnv = options.nodeEnv ?? "development";
   const tech = openTechLibrary(options.techRoot ?? defaultTechRoot(), {
@@ -111,7 +115,7 @@ export function createUniverseServer(
     });
   });
 
-  return { server, store, tech, battleLab: battle.battleLab, designs, empireDesigns, sandboxEnabled, gameStore };
+  return { server, store, tech, battleLab: battle.battleLab, designs, empireDesigns, sandboxEnabled, gameStore, gameConfig };
 }
 
 async function handle(
