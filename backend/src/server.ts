@@ -32,6 +32,7 @@ import { SqliteGameStore, type GameStore } from "./db/store.js";
 import { defaultTechRoot, openTechLibrary, type TechLibrary } from "./tech-library.js";
 import { loadGameConfig } from "./game-config.js";
 import type { GameConfig } from "@jason-stars/contracts";
+import { handleGames } from "./games-http.js";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -102,7 +103,7 @@ export function createUniverseServer(
   }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir, gameStore, gameConfig).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -131,8 +132,14 @@ async function handle(
   empireDesigns: DesignStore,
   sandboxEnabled: boolean,
   sandboxDir: string,
+  gameStore: GameStore,
+  gameConfig: GameConfig,
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
+
+  if (path.startsWith("/api/games") || path.startsWith("/api/races")) {
+    if (await handleGames(request, response, path, gameStore, gameConfig)) return;
+  }
 
   if (path.startsWith("/api/tech-editor")) {
     if (await handleTechEditor(request, response, path, techEditorToken, tech)) return;

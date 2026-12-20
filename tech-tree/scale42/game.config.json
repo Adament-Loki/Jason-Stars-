@@ -2,6 +2,7 @@
   "schema": "gameConfig",
   "schemaVersion": 1,
   "nameMax": 40,
+  "startYear": 2400,
   "homeworldCaps": { "small": 10, "medium": 16, "large": 24, "huge": 30 },
   "densityFactors": { "sparse": 0.6, "normal": 1, "dense": 1.35, "packed": 1.7 },
   "positionFactors": { "close": 0.8, "moderate": 1, "farther": 1.15, "distant": 1.3 },
