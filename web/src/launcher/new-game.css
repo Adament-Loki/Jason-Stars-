@@ -1,5 +1,5 @@
 .new-game {
-  max-width: 760px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 24px 16px 32px;
   display: grid;
@@ -85,6 +85,69 @@
 .option-row small {
   display: block;
   color: var(--muted);
+}
+
+.players-screen {
+  display: grid;
+  gap: 12px;
+}
+
+.players-screen label,
+.seat-row label {
+  display: grid;
+  gap: 4px;
+}
+
+.seat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.seat-row {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.seat-order,
+.seat-race,
+.seat-race-summary,
+.seat-row fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.seat-row fieldset label,
+.seat-race label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.seat-race-summary img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.persona-axes,
+.seat-relations,
+.seat-count {
+  color: var(--muted);
+}
+
+.race-unlock {
+  display: grid;
+  gap: 8px;
+  max-width: 24rem;
 }
 
 .new-game-actions {

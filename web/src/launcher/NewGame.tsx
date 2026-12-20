@@ -3,6 +3,7 @@ import type { Size } from "@jason-stars/contracts";
 import { fetchCatalog } from "../api";
 import { navigate } from "../router";
 import { GameEditor } from "./GameEditor";
+import { Players, playersReady } from "./Players";
 import { draftProblems, loadDraft, reduceDraft, saveDraft, type NewGameDraft } from "./draft";
 import "./new-game.css";
 
@@ -44,15 +45,15 @@ export function NewGame({ step }: { step: "editor" | "players" | "parameters" })
           ))}
         </ol>
       </header>
-      {step === "editor" ? <GameEditor draft={draft} sizes={sizes} onChange={patch} /> : (
-        <p>This screen is not built yet.</p>
-      )}
+      {step === "editor" ? <GameEditor draft={draft} sizes={sizes} onChange={patch} /> : null}
+      {step === "players" ? <Players draft={draft} sizes={sizes} onChange={patch} /> : null}
+      {step === "parameters" ? <p>This screen is not built yet.</p> : null}
       <div className="new-game-actions">
         <button type="button" onClick={() => navigate("/")}>Cancel</button>
         <button type="button" disabled={!backPath} onClick={() => backPath && navigate(backPath)}>Back</button>
         <button
           type="button"
-          disabled={!nextPath || (step === "editor" && problems.length > 0)}
+          disabled={!nextPath || (step === "editor" && problems.length > 0) || (step === "players" && !playersReady(draft))}
           onClick={() => nextPath && navigate(nextPath)}
         >
           Next

@@ -4,7 +4,11 @@ import {
   SEED_MAX,
   defaultRandomEvents,
   type Density,
+  type PersonaChoice,
   type PlayerPositions,
+  type RaceMeta,
+  type RaceSnapshot,
+  type RaceSource,
   type RandomEventSettings,
   type SizeName,
 } from "@jason-stars/contracts";
@@ -33,6 +37,23 @@ const SIZE_LABELS: Record<SizeName, string> = {
   huge: "Huge",
 };
 
+export type DraftRace = {
+  source: RaceSource;
+  meta: RaceMeta;
+  locked: boolean;
+  snapshot: RaceSnapshot | null;
+};
+
+export type DraftSeat = {
+  id: string;
+  kind: "human" | "ai";
+  persona: PersonaChoice;
+  race: DraftRace | null;
+  team: string | null;
+  alliance: string | null;
+  color: string;
+};
+
 export type NewGameDraft = {
   name: string;
   size: SizeName;
@@ -46,6 +67,7 @@ export type NewGameDraft = {
   accelerated: boolean;
   maxMinerals: boolean;
   randomEvents: RandomEventSettings;
+  seats: DraftSeat[];
 };
 
 export type DraftAction =
@@ -66,6 +88,7 @@ export function defaultDraft(): NewGameDraft {
     accelerated: false,
     maxMinerals: false,
     randomEvents: defaultRandomEvents(),
+    seats: [],
   };
 }
 
@@ -104,12 +127,20 @@ export function loadDraft(storage: Pick<Storage, "getItem"> = sessionStorage): N
   if (!raw) return defaultDraft();
   try {
     const parsed = JSON.parse(raw) as Partial<NewGameDraft>;
-    return { ...defaultDraft(), ...parsed, randomEvents: parsed.randomEvents ?? defaultRandomEvents() };
+    return {
+      ...defaultDraft(),
+      ...parsed,
+      randomEvents: parsed.randomEvents ?? defaultRandomEvents(),
+      seats: Array.isArray(parsed.seats) ? parsed.seats : [],
+    };
   } catch {
     return defaultDraft();
   }
 }
 
 export function saveDraft(draft: NewGameDraft, storage: Pick<Storage, "setItem"> = sessionStorage): void {
-  storage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  const seats = draft.seats.map((seat) => (
+    seat.race?.locked ? { ...seat, race: { ...seat.race, snapshot: null } } : seat
+  ));
+  storage.setItem(DRAFT_KEY, JSON.stringify({ ...draft, seats }));
 }
