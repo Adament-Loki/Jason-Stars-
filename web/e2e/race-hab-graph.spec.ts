@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("the homeworld graph shows population and does not change race points", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Custom race" }).click();
   await page.getByRole("button", { name: "3. Habitability and growth" }).click();
   const graph = page.getByRole("heading", { name: "Homeworld population" });

@@ -30,7 +30,7 @@ test("map layers draw hazards and remember a hidden layer", async ({ page }) => 
   await page.route("**/api/sandbox/sets", (route) => route.fulfill({ status: 404, body: "" }));
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("/admin");
   await expect(page.getByText("1 asteroid fields")).toBeVisible();
   const layers = page.getByRole("group", { name: "Map layers" });
   await expect(layers.getByRole("checkbox", { name: "Asteroid fields" })).toBeChecked();

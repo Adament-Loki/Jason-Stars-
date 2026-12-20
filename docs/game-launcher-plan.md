@@ -10,8 +10,8 @@ Each step is its own pull request into `feature/game-engine`. The final cumulati
 
 | Step | Branch | PR | Status |
 | --- | --- | --- | --- |
-| GL0 setup | `cursor/gl-00-setup-55bf` | | open |
-| GL1 admin route | `cursor/gl-01-admin-route-55bf` | | pending |
+| GL0 setup | `cursor/gl-00-setup-55bf` | #74 | merged `1bed606` |
+| GL1 admin route | `cursor/gl-01-admin-route-55bf` | | open |
 | GL2 local database | `cursor/gl-02-local-db-55bf` | | pending |
 | GL3 game contracts | `cursor/gl-03-game-contracts-55bf` | | pending |
 | GL4 games API | `cursor/gl-04-games-api-55bf` | | pending |
@@ -52,3 +52,5 @@ ASSUMPTION: `computerAlliances` skips AI seats that are on a team.
 ASSUMPTION: For "exceeds second place by P%", teammates are not counted as the second place.
 
 ASSUMPTION: GL0 does not change app behavior. It records the feature branch, the attached specs, and this plan.
+
+ASSUMPTION: `/new/editor`, `/new/players`, `/new/parameters`, and `/game/:id` match as known routes in GL1 and show a short placeholder until later steps build those screens. Unknown paths still show Not found.

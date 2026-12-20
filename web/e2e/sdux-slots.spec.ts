@@ -6,7 +6,7 @@ mkdirSync(ARTIFACTS, { recursive: true });
 
 async function openBattleship(page: Page) {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Ship Editor", exact: true }).click();
   await expect(page.getByLabel("Design name")).toHaveValue("Scout", { timeout: 15_000 });
   await page.locator(".designer-toolbar").getByRole("button", { name: "New design..." }).click();
@@ -102,7 +102,7 @@ test("slot bar, wheel, clicks, and the context menu edit quantities", async ({ p
   await page.screenshot({ path: `${ARTIFACTS}/sdux-slots-editor-1024.png` });
 
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Ship Designer", exact: true }).click();
   await expect(page.getByLabel("Design name")).toBeVisible({ timeout: 15_000 });
   await expect(page.locator("button.part-row").first()).toBeVisible();
