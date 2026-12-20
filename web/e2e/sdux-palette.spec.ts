@@ -6,7 +6,7 @@ mkdirSync(ARTIFACTS, { recursive: true });
 
 test("compact palette shows at least 16 rows and a stable tooltip", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.evaluate(() => window.localStorage.removeItem("designer.components"));
   await page.getByRole("button", { name: "Ship Editor", exact: true }).click();
   await expect(page.getByLabel("Design name")).toHaveValue("Scout", { timeout: 15_000 });

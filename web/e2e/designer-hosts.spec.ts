@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("ship designer is the empire host and ship editor is standalone", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Ship Designer", exact: true }).click();
   await expect(page.getByLabel("Design name")).toHaveValue("Scout", { timeout: 15_000 });
   await expect(page.locator(".designer")).toHaveAttribute("data-host", "empire");

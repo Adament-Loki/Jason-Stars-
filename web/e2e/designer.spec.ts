@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("drag, undo, and keyboard edit a design", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Ship Editor", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ship & Starbase Designer" })).toBeVisible();
   const name = page.getByLabel("Design name");

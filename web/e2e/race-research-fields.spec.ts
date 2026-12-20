@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
 async function openResearch(page: Page) {
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Custom race" }).click();
   await page.getByRole("button", { name: "5. Research" }).click();
   await expect(page.getByRole("heading", { name: "Research", level: 2 })).toBeVisible();

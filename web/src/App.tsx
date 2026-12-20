@@ -13,6 +13,7 @@ import { TechEditorGate, TechEditorWindow } from "./editor/gate";
 import { TechTreeWindow } from "./research/TechTree";
 import { ShipDesigner } from "./designer/ShipDesigner";
 import { SandboxWindow } from "./sandbox/SandboxWindow";
+import { adminRedirect, matchRoute, navigate, splitPath, usePath } from "./router";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -22,10 +23,70 @@ const LABELS: Record<SizeName, string> = {
 };
 
 export function App() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("tech-editor") === "1") return <TechEditorWindow />;
-  if (params.get("tech-tree") === "1") return <TechTreeWindow />;
-  return <GameApp />;
+  const path = usePath();
+  const redirect = adminRedirect(path);
+  useEffect(() => {
+    if (redirect) navigate(redirect, "replace");
+  }, [redirect]);
+  if (redirect) return null;
+
+  const { pathname, search } = splitPath(path);
+  const route = matchRoute(pathname);
+  const params = new URLSearchParams(search);
+  if (route.name === "admin") {
+    if (params.get("tech-editor") === "1") return <TechEditorWindow />;
+    if (params.get("tech-tree") === "1") return <TechTreeWindow />;
+    return <GameApp />;
+  }
+  if (route.name === "launcher") return <LauncherPlaceholder />;
+  if (route.name === "new") return <RoutePlaceholder title={newTitle(route.step)} />;
+  if (route.name === "game") return <RoutePlaceholder title="Game" />;
+  return <NotFound />;
+}
+
+function newTitle(step: "editor" | "players" | "parameters"): string {
+  if (step === "editor") return "Game Editor";
+  if (step === "players") return "Players";
+  return "Game parameters";
+}
+
+function LauncherPlaceholder() {
+  return (
+    <div className="route-page">
+      <main>
+        <p className="eyebrow">Jason Stars</p>
+        <h1>Launcher</h1>
+        <p>Continue, Open, and New Game will live here.</p>
+      </main>
+      <footer className="route-footer">
+        <a href="/admin" onClick={(event) => { event.preventDefault(); navigate("/admin"); }}>Admin tools</a>
+      </footer>
+    </div>
+  );
+}
+
+function RoutePlaceholder({ title }: { title: string }) {
+  return (
+    <div className="route-page">
+      <main>
+        <p className="eyebrow">Jason Stars</p>
+        <h1>{title}</h1>
+        <p>This screen is not built yet.</p>
+        <p><a href="/" onClick={(event) => { event.preventDefault(); navigate("/"); }}>Back to the launcher</a></p>
+      </main>
+    </div>
+  );
+}
+
+function NotFound() {
+  return (
+    <div className="route-page">
+      <main>
+        <h1>Not found</h1>
+        <p><a href="/" onClick={(event) => { event.preventDefault(); navigate("/"); }}>Back to the launcher</a></p>
+      </main>
+    </div>
+  );
 }
 
 function GameApp() {
@@ -174,6 +235,8 @@ function GameApp() {
       <header className="top">
         <div>
           <p className="eyebrow">Jason Stars</p>
+          <p className="admin-label">Admin</p>
+          <p className="admin-back"><a href="/" onClick={(event) => { event.preventDefault(); navigate("/"); }}>Back to launcher</a></p>
           <h1>{view === "research" ? "Research" : view === "designer" ? "Ship Designer" : view === "editor" ? "Ship Editor" : view === "sandbox" ? "Balance Sandbox" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
           <nav className="view-nav" aria-label="Main">
             <button type="button" aria-current={view === "universe" ? "page" : undefined} onClick={() => setView("universe")}>

@@ -35,7 +35,7 @@ const LONG = {
 };
 
 async function openIdentity(page: Page) {
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Custom race" }).click();
   await expect(page.getByRole("heading", { name: "Identity and PRT", level: 2 })).toBeVisible();
 }
