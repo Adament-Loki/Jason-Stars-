@@ -31,7 +31,14 @@ describe("games api", () => {
       assert.equal(detail.seats[0].raceSnapshot, undefined);
       const full = await json(await fetch(`${base}/api/games/${created.id}?full=1`));
       assert.equal(typeof full.seats[0].raceSnapshot.name, "string");
-      const expected = createUniverse({ size: "small", seed: 7, players: 2, events: detail.settings.randomEvents }).toDocument();
+      const expected = createUniverse({
+        size: "small",
+        seed: 7,
+        players: 2,
+        events: detail.settings.randomEvents,
+        density: detail.settings.density,
+        playerPositions: detail.settings.playerPositions,
+      }).toDocument();
       assert.deepEqual(detail.universe, expected);
       assert.deepEqual(detail.initialDiplomacy, buildInitialDiplomacy(detail.settings, seats()));
       const exported = await json(await fetch(`${base}/api/games/${created.id}/export`));

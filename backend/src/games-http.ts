@@ -203,6 +203,8 @@ function persistGame(
       seed: settings.seed,
       players: checked.seats.length,
       events: settings.randomEvents,
+      density: settings.density,
+      playerPositions: settings.playerPositions,
     }).toDocument()
     : universeInput;
   if (universeInput !== undefined) {
@@ -211,6 +213,8 @@ function persistGame(
       seed: settings.seed,
       players: checked.seats.length,
       events: settings.randomEvents,
+      density: settings.density,
+      playerPositions: settings.playerPositions,
     }).toDocument();
     if (JSON.stringify(universeInput) !== JSON.stringify(expected)) {
       return { ok: false, problems: [{ path: "universe", message: "Imported universe does not match the settings." }] };
