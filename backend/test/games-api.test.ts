@@ -28,6 +28,7 @@ describe("games api", () => {
       const last = await json(await fetch(`${base}/api/games/last`));
       assert.equal(last.id, created.id);
       const detail = await json(await fetch(`${base}/api/games/${created.id}`));
+      assert.deepEqual(detail.settings, settings());
       assert.equal(detail.seats[0].raceSnapshot, undefined);
       const full = await json(await fetch(`${base}/api/games/${created.id}?full=1`));
       assert.equal(typeof full.seats[0].raceSnapshot.name, "string");
@@ -72,6 +73,14 @@ describe("games api", () => {
       const created = await json(await fetch(`${base}/api/games`, post({ settings: settings(), seats: [lying, aiSeat(2)] })));
       const full = await json(await fetch(`${base}/api/games/${created.id}?full=1`));
       assert.equal(full.seats[0].raceMeta.handicapPoints, racePublicSummary(defaultRace()).handicapPoints);
+    });
+  });
+
+  it("serves the game config used for victory defaults", async () => {
+    await withServer(async (base) => {
+      const served = await json(await fetch(`${base}/api/game-config`));
+      assert.deepEqual(served.victoryDefaults, config.victoryDefaults);
+      assert.deepEqual(served.victoryRanges, config.victoryRanges);
     });
   });
 

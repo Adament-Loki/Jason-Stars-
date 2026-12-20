@@ -137,7 +137,7 @@ async function handle(
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
 
-  if (path.startsWith("/api/games") || path.startsWith("/api/races")) {
+  if (path.startsWith("/api/games") || path.startsWith("/api/races") || path === "/api/game-config") {
     if (await handleGames(request, response, path, gameStore, gameConfig)) return;
   }
 

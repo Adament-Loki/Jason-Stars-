@@ -24,8 +24,13 @@ export async function handleGames(
   store: GameStore,
   config: GameConfig,
 ): Promise<boolean> {
-  if (!path.startsWith("/api/games") && !path.startsWith("/api/races")) return false;
+  if (!path.startsWith("/api/games") && !path.startsWith("/api/races") && path !== "/api/game-config") return false;
   const url = new URL(request.url ?? "/", "http://127.0.0.1");
+
+  if (path === "/api/game-config" && request.method === "GET") {
+    sendJson(response, 200, config);
+    return true;
+  }
 
   if (path === "/api/games" && request.method === "GET") {
     sendJson(response, 200, store.listGames().map(summaryOf));

@@ -19,8 +19,8 @@ Each step is its own pull request into `feature/game-engine`. The final cumulati
 | GL6 universe options | `cursor/gl-06-universe-options-55bf` | #80 | merged `22a25d4` |
 | GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | #81 | merged `372039d` |
 | GL8 race library | `cursor/gl-08-race-library-55bf` | #82 | merged `26b40bb` |
-| GL9 Players | `cursor/gl-09-players-55bf` | | open |
-| GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | | pending |
+| GL9 Players | `cursor/gl-09-players-55bf` | #83 | merged `6bc0135` |
+| GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | | open |
 | GL11 game window | `cursor/gl-11-game-window-55bf` | | pending |
 | GL12 docs and full flow | `cursor/gl-12-docs-55bf` | | pending |
 
@@ -72,3 +72,5 @@ ASSUMPTION: The Game Editor summary uses the generator's cluster-count range, sc
 ASSUMPTION: The race library is the `/races` screen, linked from the launcher footer. A locked file's public header has no PRT, so the list leaves PRT blank until the race is unlocked. Edit opens the wizard with the stored envelope, and a locked race asks for the password there. Finish stores the envelope still locked.
 
 ASSUMPTION: Players seats start with no race, so Next stays disabled until every seat has one. A locked race snapshot stays in memory only; sessionStorage keeps the public header and drops the plaintext. Random shows the Balanced axes until Create resolves the preset. Built-in races keep the default name "New race", and a repeated name gets " (2)".
+
+ASSUMPTION: The Players and Game parameters screens read victory defaults and ranges from `GET /api/game-config`, which returns `game.config.json`. Create posts the reviewed settings, seats, and diplomacy, then opens the game.

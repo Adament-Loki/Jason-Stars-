@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
-import type { Size } from "@jason-stars/contracts";
+import { useEffect, useRef, useState } from "react";
+import { defaultVictory, parseGameConfig, type GameConfig, type Size } from "@jason-stars/contracts";
 import { fetchCatalog } from "../api";
 import { navigate } from "../router";
 import { GameEditor } from "./GameEditor";
+import { GameParameters } from "./GameParameters";
 import { Players, playersReady } from "./Players";
 import { draftProblems, loadDraft, reduceDraft, saveDraft, type NewGameDraft } from "./draft";
 import "./new-game.css";
@@ -16,12 +17,25 @@ const STEPS = [
 export function NewGame({ step }: { step: "editor" | "players" | "parameters" }) {
   const [draft, setDraft] = useState<NewGameDraft>(() => loadDraft());
   const [sizes, setSizes] = useState<Size[]>([]);
+  const [config, setConfig] = useState<GameConfig | null>(null);
+  const created = useRef(false);
 
   useEffect(() => {
     void fetchCatalog().then((catalog) => setSizes(catalog.sizes)).catch(() => setSizes([]));
+    void fetch("/api/game-config").then(async (response) => {
+      if (!response.ok) return;
+      const parsed = parseGameConfig(await response.json());
+      if (parsed.ok) setConfig(parsed.value);
+    }).catch(() => setConfig(null));
   }, []);
 
   useEffect(() => {
+    if (!config || draft.victory) return;
+    setDraft((current) => current.victory ? current : { ...current, victory: defaultVictory(config) });
+  }, [config, draft.victory]);
+
+  useEffect(() => {
+    if (created.current) return;
     saveDraft(draft);
   }, [draft]);
 
@@ -47,7 +61,15 @@ export function NewGame({ step }: { step: "editor" | "players" | "parameters" })
       </header>
       {step === "editor" ? <GameEditor draft={draft} sizes={sizes} onChange={patch} /> : null}
       {step === "players" ? <Players draft={draft} sizes={sizes} onChange={patch} /> : null}
-      {step === "parameters" ? <p>This screen is not built yet.</p> : null}
+      {step === "parameters" ? (
+        <GameParameters
+          draft={draft}
+          sizes={sizes}
+          config={config}
+          onChange={patch}
+          onCreated={() => { created.current = true; }}
+        />
+      ) : null}
       <div className="new-game-actions">
         <button type="button" onClick={() => navigate("/")}>Cancel</button>
         <button type="button" disabled={!backPath} onClick={() => backPath && navigate(backPath)}>Back</button>
