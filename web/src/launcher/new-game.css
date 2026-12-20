@@ -150,6 +150,38 @@
   max-width: 24rem;
 }
 
+.game-parameters,
+.game-review {
+  display: grid;
+  gap: 10px;
+}
+
+.victory-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.game-parameters .victory-row label,
+.game-parameters label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.game-review table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.game-review th,
+.game-review td {
+  text-align: left;
+  padding: 4px 8px 4px 0;
+}
+
 .new-game-actions {
   display: flex;
   justify-content: flex-end;

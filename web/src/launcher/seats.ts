@@ -87,7 +87,7 @@ export function settingsForDraft(draft: NewGameDraft): GameSettings {
     slowTech: draft.slowTech,
     startMode: draft.accelerated ? "accelerated" : "normal",
     maxMinerals: draft.maxMinerals,
-    victory: {
+    victory: draft.victory ?? {
       enabled: {},
       criteriaRequired: 1,
       minYears: 50,

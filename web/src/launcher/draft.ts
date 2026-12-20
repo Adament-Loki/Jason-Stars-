@@ -11,6 +11,7 @@ import {
   type RaceSource,
   type RandomEventSettings,
   type SizeName,
+  type VictoryConditions,
 } from "@jason-stars/contracts";
 
 export const DRAFT_KEY = "jason-stars.new-game";
@@ -68,6 +69,7 @@ export type NewGameDraft = {
   maxMinerals: boolean;
   randomEvents: RandomEventSettings;
   seats: DraftSeat[];
+  victory: VictoryConditions | null;
 };
 
 export type DraftAction =
@@ -89,6 +91,7 @@ export function defaultDraft(): NewGameDraft {
     maxMinerals: false,
     randomEvents: defaultRandomEvents(),
     seats: [],
+    victory: null,
   };
 }
 
@@ -132,10 +135,15 @@ export function loadDraft(storage: Pick<Storage, "getItem"> = sessionStorage): N
       ...parsed,
       randomEvents: parsed.randomEvents ?? defaultRandomEvents(),
       seats: Array.isArray(parsed.seats) ? parsed.seats : [],
+      victory: parsed.victory ?? null,
     };
   } catch {
     return defaultDraft();
   }
+}
+
+export function clearDraft(storage: Pick<Storage, "removeItem"> = sessionStorage): void {
+  storage.removeItem(DRAFT_KEY);
 }
 
 export function saveDraft(draft: NewGameDraft, storage: Pick<Storage, "setItem"> = sessionStorage): void {
