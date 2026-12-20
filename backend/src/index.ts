@@ -1,6 +1,7 @@
 import type { Server } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { defaultDbPath } from "./db/open.js";
 
 const port = Number(process.env.PORT ?? 3001);
 const host = process.env.HOST ?? "127.0.0.1";
@@ -19,6 +20,7 @@ try {
     staticRoot,
     nodeEnv,
     watchTech: nodeEnv !== "production",
+    dbPath: defaultDbPath(),
     ...(process.env.BATTLE_LAB === "1" ? { battleLab: true } : {}),
   });
 } catch (error) {

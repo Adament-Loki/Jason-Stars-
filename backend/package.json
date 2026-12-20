@@ -5,12 +5,16 @@
   "type": "module",
   "dependencies": {
     "@jason-stars/contracts": "*",
-    "@jason-stars/engine": "*"
+    "@jason-stars/engine": "*",
+    "better-sqlite3": "^13.2.0"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "test": "tsx --test test/**/*.test.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0"
   }
 }

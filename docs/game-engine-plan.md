@@ -11,8 +11,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | Step | Branch | PR | Status |
 | --- | --- | --- | --- |
 | GL0 setup | `cursor/gl-00-setup-55bf` | #74 | merged `1bed606` |
-| GL1 admin route | `cursor/gl-01-admin-route-55bf` | | open |
-| GL2 local database | `cursor/gl-02-local-db-55bf` | | pending |
+| GL1 admin route | `cursor/gl-01-admin-route-55bf` | #75 | merged `428d79c` |
+| GL2 local database | `cursor/gl-02-local-db-55bf` | | open |
 | GL3 game contracts | `cursor/gl-03-game-contracts-55bf` | | pending |
 | GL4 games API | `cursor/gl-04-games-api-55bf` | | pending |
 | GL5 launcher | `cursor/gl-05-launcher-55bf` | | pending |
@@ -57,3 +57,5 @@ ASSUMPTION: The launcher is missing from `main`, so Part A runs before E0. GL11'
 ASSUMPTION: GL0 does not change app behavior. It records the feature branch, the attached specs, and this plan.
 
 ASSUMPTION: `/new/editor`, `/new/players`, `/new/parameters`, and `/game/:id` match as known routes in GL1 and show a short placeholder until later steps build those screens. Unknown paths still show Not found.
+
+ASSUMPTION: `createUniverseServer` opens `:memory:` unless `dbPath` is set. `npm run dev` and `npm start` pass `defaultDbPath()`, which honours `JASON_STARS_DB` and otherwise uses `data/jason-stars.sqlite` under the repo root. Existing API tests therefore stay off disk.

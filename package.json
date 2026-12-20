@@ -12,6 +12,7 @@
     "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @jason-stars/backend\" \"npm run dev -w @jason-stars/web\"",
     "test": "npm run test --workspaces --if-present",
     "validate-tech": "tsx backend/src/validate-tech.ts",
+    "db:migrate": "tsx backend/src/db/migrate-cli.ts",
     "design:balance": "tsx backend/src/design-balance.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build -w @jason-stars/web",

@@ -312,6 +312,7 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 data/hull-packs/
+data/*.sqlite*
 
 # TypeScript and Vite
 dist/
