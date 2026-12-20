@@ -12,8 +12,8 @@ Each step is its own pull request into `feature/game-engine`. The final cumulati
 | --- | --- | --- | --- |
 | GL0 setup | `cursor/gl-00-setup-55bf` | #74 | merged `1bed606` |
 | GL1 admin route | `cursor/gl-01-admin-route-55bf` | #75 | merged `428d79c` |
-| GL2 local database | `cursor/gl-02-local-db-55bf` | | open |
-| GL3 game contracts | `cursor/gl-03-game-contracts-55bf` | | pending |
+| GL2 local database | `cursor/gl-02-local-db-55bf` | #76 | merged `c0cfb72` |
+| GL3 game contracts | `cursor/gl-03-game-contracts-55bf` | | open |
 | GL4 games API | `cursor/gl-04-games-api-55bf` | | pending |
 | GL5 launcher | `cursor/gl-05-launcher-55bf` | | pending |
 | GL6 universe options | `cursor/gl-06-universe-options-55bf` | | pending |
@@ -56,3 +56,5 @@ ASSUMPTION: GL0 does not change app behavior. It records the feature branch, the
 ASSUMPTION: `/new/editor`, `/new/players`, `/new/parameters`, and `/game/:id` match as known routes in GL1 and show a short placeholder until later steps build those screens. Unknown paths still show Not found.
 
 ASSUMPTION: `createUniverseServer` opens `:memory:` unless `dbPath` is set. `npm run dev` and `npm start` pass `defaultDbPath()`, which honours `JASON_STARS_DB` and otherwise uses `data/jason-stars.sqlite` under the repo root. Existing API tests therefore stay off disk.
+
+ASSUMPTION: Seat `raceSnapshot` is stored as a plaintext object in GL3. GL4 re-validates it with the engine race validator.

@@ -1,0 +1,120 @@
+import { RANDOM_EVENT_KINDS, type RandomEventSettings } from "../events.js";
+import type { SizeName } from "../index.js";
+import type { VictoryConditions } from "./victory.js";
+
+export const DENSITIES = ["sparse", "normal", "dense", "packed"] as const;
+export type Density = (typeof DENSITIES)[number];
+
+export const PLAYER_POSITIONS = ["close", "moderate", "farther", "distant"] as const;
+export type PlayerPositions = (typeof PLAYER_POSITIONS)[number];
+
+export type GameSettings = {
+  schema: "gameSettings";
+  schemaVersion: 1;
+  name: string;
+  size: SizeName;
+  density: Density;
+  playerPositions: PlayerPositions;
+  seed: number;
+  maxPlayers: number;
+  randomEvents: RandomEventSettings;
+  publicPlayerScores: boolean;
+  computerAlliances: boolean;
+  slowTech: boolean;
+  startMode: "normal" | "accelerated";
+  maxMinerals: boolean;
+  victory: VictoryConditions;
+  mode: "local";
+  teamsWinTogether: true;
+};
+
+export type Range = { min: number; max: number };
+
+export type GameConfig = {
+  schema: "gameConfig";
+  schemaVersion: 1;
+  nameMax: number;
+  homeworldCaps: Record<SizeName, number>;
+  densityFactors: Record<Density, number>;
+  positionFactors: Record<PlayerPositions, number>;
+  defaults: {
+    density: Density;
+    playerPositions: PlayerPositions;
+    publicPlayerScores: boolean;
+    computerAlliances: boolean;
+    slowTech: boolean;
+    startMode: "normal" | "accelerated";
+    maxMinerals: boolean;
+  };
+  victoryDefaults: {
+    ownPlanetsPct: number;
+    attainTech: { level: number; fields: number };
+    exceedScore: number;
+    exceedSecondPlacePct: number;
+    productionCapacityK: number;
+    capitalShips: number;
+    highestScoreAfterYears: number;
+    criteriaRequired: number;
+    minYears: number;
+  };
+  victoryRanges: {
+    ownPlanetsPct: Range;
+    attainTechLevel: Range;
+    attainTechFields: Range;
+    exceedScore: Range;
+    exceedSecondPlacePct: Range;
+    productionCapacityK: Range;
+    capitalShips: Range;
+    highestScoreAfterYears: Range;
+    criteriaRequired: Range;
+    minYears: Range;
+  };
+};
+
+export type FieldProblem = { path: string; message: string };
+
+export function defaultRandomEvents(): RandomEventSettings {
+  const rates = {} as RandomEventSettings["rates"];
+  for (const kind of RANDOM_EVENT_KINDS) rates[kind] = "medium";
+  return { schema: "randomEventSettings", schemaVersion: 1, rates };
+}
+
+export function defaultVictory(config: GameConfig): VictoryConditions {
+  const defaults = config.victoryDefaults;
+  return {
+    enabled: {
+      ownPlanetsPct: defaults.ownPlanetsPct,
+      attainTech: { ...defaults.attainTech },
+      exceedScore: defaults.exceedScore,
+      exceedSecondPlacePct: defaults.exceedSecondPlacePct,
+      productionCapacityK: defaults.productionCapacityK,
+      capitalShips: defaults.capitalShips,
+      highestScoreAfterYears: defaults.highestScoreAfterYears,
+    },
+    criteriaRequired: defaults.criteriaRequired,
+    minYears: defaults.minYears,
+    lastPlayerStanding: true,
+  };
+}
+
+export function defaultGameSettings(config: GameConfig, size: SizeName = "small"): GameSettings {
+  return {
+    schema: "gameSettings",
+    schemaVersion: 1,
+    name: "New game",
+    size,
+    density: config.defaults.density,
+    playerPositions: config.defaults.playerPositions,
+    seed: 1,
+    maxPlayers: 2,
+    randomEvents: defaultRandomEvents(),
+    publicPlayerScores: config.defaults.publicPlayerScores,
+    computerAlliances: config.defaults.computerAlliances,
+    slowTech: config.defaults.slowTech,
+    startMode: config.defaults.startMode,
+    maxMinerals: config.defaults.maxMinerals,
+    victory: defaultVictory(config),
+    mode: "local",
+    teamsWinTogether: true,
+  };
+}
