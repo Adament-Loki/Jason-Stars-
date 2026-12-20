@@ -1,0 +1,54 @@
+# Game launcher plan
+
+Feature branch `feature/game-engine`, cut from `main` at `38fda345bbb3a407ca12b075ba3ea4fc76747dac` ("Ship Designer and Hull Editor UX redesign (cumulative, 10 steps) (#73)").
+
+The launcher prompt names `feature/game-launcher`. This work uses `feature/game-engine` instead, because the engine prompt starts from the launcher and builds the engine on the same branch. Step PRs target `feature/game-engine`. There is no separate launcher cumulative PR into `main`.
+
+Each step is its own pull request into `feature/game-engine`. The final cumulative pull request from that branch into `main` is left unmerged.
+
+## Steps
+
+| Step | Branch | PR | Status |
+| --- | --- | --- | --- |
+| GL0 setup | `cursor/gl-00-setup-55bf` | | open |
+| GL1 admin route | `cursor/gl-01-admin-route-55bf` | | pending |
+| GL2 local database | `cursor/gl-02-local-db-55bf` | | pending |
+| GL3 game contracts | `cursor/gl-03-game-contracts-55bf` | | pending |
+| GL4 games API | `cursor/gl-04-games-api-55bf` | | pending |
+| GL5 launcher | `cursor/gl-05-launcher-55bf` | | pending |
+| GL6 universe options | `cursor/gl-06-universe-options-55bf` | | pending |
+| GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | | pending |
+| GL8 race library | `cursor/gl-08-race-library-55bf` | | pending |
+| GL9 Players | `cursor/gl-09-players-55bf` | | pending |
+| GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | | pending |
+| GL11 game window | `cursor/gl-11-game-window-55bf` | | pending |
+| GL12 docs and full flow | `cursor/gl-12-docs-55bf` | | pending |
+
+## Rebase log
+
+None. The feature branch has not been rebased.
+
+## Decisions
+
+Decided by Jason on 2026-12-16.
+
+1. SQLite file on the local Node server via `better-sqlite3`, behind `GameStore`.
+2. Continue opens the most recently opened game. Open lists saved games plus "Import game file".
+3. Exactly one human seat per local game. Every other seat is AI.
+4. A team is permanent, set at creation, cannot be broken, and teammates win together. An alliance is a starting diplomatic friendship that can be broken later. "Computer players form alliances" adds breakable starting friendships among AI seats that are not on a team.
+5. New Game is the full three-screen flow only. There is no quick game.
+6. All seven Stars!-style victory conditions, at least 1 criterion required, minimum 50 years.
+7. `/admin` stays open on localhost and is linked from the launcher footer.
+8. The race library lives in the database. Locked races stay encrypted in the library and are decrypted only in the browser.
+
+## Assumptions
+
+ASSUMPTION: Step branches use the suffix `-55bf` required for this run, so GL0 is `cursor/gl-00-setup-55bf`. The feature branch name stays `feature/game-engine` so a push to it runs CI.
+
+ASSUMPTION: A team or alliance group with one member is allowed and has no effect (warning only).
+
+ASSUMPTION: `computerAlliances` skips AI seats that are on a team.
+
+ASSUMPTION: For "exceeds second place by P%", teammates are not counted as the second place.
+
+ASSUMPTION: GL0 does not change app behavior. It records the feature branch, the attached specs, and this plan.
