@@ -16,8 +16,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | GL3 game contracts | `cursor/gl-03-game-contracts-55bf` | #77 | merged `29e1747` |
 | GL4 games API | `cursor/gl-04-games-api-55bf` | #78 | merged `78cd67e` |
 | GL5 launcher | `cursor/gl-05-launcher-55bf` | #79 | merged `25f04e4` |
-| GL6 universe options | `cursor/gl-06-universe-options-55bf` | | open |
-| GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | | pending |
+| GL6 universe options | `cursor/gl-06-universe-options-55bf` | #80 | merged `22a25d4` |
+| GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | | open |
 | GL8 race library | `cursor/gl-08-race-library-55bf` | | pending |
 | GL9 Players | `cursor/gl-09-players-55bf` | | pending |
 | GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | | pending |
@@ -69,3 +69,5 @@ ASSUMPTION: Homeworlds stay marked on the universe. Seat order uses the homeworl
 ASSUMPTION: With an empty database, Continue is disabled and Open stays available so a game file can be imported. New Game stays available. Import adds the game without marking it opened, so Continue stays disabled until that game is opened.
 
 ASSUMPTION: The engine keeps a copy of the density and position factors from `game.config.json`, checked by a test. Dense and packed maps lower the 58 ly cluster-center gap only when the normal lattice cannot hold the scaled cluster count. A homeworld gap that cannot seat every player shrinks by 10% at a time, and the universe document then includes `homeworldsRelaxed`.
+
+ASSUMPTION: The Game Editor summary uses the generator's cluster-count range, scaled by density. For a normal medium map that range is 338–675, not the rounded example 340–675. Cancel returns to the launcher and keeps the draft in sessionStorage. Players and Game parameters stay placeholders until GL9 and GL10.
