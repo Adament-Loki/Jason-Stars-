@@ -15,6 +15,7 @@ import { ShipDesigner } from "./designer/ShipDesigner";
 import { SandboxWindow } from "./sandbox/SandboxWindow";
 import { adminRedirect, matchRoute, navigate, splitPath, usePath } from "./router";
 import { Launcher } from "./launcher/Launcher";
+import { NewGame } from "./launcher/NewGame";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -40,15 +41,9 @@ export function App() {
     return <GameApp />;
   }
   if (route.name === "launcher") return <Launcher />;
-  if (route.name === "new") return <RoutePlaceholder title={newTitle(route.step)} />;
+  if (route.name === "new") return <NewGame step={route.step} />;
   if (route.name === "game") return <RoutePlaceholder title="Game" />;
   return <NotFound />;
-}
-
-function newTitle(step: "editor" | "players" | "parameters"): string {
-  if (step === "editor") return "Game Editor";
-  if (step === "players") return "Players";
-  return "Game parameters";
 }
 
 function RoutePlaceholder({ title }: { title: string }) {

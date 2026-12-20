@@ -1,0 +1,94 @@
+.new-game {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+  display: grid;
+  gap: 16px;
+}
+
+.new-game-head h1 {
+  margin: 4px 0 12px;
+}
+
+.new-game-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.new-game-steps li[aria-current="step"] {
+  color: var(--ink);
+}
+
+.game-editor {
+  display: grid;
+  gap: 14px;
+}
+
+.game-editor label,
+.game-editor fieldset {
+  display: grid;
+  gap: 6px;
+}
+
+.game-editor input[type="text"],
+.game-editor input[type="number"],
+.game-editor input:not([type]) {
+  min-height: 36px;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.game-editor .choice-row label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.seed-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+
+.seed-row label {
+  flex: 1 1 12rem;
+}
+
+.editor-summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.game-editor .option-row {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.option-row small {
+  display: block;
+  color: var(--muted);
+}
+
+.new-game-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
