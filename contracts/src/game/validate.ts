@@ -92,6 +92,9 @@ export function validateSeats(settings: GameSettings, seats: unknown): FieldProb
     if (typeof seat.color !== "string" || seat.color.length === 0) {
       problems.push({ path: `${path}.color`, message: "Each seat needs a color." });
     }
+    if (!seatHasRace(seat)) {
+      problems.push({ path: `${path}.race`, message: "Each seat needs a race." });
+    }
     parsed.push(seat as Seat);
   });
   const humans = parsed.filter((seat) => seat.kind === "human").length;
@@ -113,6 +116,28 @@ export function seatWarnings(seats: readonly Seat[]): FieldProblem[] {
     }
   }
   return warnings;
+}
+
+/** Later seats that reuse a race name get " (2)", " (3)", and so on. */
+export function withUniqueRaceNames<T extends { raceMeta: { name: string }; raceSnapshot: Record<string, unknown> }>(seats: readonly T[]): T[] {
+  const seen = new Map<string, number>();
+  return seats.map((seat) => {
+    const base = seat.raceMeta.name;
+    const count = (seen.get(base) ?? 0) + 1;
+    seen.set(base, count);
+    if (count === 1) return seat;
+    const name = `${base} (${count})`;
+    return {
+      ...seat,
+      raceMeta: { ...seat.raceMeta, name },
+      raceSnapshot: { ...seat.raceSnapshot, name },
+    };
+  });
+}
+
+function seatHasRace(seat: Record<string, unknown>): boolean {
+  if (!isRecord(seat.raceMeta) || typeof seat.raceMeta.name !== "string" || seat.raceMeta.name.trim() === "") return false;
+  return isRecord(seat.raceSnapshot) && Object.keys(seat.raceSnapshot).length > 0;
 }
 
 function teamAllianceProblems(seats: readonly Seat[]): FieldProblem[] {

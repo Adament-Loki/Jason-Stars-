@@ -367,7 +367,7 @@ export {
   defaultVictory,
 } from "./game/settings.js";
 export type { VictoryConditions } from "./game/victory.js";
-export { parseGameConfig, seatWarnings, validateGameSettings, validateSeats } from "./game/validate.js";
+export { parseGameConfig, seatWarnings, validateGameSettings, validateSeats, withUniqueRaceNames } from "./game/validate.js";
 
 export function isSeed(value: unknown): value is number {
   return (

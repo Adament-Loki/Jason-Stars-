@@ -7,6 +7,7 @@ import {
   parseGameConfig,
   personaFor,
   validateSeats,
+  withUniqueRaceNames,
   type GameConfig,
   type Seat,
 } from "../src/index.js";
@@ -21,6 +22,19 @@ describe("seats and diplomacy", () => {
     assert.equal(validateSeats(settings, [ai(1), ai(2)]).some((problem) => problem.path === "seats.humanCount"), true);
     assert.equal(validateSeats(settings, [human(1), human(2)]).some((problem) => problem.path === "seats.humanCount"), true);
     assert.deepEqual(validateSeats(settings, [human(1), ai(2)]), []);
+  });
+
+  it("requires a race on every seat and suffixes a repeated race name", () => {
+    const settings = game(2);
+    const missing = human(1, { raceSnapshot: {}, raceMeta: { name: "", plural: "", portrait: 0, sigil: 0, handicapPoints: 0, prt: "" } });
+    assert.equal(validateSeats(settings, [missing, ai(2)]).some((problem) => problem.path === "seats.0.race"), true);
+    const named = withUniqueRaceNames([
+      human(1, { raceMeta: { name: "New race", plural: "New races", portrait: 0, sigil: 0, handicapPoints: 0, prt: "HE" } }),
+      ai(2, { raceMeta: { name: "New race", plural: "New races", portrait: 0, sigil: 0, handicapPoints: 0, prt: "AR" } }),
+    ]);
+    assert.equal(named[0]?.raceMeta.name, "New race");
+    assert.equal(named[1]?.raceMeta.name, "New race (2)");
+    assert.equal(named[1]?.raceSnapshot.name, "New race (2)");
   });
 
   it("locks teammates as friends and leaves alliance friends breakable", () => {
@@ -77,7 +91,7 @@ function seat(num: number, kind: "human" | "ai", extra: Partial<Seat>): Seat {
     num,
     kind,
     ai: kind === "ai" ? { persona: personaFor("balanced") } : null,
-    raceSnapshot: {},
+    raceSnapshot: { name: "Race" },
     raceMeta: { name: "Race", plural: "Races", portrait: 0, sigil: 0, handicapPoints: 0, prt: "none" },
     raceSource: { kind: "new" },
     team: null,
