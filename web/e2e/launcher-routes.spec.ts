@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("launcher and admin routes reload, go back, and keep the tech editor query", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Launcher" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Jason Stars" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Admin tools" })).toBeVisible();
   await page.screenshot({ path: "/opt/cursor/artifacts/launcher-routes-home-1440.png", fullPage: true });
 
@@ -17,7 +17,7 @@ test("launcher and admin routes reload, go back, and keep the tech editor query"
 
   await page.getByRole("link", { name: "Back to launcher" }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { name: "Launcher" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Jason Stars" })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(/\/admin$/);
   await expect(page.getByRole("heading", { name: "Universe", exact: true })).toBeVisible();
@@ -37,7 +37,7 @@ test("launcher and admin routes reload, go back, and keep the tech editor query"
   await page.goto("/missing");
   await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();
   await page.getByRole("link", { name: "Back to the launcher" }).click();
-  await expect(page.getByRole("heading", { name: "Launcher" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Jason Stars" })).toBeVisible();
 
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto("/");
