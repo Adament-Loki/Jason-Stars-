@@ -7,6 +7,7 @@ export type Route =
   | { name: "admin" }
   | { name: "new"; step: NewStep }
   | { name: "game"; id: string }
+  | { name: "races" }
   | { name: "notFound"; path: string };
 
 const NEW_STEPS = new Set<NewStep>(["editor", "players", "parameters"]);
@@ -24,6 +25,7 @@ export function matchRoute(path: string): Route {
   const trimmed = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   if (trimmed === "/") return { name: "launcher" };
   if (trimmed === "/admin") return { name: "admin" };
+  if (trimmed === "/races") return { name: "races" };
   const created = /^\/new\/([^/]+)$/.exec(trimmed);
   if (created && NEW_STEPS.has(created[1] as NewStep)) return { name: "new", step: created[1] as NewStep };
   const game = /^\/game\/([^/]+)$/.exec(trimmed);
