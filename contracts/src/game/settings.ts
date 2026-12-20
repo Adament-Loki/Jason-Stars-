@@ -34,6 +34,7 @@ export type GameConfig = {
   schema: "gameConfig";
   schemaVersion: 1;
   nameMax: number;
+  startYear: number;
   homeworldCaps: Record<SizeName, number>;
   densityFactors: Record<Density, number>;
   positionFactors: Record<PlayerPositions, number>;
