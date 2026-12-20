@@ -4,6 +4,7 @@ import { defaultEventSettings } from "@jason-stars/engine/events/client";
 import { ApiError, fetchCatalog, fetchUniverse, generateUniverse, parseSeed } from "./api";
 import { MapCanvas } from "./MapCanvas";
 import { PlanetSummary } from "./PlanetSummary";
+import { RaceLibrary } from "./race/RaceLibrary";
 import { RaceWizard } from "./race/Wizard";
 import { RandomEventsPanel } from "./events/RandomEventsPanel";
 import { ResearchScreen } from "./research/ResearchScreen";
@@ -41,6 +42,7 @@ export function App() {
     return <GameApp />;
   }
   if (route.name === "launcher") return <Launcher />;
+  if (route.name === "races") return <RaceLibrary />;
   if (route.name === "new") return <NewGame step={route.step} />;
   if (route.name === "game") return <RoutePlaceholder title="Game" />;
   return <NotFound />;

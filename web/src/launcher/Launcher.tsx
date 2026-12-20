@@ -62,6 +62,7 @@ export function Launcher() {
         {error ? <p className="banner" role="alert">{error}</p> : null}
       </main>
       <footer className="launcher-footer">
+        <a href="/races" onClick={(event) => { event.preventDefault(); navigate("/races"); }}>Race library</a>
         <a href="/admin" onClick={(event) => { event.preventDefault(); navigate("/admin"); }}>Admin tools</a>
         <span>v{APP_VERSION}</span>
       </footer>

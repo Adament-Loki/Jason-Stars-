@@ -17,8 +17,8 @@ Each step is its own pull request into `feature/game-engine`. The final cumulati
 | GL4 games API | `cursor/gl-04-games-api-55bf` | #78 | merged `78cd67e` |
 | GL5 launcher | `cursor/gl-05-launcher-55bf` | #79 | merged `25f04e4` |
 | GL6 universe options | `cursor/gl-06-universe-options-55bf` | #80 | merged `22a25d4` |
-| GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | | open |
-| GL8 race library | `cursor/gl-08-race-library-55bf` | | pending |
+| GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | #81 | merged `372039d` |
+| GL8 race library | `cursor/gl-08-race-library-55bf` | | open |
 | GL9 Players | `cursor/gl-09-players-55bf` | | pending |
 | GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | | pending |
 | GL11 game window | `cursor/gl-11-game-window-55bf` | | pending |
@@ -68,3 +68,5 @@ ASSUMPTION: With an empty database, Continue is disabled and Open stays availabl
 ASSUMPTION: The engine keeps a copy of the density and position factors from `game.config.json`, checked by a test. Dense and packed maps lower the 58 ly cluster-center gap only when the normal lattice cannot hold the scaled cluster count. A homeworld gap that cannot seat every player shrinks by 10% at a time, and the universe document then includes `homeworldsRelaxed`.
 
 ASSUMPTION: The Game Editor summary uses the generator's cluster-count range, scaled by density. For a normal medium map that range is 338–675, not the rounded example 340–675. Cancel returns to the launcher and keeps the draft in sessionStorage. Players and Game parameters stay placeholders until GL9 and GL10.
+
+ASSUMPTION: The race library is the `/races` screen, linked from the launcher footer. A locked file's public header has no PRT, so the list leaves PRT blank until the race is unlocked. Edit opens the wizard with the stored envelope, and a locked race asks for the password there. Finish stores the envelope still locked.

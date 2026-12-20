@@ -6,6 +6,7 @@ describe("router", () => {
   it("matches the launcher, admin, new-game, and game paths", () => {
     assert.deepEqual(matchRoute("/"), { name: "launcher" });
     assert.deepEqual(matchRoute("/admin"), { name: "admin" });
+    assert.deepEqual(matchRoute("/races"), { name: "races" });
     assert.deepEqual(matchRoute("/admin/"), { name: "admin" });
     assert.deepEqual(matchRoute("/new/editor"), { name: "new", step: "editor" });
     assert.deepEqual(matchRoute("/new/players"), { name: "new", step: "players" });
