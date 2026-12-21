@@ -1,0 +1,51 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "fleetArrived",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "fleetId": "f1",
+      "x": 346,
+      "y": 561
+    }
+  },
+  {
+    "seq": 2,
+    "year": 2400,
+    "type": "mtMet",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "traderId": "mt1",
+      "text": "The Mystery Trader gave 6 research levels."
+    }
+  },
+  {
+    "seq": 3,
+    "year": 2400,
+    "type": "hazardDetected",
+    "audience": [
+      2
+    ],
+    "payload": {
+      "hazardId": "hazard-8",
+      "text": "Scanners at Celbe detect methaneCloud, 70 ly across, near (855, 246)."
+    }
+  },
+  {
+    "seq": 4,
+    "year": 2400,
+    "type": "wormholeDetected",
+    "audience": [
+      2
+    ],
+    "payload": {
+      "wormholeId": "wormhole-4",
+      "text": "Scanners at Celbe detect a wormhole mouth near (764, 45)."
+    }
+  }
+]

@@ -105,6 +105,11 @@ export const RANDOM_EVENT_MESSAGE_TYPES = [
   "cometStrike",
   "planetaryChange",
   "mtSpawned",
+  "mtCourseChanged",
+  "mtAnotherPass",
+  "mtLeft",
+  "mtMet",
+  "mtMetNoReward",
   "mtAlreadyRewarded",
 ] as const;
 

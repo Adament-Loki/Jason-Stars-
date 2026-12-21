@@ -1,0 +1,52 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "packetLaunched",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "packetId": "p1",
+      "planetId": "planet-83",
+      "destPlanetId": "planet-710"
+    }
+  },
+  {
+    "seq": 2,
+    "year": 2400,
+    "type": "production",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "planetId": "planet-83",
+      "resources": 55,
+      "research": 55
+    }
+  },
+  {
+    "seq": 3,
+    "year": 2400,
+    "type": "hazardDetected",
+    "audience": [
+      2
+    ],
+    "payload": {
+      "hazardId": "hazard-8",
+      "text": "Scanners at Celbe detect methaneCloud, 70 ly across, near (855, 246)."
+    }
+  },
+  {
+    "seq": 4,
+    "year": 2400,
+    "type": "wormholeDetected",
+    "audience": [
+      2
+    ],
+    "payload": {
+      "wormholeId": "wormhole-4",
+      "text": "Scanners at Celbe detect a wormhole mouth near (764, 45)."
+    }
+  }
+]

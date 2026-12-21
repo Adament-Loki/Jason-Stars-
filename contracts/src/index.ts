@@ -353,6 +353,7 @@ export type { ResearchField, ResearchState } from "./game/research-state.js";
 export { RESEARCH_STATE_FIELDS } from "./game/research-state.js";
 export type {
   DesignIntel,
+  Env,
   FleetIntel,
   FleetState,
   GameState,
@@ -385,7 +386,9 @@ export type {
   FieldProblem,
   GameConfig,
   GameEconomy,
+  GameSpace,
   GameSettings,
+  MinefieldProfile,
   MineralCost,
   PlayerPositions,
   Range,

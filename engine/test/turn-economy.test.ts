@@ -42,6 +42,9 @@ describe("turn economy", () => {
     assert.equal((NOOP_STEPS as readonly string[]).includes("fleetBomb"), false);
     assert.ok(NOOP_STEPS.includes("checkVictory"));
     assert.equal((NOOP_STEPS as readonly string[]).includes("planetMine"), false);
+    assert.equal((NOOP_STEPS as readonly string[]).includes("packetMove"), false);
+    assert.equal((NOOP_STEPS as readonly string[]).includes("randomEvents"), false);
+    assert.equal((NOOP_STEPS as readonly string[]).includes("mysteryTraderMeet"), false);
   });
 
   it("waits until every seat has submitted", () => {

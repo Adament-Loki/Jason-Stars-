@@ -12,5 +12,55 @@
       "locationId": "space:375.9691218349602:561.0311474484998",
       "endReason": "roundLimit"
     }
+  },
+  {
+    "seq": 2,
+    "year": 2400,
+    "type": "hazardDetected",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "hazardId": "hazard-ionic",
+      "text": "Scanners at Bomnul detect ionicNebula, 20 ly across, near (375.9691218349602, 561.0311474484998)."
+    }
+  },
+  {
+    "seq": 3,
+    "year": 2400,
+    "type": "hazardEntered",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "fleetId": "f7",
+      "hazardId": "hazard-ionic",
+      "text": "destroyer entered ionicNebula. Shields are halved here."
+    }
+  },
+  {
+    "seq": 4,
+    "year": 2400,
+    "type": "hazardDetected",
+    "audience": [
+      2
+    ],
+    "payload": {
+      "hazardId": "hazard-ionic",
+      "text": "Scanners at Celbe detect ionicNebula, 20 ly across, near (375.9691218349602, 561.0311474484998)."
+    }
+  },
+  {
+    "seq": 5,
+    "year": 2400,
+    "type": "hazardEntered",
+    "audience": [
+      2
+    ],
+    "payload": {
+      "fleetId": "f8",
+      "hazardId": "hazard-ionic",
+      "text": "destroyer entered ionicNebula. Shields are halved here."
+    }
   }
 ]

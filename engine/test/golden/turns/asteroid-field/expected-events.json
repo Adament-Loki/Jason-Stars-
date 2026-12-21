@@ -11,5 +11,17 @@
       "damage": 80,
       "hits": 1
     }
+  },
+  {
+    "seq": 2,
+    "year": 2400,
+    "type": "hazardDetected",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "hazardId": "h-test",
+      "text": "Scanners at Bomnul detect asteroidField, 15 ly across, near (365.9691218349602, 561.0311474484998)."
+    }
   }
 ]

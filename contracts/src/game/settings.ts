@@ -98,6 +98,61 @@ export type GameEconomy = {
   ilBombKillFactor: number;
 };
 
+/** Space, packet, stargate, salvage, terraform, and Mystery Trader constants. */
+export type GameSpace = {
+  minefield: {
+    standard: MinefieldProfile;
+    heavy: MinefieldProfile;
+    speedTrap: MinefieldProfile;
+    baseDecay: number;
+    planetDecay: number;
+    sdPlanetDecay: number;
+    detonateDecay: number;
+    sdDecayFactor: number;
+    maxDecay: number;
+    amLayFactor: number;
+    moveLayFactor: number;
+  };
+  packet: {
+    decayRate: { 1: number; 2: number; 3: number };
+    maxOverwarp: number;
+    minDecay: number;
+    damageDivisor: number;
+  };
+  stargate: { maxRangeFactor: number; maxHullMassFactor: number };
+  salvage: { decayRate: number; decayMin: number };
+  wormhole: {
+    jiggleDistance: number;
+    jumpChance: Record<string, number>;
+    yearsToDegrade: Record<string, number>;
+  };
+  terraform: { click: number; atCostFactor: number; ilCostFactor: number; atRangeBonus: number };
+  alchemyMineralsEach: number;
+  ilEnvChance: number;
+  mysteryTrader: {
+    minWarp: number;
+    maxWarp: number;
+    requestedBoonKt: number;
+    chanceCourseChange: number;
+    chanceSpeedUpOnly: number;
+    chanceAgain: number;
+    chanceMaxTechGetsPart: number;
+    techBoon: { techLevels: number; rewards: { mineralsGiven: number; reward: number }[] }[];
+  };
+};
+
+export type MinefieldProfile = {
+  safeWarp: number;
+  perLyChance: number;
+  minDamage: number;
+  damagePerEngine: number;
+  minDamageRam: number;
+  damagePerEngineRam: number;
+  sweepFactor: number;
+  minDecay: number;
+  canDetonate: boolean;
+};
+
 export type GameConfig = {
   schema: "gameConfig";
   schemaVersion: 1;
@@ -105,6 +160,7 @@ export type GameConfig = {
   startYear: number;
   start: GameStart;
   economy: GameEconomy;
+  space: GameSpace;
   homeworldCaps: Record<SizeName, number>;
   densityFactors: Record<Density, number>;
   positionFactors: Record<PlayerPositions, number>;
