@@ -20,6 +20,7 @@ import {
 import { lrtsOf, prtOf } from "../race-rules.js";
 import { applyTransport, mergeInto, scrapFleet } from "./fleet-tasks.js";
 import { colonizeWaypoint as colonizeAt } from "./fleet-colonize.js";
+import { resolveColonistDrops } from "./invade.js";
 
 const MINERALS: (keyof Minerals)[] = ["ironium", "boranium", "germanium"];
 
@@ -81,6 +82,7 @@ export function waypoint1(ctx: TurnContext): void {
     }
   }
   colonizeAt(ctx, 0);
+  resolveColonistDrops(ctx);
   dropEmptyFleets(ctx.state);
 }
 

@@ -113,7 +113,7 @@ function previewContext(state: GameState, rules: RulesBundle): TurnContext {
       raceModifiers: { ...NEUTRAL_MODIFIERS },
     }, rules.designConfig));
   }
-  return { state, rules, events: [], researchPool: new Map(), messages: [], specs };
+  return { state, rules, events: [], researchPool: new Map(), messages: [], specs, drops: [] };
 }
 
 function queueCost(

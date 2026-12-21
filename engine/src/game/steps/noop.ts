@@ -10,8 +10,6 @@ export const NOOP_STEPS = [
   "detonateMines",
   "wormholeJiggle",
   "randomEvents",
-  "fleetBattle",
-  "fleetBomb",
   "mysteryTraderMeet",
   "decayMines",
   "fleetTransferOwner",

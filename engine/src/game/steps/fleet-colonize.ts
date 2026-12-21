@@ -6,6 +6,7 @@ import { raceFromJson } from "../../race/race.js";
 import { defaultEventsConfig } from "../../events/config.js";
 import { rollArtifact } from "../../events/artifacts.js";
 import { emit, type TurnContext } from "../context.js";
+import { isEnemy } from "../combat.js";
 import {
   colonizerReady,
   scrapFleet,
@@ -18,10 +19,12 @@ import {
   playerByNum,
   turnRng,
 } from "../fleets.js";
+import { resolveColonistDrops } from "./invade.js";
 
-/** Steps 5 and 24. Colonize an unowned world. Invasion of an owned world waits for combat. */
+/** Steps 5 and 24. Colonize an unowned world. Dropping colonists on an enemy world is an invasion. */
 export function fleetColonize(ctx: TurnContext): void {
   colonizeWaypoint(ctx, 0);
+  resolveColonistDrops(ctx);
 }
 
 export function colonizeWaypoint(ctx: TurnContext, index: number): void {
@@ -36,6 +39,18 @@ export function colonizeWaypoint(ctx: TurnContext, index: number): void {
       continue;
     }
     if (planet.owner !== null) {
+      if (planet.owner !== fleet.owner && isEnemy(ctx.state, fleet.owner, planet.owner) && colonizerReady(ctx, fleet)) {
+        ctx.drops.push({
+          planetId: planet.id,
+          attacker: fleet.owner,
+          colonists: fleet.cargo.colonists,
+          fleetId: fleet.id,
+          colonize: true,
+        });
+        fleet.cargo.colonists = 0;
+        waypoint.task = { kind: "none" };
+        continue;
+      }
       emit(ctx, "colonizeSkipped", [fleet.owner], { fleetId: fleet.id, planetId: planet.id, reason: "owned" });
       waypoint.task = { kind: "none" };
       continue;

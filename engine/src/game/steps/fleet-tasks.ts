@@ -18,6 +18,7 @@ import {
   playerByNum,
   shipCount,
 } from "../fleets.js";
+import { isEnemy } from "../combat.js";
 import { lrtsOf } from "../race-rules.js";
 
 const MINERALS = ["ironium", "boranium", "germanium"] as const;
@@ -155,6 +156,18 @@ function applyOne(
   if (mode === "load" && !loading && op.action !== "setAmountTo") return;
   if (mode === "unload" && !unloading) return;
   if (key === "colonists" && planet.owner !== fleet.owner && loading) return;
+  if (key === "colonists" && planet.owner !== null && planet.owner !== fleet.owner && isEnemy(ctx.state, fleet.owner, planet.owner) && (mode === "unload" || mode === "both") && unloading) {
+    const fleetAmount = fleet.cargo.colonists;
+    let moved = 0;
+    if (op.action === "unloadAll") moved = fleetAmount;
+    else if (op.action === "unloadAmount") moved = Math.min(fleetAmount, Math.max(0, op.amount ?? 0));
+    else if (op.action === "setAmountTo" || op.action === "setWaypointTo") moved = Math.max(0, fleetAmount - Math.max(0, op.amount ?? 0));
+    if (moved > 0) {
+      fleet.cargo.colonists -= moved;
+      ctx.drops.push({ planetId: planet.id, attacker: fleet.owner, colonists: moved, fleetId: fleet.id, colonize: false });
+    }
+    return;
+  }
   const fleetAmount = fleet.cargo[key];
   const planetAmount = key === "colonists" ? planet.population : planet.surface[key];
   const unit = key === "colonists" ? COLONISTS_PER_KT : 1;

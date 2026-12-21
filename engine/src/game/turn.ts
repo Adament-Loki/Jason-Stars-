@@ -10,8 +10,6 @@ import {
   decayMines,
   decaySalvage,
   detonateMines,
-  fleetBattle,
-  fleetBomb,
   fleetSweepMines,
   fleetTransferOwner,
   mysteryTraderMeet,
@@ -22,6 +20,8 @@ import {
   scan,
   wormholeJiggle,
 } from "./steps/later.js";
+import { fleetBattle } from "./steps/fleet-battle.js";
+import { fleetBomb } from "./steps/fleet-bomb.js";
 import { fleetColonize } from "./steps/fleet-colonize.js";
 import { fleetLoad, fleetScrap, fleetUnload } from "./steps/fleet-tasks.js";
 import { fleetMove } from "./steps/fleet-move.js";
@@ -94,6 +94,7 @@ export function generateTurn(
     researchPool: new Map(),
     messages: [],
     specs: new Map(),
+    drops: [],
   };
   applyOrders(ctx, ordersBySeat);
   computeSpecs(ctx);

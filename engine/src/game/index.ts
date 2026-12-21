@@ -5,3 +5,4 @@ export { allSeatsIn, generateTurn, NOOP_STEPS, TURN_STEPS, validateOrders } from
 export type { TurnResult } from "./turn.js";
 export { estimateProduction, estimateRoute } from "./estimates.js";
 export type { ProductionEstimate, RouteEstimate } from "./estimates.js";
+export { simulateKnownBattle } from "./battle-sim.js";

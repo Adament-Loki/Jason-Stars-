@@ -3,6 +3,14 @@ import type { RulesBundle } from "./rules.js";
 
 export type PendingMessage = { from: number; to: number | "all"; text: string };
 
+export type ColonistDrop = {
+  planetId: string;
+  attacker: number;
+  colonists: number;
+  fleetId: string;
+  colonize: boolean;
+};
+
 export type TurnContext = {
   state: GameState;
   rules: RulesBundle;
@@ -10,6 +18,7 @@ export type TurnContext = {
   researchPool: Map<number, number>;
   messages: PendingMessage[];
   specs: Map<string, DesignSpec>;
+  drops: ColonistDrop[];
 };
 
 export function emit(ctx: TurnContext, type: string, audience: number[] | "all", payload: Record<string, unknown>): void {

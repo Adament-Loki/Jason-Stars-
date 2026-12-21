@@ -27,8 +27,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | E1 contracts | `cursor/ge-01-contracts-55bf` | #88 | merged `9a77ac8` |
 | E2 create game | `cursor/ge-02-create-game-55bf` | #89 | merged `5165e1e` |
 | E3 turn economy | `cursor/ge-03-turn-economy-55bf` | #90 | merged `e27d180` |
-| E4 fleets | `cursor/ge-04-fleets-55bf` | | open |
-| E5 combat | `cursor/ge-05-combat-55bf` | | pending |
+| E4 fleets | `cursor/ge-04-fleets-55bf` | #91 | merged `7f6958f` |
+| E5 combat | `cursor/ge-05-combat-55bf` | | open |
 | E6 space and events | `cursor/ge-06-space-events-55bf` | | pending |
 | E7 scan and fog | `cursor/ge-07-scan-fog-55bf` | | pending |
 | E8 turn service | `cursor/ge-08-turn-service-55bf` | | pending |
@@ -105,3 +105,5 @@ ASSUMPTION: Spec §7 steps that are not built yet are named no-op exports in `en
 ASSUMPTION: Score uses the craig-stars Stars! formula. Population scores 1 point per 100,000 colonists, capped at 6. Tech scores each of the 8 fields with the Stars! bands, then scales that tech total by 26/42. Victory stays a no-op until E11. Golden turn fixtures omit `expected-views` until `projectView` exists. The fifth E3 golden is the AR economy; the colonization race waits for E4. `engineVersion` is `e3`.
 
 ASSUMPTION: Fleet cargo stores whole colonists, and 100 colonists fill 1 kT of cargo capacity. Spec §4.2 stores whole colonists; the §4.7 comment that colonists are already in kT is not used. A Colonizer hull can colonize even when the starter design has no colonization module. Travel uses travel engines only. Fuel is `fuelMg`, Improved Fuel Efficiency multiplies that cost by 0.85, and distance uses `warp²` light years. Overwarp destroys each unsafe ship with probability 0.1. Ram-scoop generation follows the craig-stars free-speed table. Scrap returns one third of minerals on a planet, 80% at a starbase, 75% when colonizing, and Ultimate Recycling raises those shares and can return resources. Repair uses the craig-stars rates. Asteroid hits call `resolveAsteroidHits` with the standard minefield profile and the asteroid damage factor. `randomEvents` is copied onto `GameState` so a turn can roll artifacts. Stargates, wormholes, player minefields, packets, salvage decay, invasion of an owned world, and IL ship breeding stay for later steps. Minefield detonation stays `deferred`. `engineVersion` is `e4`.
+
+ASSUMPTION: Battle records are stored on `GameState.battles` with participant audiences. Scanner summaries wait for E7. Tech gain from battle stays a hook. Retreated tokens keep their battle-start quantity because the record does not store post-retreat survivors. Cargo lost is subtracted from the owner's fighting fleets in id order. Deep-space salvage is unowned (`owner` 0). Bombing and invasion follow craig-stars, with population kept as whole colonists: invasion still resolves in hundreds of colonists, and a bomb minimum kill is already in colonists. Every defense uses Laser Battery coverage 2.39 because planet state stores a count, not a defense type. Inner Strength halves bomb kills and doubles invasion defense. War Monger doubles invasion attack. No Conventional Bombs skips normal bombs. Combat constants live in `game.config.json`. `simulateKnownBattle` refuses a design whose slots are not in the seat's intel. `engineVersion` is `e5`.

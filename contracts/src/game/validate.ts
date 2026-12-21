@@ -266,6 +266,12 @@ function parseEconomy(value: unknown, problems: FieldProblem[]): GameEconomy | u
   const scoreCapitalPower = positiveInt(value.scoreCapitalPower, "economy.scoreCapitalPower", problems);
   const scoreTechScaleNum = positiveInt(value.scoreTechScaleNum, "economy.scoreTechScaleNum", problems);
   const scoreTechScaleDen = positiveInt(value.scoreTechScaleDen, "economy.scoreTechScaleDen", problems);
+  const basicDefenseCoverage = positiveNumber(value.basicDefenseCoverage, "economy.basicDefenseCoverage", problems);
+  const smartDefenseCoverageFactor = nonNegativeNumber(value.smartDefenseCoverageFactor, "economy.smartDefenseCoverageFactor", problems);
+  const invasionDefenseCoverageFactor = nonNegativeNumber(value.invasionDefenseCoverageFactor, "economy.invasionDefenseCoverageFactor", problems);
+  const wmInvasionAttackBonus = positiveNumber(value.wmInvasionAttackBonus, "economy.wmInvasionAttackBonus", problems);
+  const ilInvasionDefendBonus = positiveNumber(value.ilInvasionDefendBonus, "economy.ilInvasionDefendBonus", problems);
+  const ilBombKillFactor = nonNegativeNumber(value.ilBombKillFactor, "economy.ilBombKillFactor", problems);
   if (
     mineralDecayFactor === undefined || minMineralConcentration === undefined || homeworldConcFloor === undefined
     || overcrowdResourcePenalty === undefined || overcrowdResourceMax === undefined || overcrowdDieoffRate === undefined
@@ -276,7 +282,10 @@ function parseEconomy(value: unknown, problems: FieldProblem[]): GameEconomy | u
     || defensesPerHab === undefined || defensesMin === undefined || defensesMax === undefined
     || autoDefenseColonists === undefined || scorePopPerPoint === undefined || scorePopCap === undefined
     || scoreStarbase === undefined || scoreResourcesPerPoint === undefined || scoreEscortPower === undefined
-    || scoreCapitalPower === undefined || scoreTechScaleNum === undefined || scoreTechScaleDen === undefined
+    || scoreCapitalPower === undefined     || scoreTechScaleNum === undefined || scoreTechScaleDen === undefined
+    || basicDefenseCoverage === undefined || smartDefenseCoverageFactor === undefined
+    || invasionDefenseCoverageFactor === undefined || wmInvasionAttackBonus === undefined
+    || ilInvasionDefendBonus === undefined || ilBombKillFactor === undefined
   ) return undefined;
   return {
     mineralDecayFactor,
@@ -311,6 +320,12 @@ function parseEconomy(value: unknown, problems: FieldProblem[]): GameEconomy | u
     scoreCapitalPower,
     scoreTechScaleNum,
     scoreTechScaleDen,
+    basicDefenseCoverage,
+    smartDefenseCoverageFactor,
+    invasionDefenseCoverageFactor,
+    wmInvasionAttackBonus,
+    ilInvasionDefendBonus,
+    ilBombKillFactor,
   };
 }
 
