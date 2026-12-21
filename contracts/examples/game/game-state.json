@@ -214,7 +214,8 @@
         "minefields": {},
         "wormholes": {},
         "packets": [],
-        "salvage": []
+        "salvage": [],
+        "hazards": {}
       },
       "stats": {
         "score": 0,

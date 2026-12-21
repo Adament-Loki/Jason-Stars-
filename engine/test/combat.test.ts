@@ -15,6 +15,7 @@ import {
 } from "@jason-stars/contracts";
 import { createUniverse } from "../src/index.js";
 import { createGame, generateTurn, loadBundle, simulateKnownBattle } from "../src/game/index.js";
+import { writeViews } from "./golden-views.js";
 import { battleSetup, locationsOf } from "../src/game/combat.js";
 import { defaultRace, raceToJson } from "../src/race/race.js";
 import { racePublicSummary } from "../src/race/rules.js";
@@ -233,13 +234,14 @@ function homeOf(state: GameState, owner: number) {
   return home;
 }
 
-function writeGolden(name: string, state: GameState, ordersBySeat: Record<number, TurnOrders>, result: { state: GameState; events: unknown }): void {
+function writeGolden(name: string, state: GameState, ordersBySeat: Record<number, TurnOrders>, result: { state: GameState; events: import("@jason-stars/contracts").GameEvent[] }): void {
   const dir = join(goldenRoot, name);
   mkdirSync(dir, { recursive: true });
   writeOrCheck(join(dir, "state.json"), state);
   writeOrCheck(join(dir, "orders.json"), ordersBySeat);
   writeOrCheck(join(dir, "expected-state.json"), result.state);
   writeOrCheck(join(dir, "expected-events.json"), result.events);
+  writeViews(dir, result.state, result.events, loadRules(), writeOrCheck);
 }
 
 function writeOrCheck(path: string, value: unknown): void {

@@ -320,7 +320,7 @@ function rangeTable(
   return rows;
 }
 
-function reduceCloaking(percent: number, detectors: number, config: DesignConfig): number {
+export function reduceCloaking(percent: number, detectors: number, config: DesignConfig): number {
   if (detectors <= 0 || percent <= 0) return percent;
   const kept = Math.pow(1 - config.tachyon.perDetector, Math.sqrt(detectors));
   const floor = 1 - config.tachyon.maxReduction;

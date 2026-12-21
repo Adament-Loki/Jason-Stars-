@@ -4,6 +4,7 @@ import { emit, type TurnContext } from "../context.js";
 import { catalogFromRegistry } from "../battle-catalog.js";
 import { battleSetup, locationsOf } from "../combat.js";
 import { clampCargo, clampFuel, dropEmptyFleets } from "../fleets.js";
+import { scannersCover } from "../scan.js";
 
 /** Step 21. Fight co-located hostile fleets and starbases, then apply the record. */
 export function fleetBattle(ctx: TurnContext): void {
@@ -73,11 +74,30 @@ function applyBattle(
   }
   applyCargoLost(ctx.state, fought, record);
   applySalvage(ctx, planetId, x, y, record);
-  const audiences = [...new Set(record.players.filter((player) => player.participant).map((player) => player.num))].sort((a, b) => a - b);
+  const participants = [...new Set(record.players.filter((player) => player.participant).map((player) => player.num))];
+  const scanners = ctx.state.players
+    .filter((player) => player.status === "active" && !participants.includes(player.num))
+    .filter((player) => scannersCover(ctx.state, ctx.rules, ctx.specs, player.num, x, y))
+    .map((player) => player.num);
+  const audiences = [...new Set([...participants, ...scanners])].sort((a, b) => a - b);
   const id = `b${ctx.state.nextId.battle}`;
   ctx.state.nextId.battle += 1;
   ctx.state.battles.push({ id, year: ctx.state.year, locationId, audiences, record });
-  emit(ctx, "battle", audiences, { battleId: id, locationId, endReason: record.result.endReason });
+  for (const player of ctx.state.players) {
+    if (!participants.includes(player.num)) continue;
+    for (const token of record.tokens) {
+      const design = ctx.state.designs.find((item) => item.id === token.designId);
+      if (!design || design.empireId === String(player.num)) continue;
+      player.intel.designs[design.id] = {
+        id: design.id,
+        owner: Number(design.empireId),
+        name: design.name,
+        hullId: design.hullId,
+        slots: design.slots.map((slot) => ({ slotIndex: slot.slotIndex, partId: slot.partId, quantity: slot.quantity })),
+      };
+    }
+  }
+  emit(ctx, "battle", audiences, { battleId: id, locationId, endReason: record.result.endReason, summaryOnly: scanners });
 }
 
 function applyStarbase(

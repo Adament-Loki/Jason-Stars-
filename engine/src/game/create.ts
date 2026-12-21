@@ -33,8 +33,9 @@ import { balance } from "../race/points.js";
 import { raceFromJson, type Race } from "../race/race.js";
 import { validate } from "../race/rules.js";
 import type { RulesBundle } from "./rules.js";
+import { scanState } from "./scan.js";
 
-export const ENGINE_VERSION = "e6";
+export const ENGINE_VERSION = "e7";
 
 const ZERO: Minerals = { ironium: 0, boranium: 0, germanium: 0 };
 const ZERO_ENV = { grav: 0, temp: 0, rad: 0 };
@@ -120,7 +121,7 @@ export function createGame(input: {
   for (const player of players) player.relations = relations.get(player.num) ?? {};
   for (const player of players) player.intel = intelFor(player, planets, players, designs, year);
 
-  return {
+  const state: GameState = {
     schema: "gameState",
     schemaVersion: 1,
     engineVersion: ENGINE_VERSION,
@@ -158,6 +159,8 @@ export function createGame(input: {
     scheduledEvents: [],
     nextId: { fleet: nextFleet, design: nextDesign, minefield: 1, packet: 1, salvage: 1, battle: 1 },
   };
+  scanState(state, input.rules);
+  return state;
 }
 
 function playerDesigns(
@@ -400,29 +403,36 @@ function fleetAt(planet: PlanetState, owner: number, num: number, id: number, de
 function intelFor(player: PlayerState, planets: readonly PlanetState[], players: readonly PlayerState[], designs: readonly ShipDesign[], year: number): PlayerIntel {
   const known: Record<string, PlanetIntel> = {};
   for (const planet of planets) {
-    const owned = planet.owner === player.num;
-    const row: PlanetIntel = { planetId: planet.id, reportYear: year, owner: owned ? player.num : null, ownerKnown: owned };
-    if (owned) {
-      row.env = { ...planet.env };
-      row.conc = { i: planet.conc.ironium, b: planet.conc.boranium, g: planet.conc.germanium };
-      row.surface = { i: planet.surface.ironium, b: planet.surface.boranium, g: planet.surface.germanium };
-      row.population = planet.population;
-      row.defensesPct = Math.min(100, planet.defenses);
-      row.habForMe = planetHabitability(raceHab(player), [planet.env.grav, planet.env.temp, planet.env.rad]);
-      if (planet.starbase) {
-        const design = designs.find((item) => item.id === planet.starbase?.designId);
-        row.starbase = { designName: design?.name ?? "Starbase", hullId: design?.hullId ?? "space-station" };
-      }
+    if (planet.owner !== player.num) continue;
+    const row: PlanetIntel = {
+      planetId: planet.id,
+      reportYear: year,
+      owner: player.num,
+      ownerKnown: true,
+      env: { grav: planet.env.grav, temp: planet.env.temp, rad: planet.env.rad },
+      conc: { i: planet.conc.ironium, b: planet.conc.boranium, g: planet.conc.germanium },
+      surface: { i: planet.surface.ironium, b: planet.surface.boranium, g: planet.surface.germanium },
+      population: planet.population,
+      defensesPct: Math.min(100, planet.defenses),
+      habForMe: planetHabitability(raceHab(player), [planet.env.grav, planet.env.temp, planet.env.rad]),
+    };
+    if (planet.starbase) {
+      const design = designs.find((item) => item.id === planet.starbase?.designId);
+      row.starbase = { designName: design?.name ?? "Starbase", hullId: design?.hullId ?? "space-station" };
     }
     known[planet.id] = row;
   }
   const seen: PlayerIntel["players"] = {};
   for (const other of players) {
     const raceName = typeof other.race.name === "string" ? other.race.name : other.name;
-    const prt = typeof other.race.prt === "string" ? other.race.prt : undefined;
-    seen[String(other.num)] = prt ? { name: other.name, raceName, prt, seenYear: year } : { name: other.name, raceName, seenYear: year };
+    if (other.num === player.num) {
+      const prt = typeof other.race.prt === "string" ? other.race.prt : undefined;
+      seen[String(other.num)] = prt ? { name: other.name, raceName, prt, seenYear: year } : { name: other.name, raceName, seenYear: year };
+    } else {
+      seen[String(other.num)] = { name: other.name, raceName, seenYear: year };
+    }
   }
-  return { planets: known, fleets: [], designs: {}, players: seen, minefields: {}, wormholes: {}, packets: [], salvage: [] };
+  return { planets: known, fleets: [], designs: {}, players: seen, minefields: {}, wormholes: {}, packets: [], salvage: [], hazards: {} };
 }
 
 function raceHab(player: PlayerState): HabitabilityInput {
@@ -468,7 +478,7 @@ function defaultPlanId(plans: readonly BattlePlan[]): string {
 }
 
 function emptyIntel(): PlayerIntel {
-  return { planets: {}, fleets: [], designs: {}, players: {}, minefields: {}, wormholes: {}, packets: [], salvage: [] };
+  return { planets: {}, fleets: [], designs: {}, players: {}, minefields: {}, wormholes: {}, packets: [], salvage: [], hazards: {} };
 }
 
 function mineralsOf(amount: number): Minerals {

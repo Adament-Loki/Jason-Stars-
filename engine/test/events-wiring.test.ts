@@ -6,7 +6,7 @@ import { EVENT_HOOKS } from "../src/events/hooks.js";
 describe("event wiring", () => {
   it("wires every step-20 hook, asteroid hits, and hazard detection", () => {
     const waiting = EVENT_HOOKS.filter((hook) => !hook.wired);
-    assert.deepEqual(waiting.map((hook) => hook.id), ["ionicCloakScan"]);
+    assert.deepEqual(waiting.map((hook) => hook.id), []);
     const randomEvents = readFileSync(new URL("../src/game/steps/random-events.ts", import.meta.url), "utf8");
     for (const hook of EVENT_HOOKS) {
       if (!hook.wired) continue;

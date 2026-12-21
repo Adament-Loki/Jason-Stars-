@@ -100,6 +100,38 @@ export function generalizedResearch(player: PlayerState): boolean {
   return lrtsOf(player).includes("GeneralizedResearch");
 }
 
+export function noPenetratingSensors(player: PlayerState): boolean {
+  return lrtsOf(player).includes("NoPenetratingSensors");
+}
+
+export function builtInShipCloak(player: PlayerState, wmCloakPercent: number): number {
+  return prtOf(player) === "WM" ? wmCloakPercent : 0;
+}
+
+export function cargoReducesCloak(player: PlayerState): boolean {
+  return prtOf(player) !== "WM";
+}
+
+export function seesThroughCargo(player: PlayerState): boolean {
+  return prtOf(player) === "WM";
+}
+
+export function joatBuiltInPen(player: PlayerState): boolean {
+  return prtOf(player) === "JoAT";
+}
+
+export function joatGateScan(player: PlayerState): boolean {
+  return prtOf(player) === "JoAT";
+}
+
+export function packetPenScan(player: PlayerState): boolean {
+  return prtOf(player) === "WM";
+}
+
+export function starbaseBuiltInCloak(player: PlayerState): boolean {
+  return lrtsOf(player).includes("AdvancedStarbases");
+}
+
 export function raceNumber(player: PlayerState, key: string, fallback: number): number {
   const value = player.race[key];
   return typeof value === "number" && Number.isFinite(value) ? value : fallback;

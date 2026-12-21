@@ -1,0 +1,7092 @@
+{
+  "schema": "playerView",
+  "schemaVersion": 1,
+  "gameId": "d0ca8be68dbed69508f7b58d936ee90c385361adaa1634a65e9d7983643ffe28",
+  "year": 2401,
+  "stateVersion": 1,
+  "rulesVersion": "fd07fb3e37654945ea0cf3955351fd5d2f7ce9962fe6c3adb8681f44906f87fe",
+  "me": {
+    "num": 1,
+    "race": {
+      "name": "JoAT 1",
+      "plural": "New races",
+      "icon": 0,
+      "portrait": 0,
+      "sigil": null,
+      "prt": "JoAT",
+      "lrts": [
+        "AdvancedMinefields"
+      ],
+      "lo": [
+        40,
+        40,
+        40
+      ],
+      "hi": [
+        160,
+        160,
+        160
+      ],
+      "imm": [
+        false,
+        false,
+        false
+      ],
+      "growth": 15,
+      "col": 10,
+      "fout": 10,
+      "fcost": 10,
+      "fop": 10,
+      "ge": false,
+      "mout": 10,
+      "mcost": 5,
+      "mop": 10,
+      "ar_res": 10,
+      "rates": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "tech": [
+        3,
+        3,
+        5,
+        5,
+        3,
+        3
+      ],
+      "rates8": {
+        "Energy": 1,
+        "Weapons": 1,
+        "Propulsion": 1,
+        "Construction": 1,
+        "Electronics": 1,
+        "Biotechnology": 1,
+        "Miniaturization": 1,
+        "Planetary/Orbital": 1
+      },
+      "tech8": {
+        "Energy": 3,
+        "Weapons": 3,
+        "Propulsion": 5,
+        "Construction": 5,
+        "Electronics": 3,
+        "Biotechnology": 3,
+        "Miniaturization": 0,
+        "Planetary/Orbital": 0
+      },
+      "exp_tech3": false,
+      "handicap_use": "SurfaceMinerals"
+    },
+    "raceSpec": {
+      "prt": "JoAT",
+      "lrts": [
+        "AdvancedMinefields"
+      ],
+      "habLo": [
+        40,
+        40,
+        40
+      ],
+      "habHi": [
+        160,
+        160,
+        160
+      ],
+      "immune": [
+        false,
+        false,
+        false
+      ],
+      "livesOnStarbases": false,
+      "secondPlanet": true,
+      "growthNum": 1,
+      "growthDen": 1,
+      "maxPopNum": 6,
+      "maxPopDen": 5,
+      "balance": 300
+    },
+    "research": {
+      "level": {
+        "energy": 3,
+        "weapons": 3,
+        "propulsion": 5,
+        "construction": 5,
+        "electronics": 3,
+        "biotechnology": 3,
+        "miniaturization": 0,
+        "planetary": 0
+      },
+      "progress": {
+        "energy": 8,
+        "weapons": 7,
+        "propulsion": 7,
+        "construction": 7,
+        "electronics": 7,
+        "biotechnology": 7,
+        "miniaturization": 7,
+        "planetary": 5
+      },
+      "budgetPct": 15,
+      "allocation": {
+        "energy": 13,
+        "weapons": 13,
+        "propulsion": 13,
+        "construction": 13,
+        "electronics": 13,
+        "biotechnology": 13,
+        "miniaturization": 13,
+        "planetary": 9
+      },
+      "locks": {
+        "energy": false,
+        "weapons": false,
+        "propulsion": false,
+        "construction": false,
+        "electronics": false,
+        "biotechnology": false,
+        "miniaturization": false,
+        "planetary": false
+      },
+      "grPrimary": "energy",
+      "lastPool": 55,
+      "lastShares": {
+        "energy": 8,
+        "weapons": 7,
+        "propulsion": 7,
+        "construction": 7,
+        "electronics": 7,
+        "biotechnology": 7,
+        "miniaturization": 7,
+        "planetary": 5
+      },
+      "lastTurnAllocation": {
+        "energy": 13,
+        "weapons": 13,
+        "propulsion": 13,
+        "construction": 13,
+        "electronics": 13,
+        "biotechnology": 13,
+        "miniaturization": 13,
+        "planetary": 9
+      },
+      "treasury": 0
+    },
+    "relations": {
+      "2": "enemy"
+    },
+    "battlePlans": [
+      {
+        "schemaVersion": 1,
+        "id": "chicken",
+        "name": "Chicken",
+        "builtIn": true,
+        "targets": [
+          {
+            "class": "armed"
+          },
+          {
+            "class": "any"
+          }
+        ],
+        "tactic": "disengageIfChallenged",
+        "attackWho": "enemies",
+        "dumpCargo": false
+      },
+      {
+        "schemaVersion": 1,
+        "id": "default",
+        "name": "Default",
+        "isDefault": true,
+        "builtIn": true,
+        "targets": [
+          {
+            "class": "armed"
+          },
+          {
+            "class": "any"
+          }
+        ],
+        "tactic": "maximizeDamageRatio",
+        "attackWho": "enemies",
+        "dumpCargo": false
+      },
+      {
+        "schemaVersion": 1,
+        "id": "kill-starbase",
+        "name": "Kill Starbase",
+        "builtIn": true,
+        "targets": [
+          {
+            "class": "starbase"
+          },
+          {
+            "class": "armed"
+          }
+        ],
+        "tactic": "maximizeDamage",
+        "attackWho": "enemies",
+        "dumpCargo": false
+      },
+      {
+        "schemaVersion": 1,
+        "id": "no-unarmed",
+        "name": "No Unarmed",
+        "builtIn": true,
+        "targets": [
+          {
+            "class": "armed"
+          },
+          {
+            "class": "none"
+          }
+        ],
+        "tactic": "maximizeDamageRatio",
+        "attackWho": "enemies",
+        "dumpCargo": false
+      },
+      {
+        "schemaVersion": 1,
+        "id": "run-away",
+        "name": "Run Away",
+        "builtIn": true,
+        "targets": [
+          {
+            "class": "none"
+          }
+        ],
+        "tactic": "disengage",
+        "attackWho": "nobody",
+        "dumpCargo": false
+      },
+      {
+        "schemaVersion": 1,
+        "id": "sniper",
+        "name": "Sniper",
+        "builtIn": true,
+        "targets": [
+          {
+            "class": "bombersFreighters"
+          },
+          {
+            "class": "fuelTransports"
+          }
+        ],
+        "tactic": "maximizeDamageRatio",
+        "attackWho": "enemies",
+        "dumpCargo": false
+      },
+      {
+        "schemaVersion": 1,
+        "id": "starbase",
+        "name": "Starbase",
+        "builtIn": true,
+        "targets": [
+          {
+            "class": "armed"
+          },
+          {
+            "class": "any"
+          }
+        ],
+        "tactic": "maximizeDamage",
+        "attackWho": "enemies",
+        "dumpCargo": false
+      }
+    ],
+    "designSlots": {
+      "ship": [
+        3,
+        12
+      ],
+      "starbase": [
+        1,
+        4
+      ]
+    },
+    "stats": {
+      "score": 22,
+      "rank": 1
+    }
+  },
+  "players": [
+    {
+      "num": 1,
+      "name": "JoAT 1",
+      "raceName": "JoAT 1",
+      "color": "#88aaff",
+      "status": "active",
+      "score": 22
+    },
+    {
+      "num": 2,
+      "name": "IL 2",
+      "raceName": "IL 2",
+      "color": "#88aaff",
+      "status": "active",
+      "score": 14
+    }
+  ],
+  "planets": [
+    {
+      "id": "planet-1",
+      "name": "Cerwom",
+      "x": 610.8036615407055,
+      "y": 0.9167459659012973,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-10",
+      "name": "Bosden",
+      "x": 52.59778847639477,
+      "y": 267.1600615123744,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-100",
+      "name": "Jorsun",
+      "x": 861.9059012865827,
+      "y": 275.251930674253,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-101",
+      "name": "Willas",
+      "x": 485.7204911286341,
+      "y": 948.843711956822,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-102",
+      "name": "Cithzar",
+      "x": 488.9026062439507,
+      "y": 936.5928998381532,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-103",
+      "name": "Rilpan",
+      "x": 473.8172493593332,
+      "y": 879.3317826421296,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-104",
+      "name": "Mamleth",
+      "x": 482.8138920656492,
+      "y": 886.2915341690393,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-105",
+      "name": "Nuthwam",
+      "x": 104.70262208731727,
+      "y": 380.2033635483447,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-106",
+      "name": "Tamnuth",
+      "x": 100.87790323198242,
+      "y": 392.46084974618776,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-107",
+      "name": "Konpir",
+      "x": 91.66679063202575,
+      "y": 401.40678999210866,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-108",
+      "name": "Pilbrin",
+      "x": 82.96385562582394,
+      "y": 391.9657432021338,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-109",
+      "name": "Kolmal",
+      "x": 79.82200041209715,
+      "y": 379.515715570492,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-11",
+      "name": "Fabres",
+      "x": 378.1628209444355,
+      "y": 836.2115733927048,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-110",
+      "name": "Malce",
+      "x": 738.3075376606977,
+      "y": 268.57689569714626,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-111",
+      "name": "Gelban",
+      "x": 746.9959420757324,
+      "y": 277.91823208938547,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-112",
+      "name": "Nothvas",
+      "x": 743.2503096622746,
+      "y": 290.1132792272781,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-113",
+      "name": "Huthven",
+      "x": 730.8162728337819,
+      "y": 292.9669899729315,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-114",
+      "name": "Tithbeth",
+      "x": 722.1278684187472,
+      "y": 283.6256535806923,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-115",
+      "name": "Hashe",
+      "x": 725.873500832205,
+      "y": 271.4306064427997,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-116",
+      "name": "Holpur",
+      "x": 910.8094609820142,
+      "y": 501.59705508439316,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-117",
+      "name": "Kunja",
+      "x": 902.0055849419354,
+      "y": 508.5378438018913,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-118",
+      "name": "Jelrom",
+      "x": 889.897365701827,
+      "y": 506.06122152470795,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-119",
+      "name": "Tashus",
+      "x": 669.1294963436216,
+      "y": 381.95805477971857,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-12",
+      "name": "Lanron",
+      "x": 388.9315974176801,
+      "y": 839.1683343321644,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-120",
+      "name": "Hurger",
+      "x": 686.1434125890875,
+      "y": 385.99673387376976,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-121",
+      "name": "Zuca",
+      "x": 674.1388557731731,
+      "y": 398.7118780131784,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-122",
+      "name": "Pethle",
+      "x": 77.263785629457,
+      "y": 840.7994026722997,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-123",
+      "name": "Morcath",
+      "x": 78.32740004624631,
+      "y": 828.0499548544794,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-124",
+      "name": "Jathwan",
+      "x": 49.11688861274758,
+      "y": 442.73861896026364,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-125",
+      "name": "Doldith",
+      "x": 60.81063787138474,
+      "y": 440.50307696471305,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-126",
+      "name": "Zathhan",
+      "x": 69.9955058789339,
+      "y": 445.25901464254764,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-127",
+      "name": "Rumlas",
+      "x": 67.4866246278459,
+      "y": 452.2504943159327,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-128",
+      "name": "Bofan",
+      "x": 367.310996322086,
+      "y": 383.5087674532411,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-129",
+      "name": "Sanson",
+      "x": 372.145805215147,
+      "y": 380.4361117588213,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-13",
+      "name": "Kurjas",
+      "x": 848.219380527217,
+      "y": 459.09158465989975,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-130",
+      "name": "Zumfe",
+      "x": 377.87421513701645,
+      "y": 380.3924103183434,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-131",
+      "name": "Sasbis",
+      "x": 382.7553405004454,
+      "y": 383.3909441659701,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-132",
+      "name": "Brimbam",
+      "x": 385.30578872168945,
+      "y": 388.5204474479288,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-133",
+      "name": "Brerlas",
+      "x": 384.7504688750036,
+      "y": 394.2220445852886,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-134",
+      "name": "Sambra",
+      "x": 786.7127133176194,
+      "y": 617.6538124187828,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-135",
+      "name": "Bofor",
+      "x": 779.4185368281281,
+      "y": 609.9472677435372,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-136",
+      "name": "Pozun",
+      "x": 348.0098624987397,
+      "y": 698.1744059809578,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-137",
+      "name": "Seljath",
+      "x": 365.4754703537471,
+      "y": 708.2556784772914,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-138",
+      "name": "Jimbril",
+      "x": 355.3941978574135,
+      "y": 725.7212863322989,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-139",
+      "name": "Zesvo",
+      "x": 198.6203885696106,
+      "y": 719.5738706821741,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-14",
+      "name": "Zithnas",
+      "x": 669.7270584561917,
+      "y": 666.1875393641586,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-140",
+      "name": "Barpim",
+      "x": 808.8266065846169,
+      "y": 526.6167872288815,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-141",
+      "name": "Puthlus",
+      "x": 799.8469027230733,
+      "y": 526.0488391448416,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-142",
+      "name": "Brethken",
+      "x": 792.2269842073131,
+      "y": 521.2640206236894,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-143",
+      "name": "Canjir",
+      "x": 797.2086936068943,
+      "y": 513.7713430031513,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-144",
+      "name": "Tumvo",
+      "x": 817.0245024723491,
+      "y": 769.0842616226721,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-145",
+      "name": "Sabrum",
+      "x": 833.9400800227679,
+      "y": 768.9790242645271,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-146",
+      "name": "Wumcath",
+      "x": 834.0453173809129,
+      "y": 785.8946018149459,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-147",
+      "name": "Bebim",
+      "x": 874.0588083699084,
+      "y": 554.0066046183281,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-148",
+      "name": "Larjuth",
+      "x": 879.3147411500505,
+      "y": 548.608905922786,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-149",
+      "name": "Mirgum",
+      "x": 886.6323694590702,
+      "y": 546.8166178521176,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-15",
+      "name": "Rarbru",
+      "x": 660.0351527825757,
+      "y": 680.9431442965694,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-150",
+      "name": "Ferwo",
+      "x": 727.2007011073837,
+      "y": 565.6838812137424,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-151",
+      "name": "Kulsen",
+      "x": 716.4834966880043,
+      "y": 567.7019024210168,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-152",
+      "name": "Wuthful",
+      "x": 708.1116916664604,
+      "y": 563.3277176795086,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-153",
+      "name": "Martu",
+      "x": 710.457091064296,
+      "y": 556.935511730726,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-154",
+      "name": "Sonbror",
+      "x": 846.8377230270423,
+      "y": 715.3961624270357,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-155",
+      "name": "Kuthrer",
+      "x": 860.0817621460276,
+      "y": 715.7434597995317,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-156",
+      "name": "Cirur",
+      "x": 866.1852155895735,
+      "y": 722.5695195947183,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-157",
+      "name": "Hemgen",
+      "x": 898.9081549142853,
+      "y": 213.5291790377025,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-158",
+      "name": "Cithcu",
+      "x": 894.0009457242745,
+      "y": 219.69817798463185,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-159",
+      "name": "Helnar",
+      "x": 456.7581659215177,
+      "y": 448.33153820427486,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-16",
+      "name": "Casbru",
+      "x": 645.2795478501649,
+      "y": 671.2512386229533,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-160",
+      "name": "Horfil",
+      "x": 446.3286366644153,
+      "y": 453.4738159457865,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-161",
+      "name": "Morcis",
+      "x": 433.43569417816695,
+      "y": 450.80625719056735,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-162",
+      "name": "Hothtel",
+      "x": 430.972280949021,
+      "y": 442.99642069383657,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-163",
+      "name": "Nenkom",
+      "x": 441.4018102061234,
+      "y": 437.85414295232493,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-164",
+      "name": "Disrus",
+      "x": 454.29475269237173,
+      "y": 440.5217017075441,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-165",
+      "name": "Gulzel",
+      "x": 146.38583986982283,
+      "y": 943.8852310238099,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-166",
+      "name": "Vesmir",
+      "x": 224.22605373073347,
+      "y": 935.8713518955368,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-167",
+      "name": "Jelmar",
+      "x": 745.5452527061102,
+      "y": 393.9310304100066,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-168",
+      "name": "Girjun",
+      "x": 732.8910254407841,
+      "y": 396.5590508091308,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-169",
+      "name": "Rolcith",
+      "x": 722.6398903817327,
+      "y": 391.5169092880131,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-17",
+      "name": "Wanpath",
+      "x": 654.971453523781,
+      "y": 656.4956336905426,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-170",
+      "name": "Funmom",
+      "x": 725.0429825880074,
+      "y": 383.84674736777123,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-171",
+      "name": "Fethzun",
+      "x": 737.6972098533334,
+      "y": 381.21872696864705,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-172",
+      "name": "Gimnith",
+      "x": 747.9483449123849,
+      "y": 386.26086848976473,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-173",
+      "name": "Comluth",
+      "x": 69.05337898696683,
+      "y": 325.4468347272467,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-174",
+      "name": "Pasmas",
+      "x": 67.70001627157697,
+      "y": 333.537200541726,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-175",
+      "name": "Wimnar",
+      "x": 240.11858011935178,
+      "y": 566.0919406107108,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-176",
+      "name": "Branwam",
+      "x": 233.80206044555936,
+      "y": 567.0474924455892,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-177",
+      "name": "Hamdor",
+      "x": 227.93898263658966,
+      "y": 564.5106009018859,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-178",
+      "name": "Gefer",
+      "x": 0.47258871224039467,
+      "y": 230.06894609848734,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-179",
+      "name": "Brorfan",
+      "x": 998.0343524287483,
+      "y": 241.58024136178446,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-18",
+      "name": "Darbrim",
+      "x": 663.972251904273,
+      "y": 672.9683805727052,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-180",
+      "name": "Nerjil",
+      "x": 990.3977552430911,
+      "y": 250.53218518628182,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-181",
+      "name": "Genwar",
+      "x": 981.6477992563583,
+      "y": 242.66496299270017,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-182",
+      "name": "Hithzith",
+      "x": 977.713487083921,
+      "y": 231.5755039192036,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-183",
+      "name": "Risjus",
+      "x": 464.461313393334,
+      "y": 115.47700686361158,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-184",
+      "name": "Culden",
+      "x": 451.37866362951956,
+      "y": 111.47497599276637,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-185",
+      "name": "Resvis",
+      "x": 450.8129601284425,
+      "y": 102.90261447166266,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-186",
+      "name": "Senjel",
+      "x": 463.3299063911799,
+      "y": 98.33228382140415,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-187",
+      "name": "Zipe",
+      "x": 476.4125561549944,
+      "y": 102.33431469224934,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-188",
+      "name": "Zosron",
+      "x": 986.7666700440822,
+      "y": 449.68906832134485,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-189",
+      "name": "Rerwul",
+      "x": 994.6840199078564,
+      "y": 430.48423854909646,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-19",
+      "name": "Rirran",
+      "x": 17.837263128462507,
+      "y": 615.9107441918013,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-190",
+      "name": "Narjus",
+      "x": 13.888849680104759,
+      "y": 438.40158841287075,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-191",
+      "name": "Homin",
+      "x": 931.6444323934974,
+      "y": 433.4129236903714,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-192",
+      "name": "Sosnus",
+      "x": 945.4317133845165,
+      "y": 431.8314782895358,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-193",
+      "name": "Conler",
+      "x": 954.0812152797973,
+      "y": 440.35406134724076,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-194",
+      "name": "Sordum",
+      "x": 948.9434361840591,
+      "y": 450.45808980578124,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-195",
+      "name": "Misdal",
+      "x": 935.15615519304,
+      "y": 452.0395352066168,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-196",
+      "name": "Tumbru",
+      "x": 926.5066532977592,
+      "y": 443.51695214891186,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-197",
+      "name": "Gonjas",
+      "x": 861.1862408664647,
+      "y": 933.714116030469,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-198",
+      "name": "Sizul",
+      "x": 865.6195953723129,
+      "y": 939.7138283200576,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-199",
+      "name": "Begal",
+      "x": 476.3922511346843,
+      "y": 553.0051647023602,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-2",
+      "name": "Kiskon",
+      "x": 606.4329115594873,
+      "y": 12.147877638185662,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-20",
+      "name": "Brizer",
+      "x": 24.612131625192124,
+      "y": 599.5366095336913,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-200",
+      "name": "Sinmim",
+      "x": 481.51854041012734,
+      "y": 560.7773279533051,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-201",
+      "name": "Verkul",
+      "x": 475.45233784569734,
+      "y": 568.126217035729,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-202",
+      "name": "Wommin",
+      "x": 464.2598460058244,
+      "y": 567.7029428672081,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-203",
+      "name": "Modan",
+      "x": 187.52776391470687,
+      "y": 2.3599406981059206,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-204",
+      "name": "Cifar",
+      "x": 178.4754371164065,
+      "y": 6.733931467890727,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-205",
+      "name": "Mirpol",
+      "x": 167.41826143699376,
+      "y": 4.373990769784808,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-206",
+      "name": "Bespas",
+      "x": 959.9892185182435,
+      "y": 177.36330843751838,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-207",
+      "name": "Welsin",
+      "x": 964.2490121916984,
+      "y": 166.16113868522436,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-208",
+      "name": "Calwes",
+      "x": 978.8165546476466,
+      "y": 163.4375436472292,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-209",
+      "name": "Desho",
+      "x": 515.6410991628775,
+      "y": 431.59752499110994,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-21",
+      "name": "Pisbru",
+      "x": 40.9862662833022,
+      "y": 606.3114780304209,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-210",
+      "name": "Vesbath",
+      "x": 511.16554119860956,
+      "y": 438.41517960196444,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-211",
+      "name": "Fower",
+      "x": 503.7572462725943,
+      "y": 441.8251942314938,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-212",
+      "name": "Muldith",
+      "x": 495.667623421317,
+      "y": 440.7912524495151,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-213",
+      "name": "Nusmom",
+      "x": 489.35513983203396,
+      "y": 435.6275731004985,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-214",
+      "name": "Bonbris",
+      "x": 167.35950842474347,
+      "y": 562.7777947531155,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-215",
+      "name": "Mumdes",
+      "x": 164.16427898020615,
+      "y": 557.0585575201815,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-216",
+      "name": "Cote",
+      "x": 164.48530471943485,
+      "y": 550.5151556370193,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-217",
+      "name": "Bembas",
+      "x": 954.7537126648367,
+      "y": 550.1304873098798,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-218",
+      "name": "Winvol",
+      "x": 948.2301880894067,
+      "y": 556.9854859998043,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-219",
+      "name": "Dehum",
+      "x": 490.85278890556344,
+      "y": 615.4214893667279,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-22",
+      "name": "Fimtus",
+      "x": 908.4960658579291,
+      "y": 263.6281487090541,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-220",
+      "name": "Jirnom",
+      "x": 494.01931811611826,
+      "y": 606.9592109124093,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-221",
+      "name": "Zarwen",
+      "x": 500.84070847793413,
+      "y": 601.0342048017418,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-222",
+      "name": "Jasron",
+      "x": 916.3833560190493,
+      "y": 59.73931509733991,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-223",
+      "name": "Virka",
+      "x": 920.7174870238305,
+      "y": 45.575049469299216,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-224",
+      "name": "Pethpam",
+      "x": 934.8817526518711,
+      "y": 49.9091804740804,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-225",
+      "name": "Kowol",
+      "x": 930.54762164709,
+      "y": 64.0734461021211,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-226",
+      "name": "Rethfis",
+      "x": 919.4228524042688,
+      "y": 52.92413786281054,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-227",
+      "name": "Winal",
+      "x": 931.8422562666516,
+      "y": 56.72435770860977,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-228",
+      "name": "Pathcun",
+      "x": 572.302662210808,
+      "y": 610.7068332239226,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-229",
+      "name": "Winuth",
+      "x": 571.844417476232,
+      "y": 616.715342259808,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-23",
+      "name": "Dunfes",
+      "x": 916.9637133202157,
+      "y": 255.90304318396633,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-230",
+      "name": "Wilmir",
+      "x": 568.2717792140662,
+      "y": 621.5680141958441,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-231",
+      "name": "Jeswir",
+      "x": 235.2941176470588,
+      "y": 777.7777777777778,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-232",
+      "name": "Febil",
+      "x": 319.2545473702935,
+      "y": 428.85162268573043,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-233",
+      "name": "Norhel",
+      "x": 308.59587829630397,
+      "y": 430.5944047208839,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-234",
+      "name": "Sesren",
+      "x": 300.66431355982286,
+      "y": 426.1120023890689,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-235",
+      "name": "Wisnun",
+      "x": 303.3914178973313,
+      "y": 419.8868180221004,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-236",
+      "name": "Huskil",
+      "x": 314.0500869713208,
+      "y": 418.1440359869469,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-237",
+      "name": "Tothtas",
+      "x": 321.9816517078019,
+      "y": 422.6264383187619,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-238",
+      "name": "Dondom",
+      "x": 748.0796906054304,
+      "y": 835.8260614090547,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-239",
+      "name": "Zonkes",
+      "x": 732.8013895713375,
+      "y": 846.118906291705,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-24",
+      "name": "Walmeth",
+      "x": 927.8876746830006,
+      "y": 259.3736882340535,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-240",
+      "name": "Susos",
+      "x": 722.5085446886872,
+      "y": 830.8406052576121,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-241",
+      "name": "Mosbreth",
+      "x": 737.7868457227801,
+      "y": 820.5477603749617,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-242",
+      "name": "Harkor",
+      "x": 591.2056942381126,
+      "y": 447.4136666553195,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-243",
+      "name": "Relva",
+      "x": 581.5902199596923,
+      "y": 450.8196646897711,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-244",
+      "name": "Nirral",
+      "x": 392.21809507814294,
+      "y": 616.1255054175551,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-245",
+      "name": "Tunbrith",
+      "x": 381.8845225770502,
+      "y": 628.3613703191122,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-246",
+      "name": "Dorzol",
+      "x": 369.64865767549304,
+      "y": 618.0277978180195,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-247",
+      "name": "Zumgul",
+      "x": 379.9822301765858,
+      "y": 605.7919329164624,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-248",
+      "name": "Funru",
+      "x": 386.29765546507355,
+      "y": 621.6069539152187,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-249",
+      "name": "Jelga",
+      "x": 624.5459945600879,
+      "y": 624.5185678187146,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-25",
+      "name": "Zenluth",
+      "x": 930.3439885834987,
+      "y": 270.5694388092284,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-250",
+      "name": "Culfo",
+      "x": 612.0151966279535,
+      "y": 621.9485649785754,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-251",
+      "name": "Birsis",
+      "x": 975.0888407482887,
+      "y": 316.13279759915656,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-252",
+      "name": "Torzos",
+      "x": 960.9884748245199,
+      "y": 327.7114386824417,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-253",
+      "name": "Huthketh",
+      "x": 949.4098337412347,
+      "y": 313.6110727586729,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-254",
+      "name": "Brenfo",
+      "x": 963.5101996650035,
+      "y": 302.0324316753877,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-255",
+      "name": "Zolroth",
+      "x": 664.006751317335,
+      "y": 274.6252035088478,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-256",
+      "name": "Sathcus",
+      "x": 667.5712649032466,
+      "y": 268.49941588193246,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-257",
+      "name": "Dulrath",
+      "x": 673.8403167356065,
+      "y": 265.19335776426385,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-258",
+      "name": "Holbe",
+      "x": 680.9087180919724,
+      "y": 265.7117528062365,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-259",
+      "name": "Gusteth",
+      "x": 686.6283548858837,
+      "y": 269.89705878070873,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-26",
+      "name": "Hasduth",
+      "x": 921.8763411212121,
+      "y": 278.2945443343162,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-260",
+      "name": "Parbeth",
+      "x": 689.2610077170833,
+      "y": 276.4773452657027,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-261",
+      "name": "Pisdoth",
+      "x": 521.7843937412282,
+      "y": 217.98165988145774,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-262",
+      "name": "Marjel",
+      "x": 131.71435969695523,
+      "y": 773.1190638768733,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-263",
+      "name": "Norhan",
+      "x": 125.6851687898258,
+      "y": 784.4360960989319,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-264",
+      "name": "Danmur",
+      "x": 114.98570887458035,
+      "y": 791.5034802565805,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-265",
+      "name": "Derme",
+      "x": 665.1607272424019,
+      "y": 894.4713547239745,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-266",
+      "name": "Withgis",
+      "x": 584.126710542269,
+      "y": 321.78196090086266,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-267",
+      "name": "Ginsul",
+      "x": 594.754498778329,
+      "y": 323.7466244908332,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-268",
+      "name": "Bathhu",
+      "x": 603.1560754964472,
+      "y": 330.5453960314768,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-269",
+      "name": "Neha",
+      "x": 596.1407327996124,
+      "y": 338.7669988349609,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-27",
+      "name": "Brasleth",
+      "x": 910.9523797584272,
+      "y": 274.823899284229,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-270",
+      "name": "Bothwer",
+      "x": 410.51204987083514,
+      "y": 223.00124626261743,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-271",
+      "name": "Josjos",
+      "x": 32.49088909979964,
+      "y": 824.3292632597793,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-272",
+      "name": "Rormim",
+      "x": 34.92974724156821,
+      "y": 834.3711518074844,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-273",
+      "name": "Hereth",
+      "x": 32.280234986031665,
+      "y": 844.3595270231018,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-274",
+      "name": "Rilwoth",
+      "x": 22.364275330862814,
+      "y": 841.4506958562474,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-275",
+      "name": "Milvith",
+      "x": 15.038844779375479,
+      "y": 834.1619633275058,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-276",
+      "name": "Zothwor",
+      "x": 22.51594629277575,
+      "y": 827.0289059466552,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-277",
+      "name": "Damlal",
+      "x": 305.80798160411564,
+      "y": 550.4988372080085,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-278",
+      "name": "Cirol",
+      "x": 295.2694587497902,
+      "y": 563.8774168263433,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-279",
+      "name": "Visbem",
+      "x": 281.89087913145534,
+      "y": 553.3388939720179,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-28",
+      "name": "Pinbel",
+      "x": 613.0319805442817,
+      "y": 285.80590858563914,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-280",
+      "name": "Nerril",
+      "x": 292.42940198578077,
+      "y": 539.9603143536831,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-281",
+      "name": "Pasvus",
+      "x": 299.7146826776621,
+      "y": 556.5390193938825,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-282",
+      "name": "Malpis",
+      "x": 287.9841780579089,
+      "y": 547.2987117861438,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-283",
+      "name": "Surjoth",
+      "x": 29.357054655164767,
+      "y": 489.3968709282949,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-284",
+      "name": "Firroth",
+      "x": 34.748491535602945,
+      "y": 491.773955313109,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-285",
+      "name": "Vasval",
+      "x": 38.06102650938513,
+      "y": 496.64686346489543,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-286",
+      "name": "Terdith",
+      "x": 38.28796758488206,
+      "y": 502.5347000418164,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-287",
+      "name": "Gunjeth",
+      "x": 35.36034650512961,
+      "y": 507.648129089106,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-288",
+      "name": "Zunsel",
+      "x": 30.1678784637297,
+      "y": 510.4331600489549,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-289",
+      "name": "Taljil",
+      "x": 206.62988524273538,
+      "y": 223.72781351140588,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-29",
+      "name": "Buljo",
+      "x": 603.3523382623324,
+      "y": 279.4737136641447,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-290",
+      "name": "Kempoth",
+      "x": 220.7657695978246,
+      "y": 219.90412043481243,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-291",
+      "name": "Kumtes",
+      "x": 231.1451271159738,
+      "y": 230.23430885298194,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-292",
+      "name": "Tithbes",
+      "x": 352.86019813134146,
+      "y": 145.26682775382676,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-293",
+      "name": "Donho",
+      "x": 355.7669509928679,
+      "y": 170.97894038861358,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-294",
+      "name": "Vanfus",
+      "x": 332.04623183541247,
+      "y": 160.6402058918252,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-295",
+      "name": "Bulcu",
+      "x": 354.3135745621047,
+      "y": 158.12288407122017,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-296",
+      "name": "Hisbru",
+      "x": 343.90659141414017,
+      "y": 165.80957314021938,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-297",
+      "name": "Rithwun",
+      "x": 49.79808618549302,
+      "y": 877.9281845086135,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-298",
+      "name": "Pithzu",
+      "x": 63.80305623531875,
+      "y": 875.5922735843858,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-299",
+      "name": "Bothcith",
+      "x": 103.26091827271402,
+      "y": 994.4949625288211,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-3",
+      "name": "Brinter",
+      "x": 597.2318166984412,
+      "y": 19.931297670314343,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-30",
+      "name": "Kinsos",
+      "x": 259.3762374906047,
+      "y": 481.75199357372946,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-300",
+      "name": "Bithter",
+      "x": 111.60580997416716,
+      "y": 989.253506294978,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-301",
+      "name": "Zohon",
+      "x": 123.60452177546695,
+      "y": 990.8243733371237,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-302",
+      "name": "Maszer",
+      "x": 127.25834187531363,
+      "y": 997.6366966131125,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-303",
+      "name": "Himdo",
+      "x": 118.9134501738605,
+      "y": 2.8781528469555724,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-304",
+      "name": "Rithtis",
+      "x": 106.9147383725607,
+      "y": 1.3072858048099079,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-305",
+      "name": "Brathvul",
+      "x": 520.0807492051266,
+      "y": 897.2104115401917,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-306",
+      "name": "Jormur",
+      "x": 517.5396069413086,
+      "y": 884.9687537477795,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-307",
+      "name": "Jandan",
+      "x": 294.11764705882354,
+      "y": 333.33333333333337,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-308",
+      "name": "Kater",
+      "x": 666.4210165655772,
+      "y": 506.9466092541494,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-309",
+      "name": "Bethwe",
+      "x": 665.4298623161782,
+      "y": 494.7701202639476,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-31",
+      "name": "Rethram",
+      "x": 271.43495958452644,
+      "y": 486.7899000946207,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-310",
+      "name": "Birfir",
+      "x": 415.7133697971127,
+      "y": 910.9568585074692,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-311",
+      "name": "Kensal",
+      "x": 305.13723577548325,
+      "y": 692.9837652280298,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-312",
+      "name": "Gonmol",
+      "x": 306.58216479082836,
+      "y": 700.7133701181447,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-313",
+      "name": "Luthbre",
+      "x": 259.7797838272401,
+      "y": 42.2446122657558,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-314",
+      "name": "Kethhar",
+      "x": 270.20821475610325,
+      "y": 45.75735592916212,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-315",
+      "name": "Wisler",
+      "x": 277.69575487373044,
+      "y": 53.82136750342172,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-316",
+      "name": "Donles",
+      "x": 269.43941415980623,
+      "y": 61.09628177772535,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-317",
+      "name": "Bethzal",
+      "x": 409.3553485054331,
+      "y": 161.11485670440666,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-318",
+      "name": "Zothbeth",
+      "x": 409.79635926939085,
+      "y": 152.28670356313827,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-319",
+      "name": "Vunzel",
+      "x": 892.7840861786162,
+      "y": 0.3570143327930714,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-32",
+      "name": "Gilkal",
+      "x": 279.62721811201015,
+      "y": 496.9722466252858,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-320",
+      "name": "Timbuth",
+      "x": 80.5030070789054,
+      "y": 936.9295414811135,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-321",
+      "name": "Rerhar",
+      "x": 92.71286453830136,
+      "y": 935.4638344989543,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-322",
+      "name": "Gimka",
+      "x": 540.6666893132964,
+      "y": 559.2286938630211,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-323",
+      "name": "Tamres",
+      "x": 529.5546906546256,
+      "y": 563.0454140733539,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-324",
+      "name": "Memmes",
+      "x": 518.2997660472115,
+      "y": 559.3722757658883,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-325",
+      "name": "Zasmes",
+      "x": 518.1568400984681,
+      "y": 551.88241724809,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-326",
+      "name": "Roslu",
+      "x": 941.1764705882352,
+      "y": 888.8888888888889,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-327",
+      "name": "Lulwin",
+      "x": 559.5098753195467,
+      "y": 276.0759920744998,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-328",
+      "name": "Kothcul",
+      "x": 350.4411217233676,
+      "y": 763.5859894428258,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-329",
+      "name": "Gilvom",
+      "x": 363.981598320178,
+      "y": 768.5167726883568,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-33",
+      "name": "Pesfal",
+      "x": 269.23490203606616,
+      "y": 504.8964530353531,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-330",
+      "name": "Turzul",
+      "x": 366.48165306739867,
+      "y": 782.7085610233089,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-331",
+      "name": "Lohuth",
+      "x": 355.4412312178089,
+      "y": 791.9695661127298,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-332",
+      "name": "Cerpith",
+      "x": 798.8020806700486,
+      "y": 934.8426904384112,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-333",
+      "name": "Bremjith",
+      "x": 803.0277962283159,
+      "y": 938.5738252462087,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-334",
+      "name": "Warfom",
+      "x": 804.6342060503002,
+      "y": 943.97729509596,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-335",
+      "name": "Mujith",
+      "x": 803.1331160743944,
+      "y": 949.4109649256034,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-336",
+      "name": "Wolbrir",
+      "x": 789.1565903676078,
+      "y": 378.19505050495303,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-337",
+      "name": "Rardath",
+      "x": 803.5103696163612,
+      "y": 380.19077682003916,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-338",
+      "name": "Tithbra",
+      "x": 808.4714263075768,
+      "y": 390.88461520397505,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-339",
+      "name": "Zortes",
+      "x": 799.078703750039,
+      "y": 399.5827272728248,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-34",
+      "name": "Manon",
+      "x": 256.32060200663204,
+      "y": 506.8999837691911,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-340",
+      "name": "Colith",
+      "x": 784.7249245012856,
+      "y": 397.58700095773867,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-341",
+      "name": "Kothsol",
+      "x": 779.76386781007,
+      "y": 386.8931625738028,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-342",
+      "name": "Volbus",
+      "x": 908.1933160573382,
+      "y": 739.3701065930526,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-343",
+      "name": "Guthjil",
+      "x": 898.9250614129771,
+      "y": 730.6321374943113,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-344",
+      "name": "Pomwul",
+      "x": 903.9926048818137,
+      "y": 720.0024486477481,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-345",
+      "name": "Bathhun",
+      "x": 177.23469685654646,
+      "y": 901.7632200542532,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-346",
+      "name": "Cethbas",
+      "x": 175.38323323963314,
+      "y": 884.1908605623208,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-347",
+      "name": "Pasrem",
+      "x": 191.52707477253583,
+      "y": 891.3736257818574,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-348",
+      "name": "Sirtom",
+      "x": 302.7923904617215,
+      "y": 626.6329864101417,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-349",
+      "name": "Dampol",
+      "x": 318.13790796180973,
+      "y": 613.4770700154319,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-35",
+      "name": "Pamdir",
+      "x": 338.4503243254829,
+      "y": 984.8901748348457,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-350",
+      "name": "Vomsos",
+      "x": 331.29382435651956,
+      "y": 628.8225875155201,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-351",
+      "name": "Bundir",
+      "x": 788.9073993963046,
+      "y": 823.0227248764502,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-352",
+      "name": "Zerpith",
+      "x": 794.2638662822949,
+      "y": 821.5929678625993,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-353",
+      "name": "Taben",
+      "x": 799.564063611896,
+      "y": 823.2189601401502,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-354",
+      "name": "Lusem",
+      "x": 803.197241235149,
+      "y": 827.4065564646853,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-355",
+      "name": "Sunteth",
+      "x": 804.0592626383434,
+      "y": 832.8831303681218,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-356",
+      "name": "Fethtas",
+      "x": 679.282923347327,
+      "y": 21.74235551576851,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-357",
+      "name": "Venteth",
+      "x": 670.140433384382,
+      "y": 26.41198015297273,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-358",
+      "name": "Gikath",
+      "x": 659.877736834704,
+      "y": 26.152025341212322,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-359",
+      "name": "Zothbrol",
+      "x": 660.4049682542199,
+      "y": 15.899584460855682,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-36",
+      "name": "Harpir",
+      "x": 345.4805961384859,
+      "y": 982.9951378963701,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-360",
+      "name": "Jathwer",
+      "x": 665.7614439998795,
+      "y": 7.141805943383719,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-361",
+      "name": "Vuthlos",
+      "x": 449.81192350084035,
+      "y": 289.5280508894385,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-362",
+      "name": "Tambrel",
+      "x": 429.4261974765746,
+      "y": 286.4132306903828,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-363",
+      "name": "Vampoth",
+      "x": 432.54101767563026,
+      "y": 266.02750466611707,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-364",
+      "name": "Salke",
+      "x": 452.926743699896,
+      "y": 269.1423248651727,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-365",
+      "name": "Zathmi",
+      "x": 439.81091408757925,
+      "y": 286.7150065467028,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-366",
+      "name": "Bemrin",
+      "x": 477.0021350903559,
+      "y": 789.2506473810579,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-367",
+      "name": "Mahun",
+      "x": 462.5107775527938,
+      "y": 786.091289755608,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-368",
+      "name": "Lushuth",
+      "x": 957.1993793917163,
+      "y": 639.1415843493575,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-369",
+      "name": "Vursir",
+      "x": 962.1374214962476,
+      "y": 632.2991199632789,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-37",
+      "name": "Dempel",
+      "x": 582.3400565245613,
+      "y": 208.80088598695878,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-370",
+      "name": "Furkan",
+      "x": 972.2035553470187,
+      "y": 632.213534298075,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-371",
+      "name": "Darsus",
+      "x": 977.3316470932584,
+      "y": 638.9704130189497,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-372",
+      "name": "Konbra",
+      "x": 415.6081744618553,
+      "y": 327.04237092693984,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-373",
+      "name": "Famson",
+      "x": 427.4174569092003,
+      "y": 335.62476844341745,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-374",
+      "name": "Pirron",
+      "x": 418.8350593927227,
+      "y": 347.4340508907625,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-375",
+      "name": "Fetam",
+      "x": 552.2052358526961,
+      "y": 388.99556773378794,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-376",
+      "name": "Dimfos",
+      "x": 990.4901852123552,
+      "y": 882.5222503157371,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-377",
+      "name": "Herzas",
+      "x": 10.26857813488576,
+      "y": 883.8364669840795,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-378",
+      "name": "Vombus",
+      "x": 999.2412366527591,
+      "y": 900.3079493668502,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-379",
+      "name": "Bimzal",
+      "x": 135.4396264055048,
+      "y": 256.5545952088448,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-38",
+      "name": "Zithkur",
+      "x": 590.3480737232582,
+      "y": 207.71628361222386,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-380",
+      "name": "Desjeth",
+      "x": 142.1730411507993,
+      "y": 267.0100405565761,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-381",
+      "name": "Fulzin",
+      "x": 912.4856254267672,
+      "y": 613.9149358616963,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-382",
+      "name": "Jelfin",
+      "x": 156.67074644250513,
+      "y": 663.0415843713259,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-383",
+      "name": "Cathnith",
+      "x": 166.87638101805905,
+      "y": 656.356739256633,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-384",
+      "name": "Zennum",
+      "x": 179.03512515842917,
+      "y": 655.3532093735749,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-385",
+      "name": "Parkal",
+      "x": 179.72155356034062,
+      "y": 667.5339707350919,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-386",
+      "name": "Luthhil",
+      "x": 174.51126386234068,
+      "y": 678.5655169802966,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-387",
+      "name": "Niwor",
+      "x": 163.6192008848753,
+      "y": 673.0696007334726,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-388",
+      "name": "Tethci",
+      "x": 544.0641204453221,
+      "y": 476.7556921532779,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-389",
+      "name": "Wukor",
+      "x": 553.2448866385052,
+      "y": 494.66851809858946,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-39",
+      "name": "Lothjun",
+      "x": 597.714009155006,
+      "y": 211.04009121514346,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-390",
+      "name": "Jumcas",
+      "x": 535.3320606931937,
+      "y": 503.8492842917725,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-391",
+      "name": "Parbo",
+      "x": 526.1512945000106,
+      "y": 485.93645834646094,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-392",
+      "name": "Burpur",
+      "x": 848.2102470898998,
+      "y": 380.9906709825496,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-393",
+      "name": "Wilhuth",
+      "x": 865.1267510527101,
+      "y": 385.61209846410003,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-394",
+      "name": "Kirzith",
+      "x": 860.5053235711597,
+      "y": 402.5286024269105,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-395",
+      "name": "Ganjer",
+      "x": 843.5888196083494,
+      "y": 397.90717494536005,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-396",
+      "name": "Jasrul",
+      "x": 172.71845708218427,
+      "y": 69.81154250621348,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-397",
+      "name": "Sunku",
+      "x": 160.27127646671303,
+      "y": 71.18047667144188,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-398",
+      "name": "Bommam",
+      "x": 152.52777364205917,
+      "y": 63.45687555163285,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-399",
+      "name": "Vothkar",
+      "x": 157.23145143287655,
+      "y": 54.36434026659542,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-4",
+      "name": "Tirlin",
+      "x": 356.21660606443976,
+      "y": 920.5665663925661,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-40",
+      "name": "Simfan",
+      "x": 602.1993269949191,
+      "y": 217.7621910091708,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-400",
+      "name": "Melsa",
+      "x": 764.7058823529411,
+      "y": 0,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-401",
+      "name": "Fimjun",
+      "x": 458.77967373219997,
+      "y": 992.0050688323366,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-402",
+      "name": "Gurcu",
+      "x": 469.34987690340324,
+      "y": 987.2491355645756,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-403",
+      "name": "Fuspu",
+      "x": 478.75373751758957,
+      "y": 994.0252334001198,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-404",
+      "name": "Lethna",
+      "x": 498.57001703255435,
+      "y": 351.31008836954163,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-405",
+      "name": "Hirmir",
+      "x": 502.3188439766978,
+      "y": 339.95179110827706,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-406",
+      "name": "Serjur",
+      "x": 823.6046607940633,
+      "y": 665.6594574795263,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-407",
+      "name": "Tilpu",
+      "x": 888.1748003862828,
+      "y": 673.697694677991,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-408",
+      "name": "Dithli",
+      "x": 647.2480457313459,
+      "y": 219.3794382531745,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-409",
+      "name": "Fuslel",
+      "x": 955.7479719230154,
+      "y": 493.341729743915,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-41",
+      "name": "Gislol",
+      "x": 974.9351924033539,
+      "y": 821.6985359583583,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-410",
+      "name": "Lutor",
+      "x": 979.3637255295772,
+      "y": 486.90563346247257,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-411",
+      "name": "Brolzur",
+      "x": 973.1296716072279,
+      "y": 510.5755241559903,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-412",
+      "name": "Benlu",
+      "x": 967.5558487262963,
+      "y": 490.1236816031938,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-413",
+      "name": "Felzith",
+      "x": 976.2466985684026,
+      "y": 498.7405788092314,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-414",
+      "name": "Vasgas",
+      "x": 646.1783480357275,
+      "y": 765.513955579102,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-415",
+      "name": "Fathhin",
+      "x": 654.3888150832005,
+      "y": 772.8137916018976,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-416",
+      "name": "Kuljem",
+      "x": 658.1198428478026,
+      "y": 783.1471747321755,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-417",
+      "name": "Buthbron",
+      "x": 913.0614082874048,
+      "y": 794.4952076454904,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-418",
+      "name": "Jilcis",
+      "x": 852.2247137594572,
+      "y": 836.4933166255225,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-419",
+      "name": "Hushe",
+      "x": 851.8347559820313,
+      "y": 829.5828468674697,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-42",
+      "name": "Kurvun",
+      "x": 980.0116036829073,
+      "y": 830.5940685218417,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-420",
+      "name": "Kanmer",
+      "x": 855.1660440809969,
+      "y": 823.5157900071109,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-421",
+      "name": "Kesdu",
+      "x": 294.72987319235364,
+      "y": 762.9474023054933,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-422",
+      "name": "Pimpun",
+      "x": 304.31539059603693,
+      "y": 767.3017091894415,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-423",
+      "name": "Wurfis",
+      "x": 302.60652795758097,
+      "y": 774.29361754782,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-424",
+      "name": "Guthzel",
+      "x": 291.3121479154417,
+      "y": 776.9312190222503,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-425",
+      "name": "Hulcel",
+      "x": 281.7266305117584,
+      "y": 772.5769121383021,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-426",
+      "name": "Cossin",
+      "x": 283.43549315021437,
+      "y": 765.5850037799236,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-427",
+      "name": "Torjir",
+      "x": 956.8190090773974,
+      "y": 7.989946176832787,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-428",
+      "name": "Jamgom",
+      "x": 965.6060095691414,
+      "y": 1.4680861108247996,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-429",
+      "name": "Lisdith",
+      "x": 976.4403307160944,
+      "y": 999.9307111899983,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-43",
+      "name": "Soltom",
+      "x": 972.6731975532375,
+      "y": 838.4709496835412,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-430",
+      "name": "Zorkul",
+      "x": 977.6949269673125,
+      "y": 10.801406871918998,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-431",
+      "name": "Dargel",
+      "x": 742.4877294815614,
+      "y": 932.1675551183042,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-432",
+      "name": "Wirhom",
+      "x": 737.1613214934099,
+      "y": 952.6113456275815,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-433",
+      "name": "Numvuth",
+      "x": 722.1196835568043,
+      "y": 937.7766457442834,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-434",
+      "name": "Brisjar",
+      "x": 739.8245254874856,
+      "y": 942.3894503729429,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-435",
+      "name": "Vithtith",
+      "x": 729.6405025251071,
+      "y": 945.1939956859325,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-436",
+      "name": "Cerda",
+      "x": 653.4268468908813,
+      "y": 543.7545683733672,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-437",
+      "name": "Brorfan 2",
+      "x": 654.0947665381866,
+      "y": 566.9709191495753,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-438",
+      "name": "Pethfor",
+      "x": 176.47058823529412,
+      "y": 777.7777777777778,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-439",
+      "name": "Lemnus",
+      "x": 259.0199712347126,
+      "y": 402.8530002760229,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-44",
+      "name": "Zenzeth",
+      "x": 39.15086622933198,
+      "y": 936.8529031730942,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-440",
+      "name": "Zesteth",
+      "x": 253.28820988819365,
+      "y": 392.32583132189745,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-441",
+      "name": "Lurlin",
+      "x": 253.27566776235673,
+      "y": 380.33941329910056,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-442",
+      "name": "Kervol",
+      "x": 265.25834417981974,
+      "y": 380.6391468416481,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-443",
+      "name": "Rarpir",
+      "x": 59.963864330197666,
+      "y": 1.6630697821964027,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-444",
+      "name": "Fusgeth",
+      "x": 41.36303578015619,
+      "y": 15.60668089441247,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-445",
+      "name": "Fonwoth",
+      "x": 38.587928611506825,
+      "y": 992.5260852825296,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-446",
+      "name": "Merbrol",
+      "x": 50.663450055176924,
+      "y": 8.634875338304433,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-447",
+      "name": "Nebrom",
+      "x": 39.9754821958315,
+      "y": 4.066383088471056,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-448",
+      "name": "Zummas",
+      "x": 49.27589647085224,
+      "y": 997.094577532363,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-449",
+      "name": "Velhun",
+      "x": 83.80454927278468,
+      "y": 494.93180414416463,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-45",
+      "name": "Lelbrath",
+      "x": 37.651457922628694,
+      "y": 947.7841923038854,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-450",
+      "name": "Tithdam",
+      "x": 97.26841948597864,
+      "y": 496.892484934142,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-451",
+      "name": "Convum",
+      "x": 101.82343231971345,
+      "y": 506.96766716667906,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-452",
+      "name": "Vurbrol",
+      "x": 92.91457494025428,
+      "y": 515.0821686092388,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-453",
+      "name": "Fusdes",
+      "x": 79.45070472706031,
+      "y": 513.1214878192615,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-454",
+      "name": "Dethloth",
+      "x": 972.3864057164005,
+      "y": 718.7199439046433,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-455",
+      "name": "Milsa",
+      "x": 966.6792344345085,
+      "y": 715.5165345683693,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-456",
+      "name": "Wothval",
+      "x": 963.5368270129776,
+      "y": 709.7755493729793,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-457",
+      "name": "Gismos",
+      "x": 963.9141730325152,
+      "y": 703.2416955792279,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-458",
+      "name": "Rithdu",
+      "x": 889.1500839834679,
+      "y": 153.22378108115964,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-459",
+      "name": "Fasben",
+      "x": 876.6687198152238,
+      "y": 142.88384675354604,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-46",
+      "name": "Tothsis",
+      "x": 31.116681539024874,
+      "y": 956.6745244094627,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-460",
+      "name": "Burron",
+      "x": 329.9020162817023,
+      "y": 282.71981513524463,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-461",
+      "name": "Mennam",
+      "x": 312.2860173195214,
+      "y": 277.1844201078103,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-462",
+      "name": "Bruswoth",
+      "x": 694.2567178775492,
+      "y": 779.1131787258444,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-463",
+      "name": "Zomzun",
+      "x": 695.3156005710023,
+      "y": 772.7496140302301,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-464",
+      "name": "Zolban",
+      "x": 699.5857595446384,
+      "y": 767.91412744317,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-465",
+      "name": "Bathkas",
+      "x": 705.7694772269402,
+      "y": 766.0762417504919,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-466",
+      "name": "Gathna",
+      "x": 711.9874982685939,
+      "y": 767.7944974122943,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-467",
+      "name": "Nethpol",
+      "x": 884.8032102241342,
+      "y": 905.9473241017001,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-468",
+      "name": "Famlel",
+      "x": 870.2220794082375,
+      "y": 903.6911450118437,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-469",
+      "name": "Hamjin",
+      "x": 864.8854224075922,
+      "y": 889.9354257644447,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-47",
+      "name": "Birpes",
+      "x": 22.399611608998615,
+      "y": 949.9103541598166,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-470",
+      "name": "Galteth",
+      "x": 874.1298962228435,
+      "y": 878.4358856069023,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-471",
+      "name": "Norer",
+      "x": 712.625275971028,
+      "y": 104.53894506114761,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-472",
+      "name": "Virfu",
+      "x": 701.0470542731275,
+      "y": 107.30449570694732,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-473",
+      "name": "Kerbom",
+      "x": 691.1285690884616,
+      "y": 102.8715912396497,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-474",
+      "name": "Mado",
+      "x": 692.7883056016965,
+      "y": 95.67313612655238,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-475",
+      "name": "Bithkor",
+      "x": 704.366527299597,
+      "y": 92.90758548075267,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-476",
+      "name": "Gumkol",
+      "x": 223.39765856184815,
+      "y": 990.6381853811213,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-477",
+      "name": "Zolcem",
+      "x": 235.5666937793812,
+      "y": 985.8862799742907,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-478",
+      "name": "Tempas",
+      "x": 248.74650586865803,
+      "y": 989.6227695808753,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-479",
+      "name": "Lathdum",
+      "x": 488.0945092789685,
+      "y": 285.9866023365148,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-48",
+      "name": "Zolve",
+      "x": 17.967746349290206,
+      "y": 939.8059057507764,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-480",
+      "name": "Brelhem",
+      "x": 498.8436947574399,
+      "y": 263.36290808947604,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-481",
+      "name": "Hesdal",
+      "x": 513.0617959635916,
+      "y": 283.98382290734247,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-482",
+      "name": "Bathlel",
+      "x": 493.4691020182042,
+      "y": 274.6747552129954,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-483",
+      "name": "Kager",
+      "x": 505.95274536051573,
+      "y": 273.6733654984093,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-484",
+      "name": "Monlel",
+      "x": 500.57815262128,
+      "y": 284.9852126219286,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-485",
+      "name": "Lumrus",
+      "x": 441.01551436809757,
+      "y": 719.0730270163978,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-486",
+      "name": "Gisnun",
+      "x": 735.2941176470588,
+      "y": 722.2222222222223,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-487",
+      "name": "Dethwi",
+      "x": 414.3856051651356,
+      "y": 981.8866221029026,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-488",
+      "name": "Silci",
+      "x": 406.9189378706266,
+      "y": 974.5389471884964,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-489",
+      "name": "Solhuth",
+      "x": 403.86436172509514,
+      "y": 964.5185174718708,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-49",
+      "name": "Siscun",
+      "x": 28.184224586019734,
+      "y": 935.6387868696313,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-490",
+      "name": "Dirpo",
+      "x": 413.960968506975,
+      "y": 961.7260313704227,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-491",
+      "name": "Bathcoth",
+      "x": 529.4863577655038,
+      "y": 675.0723381414581,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-492",
+      "name": "Mundas",
+      "x": 646.5237833486082,
+      "y": 341.7432935771899,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-493",
+      "name": "Fimruth",
+      "x": 636.1911893717757,
+      "y": 336.2134966467603,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-494",
+      "name": "Fusso",
+      "x": 639.2816934514996,
+      "y": 328.25859063640786,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-495",
+      "name": "Silbrul",
+      "x": 705.8823529411765,
+      "y": 222.22222222222223,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-496",
+      "name": "Gafos",
+      "x": 619.0252513598855,
+      "y": 715.5892831702992,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-497",
+      "name": "Maltoth",
+      "x": 628.1484708434047,
+      "y": 721.8899474699825,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-498",
+      "name": "Wuntuth",
+      "x": 776.804577664437,
+      "y": 786.9952461158384,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-499",
+      "name": "Bimmer",
+      "x": 764.331822568053,
+      "y": 788.051783978618,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-5",
+      "name": "Zontor",
+      "x": 366.1105926686527,
+      "y": 926.3374469729404,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-50",
+      "name": "Dolges",
+      "x": 108.17182746267193,
+      "y": 231.039879088551,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-500",
+      "name": "Dinpi",
+      "x": 752.8670430433998,
+      "y": 783.0273713362332,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-501",
+      "name": "Vathpo",
+      "x": 758.1884319623646,
+      "y": 771.697379636193,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-502",
+      "name": "Lorhar",
+      "x": 768.2720907120921,
+      "y": 764.280795640248,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-503",
+      "name": "Tamhos",
+      "x": 176.47058823529412,
+      "y": 333.33333333333337,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-504",
+      "name": "Kithsa",
+      "x": 71.5574702457939,
+      "y": 577.6744627358615,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-505",
+      "name": "Kurte",
+      "x": 55.58805273569581,
+      "y": 560.7465442717677,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-506",
+      "name": "Jungus",
+      "x": 78.23276891384184,
+      "y": 555.3805822564296,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-507",
+      "name": "Mohos",
+      "x": 63.57276149074485,
+      "y": 569.2105035038146,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-508",
+      "name": "Tanbren",
+      "x": 790.8492301227521,
+      "y": 203.42711128092586,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-509",
+      "name": "Manjus",
+      "x": 794.971464294531,
+      "y": 212.156056540577,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-51",
+      "name": "Fisal",
+      "x": 94.76112396113413,
+      "y": 234.93038810144756,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-510",
+      "name": "Malbrus",
+      "x": 175.12897187119125,
+      "y": 436.60709899522203,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-511",
+      "name": "Calpin",
+      "x": 184.04896806621662,
+      "y": 443.2612748772521,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-512",
+      "name": "Werten",
+      "x": 188.7116531541314,
+      "y": 453.36591522509207,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-513",
+      "name": "Lurjur",
+      "x": 178.48896970153095,
+      "y": 457.7637705906295,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-514",
+      "name": "Dahi",
+      "x": 813.8785718734674,
+      "y": 110.32549082799414,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-515",
+      "name": "Samtir",
+      "x": 817.353422058232,
+      "y": 104.94736500753274,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-516",
+      "name": "Zovol",
+      "x": 823.150234619583,
+      "y": 102.22784569783182,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-517",
+      "name": "Zaden",
+      "x": 829.507336147677,
+      "y": 102.99340517218822,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-518",
+      "name": "Dardam",
+      "x": 834.4927792822726,
+      "y": 107.01138699133405,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-519",
+      "name": "Tothnol",
+      "x": 604.5035836284757,
+      "y": 392.7581180635871,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-52",
+      "name": "Wevel",
+      "x": 83.73618292982582,
+      "y": 227.81671487423276,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-520",
+      "name": "Fisdom",
+      "x": 617.3568149523039,
+      "y": 380.206264076507,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-521",
+      "name": "Brarcam",
+      "x": 379.98985797889367,
+      "y": 74.1000146158443,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-522",
+      "name": "Jarleth",
+      "x": 233.96829747650784,
+      "y": 111.91953735337495,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-523",
+      "name": "Largas",
+      "x": 240.96406845886364,
+      "y": 673.5361476118474,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-524",
+      "name": "Horbrir",
+      "x": 229.56101980328967,
+      "y": 674.9459826272522,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-525",
+      "name": "Vagam",
+      "x": 221.754404202252,
+      "y": 669.9232088414907,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-526",
+      "name": "Zanmun",
+      "x": 225.35083725678837,
+      "y": 663.4906000403244,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-527",
+      "name": "Sarcer",
+      "x": 460.5402396963568,
+      "y": 385.1822938051827,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-528",
+      "name": "Cimzos",
+      "x": 773.1642559571796,
+      "y": 667.0772901130442,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-529",
+      "name": "Nusvus",
+      "x": 768.1696611044914,
+      "y": 676.4532549277119,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-53",
+      "name": "Nanbel",
+      "x": 86.12194540005532,
+      "y": 216.8125326341214,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-530",
+      "name": "Pulpin",
+      "x": 755.2623332749533,
+      "y": 677.7673894362953,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-531",
+      "name": "Jomdu",
+      "x": 252.6229780056463,
+      "y": 845.4479802964746,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-532",
+      "name": "Rethwe",
+      "x": 263.1071294534435,
+      "y": 836.6453410248198,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-533",
+      "name": "Porgus",
+      "x": 275.9725144069457,
+      "y": 841.3235628799082,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-534",
+      "name": "Kolnur",
+      "x": 278.3537479126507,
+      "y": 854.8044240066514,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-535",
+      "name": "Zothruth",
+      "x": 267.8695964648535,
+      "y": 863.6070632783062,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-536",
+      "name": "Wonbom",
+      "x": 255.0042115113513,
+      "y": 858.9288414232178,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-537",
+      "name": "Dirfer",
+      "x": 778.4800789950212,
+      "y": 887.486115369537,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-538",
+      "name": "Pithvor",
+      "x": 767.9049271677425,
+      "y": 894.5660309758722,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-539",
+      "name": "Fulpol",
+      "x": 755.2329122609505,
+      "y": 895.7403730746101,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-54",
+      "name": "Fothpath",
+      "x": 99.53264890159312,
+      "y": 212.92202362122484,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-540",
+      "name": "Rango",
+      "x": 754.3891014028536,
+      "y": 883.0420651401417,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-541",
+      "name": "Sulfa",
+      "x": 759.708098766009,
+      "y": 871.4806072643557,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-542",
+      "name": "Kuthnal",
+      "x": 771.1270614513846,
+      "y": 877.098999592489,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-543",
+      "name": "Rirmal",
+      "x": 566.469350870543,
+      "y": 47.0712109974323,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-544",
+      "name": "Zolwol",
+      "x": 572.5039464756422,
+      "y": 64.79709659103537,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-545",
+      "name": "Renbreth",
+      "x": 554.1355814444559,
+      "y": 61.16026688981563,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-546",
+      "name": "Pilson",
+      "x": 569.4866486730926,
+      "y": 55.934153794233836,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-547",
+      "name": "Visjath",
+      "x": 563.319763960049,
+      "y": 62.9786817404255,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-548",
+      "name": "Fombar",
+      "x": 206.28338791590016,
+      "y": 835.8884470882743,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-549",
+      "name": "Juswen",
+      "x": 197.3288031015121,
+      "y": 507.8256844554367,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-55",
+      "name": "Cilnus",
+      "x": 110.55758993290144,
+      "y": 220.03569684843964,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-550",
+      "name": "Brothzan",
+      "x": 203.12770491282092,
+      "y": 494.7520263926464,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-551",
+      "name": "Valmol",
+      "x": 623.1325738027077,
+      "y": 138.90081579385813,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-552",
+      "name": "Sothnen",
+      "x": 618.305462621228,
+      "y": 144.15886351055525,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-553",
+      "name": "Felcuth",
+      "x": 608.0408675529529,
+      "y": 144.36325484107294,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-554",
+      "name": "Wethsun",
+      "x": 602.6033836661574,
+      "y": 139.30959845489346,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-555",
+      "name": "Kosgeth",
+      "x": 607.430494847637,
+      "y": 134.05155073819634,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-556",
+      "name": "Palem",
+      "x": 617.6950899159121,
+      "y": 133.84715940767865,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-557",
+      "name": "Guthda",
+      "x": 999.579253422247,
+      "y": 113.15291508180631,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-558",
+      "name": "Sirru",
+      "x": 87.90806252606207,
+      "y": 170.04802502595723,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-559",
+      "name": "Kupor",
+      "x": 79.03805028244561,
+      "y": 165.14692301030308,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-56",
+      "name": "Zolmun",
+      "x": 511.56539352012743,
+      "y": 825.9186038193794,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-560",
+      "name": "Papir",
+      "x": 835.8956255410867,
+      "y": 181.2262666434011,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-561",
+      "name": "Selo",
+      "x": 820.253957356758,
+      "y": 177.62686191891842,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-562",
+      "name": "Tamvi",
+      "x": 823.8533620812407,
+      "y": 161.98519373458973,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-563",
+      "name": "Braljal",
+      "x": 676.6675667924331,
+      "y": 954.1189706125617,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-564",
+      "name": "Hondith",
+      "x": 822.6217681005002,
+      "y": 328.81869352882916,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-565",
+      "name": "Corsel",
+      "x": 669.0308363917454,
+      "y": 842.8339120649558,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-566",
+      "name": "Vurtul",
+      "x": 665.1267811572453,
+      "y": 837.4478132160591,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-567",
+      "name": "Jovur",
+      "x": 664.6701520874327,
+      "y": 830.8113082641498,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-568",
+      "name": "Nirvin",
+      "x": 667.7997204953242,
+      "y": 824.941256333848,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-569",
+      "name": "Teszu",
+      "x": 673.5643986253441,
+      "y": 821.6215885580933,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-57",
+      "name": "Gonpu",
+      "x": 510.7475395430107,
+      "y": 835.4682915373024,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-570",
+      "name": "Cenbram",
+      "x": 441.1764705882353,
+      "y": 833.3333333333334,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-571",
+      "name": "Lolsom",
+      "x": 851.0498224667109,
+      "y": 611.3745419302616,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-572",
+      "name": "Brosvor",
+      "x": 266.3157132253179,
+      "y": 165.46738085433518,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-573",
+      "name": "Vancom",
+      "x": 326.7335712213832,
+      "y": 510.926723739417,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-574",
+      "name": "Colzom",
+      "x": 315.66867115457495,
+      "y": 508.2382453569672,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-575",
+      "name": "Dithpem",
+      "x": 312.46451169789765,
+      "y": 497.3115216175502,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-576",
+      "name": "Zulbral",
+      "x": 320.32525230802855,
+      "y": 489.073276260583,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-577",
+      "name": "Dolfos",
+      "x": 331.3901523748369,
+      "y": 491.7617546430328,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-578",
+      "name": "Cacis",
+      "x": 42.00535839301826,
+      "y": 161.92853624700297,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-579",
+      "name": "Furpu",
+      "x": 38.16646954779326,
+      "y": 167.62083196985733,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-58",
+      "name": "Vithse",
+      "x": 499.73569952633744,
+      "y": 839.6906751860639,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-580",
+      "name": "Vincuth",
+      "x": 27.747589432343872,
+      "y": 168.5387261791682,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-581",
+      "name": "Salvith",
+      "x": 805.7255566542883,
+      "y": 268.29506758539304,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-582",
+      "name": "Pance",
+      "x": 803.6003572512082,
+      "y": 289.38568737324266,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-583",
+      "name": "Worzul",
+      "x": 782.5097374633585,
+      "y": 287.2604879701625,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-584",
+      "name": "Goda",
+      "x": 784.6349368664387,
+      "y": 266.1698681823129,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-585",
+      "name": "Nobrim",
+      "x": 803.3639056271012,
+      "y": 278.70947838153853,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-586",
+      "name": "Jumman",
+      "x": 784.8713884905457,
+      "y": 276.846077174017,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-587",
+      "name": "Fithtin",
+      "x": 340.38854027842746,
+      "y": 229.8564009490326,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-588",
+      "name": "Mante",
+      "x": 340.6212505136893,
+      "y": 214.36634568312718,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-589",
+      "name": "Brilfin",
+      "x": 356.1113057795947,
+      "y": 214.599055918389,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-59",
+      "name": "Wesluth",
+      "x": 489.541713486781,
+      "y": 834.3633711169024,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-590",
+      "name": "Brurlam",
+      "x": 355.8785955443329,
+      "y": 230.08911118429444,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-591",
+      "name": "Giswe",
+      "x": 400.8091012255411,
+      "y": 773.6704660981608,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-592",
+      "name": "Mimneth",
+      "x": 407.5805227740496,
+      "y": 764.7689003142658,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-593",
+      "name": "Nosgas",
+      "x": 420.8495439358825,
+      "y": 764.892211425297,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-594",
+      "name": "Kethzas",
+      "x": 705.7834965985693,
+      "y": 608.5534136028205,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-595",
+      "name": "Tekor",
+      "x": 714.6907708244141,
+      "y": 623.6673051101872,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-596",
+      "name": "Wesja",
+      "x": 548.8469497642628,
+      "y": 834.0618008450515,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-597",
+      "name": "Gunpan",
+      "x": 553.02643013804,
+      "y": 826.9583893834524,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-598",
+      "name": "Dirmam",
+      "x": 563.0030097855418,
+      "y": 826.2299218717343,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-599",
+      "name": "Ziwur",
+      "x": 568.8001090592664,
+      "y": 832.6048658216152,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-6",
+      "name": "Horres",
+      "x": 362.44081151418953,
+      "y": 934.1925846346193,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-60",
+      "name": "Jathse",
+      "x": 161.02604599547976,
+      "y": 502.3617268489979,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-600",
+      "name": "Hithzun",
+      "x": 564.6206286854892,
+      "y": 839.7082772832143,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-601",
+      "name": "Kirnath",
+      "x": 554.6440490379874,
+      "y": 840.4367447949325,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-602",
+      "name": "Volhus",
+      "x": 658.1491958375422,
+      "y": 447.2733119731281,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-603",
+      "name": "Momzath",
+      "x": 654.8419052495627,
+      "y": 453.18247053418247,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-604",
+      "name": "Renbis",
+      "x": 644.3650161127051,
+      "y": 454.47581516791496,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-605",
+      "name": "Jellul",
+      "x": 699.9134691856498,
+      "y": 430.19551048789407,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-606",
+      "name": "Cusvi",
+      "x": 707.111349478548,
+      "y": 428.7393802113895,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-607",
+      "name": "Pethfe",
+      "x": 713.9871296420554,
+      "y": 431.3188071314954,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-608",
+      "name": "Jembeth",
+      "x": 718.4512339036619,
+      "y": 437.1498935855409,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-609",
+      "name": "Samsir",
+      "x": 616.0305999372787,
+      "y": 490.40341901446766,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-61",
+      "name": "Hotun",
+      "x": 151.99711931441382,
+      "y": 513.2768329004226,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-610",
+      "name": "Ginsim",
+      "x": 621.8327443237429,
+      "y": 491.0791370821498,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-611",
+      "name": "Rurpun",
+      "x": 626.3951658030533,
+      "y": 494.7268465872361,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-612",
+      "name": "Nithhas",
+      "x": 760.8563420389152,
+      "y": 107.42719149871107,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-613",
+      "name": "Kethwum",
+      "x": 999.3735497621301,
+      "y": 766.5336941994271,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-614",
+      "name": "Brisbror",
+      "x": 10.131075889987592,
+      "y": 773.5126445417048,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-615",
+      "name": "Lirvi",
+      "x": 16.25349959303535,
+      "y": 784.7796780586459,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-616",
+      "name": "Brethbam",
+      "x": 4.830788240944028,
+      "y": 790.6064937961065,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-617",
+      "name": "Mowoth",
+      "x": 992.0120391384585,
+      "y": 790.2751514972074,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-618",
+      "name": "Keswan",
+      "x": 723.2240548443544,
+      "y": 509.9240972099716,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-619",
+      "name": "Naljir",
+      "x": 720.4366964312903,
+      "y": 501.4834137125323,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-62",
+      "name": "Dothwel",
+      "x": 138.02989684834583,
+      "y": 510.9151060514247,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-620",
+      "name": "Camkam",
+      "x": 731.6462005593901,
+      "y": 495.8629965106165,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-621",
+      "name": "Brendas",
+      "x": 745.6430631005542,
+      "y": 498.6832628061399,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-622",
+      "name": "Brolbul",
+      "x": 748.4304215136183,
+      "y": 507.12394630357926,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-623",
+      "name": "Wothsal",
+      "x": 117.16809345418366,
+      "y": 444.46297191996797,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-624",
+      "name": "Wemwor",
+      "x": 743.6292326722793,
+      "y": 153.51653176049763,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-625",
+      "name": "Zothpin",
+      "x": 736.51416558993,
+      "y": 170.08321129378507,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-626",
+      "name": "Fanwis",
+      "x": 719.9474860566426,
+      "y": 162.96814421143586,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-627",
+      "name": "Pamgel",
+      "x": 727.0625531389918,
+      "y": 146.40146467814841,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-628",
+      "name": "Masfo",
+      "x": 739.0512944570947,
+      "y": 161.36162753913305,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-629",
+      "name": "Wumfom",
+      "x": 724.5254242718271,
+      "y": 155.12304843280043,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-63",
+      "name": "Binkem",
+      "x": 133.09160106334377,
+      "y": 497.6382731510021,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-630",
+      "name": "Wumil",
+      "x": 224.1252353780941,
+      "y": 611.5216876232557,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-631",
+      "name": "Molfith",
+      "x": 217.3977935008264,
+      "y": 616.3819725324569,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-632",
+      "name": "Maskon",
+      "x": 206.77695152598864,
+      "y": 615.4329563575031,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-633",
+      "name": "Fasbun",
+      "x": 284.8886206759344,
+      "y": 966.1087157261939,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-634",
+      "name": "Dosboth",
+      "x": 285.7160262845491,
+      "y": 955.4048083226729,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-635",
+      "name": "Zarjar",
+      "x": 298.0141595134788,
+      "y": 950.6117669564218,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-636",
+      "name": "Zisbror",
+      "x": 309.48488713379385,
+      "y": 956.5226329936916,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-637",
+      "name": "Cojem",
+      "x": 58.90412092791416,
+      "y": 107.58340903117976,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-638",
+      "name": "Tenzeth",
+      "x": 960.7559799634398,
+      "y": 931.3438849546584,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-639",
+      "name": "Zurnin",
+      "x": 978.828237117651,
+      "y": 929.341507590222,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-64",
+      "name": "Winin",
+      "x": 142.1205277444097,
+      "y": 486.72316709957744,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-640",
+      "name": "Bersu",
+      "x": 980.8306144820874,
+      "y": 947.4137647444333,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-641",
+      "name": "Perlel",
+      "x": 962.7583573278762,
+      "y": 949.4161421088696,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-642",
+      "name": "Brothgis",
+      "x": 969.9154425627735,
+      "y": 931.4558351867901,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-643",
+      "name": "Vuthwor",
+      "x": 596.6031384539086,
+      "y": 765.9319880411173,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-644",
+      "name": "Jazer",
+      "x": 594.3101267893533,
+      "y": 790.9474384162244,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-645",
+      "name": "Gothrim",
+      "x": 573.7926171096792,
+      "y": 776.4539068759918,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-646",
+      "name": "Jeltith",
+      "x": 595.456632621631,
+      "y": 778.4397132286708,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-647",
+      "name": "Nenbrim",
+      "x": 584.0513719495162,
+      "y": 783.7006726461082,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-648",
+      "name": "Kethden",
+      "x": 39.57840185925827,
+      "y": 745.7767144113972,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-649",
+      "name": "Kerlon",
+      "x": 21.472206515447233,
+      "y": 736.861335073779,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-65",
+      "name": "Vonjer",
+      "x": 156.0877502104777,
+      "y": 489.0848939485753,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-650",
+      "name": "Nerbra",
+      "x": 110.82179622880386,
+      "y": 886.2752224497717,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-651",
+      "name": "Jemgem",
+      "x": 112.72663348879207,
+      "y": 880.2611688232321,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-652",
+      "name": "Hontas",
+      "x": 117.52898997344785,
+      "y": 876.1703720543594,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-653",
+      "name": "Sasbun",
+      "x": 927.8560570725402,
+      "y": 114.62039548423229,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-654",
+      "name": "Parpath",
+      "x": 928.0204818732443,
+      "y": 107.02840931308891,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-655",
+      "name": "Commen",
+      "x": 923.0511433830931,
+      "y": 945.2458733485829,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-656",
+      "name": "Penzem",
+      "x": 920.9114551020277,
+      "y": 951.1049953570101,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-657",
+      "name": "Fithjan",
+      "x": 915.9920349051439,
+      "y": 954.9399505818145,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-658",
+      "name": "Nithbrum",
+      "x": 909.7879133218873,
+      "y": 955.5852815278682,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-659",
+      "name": "Bromvith",
+      "x": 904.184546524764,
+      "y": 952.8448696634474,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-66",
+      "name": "Zothgon",
+      "x": 352.135328562186,
+      "y": 320.2655858670057,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-660",
+      "name": "Vunkem",
+      "x": 900.8848190192872,
+      "y": 947.5515365887804,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-661",
+      "name": "Tanren",
+      "x": 547.6119712665325,
+      "y": 115.91937884061127,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-662",
+      "name": "Jiljus",
+      "x": 537.31562729035,
+      "y": 120.83990700776695,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-663",
+      "name": "Kidir",
+      "x": 527.9061529094652,
+      "y": 114.38327564186795,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-664",
+      "name": "Mipir",
+      "x": 528.7930225047626,
+      "y": 103.00611610881327,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-665",
+      "name": "Jumfin",
+      "x": 241.0954842071498,
+      "y": 343.7708118587486,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-666",
+      "name": "Fathmas",
+      "x": 230.91276312639076,
+      "y": 341.54080836417654,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-667",
+      "name": "Hunbrul",
+      "x": 223.02893089636012,
+      "y": 334.7212839259867,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-668",
+      "name": "Litu",
+      "x": 230.05153111356708,
+      "y": 327.01779053768405,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-669",
+      "name": "Nincu",
+      "x": 239.8993286337836,
+      "y": 323.5999537663979,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-67",
+      "name": "Furto",
+      "x": 359.255023628545,
+      "y": 327.1382980112497,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-670",
+      "name": "Disbre",
+      "x": 106.36167741472474,
+      "y": 338.2504879966278,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-671",
+      "name": "Nurbus",
+      "x": 104.44486847695308,
+      "y": 326.94192051348205,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-672",
+      "name": "Terlom",
+      "x": 116.04224185526576,
+      "y": 319.9928326891463,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-673",
+      "name": "Kidon",
+      "x": 129.5564241713501,
+      "y": 324.35231234795634,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-674",
+      "name": "Guthlath",
+      "x": 131.47323310912176,
+      "y": 335.6608798311021,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-675",
+      "name": "Tilfon",
+      "x": 119.8758597308091,
+      "y": 342.6099676554378,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-676",
+      "name": "Mushol",
+      "x": 442.8322628338998,
+      "y": 66.34069111418884,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-677",
+      "name": "Kandul",
+      "x": 432.9159552060048,
+      "y": 59.266705776247214,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-678",
+      "name": "Nanma",
+      "x": 427.57811579227433,
+      "y": 48.31764664197973,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-679",
+      "name": "Tathhi",
+      "x": 438.6625206148779,
+      "y": 43.26686499345208,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-68",
+      "name": "Murgam",
+      "x": 362.2313800942761,
+      "y": 336.57575170620765,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-680",
+      "name": "Remsith",
+      "x": 450.8136036795569,
+      "y": 44.118690026973375,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-681",
+      "name": "Rosdol",
+      "x": 449.6455064848483,
+      "y": 56.243457013442644,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-682",
+      "name": "Menson",
+      "x": 921.137393467924,
+      "y": 395.6326806811291,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-683",
+      "name": "Pimzel",
+      "x": 911.4117551401889,
+      "y": 396.3617765527583,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-684",
+      "name": "Wolpin",
+      "x": 588.2352941176471,
+      "y": 666.6666666666667,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-685",
+      "name": "Zethcun",
+      "x": 607.6337750781394,
+      "y": 942.0004134074082,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-686",
+      "name": "Tarsin",
+      "x": 610.4504517358866,
+      "y": 937.0655566216233,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-687",
+      "name": "Nuljith",
+      "x": 817.5321917939248,
+      "y": 15.643117069215368,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-688",
+      "name": "Werhil",
+      "x": 820.5538986498022,
+      "y": 3.3115295835414473,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-689",
+      "name": "Zamneth",
+      "x": 829.0947246317419,
+      "y": 993.9172199342956,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-69",
+      "name": "Sethjum",
+      "x": 352.71958925128354,
+      "y": 339.30523242875137,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-690",
+      "name": "Fumhem",
+      "x": 718.6110716373381,
+      "y": 37.41908594916397,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-691",
+      "name": "Fonbum",
+      "x": 723.2720217840777,
+      "y": 34.14163242134387,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-692",
+      "name": "Brahol",
+      "x": 728.961517444321,
+      "y": 33.832121469222706,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-693",
+      "name": "Wenvun",
+      "x": 733.9504992231008,
+      "y": 36.58461464967096,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-694",
+      "name": "Wilul",
+      "x": 736.722796561364,
+      "y": 41.562618804517506,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-695",
+      "name": "Bruwan",
+      "x": 489.5750761185968,
+      "y": 62.257921686542915,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-696",
+      "name": "Mombath",
+      "x": 497.7228391133736,
+      "y": 43.830769794665905,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-697",
+      "name": "Mesas",
+      "x": 509.6073392737452,
+      "y": 60.1005154780959,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-698",
+      "name": "Henhel",
+      "x": 493.64895761598524,
+      "y": 53.044345740604406,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-699",
+      "name": "Zagil",
+      "x": 503.6650891935594,
+      "y": 51.965642636380906,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-7",
+      "name": "Brempu",
+      "x": 348.8770437555134,
+      "y": 936.2768417159239,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-70",
+      "name": "Kurhan",
+      "x": 343.05833637154507,
+      "y": 337.16410589131357,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-700",
+      "name": "Manzoth",
+      "x": 499.591207696171,
+      "y": 61.179218582319415,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-701",
+      "name": "Kemgas",
+      "x": 336.6078977668621,
+      "y": 832.022272969074,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-702",
+      "name": "Lasnis",
+      "x": 320.9603053868714,
+      "y": 842.5836505687936,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-703",
+      "name": "Rushes",
+      "x": 310.3989277871519,
+      "y": 826.9360581888029,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-704",
+      "name": "Gerum",
+      "x": 876.8328832134325,
+      "y": 323.6539936423674,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-705",
+      "name": "Lemsom",
+      "x": 887.975466259187,
+      "y": 323.71315306149694,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-706",
+      "name": "Rerjil",
+      "x": 893.495524222225,
+      "y": 333.3924927524629,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-707",
+      "name": "Tumo",
+      "x": 232.1416373323995,
+      "y": 430.72364546255704,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-708",
+      "name": "Pethrum",
+      "x": 246.15400322484442,
+      "y": 438.5273538462873,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-709",
+      "name": "Halcel",
+      "x": 869.185179279198,
+      "y": 76.34849441824319,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-71",
+      "name": "Vuthfol",
+      "x": 85.46131478100067,
+      "y": 65.69061464461957,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-710",
+      "name": "Celbe",
+      "x": 858.7395627284716,
+      "y": 74.80490967150993,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-711",
+      "name": "Pilvus",
+      "x": 669.6660128417427,
+      "y": 153.7417539020004,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-712",
+      "name": "Jamje",
+      "x": 441.4690048596073,
+      "y": 628.4008276453537,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-713",
+      "name": "Dithfes",
+      "x": 433.89676860724666,
+      "y": 626.8689562256444,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-714",
+      "name": "Kolpoth",
+      "x": 428.28691624541773,
+      "y": 621.5571817211526,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-715",
+      "name": "Tusbus",
+      "x": 605.3413101536931,
+      "y": 840.8467691547058,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-716",
+      "name": "Gamhan",
+      "x": 617.2931068674349,
+      "y": 818.9195244619824,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-717",
+      "name": "Jomtos",
+      "x": 118.36018483151106,
+      "y": 102.39354272830961,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-718",
+      "name": "Fato",
+      "x": 131.50804632595666,
+      "y": 100.93448283998136,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-719",
+      "name": "Vomper",
+      "x": 140.26056832996423,
+      "y": 106.8090544904021,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-72",
+      "name": "Somjel",
+      "x": 75.30227958642112,
+      "y": 59.57391616910156,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-720",
+      "name": "Sathlus",
+      "x": 545.4841262293304,
+      "y": 167.2345902880266,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-721",
+      "name": "Workin",
+      "x": 553.5417809297579,
+      "y": 158.35118364188935,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-722",
+      "name": "Pinvun",
+      "x": 564.8622757970037,
+      "y": 154.39048813824104,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-723",
+      "name": "Vidol",
+      "x": 164.93055998127463,
+      "y": 607.9575215332911,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-724",
+      "name": "Brimbas",
+      "x": 163.98362538981812,
+      "y": 614.1350347076091,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-725",
+      "name": "Helwem",
+      "x": 159.90699607622327,
+      "y": 618.872064112089,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-726",
+      "name": "Tolbral",
+      "x": 153.9395752114206,
+      "y": 620.7290084735836,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-727",
+      "name": "Nurkam",
+      "x": 147.8948847182954,
+      "y": 619.1415353299714,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-728",
+      "name": "Jilcor",
+      "x": 577.1233808898845,
+      "y": 551.6748806866557,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-729",
+      "name": "Vubes",
+      "x": 582.9237305155627,
+      "y": 546.6337305525531,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-73",
+      "name": "Weszen",
+      "x": 79.35589348411092,
+      "y": 51.41273704860382,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-730",
+      "name": "Zircos",
+      "x": 590.5141085426137,
+      "y": 545.4323097848234,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-731",
+      "name": "Kunsun",
+      "x": 597.5877701868316,
+      "y": 548.4357347294142,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-732",
+      "name": "Momzem",
+      "x": 601.9950027402481,
+      "y": 554.7312531095616,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-733",
+      "name": "Lonbur",
+      "x": 602.3964314485171,
+      "y": 562.4056329181747,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-734",
+      "name": "Lenhen",
+      "x": 35.99985280846554,
+      "y": 52.12937850705704,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-735",
+      "name": "Cethvur",
+      "x": 37.31259110264673,
+      "y": 60.191745469570066,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-736",
+      "name": "Tonle",
+      "x": 34.15345274502572,
+      "y": 67.72466573362695,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-737",
+      "name": "Duthkis",
+      "x": 27.48251191149404,
+      "y": 72.43885614797713,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-738",
+      "name": "Taljim",
+      "x": 17.140115515227947,
+      "y": 372.1733397230662,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-739",
+      "name": "Jonzon",
+      "x": 774.5035975419542,
+      "y": 337.6613818527586,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-74",
+      "name": "Jeshil",
+      "x": 93.56854257638025,
+      "y": 49.36825640362411,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-740",
+      "name": "Brulfam",
+      "x": 765.5343558450094,
+      "y": 341.00068138229204,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-741",
+      "name": "Pumtur",
+      "x": 789.9813015597803,
+      "y": 462.83225242067124,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-742",
+      "name": "Zosbrel",
+      "x": 777.4637879516733,
+      "y": 467.6392549827391,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-743",
+      "name": "Fakom",
+      "x": 269.83344155141623,
+      "y": 228.89381896902032,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-744",
+      "name": "Dosgir",
+      "x": 270.019224749507,
+      "y": 222.60394913443844,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-745",
+      "name": "Lunjoth",
+      "x": 273.50990103180993,
+      "y": 217.36828709178866,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-746",
+      "name": "Basfu",
+      "x": 279.24464058473,
+      "y": 214.77797047159535,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-747",
+      "name": "Roscal",
+      "x": 382.3529411764706,
+      "y": 277.77777777777777,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-748",
+      "name": "Wemwith",
+      "x": 651.0585899770135,
+      "y": 85.52989439027444,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-749",
+      "name": "Garfan",
+      "x": 642.8426711431601,
+      "y": 96.009083867734,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-75",
+      "name": "Vannus",
+      "x": 103.72757777095981,
+      "y": 55.484954879142116,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-750",
+      "name": "Pinfe",
+      "x": 276.4908909560977,
+      "y": 273.4996254021539,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-751",
+      "name": "Kisron",
+      "x": 274.7201249534976,
+      "y": 286.54308210023845,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-752",
+      "name": "Zanjath",
+      "x": 181.20459693727258,
+      "y": 143.0251214087059,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-753",
+      "name": "Jethti",
+      "x": 171.63636775860752,
+      "y": 139.53885821419215,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-754",
+      "name": "Cirzim",
+      "x": 170.72301277277188,
+      "y": 131.33238957733,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-755",
+      "name": "Wumzen",
+      "x": 517.4685005269744,
+      "y": 722.3811664576194,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-756",
+      "name": "Hurbrer",
+      "x": 531.9215665440167,
+      "y": 723.517083498617,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-757",
+      "name": "Telseth",
+      "x": 538.1643665384423,
+      "y": 736.6017643524481,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-758",
+      "name": "Jirvol",
+      "x": 529.9541005158255,
+      "y": 748.5505281652815,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-759",
+      "name": "Jomketh",
+      "x": 515.5010344987832,
+      "y": 747.414611124284,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-76",
+      "name": "Belpan",
+      "x": 66.04947679911035,
+      "y": 672.3892278603516,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-760",
+      "name": "Jombrer",
+      "x": 509.2582345043576,
+      "y": 734.3299302704529,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-761",
+      "name": "Zollis",
+      "x": 786.7853613082408,
+      "y": 45.63862919042764,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-762",
+      "name": "Sazor",
+      "x": 800.4575778209651,
+      "y": 57.13248763245884,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-763",
+      "name": "Tathhuth",
+      "x": 783.6674961663017,
+      "y": 63.22604523750363,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-764",
+      "name": "Lethhus",
+      "x": 793.621469564603,
+      "y": 51.38555841144324,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-765",
+      "name": "Riljath",
+      "x": 792.0625369936334,
+      "y": 60.17926643498123,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-766",
+      "name": "Kamfa",
+      "x": 785.2264287372712,
+      "y": 54.43233721396564,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-767",
+      "name": "Pogor",
+      "x": 124.66611381179185,
+      "y": 696.2970163421971,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-768",
+      "name": "Bremgin",
+      "x": 115.34484403223523,
+      "y": 712.903505604452,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-769",
+      "name": "Torsim",
+      "x": 98.73835476998035,
+      "y": 703.5822358248954,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-77",
+      "name": "Bralcith",
+      "x": 66.65388125937184,
+      "y": 679.0524343828517,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-770",
+      "name": "Huzam",
+      "x": 108.05962454953696,
+      "y": 686.9757465626406,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-771",
+      "name": "Nesbor",
+      "x": 118.98262221569215,
+      "y": 704.0261285871903,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-772",
+      "name": "Hirjon",
+      "x": 392.9810148581384,
+      "y": 484.61977836496095,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-773",
+      "name": "Horheth",
+      "x": 374.4312896600477,
+      "y": 489.1746249520202,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-774",
+      "name": "Venras",
+      "x": 379.76153940435887,
+      "y": 470.8326684037237,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-775",
+      "name": "Darnor",
+      "x": 383.706152259093,
+      "y": 486.8972016584906,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-776",
+      "name": "Relsem",
+      "x": 293.68278413302033,
+      "y": 94.54392266282991,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-777",
+      "name": "Dihur",
+      "x": 301.4902958917167,
+      "y": 96.31249066917762,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-778",
+      "name": "Memri",
+      "x": 588.9817472625244,
+      "y": 897.677890769488,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-779",
+      "name": "Kisbu",
+      "x": 582.5493756500698,
+      "y": 890.1887096708875,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-78",
+      "name": "Tumbrel",
+      "x": 63.63548381336787,
+      "y": 685.0234395554361,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-780",
+      "name": "Brumlir",
+      "x": 580.4712310534655,
+      "y": 880.5375670896201,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-781",
+      "name": "Bolral",
+      "x": 136.2843190654119,
+      "y": 823.8936964377937,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-782",
+      "name": "Rithhas",
+      "x": 156.71243577151876,
+      "y": 823.5480345458868,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-783",
+      "name": "Nithsor",
+      "x": 146.79772939797684,
+      "y": 841.412133510802,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-784",
+      "name": "Denki",
+      "x": 146.4983774184653,
+      "y": 823.7208654918403,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-785",
+      "name": "Gelvis",
+      "x": 151.75508258474778,
+      "y": 832.4800840283444,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-786",
+      "name": "Goncom",
+      "x": 190.46319815559892,
+      "y": 390.8148368041373,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-787",
+      "name": "Zilzur",
+      "x": 460.6910075189916,
+      "y": 679.2745281497796,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-788",
+      "name": "Jethvur",
+      "x": 456.2611380352249,
+      "y": 665.5044288343864,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-789",
+      "name": "Dolbrum",
+      "x": 465.9714591131067,
+      "y": 654.7829996682985,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-79",
+      "name": "Huthror",
+      "x": 57.91158693805222,
+      "y": 688.4876321704367,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-790",
+      "name": "Vuskol",
+      "x": 480.11164967475514,
+      "y": 657.8316698176036,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-791",
+      "name": "Pemkul",
+      "x": 484.54151915852185,
+      "y": 671.6017691329968,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-792",
+      "name": "Feszin",
+      "x": 474.8311980806401,
+      "y": 682.3231982990847,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-793",
+      "name": "Brusmos",
+      "x": 169.26062747060783,
+      "y": 200.99907207480234,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-794",
+      "name": "Hulcas",
+      "x": 409.48951084897885,
+      "y": 669.2325135500508,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-795",
+      "name": "Camlil",
+      "x": 540.0164678785321,
+      "y": 982.3403494473022,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-796",
+      "name": "Jafil",
+      "x": 549.6276434371875,
+      "y": 990.9374290489384,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-797",
+      "name": "Zamkar",
+      "x": 544.8879884814205,
+      "y": 1.7283161610981779,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-798",
+      "name": "Regen",
+      "x": 530.5371579669978,
+      "y": 3.922123671621762,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-799",
+      "name": "Rothdeth",
+      "x": 520.9259824083424,
+      "y": 995.3250440699854,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-8",
+      "name": "Kelmor",
+      "x": 338.98305715130044,
+      "y": 930.5059611355497,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-80",
+      "name": "Zemzil",
+      "x": 331.38830747042334,
+      "y": 66.79557395363715,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-81",
+      "name": "Hilno",
+      "x": 324.2378310263524,
+      "y": 69.25221198887112,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-82",
+      "name": "Tesper",
+      "x": 357.63101411837056,
+      "y": 561.7953778320233,
+      "owned": false,
+      "intel": {
+        "planetId": "planet-82",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": true,
+        "env": {
+          "grav": 139,
+          "temp": -31,
+          "rad": 87
+        },
+        "habForMe": -118,
+        "conc": {
+          "i": 8,
+          "b": 100,
+          "g": 8
+        },
+        "surface": {
+          "i": 47.36842105263158,
+          "b": 1500,
+          "g": 47.36842105263158
+        },
+        "population": 0,
+        "defensesPct": 0
+      }
+    },
+    {
+      "id": "planet-83",
+      "name": "Bomnul",
+      "x": 345.9691218349602,
+      "y": 561.0311474484998,
+      "homeworld": true,
+      "owner": 1,
+      "env": {
+        "grav": 100,
+        "temp": 100,
+        "rad": 100
+      },
+      "baseEnv": {
+        "grav": 106,
+        "temp": 102,
+        "rad": 118
+      },
+      "conc": {
+        "ironium": 96,
+        "boranium": 82,
+        "germanium": 79
+      },
+      "surface": {
+        "ironium": 509,
+        "boranium": 508,
+        "germanium": 507
+      },
+      "population": 51750,
+      "factories": 10,
+      "mines": 10,
+      "defenses": 10,
+      "scanner": true,
+      "starbase": {
+        "designId": "d4",
+        "damage": 0
+      },
+      "queue": [],
+      "leftoverToResearch": false,
+      "packetTarget": null,
+      "routeTarget": null,
+      "terraformedDelta": {
+        "grav": 0,
+        "temp": 0,
+        "rad": 0
+      },
+      "bombedThisYear": false,
+      "settledYear": 2400,
+      "mineYears": {
+        "ironium": 10,
+        "boranium": 10,
+        "germanium": 10
+      },
+      "owned": true
+    },
+    {
+      "id": "planet-84",
+      "name": "Nerdar",
+      "x": 341.2792841871779,
+      "y": 554.7913251720321,
+      "owned": false,
+      "intel": {
+        "planetId": "planet-84",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": true,
+        "env": {
+          "grav": -22,
+          "temp": -17,
+          "rad": 86
+        },
+        "habForMe": -103,
+        "conc": {
+          "i": 93,
+          "b": 94,
+          "g": 36
+        },
+        "surface": {
+          "i": 1389.4736842105262,
+          "b": 1405.2631578947369,
+          "g": 489.47368421052636
+        },
+        "population": 0,
+        "defensesPct": 0
+      }
+    },
+    {
+      "id": "planet-85",
+      "name": "Damtith",
+      "x": 348.2513388228059,
+      "y": 549.3157332790878,
+      "owned": false,
+      "intel": {
+        "planetId": "planet-85",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": true,
+        "env": {
+          "grav": -145,
+          "temp": 179,
+          "rad": -106
+        },
+        "habForMe": -308,
+        "conc": {
+          "i": 69,
+          "b": 64,
+          "g": 84
+        },
+        "surface": {
+          "i": 1010.5263157894736,
+          "b": 931.5789473684212,
+          "g": 1247.3684210526317
+        },
+        "population": 0,
+        "defensesPct": 0
+      }
+    },
+    {
+      "id": "planet-86",
+      "name": "Vurlas",
+      "x": 803.3989568761122,
+      "y": 725.739976927105,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-87",
+      "name": "Dunban",
+      "x": 785.7907502734512,
+      "y": 727.3603029192709,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-88",
+      "name": "Basvom",
+      "x": 400.9716381712142,
+      "y": 553.7026010872584,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-89",
+      "name": "Jejer",
+      "x": 409.03458956829587,
+      "y": 548.1586009546882,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-9",
+      "name": "Lonram",
+      "x": 342.65283830576357,
+      "y": 922.6508234738707,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-90",
+      "name": "Mesjus",
+      "x": 418.7659453795236,
+      "y": 547.1349619670924,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-91",
+      "name": "Zordon",
+      "x": 475.24427520161976,
+      "y": 167.08593147631626,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-92",
+      "name": "Gursin",
+      "x": 480.0793432703607,
+      "y": 157.76921139033098,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-93",
+      "name": "Fanban",
+      "x": 490.5653935791432,
+      "y": 157.29814312389496,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-94",
+      "name": "Perzul",
+      "x": 496.2163758191847,
+      "y": 166.14379494344422,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-95",
+      "name": "Polcam",
+      "x": 89.97509994854207,
+      "y": 622.4065735960475,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-96",
+      "name": "Felwor",
+      "x": 673.4736879853706,
+      "y": 713.6326172172597,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-97",
+      "name": "Piltil",
+      "x": 682.662305729052,
+      "y": 719.3953445137889,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-98",
+      "name": "Gumtos",
+      "x": 687.9865043588883,
+      "y": 728.8448223238962,
+      "owned": false,
+      "intel": null
+    },
+    {
+      "id": "planet-99",
+      "name": "Dethror",
+      "x": 678.4015272531713,
+      "y": 733.9210350673242,
+      "owned": false,
+      "intel": null
+    }
+  ],
+  "fleets": [
+    {
+      "id": "f1",
+      "owner": 1,
+      "name": "Scout",
+      "num": 1,
+      "x": 345.9691218349602,
+      "y": 561.0311474484998,
+      "orbiting": "planet-83",
+      "tokens": [
+        {
+          "designId": "d1",
+          "quantity": 1,
+          "damagedQuantity": 0,
+          "damagePerShip": 0
+        }
+      ],
+      "cargo": {
+        "ironium": 0,
+        "boranium": 0,
+        "germanium": 0,
+        "colonists": 0
+      },
+      "fuel": 50,
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-83"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
+      "battlePlanId": "default",
+      "repeatOrders": false,
+      "heading": null,
+      "age": 1,
+      "idleTurns": 1,
+      "owned": true
+    },
+    {
+      "id": "f2",
+      "owner": 1,
+      "name": "Colony Ship",
+      "num": 2,
+      "x": 345.9691218349602,
+      "y": 561.0311474484998,
+      "orbiting": "planet-83",
+      "tokens": [
+        {
+          "designId": "d2",
+          "quantity": 1,
+          "damagedQuantity": 0,
+          "damagePerShip": 0
+        }
+      ],
+      "cargo": {
+        "ironium": 0,
+        "boranium": 0,
+        "germanium": 0,
+        "colonists": 0
+      },
+      "fuel": 200,
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-83"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
+      "battlePlanId": "default",
+      "repeatOrders": false,
+      "heading": null,
+      "age": 1,
+      "idleTurns": 1,
+      "owned": true
+    },
+    {
+      "id": "f3",
+      "owner": 1,
+      "name": "Small Freighter",
+      "num": 3,
+      "x": 345.9691218349602,
+      "y": 561.0311474484998,
+      "orbiting": "planet-83",
+      "tokens": [
+        {
+          "designId": "d3",
+          "quantity": 1,
+          "damagedQuantity": 0,
+          "damagePerShip": 0
+        }
+      ],
+      "cargo": {
+        "ironium": 0,
+        "boranium": 0,
+        "germanium": 0,
+        "colonists": 0
+      },
+      "fuel": 130,
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-83"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
+      "battlePlanId": "default",
+      "repeatOrders": false,
+      "heading": null,
+      "age": 1,
+      "idleTurns": 1,
+      "owned": true
+    }
+  ],
+  "designs": {
+    "own": [
+      {
+        "id": "d1",
+        "empireId": "1",
+        "kind": "ship",
+        "name": "Scout",
+        "notes": "",
+        "hullId": "scout",
+        "imageIndex": 0,
+        "slots": [
+          {
+            "slotIndex": 0,
+            "partId": "cinder-drive",
+            "quantity": 1
+          },
+          {
+            "slotIndex": 1,
+            "partId": "rhino-scanner",
+            "quantity": 1
+          }
+        ],
+        "version": 1,
+        "createdTurn": 0,
+        "libraryVersion": "scale42:45b4a726",
+        "ownerKind": "own",
+        "obsolete": false
+      },
+      {
+        "id": "d2",
+        "empireId": "1",
+        "kind": "ship",
+        "name": "Colony Ship",
+        "notes": "",
+        "hullId": "colony-ship",
+        "imageIndex": 0,
+        "slots": [
+          {
+            "slotIndex": 0,
+            "partId": "cinder-drive",
+            "quantity": 1
+          }
+        ],
+        "version": 1,
+        "createdTurn": 0,
+        "libraryVersion": "scale42:45b4a726",
+        "ownerKind": "own",
+        "obsolete": false
+      },
+      {
+        "id": "d3",
+        "empireId": "1",
+        "kind": "ship",
+        "name": "Small Freighter",
+        "notes": "",
+        "hullId": "small-freighter",
+        "imageIndex": 0,
+        "slots": [
+          {
+            "slotIndex": 0,
+            "partId": "cinder-drive",
+            "quantity": 1
+          }
+        ],
+        "version": 1,
+        "createdTurn": 0,
+        "libraryVersion": "scale42:45b4a726",
+        "ownerKind": "own",
+        "obsolete": false
+      },
+      {
+        "id": "d4",
+        "empireId": "1",
+        "kind": "starbase",
+        "name": "Starbase",
+        "notes": "",
+        "hullId": "space-station",
+        "imageIndex": 0,
+        "slots": [
+          {
+            "slotIndex": 1,
+            "partId": "x-ray-laser",
+            "quantity": 1
+          },
+          {
+            "slotIndex": 2,
+            "partId": "cow-hide-shield",
+            "quantity": 1
+          },
+          {
+            "slotIndex": 0,
+            "partId": "stargate-100-250",
+            "quantity": 1
+          },
+          {
+            "slotIndex": 10,
+            "partId": "stargate-100-250",
+            "quantity": 1
+          }
+        ],
+        "version": 1,
+        "createdTurn": 0,
+        "libraryVersion": "scale42:45b4a726",
+        "ownerKind": "own",
+        "obsolete": false
+      }
+    ],
+    "intel": []
+  },
+  "minefields": [],
+  "wormholes": [],
+  "packets": [],
+  "salvage": [],
+  "hazards": [],
+  "mysteryTraders": [],
+  "messages": [],
+  "battles": [],
+  "draft": {
+    "applied": false,
+    "draftVersion": 0,
+    "submitted": false
+  }
+}

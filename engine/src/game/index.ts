@@ -6,3 +6,5 @@ export type { TurnResult } from "./turn.js";
 export { estimateProduction, estimateRoute } from "./estimates.js";
 export type { ProductionEstimate, RouteEstimate } from "./estimates.js";
 export { simulateKnownBattle } from "./battle-sim.js";
+export { projectView } from "./view.js";
+export type { ViewOptions } from "./view.js";

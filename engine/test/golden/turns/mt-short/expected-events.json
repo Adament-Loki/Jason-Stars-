@@ -23,29 +23,5 @@
       "traderId": "mt1",
       "text": "The Mystery Trader wants 5000 kT of minerals."
     }
-  },
-  {
-    "seq": 3,
-    "year": 2400,
-    "type": "hazardDetected",
-    "audience": [
-      2
-    ],
-    "payload": {
-      "hazardId": "hazard-8",
-      "text": "Scanners at Celbe detect methaneCloud, 70 ly across, near (855, 246)."
-    }
-  },
-  {
-    "seq": 4,
-    "year": 2400,
-    "type": "wormholeDetected",
-    "audience": [
-      2
-    ],
-    "payload": {
-      "wormholeId": "wormhole-4",
-      "text": "Scanners at Celbe detect a wormhole mouth near (764, 45)."
-    }
   }
 ]

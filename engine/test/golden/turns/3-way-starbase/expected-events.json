@@ -11,7 +11,8 @@
     "payload": {
       "battleId": "b1",
       "locationId": "planet-83",
-      "endReason": "roundLimit"
+      "endReason": "roundLimit",
+      "summaryOnly": []
     }
   }
 ]
