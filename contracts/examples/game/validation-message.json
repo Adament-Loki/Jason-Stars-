@@ -1,0 +1,6 @@
+{
+  "severity": "warning",
+  "code": "fuelLowAtArrival",
+  "message": "Fuel at arrival 12 mg.",
+  "path": "ops.2"
+}

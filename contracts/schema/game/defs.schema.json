@@ -1,0 +1,2485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game-defs.schema.json",
+  "$defs": {
+    "fieldMapNumber": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "energy",
+        "weapons",
+        "propulsion",
+        "construction",
+        "electronics",
+        "biotechnology",
+        "miniaturization",
+        "planetary"
+      ],
+      "properties": {
+        "energy": {
+          "type": "number"
+        },
+        "weapons": {
+          "type": "number"
+        },
+        "propulsion": {
+          "type": "number"
+        },
+        "construction": {
+          "type": "number"
+        },
+        "electronics": {
+          "type": "number"
+        },
+        "biotechnology": {
+          "type": "number"
+        },
+        "miniaturization": {
+          "type": "number"
+        },
+        "planetary": {
+          "type": "number"
+        }
+      }
+    },
+    "fieldMapBoolean": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "energy",
+        "weapons",
+        "propulsion",
+        "construction",
+        "electronics",
+        "biotechnology",
+        "miniaturization",
+        "planetary"
+      ],
+      "properties": {
+        "energy": {
+          "type": "boolean"
+        },
+        "weapons": {
+          "type": "boolean"
+        },
+        "propulsion": {
+          "type": "boolean"
+        },
+        "construction": {
+          "type": "boolean"
+        },
+        "electronics": {
+          "type": "boolean"
+        },
+        "biotechnology": {
+          "type": "boolean"
+        },
+        "miniaturization": {
+          "type": "boolean"
+        },
+        "planetary": {
+          "type": "boolean"
+        }
+      }
+    },
+    "researchState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "progress",
+        "budgetPct",
+        "allocation",
+        "locks",
+        "grPrimary",
+        "lastPool",
+        "lastShares",
+        "lastTurnAllocation",
+        "treasury"
+      ],
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/fieldMapNumber"
+        },
+        "progress": {
+          "$ref": "#/$defs/fieldMapNumber"
+        },
+        "budgetPct": {
+          "type": "number"
+        },
+        "allocation": {
+          "$ref": "#/$defs/fieldMapNumber"
+        },
+        "locks": {
+          "$ref": "#/$defs/fieldMapBoolean"
+        },
+        "grPrimary": {
+          "type": "string",
+          "enum": [
+            "energy",
+            "weapons",
+            "propulsion",
+            "construction",
+            "electronics",
+            "biotechnology",
+            "miniaturization",
+            "planetary"
+          ]
+        },
+        "lastPool": {
+          "type": "number"
+        },
+        "lastShares": {
+          "$ref": "#/$defs/fieldMapNumber"
+        },
+        "lastTurnAllocation": {
+          "$ref": "#/$defs/fieldMapNumber"
+        },
+        "treasury": {
+          "type": "number"
+        }
+      }
+    },
+    "minerals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ironium",
+        "boranium",
+        "germanium"
+      ],
+      "properties": {
+        "ironium": {
+          "type": "number"
+        },
+        "boranium": {
+          "type": "number"
+        },
+        "germanium": {
+          "type": "number"
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grav",
+        "temp",
+        "rad"
+      ],
+      "properties": {
+        "grav": {
+          "type": "number"
+        },
+        "temp": {
+          "type": "number"
+        },
+        "rad": {
+          "type": "number"
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "ibg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "i",
+        "b",
+        "g"
+      ],
+      "properties": {
+        "i": {
+          "type": "number"
+        },
+        "b": {
+          "type": "number"
+        },
+        "g": {
+          "type": "number"
+        }
+      }
+    },
+    "queueItem": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "quantity"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "autoMines",
+                "autoFactories",
+                "autoDefenses",
+                "autoAlchemy",
+                "autoMaxTerraform",
+                "autoMinTerraform",
+                "autoPackets",
+                "mines",
+                "factories",
+                "defenses",
+                "alchemy",
+                "terraform",
+                "scanner"
+              ]
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "allocated": {
+              "$ref": "#/$defs/allocation"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "designId",
+            "quantity"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ship"
+            },
+            "designId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "allocated": {
+              "$ref": "#/$defs/allocation"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "designId",
+            "quantity"
+          ],
+          "properties": {
+            "kind": {
+              "const": "starbase"
+            },
+            "designId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quantity": {
+              "const": 1
+            },
+            "allocated": {
+              "$ref": "#/$defs/allocation"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "mix",
+            "quantity"
+          ],
+          "properties": {
+            "kind": {
+              "const": "packet"
+            },
+            "mix": {
+              "enum": [
+                "ironium",
+                "boranium",
+                "germanium",
+                "mixed"
+              ]
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "allocated": {
+              "$ref": "#/$defs/allocation"
+            }
+          }
+        }
+      ]
+    },
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resources",
+        "ironium",
+        "boranium",
+        "germanium"
+      ],
+      "properties": {
+        "resources": {
+          "type": "number"
+        },
+        "ironium": {
+          "type": "number"
+        },
+        "boranium": {
+          "type": "number"
+        },
+        "germanium": {
+          "type": "number"
+        }
+      }
+    },
+    "planetState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "homeworld",
+        "owner",
+        "env",
+        "baseEnv",
+        "conc",
+        "surface",
+        "population",
+        "factories",
+        "mines",
+        "defenses",
+        "scanner",
+        "starbase",
+        "queue",
+        "leftoverToResearch",
+        "packetTarget",
+        "routeTarget",
+        "terraformedDelta",
+        "bombedThisYear",
+        "settledYear"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "homeworld": {
+          "type": "boolean"
+        },
+        "owner": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "env": {
+          "$ref": "#/$defs/env"
+        },
+        "baseEnv": {
+          "$ref": "#/$defs/env"
+        },
+        "conc": {
+          "$ref": "#/$defs/minerals"
+        },
+        "surface": {
+          "$ref": "#/$defs/minerals"
+        },
+        "population": {
+          "type": "number"
+        },
+        "factories": {
+          "type": "number"
+        },
+        "mines": {
+          "type": "number"
+        },
+        "defenses": {
+          "type": "number"
+        },
+        "scanner": {
+          "type": "boolean"
+        },
+        "starbase": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "designId",
+                "damage"
+              ],
+              "properties": {
+                "designId": {
+                  "type": "string"
+                },
+                "damage": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "queue": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/queueItem"
+          }
+        },
+        "leftoverToResearch": {
+          "type": "boolean"
+        },
+        "packetTarget": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "planetId",
+                "warp"
+              ],
+              "properties": {
+                "planetId": {
+                  "type": "string"
+                },
+                "warp": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "routeTarget": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "terraformedDelta": {
+          "$ref": "#/$defs/env"
+        },
+        "bombedThisYear": {
+          "type": "boolean"
+        },
+        "settledYear": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "transportOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action"
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "none",
+            "loadAll",
+            "unloadAll",
+            "loadAmount",
+            "unloadAmount",
+            "fillPercent",
+            "waitPercent",
+            "loadDunnage",
+            "setAmountTo",
+            "setWaypointTo"
+          ]
+        },
+        "amount": {
+          "type": "number"
+        }
+      }
+    },
+    "waypointTask": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "none",
+                "colonize",
+                "remoteMine",
+                "scrap",
+                "route"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "ops"
+          ],
+          "properties": {
+            "kind": {
+              "const": "transport"
+            },
+            "ops": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ironium",
+                "boranium",
+                "germanium",
+                "colonists",
+                "fuel"
+              ],
+              "properties": {
+                "ironium": {
+                  "$ref": "#/$defs/transportOp"
+                },
+                "boranium": {
+                  "$ref": "#/$defs/transportOp"
+                },
+                "germanium": {
+                  "$ref": "#/$defs/transportOp"
+                },
+                "colonists": {
+                  "$ref": "#/$defs/transportOp"
+                },
+                "fuel": {
+                  "$ref": "#/$defs/transportOp"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "fleetId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "merge"
+            },
+            "fleetId": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "years"
+          ],
+          "properties": {
+            "kind": {
+              "const": "layMines"
+            },
+            "years": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "const": "indefinite"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "rangeLy",
+            "warp"
+          ],
+          "properties": {
+            "kind": {
+              "const": "patrol"
+            },
+            "rangeLy": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "const": "any"
+                }
+              ]
+            },
+            "warp": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "toPlayer"
+          ],
+          "properties": {
+            "kind": {
+              "const": "transferFleet"
+            },
+            "toPlayer": {
+              "type": "integer"
+            }
+          }
+        }
+      ]
+    },
+    "waypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "warp",
+        "task"
+      ],
+      "properties": {
+        "target": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "id"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "planet"
+                },
+                "id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "id"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "fleet"
+                },
+                "id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "x",
+                "y"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "space"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "id",
+                "end"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "wormhole"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "end": {
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "mysteryTrader"
+                }
+              }
+            }
+          ]
+        },
+        "warp": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            {
+              "const": "stargate"
+            }
+          ]
+        },
+        "task": {
+          "$ref": "#/$defs/waypointTask"
+        }
+      }
+    },
+    "fleetState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "name",
+        "num",
+        "x",
+        "y",
+        "orbiting",
+        "tokens",
+        "cargo",
+        "fuel",
+        "waypoints",
+        "battlePlanId",
+        "repeatOrders",
+        "heading",
+        "age",
+        "idleTurns"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "num": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "orbiting": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "designId",
+              "quantity",
+              "damagedQuantity",
+              "damagePerShip"
+            ],
+            "properties": {
+              "designId": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "damagedQuantity": {
+                "type": "integer"
+              },
+              "damagePerShip": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "cargo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ironium",
+            "boranium",
+            "germanium",
+            "colonists"
+          ],
+          "properties": {
+            "ironium": {
+              "type": "number"
+            },
+            "boranium": {
+              "type": "number"
+            },
+            "germanium": {
+              "type": "number"
+            },
+            "colonists": {
+              "type": "number"
+            }
+          }
+        },
+        "fuel": {
+          "type": "number"
+        },
+        "waypoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/waypoint"
+          }
+        },
+        "battlePlanId": {
+          "type": "string"
+        },
+        "repeatOrders": {
+          "type": "boolean"
+        },
+        "heading": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dx",
+                "dy",
+                "warp"
+              ],
+              "properties": {
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "warp": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "age": {
+          "type": "integer"
+        },
+        "idleTurns": {
+          "type": "integer"
+        }
+      }
+    },
+    "shipDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "empireId",
+        "kind",
+        "name",
+        "notes",
+        "hullId",
+        "imageIndex",
+        "slots",
+        "version",
+        "createdTurn",
+        "libraryVersion",
+        "ownerKind",
+        "obsolete"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "empireId": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "ship",
+            "starbase"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "hullId": {
+          "type": "string"
+        },
+        "imageIndex": {
+          "type": "integer"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slotIndex",
+              "partId",
+              "quantity"
+            ],
+            "properties": {
+              "slotIndex": {
+                "type": "integer"
+              },
+              "partId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "quantity": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "version": {
+          "type": "integer"
+        },
+        "createdTurn": {
+          "type": "integer"
+        },
+        "libraryVersion": {
+          "type": "string"
+        },
+        "ownerKind": {
+          "enum": [
+            "own",
+            "enemy-intel"
+          ]
+        },
+        "obsolete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "minefield": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "kind",
+        "x",
+        "y",
+        "mines",
+        "detonating"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "standard",
+            "heavy",
+            "speedTrap"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "mines": {
+          "type": "number"
+        },
+        "detonating": {
+          "type": "boolean"
+        }
+      }
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "x",
+        "y",
+        "destPlanetId",
+        "warp",
+        "driverWarp",
+        "cargo",
+        "launchedYear"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "destPlanetId": {
+          "type": "string"
+        },
+        "warp": {
+          "type": "number"
+        },
+        "driverWarp": {
+          "type": "number"
+        },
+        "cargo": {
+          "$ref": "#/$defs/ibg"
+        },
+        "launchedYear": {
+          "type": "integer"
+        }
+      }
+    },
+    "salvage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "x",
+        "y",
+        "cargo",
+        "createdYear"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "cargo": {
+          "$ref": "#/$defs/ibg"
+        },
+        "createdYear": {
+          "type": "integer"
+        }
+      }
+    },
+    "mysteryTraderState": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "traders",
+            "nextNum"
+          ],
+          "properties": {
+            "nextNum": {
+              "type": "integer"
+            },
+            "traders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "num",
+                  "x",
+                  "y",
+                  "destination",
+                  "warp",
+                  "requestedBoonKt",
+                  "rewardType",
+                  "playersRewarded",
+                  "spawnedYear"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "num": {
+                    "type": "integer"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "destination": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "warp": {
+                    "type": "number"
+                  },
+                  "requestedBoonKt": {
+                    "type": "number"
+                  },
+                  "rewardType": {
+                    "enum": [
+                      "research",
+                      "part",
+                      "ships",
+                      "genesis",
+                      "jumpGate"
+                    ]
+                  },
+                  "rewardPartId": {
+                    "type": "string"
+                  },
+                  "playersRewarded": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "spawnedYear": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "hazard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "x",
+        "y",
+        "radius",
+        "createdYear",
+        "activeFromYear",
+        "expiresYear"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "asteroidField",
+            "ionicNebula",
+            "methaneCloud"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "createdYear": {
+          "type": "integer"
+        },
+        "activeFromYear": {
+          "type": "integer"
+        },
+        "expiresYear": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "scheduledEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "planetId",
+        "scheduledYear",
+        "impactYear"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "asteroidCollision"
+        },
+        "planetId": {
+          "type": "string"
+        },
+        "scheduledYear": {
+          "type": "integer"
+        },
+        "impactYear": {
+          "type": "integer"
+        }
+      }
+    },
+    "wormhole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "a",
+        "b",
+        "stability",
+        "yearsAtPosition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "a": {
+          "$ref": "#/$defs/point"
+        },
+        "b": {
+          "$ref": "#/$defs/point"
+        },
+        "stability": {
+          "enum": [
+            "rockSolid",
+            "stable",
+            "mostlyStable",
+            "average",
+            "slightlyVolatile",
+            "volatile",
+            "extremelyVolatile"
+          ]
+        },
+        "yearsAtPosition": {
+          "type": "integer"
+        }
+      }
+    },
+    "seat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "num",
+        "kind",
+        "ai",
+        "raceSnapshot",
+        "raceMeta",
+        "raceSource",
+        "team",
+        "alliance",
+        "color"
+      ],
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "ai"
+          ]
+        },
+        "ai": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "raceSnapshot": {
+          "type": "object"
+        },
+        "raceMeta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "plural",
+            "portrait",
+            "sigil",
+            "handicapPoints",
+            "prt"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "plural": {
+              "type": "string"
+            },
+            "portrait": {
+              "type": "integer"
+            },
+            "sigil": {
+              "type": "integer"
+            },
+            "handicapPoints": {
+              "type": "number"
+            },
+            "prt": {
+              "type": "string"
+            }
+          }
+        },
+        "raceSource": {
+          "type": "object"
+        },
+        "team": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alliance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "color": {
+          "type": "string"
+        }
+      }
+    },
+    "initialDiplomacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "schemaVersion",
+        "relations"
+      ],
+      "properties": {
+        "schema": {
+          "const": "initialDiplomacy"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "relation",
+              "source",
+              "locked"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer"
+              },
+              "to": {
+                "type": "integer"
+              },
+              "relation": {
+                "enum": [
+                  "friend",
+                  "neutral",
+                  "enemy"
+                ]
+              },
+              "source": {
+                "enum": [
+                  "team",
+                  "alliance",
+                  "computerAlliances",
+                  "default"
+                ]
+              },
+              "locked": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "planetIntel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planetId",
+        "reportYear",
+        "owner",
+        "ownerKnown"
+      ],
+      "properties": {
+        "planetId": {
+          "type": "string"
+        },
+        "reportYear": {
+          "type": "integer"
+        },
+        "owner": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ownerKnown": {
+          "type": "boolean"
+        },
+        "env": {
+          "$ref": "#/$defs/env"
+        },
+        "conc": {
+          "$ref": "#/$defs/ibg"
+        },
+        "surface": {
+          "$ref": "#/$defs/ibg"
+        },
+        "population": {
+          "type": "number"
+        },
+        "starbase": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "designName",
+            "hullId"
+          ],
+          "properties": {
+            "designName": {
+              "type": "string"
+            },
+            "hullId": {
+              "type": "string"
+            }
+          }
+        },
+        "defensesPct": {
+          "type": "number"
+        },
+        "habForMe": {
+          "type": "number"
+        }
+      }
+    },
+    "fleetIntel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "x",
+        "y",
+        "heading",
+        "designs",
+        "massKt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "heading": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dx",
+                "dy",
+                "warp"
+              ],
+              "properties": {
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "warp": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "designs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "designId",
+              "count"
+            ],
+            "properties": {
+              "designId": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "massKt": {
+          "type": "number"
+        }
+      }
+    },
+    "designIntel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "name",
+        "hullId",
+        "slots"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "hullId": {
+          "type": "string"
+        },
+        "slots": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "playerIntel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planets",
+        "fleets",
+        "designs",
+        "players",
+        "minefields",
+        "wormholes",
+        "packets",
+        "salvage"
+      ],
+      "properties": {
+        "planets": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/planetIntel"
+          }
+        },
+        "fleets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fleetIntel"
+          }
+        },
+        "designs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/designIntel"
+          }
+        },
+        "players": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "raceName",
+              "seenYear"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "raceName": {
+                "type": "string"
+              },
+              "prt": {
+                "type": "string"
+              },
+              "seenYear": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "minefields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "owner",
+              "x",
+              "y",
+              "radius",
+              "kind",
+              "seenYear"
+            ],
+            "properties": {
+              "owner": {
+                "type": "integer"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "radius": {
+                "type": "number"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "seenYear": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "wormholes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seenYear"
+            ],
+            "properties": {
+              "a": {
+                "$ref": "#/$defs/point"
+              },
+              "b": {
+                "$ref": "#/$defs/point"
+              },
+              "stability": {
+                "type": "string"
+              },
+              "seenYear": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "packets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/packet"
+          }
+        },
+        "salvage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/salvage"
+          }
+        }
+      }
+    },
+    "productionTemplate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/queueItem"
+          }
+        }
+      }
+    },
+    "playerState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "num",
+        "name",
+        "race",
+        "raceSpec",
+        "research",
+        "relations",
+        "battlePlans",
+        "productionTemplates",
+        "designSlotBonus",
+        "mtPartsOwned",
+        "techGainedFromBattle",
+        "intel",
+        "stats",
+        "status",
+        "achievedVictory"
+      ],
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "race": {
+          "type": "object"
+        },
+        "raceSpec": {
+          "type": "object"
+        },
+        "research": {
+          "$ref": "#/$defs/researchState"
+        },
+        "relations": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "friend",
+              "neutral",
+              "enemy"
+            ]
+          }
+        },
+        "battlePlans": {
+          "type": "array",
+          "items": {
+            "$ref": "battle-plan.schema.json"
+          }
+        },
+        "productionTemplates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/productionTemplate"
+          }
+        },
+        "designSlotBonus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ship",
+            "starbase"
+          ],
+          "properties": {
+            "ship": {
+              "type": "integer"
+            },
+            "starbase": {
+              "type": "integer"
+            }
+          }
+        },
+        "mtPartsOwned": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "techGainedFromBattle": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "intel": {
+          "$ref": "#/$defs/playerIntel"
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "rank",
+            "resources",
+            "planets",
+            "ships",
+            "techSum"
+          ],
+          "properties": {
+            "score": {
+              "type": "number"
+            },
+            "rank": {
+              "type": "integer"
+            },
+            "resources": {
+              "type": "number"
+            },
+            "planets": {
+              "type": "integer"
+            },
+            "ships": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "techSum": {
+              "type": "number"
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "active",
+            "dead"
+          ]
+        },
+        "achievedVictory": {
+          "type": "boolean"
+        }
+      }
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "x",
+        "y",
+        "wrapX",
+        "wrapY",
+        "maxPlayers"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "small",
+            "medium",
+            "large",
+            "huge"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "wrapX": {
+          "type": "boolean"
+        },
+        "wrapY": {
+          "type": "boolean"
+        },
+        "maxPlayers": {
+          "type": "integer"
+        }
+      }
+    },
+    "planetView": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ownedPlanetView"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "x",
+            "y",
+            "owned",
+            "intel"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "owned": {
+              "const": false
+            },
+            "intel": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/planetIntel"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "fleetView": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ownedFleetView"
+        },
+        {
+          "$ref": "#/$defs/foreignFleetView"
+        }
+      ]
+    },
+    "wormholeView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "a": {
+          "$ref": "#/$defs/point"
+        },
+        "b": {
+          "$ref": "#/$defs/point"
+        },
+        "stability": {
+          "type": "string"
+        }
+      }
+    },
+    "mysteryTraderView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "num",
+        "x",
+        "y",
+        "destination",
+        "warp"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "num": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "destination": {
+          "$ref": "#/$defs/point"
+        },
+        "warp": {
+          "type": "number"
+        }
+      }
+    },
+    "ownedPlanetView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "homeworld",
+        "owner",
+        "env",
+        "baseEnv",
+        "conc",
+        "surface",
+        "population",
+        "factories",
+        "mines",
+        "defenses",
+        "scanner",
+        "starbase",
+        "queue",
+        "leftoverToResearch",
+        "packetTarget",
+        "routeTarget",
+        "terraformedDelta",
+        "bombedThisYear",
+        "settledYear",
+        "owned"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "homeworld": {
+          "type": "boolean"
+        },
+        "owner": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "env": {
+          "$ref": "#/$defs/env"
+        },
+        "baseEnv": {
+          "$ref": "#/$defs/env"
+        },
+        "conc": {
+          "$ref": "#/$defs/minerals"
+        },
+        "surface": {
+          "$ref": "#/$defs/minerals"
+        },
+        "population": {
+          "type": "number"
+        },
+        "factories": {
+          "type": "number"
+        },
+        "mines": {
+          "type": "number"
+        },
+        "defenses": {
+          "type": "number"
+        },
+        "scanner": {
+          "type": "boolean"
+        },
+        "starbase": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "designId",
+                "damage"
+              ],
+              "properties": {
+                "designId": {
+                  "type": "string"
+                },
+                "damage": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "queue": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/queueItem"
+          }
+        },
+        "leftoverToResearch": {
+          "type": "boolean"
+        },
+        "packetTarget": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "planetId",
+                "warp"
+              ],
+              "properties": {
+                "planetId": {
+                  "type": "string"
+                },
+                "warp": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "routeTarget": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "terraformedDelta": {
+          "$ref": "#/$defs/env"
+        },
+        "bombedThisYear": {
+          "type": "boolean"
+        },
+        "settledYear": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "owned": {
+          "const": true
+        }
+      }
+    },
+    "ownedFleetView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "name",
+        "num",
+        "x",
+        "y",
+        "orbiting",
+        "tokens",
+        "cargo",
+        "fuel",
+        "waypoints",
+        "battlePlanId",
+        "repeatOrders",
+        "heading",
+        "age",
+        "idleTurns",
+        "owned"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "num": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "orbiting": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "designId",
+              "quantity",
+              "damagedQuantity",
+              "damagePerShip"
+            ],
+            "properties": {
+              "designId": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "damagedQuantity": {
+                "type": "integer"
+              },
+              "damagePerShip": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "cargo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ironium",
+            "boranium",
+            "germanium",
+            "colonists"
+          ],
+          "properties": {
+            "ironium": {
+              "type": "number"
+            },
+            "boranium": {
+              "type": "number"
+            },
+            "germanium": {
+              "type": "number"
+            },
+            "colonists": {
+              "type": "number"
+            }
+          }
+        },
+        "fuel": {
+          "type": "number"
+        },
+        "waypoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/waypoint"
+          }
+        },
+        "battlePlanId": {
+          "type": "string"
+        },
+        "repeatOrders": {
+          "type": "boolean"
+        },
+        "heading": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dx",
+                "dy",
+                "warp"
+              ],
+              "properties": {
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "warp": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "age": {
+          "type": "integer"
+        },
+        "idleTurns": {
+          "type": "integer"
+        },
+        "owned": {
+          "const": true
+        }
+      }
+    },
+    "foreignFleetView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "x",
+        "y",
+        "heading",
+        "designs",
+        "massKt",
+        "owned"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "heading": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dx",
+                "dy",
+                "warp"
+              ],
+              "properties": {
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "warp": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "designs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "designId",
+              "count"
+            ],
+            "properties": {
+              "designId": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "massKt": {
+          "type": "number"
+        },
+        "owned": {
+          "const": false
+        }
+      }
+    }
+  }
+}

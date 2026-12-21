@@ -23,8 +23,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | #84 | merged `ab03b9c` |
 | GL11 game window | `cursor/gl-11-game-window-55bf` | #85 | merged `29a0fd6` |
 | GL12 docs and full flow | `cursor/gl-12-docs-55bf` | #86 | merged `98466ac` |
-| E0 setup and designer patch | `cursor/ge-00-setup-55bf` | | open |
-| E1 contracts | `cursor/ge-01-contracts-55bf` | | pending |
+| E0 setup and designer patch | `cursor/ge-00-setup-55bf` | #87 | merged `ac19311` |
+| E1 contracts | `cursor/ge-01-contracts-55bf` | | open |
 | E2 create game | `cursor/ge-02-create-game-55bf` | | pending |
 | E3 turn economy | `cursor/ge-03-turn-economy-55bf` | | pending |
 | E4 fleets | `cursor/ge-04-fleets-55bf` | | pending |
@@ -85,3 +85,7 @@ ASSUMPTION: `npm run db:reset` deletes the SQLite file and its WAL companions, t
 ASSUMPTION: Engine-count advice uses `defaultBattleConfig` speed limits 2..16, matching `battle.config.json`. `nMin` and `nUsable` stay travel-engine counts. `currentCount` includes non-scoop travel engines and maneuver engines. `travelOnlyMq` is battle movement with maneuver-role parts removed.
 
 ASSUMPTION: `designCap` applies `continueEvery` only after the last `designCaps.construction` row. Levels below the first unlock stay at the 12/4 base.
+
+ASSUMPTION: Contracts define `ResearchState` with the same fields as `engine/src/research/turn.ts` so the contracts package stays free of an engine import. `PlayerState.race` is the launcher `RaceSnapshot`. `GameState` stores `seats` (including `team`), `initialDiplomacy`, `status`, and `winners` as player numbers. `raceSpec` stays an open object until E2 fills the derived numbers.
+
+ASSUMPTION: Game JSON Schema `$id` values omit the `game/` directory prefix (`game-state.schema.json`) so Ajv can resolve sibling `$ref`s. Battle plans still `$ref` the existing `battle-plan.schema.json`. `PlayerIntel.players` keys are strings because JSON object keys are strings. `FleetIntel` and `DesignIntel` follow the PlayerView fields in spec §10.3.

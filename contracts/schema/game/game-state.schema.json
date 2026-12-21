@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game-state.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schemaVersion", "engineVersion", "rulesVersion", "gameSeed", "year", "stateVersion", "size", "settingsHash", "status", "winners", "seats", "initialDiplomacy", "players", "planets", "fleets", "designs", "minefields", "packets", "salvage", "wormholes", "mysteryTrader", "hazards", "scheduledEvents", "nextId"],
+  "properties": {
+    "schema": { "const": "gameState" },
+    "schemaVersion": { "const": 1 },
+    "engineVersion": { "type": "string" },
+    "rulesVersion": { "type": "string" },
+    "gameSeed": { "type": "integer" },
+    "year": { "type": "integer" },
+    "stateVersion": { "type": "integer" },
+    "size": { "$ref": "game-defs.schema.json#/$defs/size" },
+    "settingsHash": { "type": "string" },
+    "status": { "enum": ["setup", "active", "finished"] },
+    "winners": { "type": "array", "items": { "type": "integer" } },
+    "seats": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/seat" } },
+    "initialDiplomacy": { "$ref": "game-defs.schema.json#/$defs/initialDiplomacy" },
+    "players": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/playerState" } },
+    "planets": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/planetState" } },
+    "fleets": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/fleetState" } },
+    "designs": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/shipDesign" } },
+    "minefields": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/minefield" } },
+    "packets": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/packet" } },
+    "salvage": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/salvage" } },
+    "wormholes": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/wormhole" } },
+    "mysteryTrader": { "$ref": "game-defs.schema.json#/$defs/mysteryTraderState" },
+    "hazards": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/hazard" } },
+    "scheduledEvents": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/scheduledEvent" } },
+    "nextId": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fleet", "design", "minefield", "packet", "salvage", "battle"],
+      "properties": {
+        "fleet": { "type": "integer" },
+        "design": { "type": "integer" },
+        "minefield": { "type": "integer" },
+        "packet": { "type": "integer" },
+        "salvage": { "type": "integer" },
+        "battle": { "type": "integer" }
+      }
+    }
+  }
+}
