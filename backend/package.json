@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "dependencies": {
+    "@jason-stars/ai": "*",
     "@jason-stars/contracts": "*",
     "@jason-stars/engine": "*",
     "better-sqlite3": "^13.2.0"

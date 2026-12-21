@@ -44,6 +44,25 @@ describe("scan, fog, and views", () => {
     }
   });
 
+  it("records a planet report when a fleet orbits with any scanner", () => {
+    const state = start(bundle, "HE", "JoAT");
+    const scout = state.fleets.find((fleet) => fleet.owner === 1);
+    const target = state.planets
+      .filter((planet) => planet.owner !== 1)
+      .sort((left, right) => Math.hypot(left.x - (scout?.x ?? 0), left.y - (scout?.y ?? 0)) - Math.hypot(right.x - (scout?.x ?? 0), right.y - (scout?.y ?? 0)))[0];
+    assert.ok(scout && target);
+    scout.x = target.x;
+    scout.y = target.y;
+    scout.orbiting = target.id;
+    scout.heading = null;
+    scanState(state, bundle);
+    const report = state.players[0]?.intel.planets[target.id];
+    assert.ok(report?.env);
+    const view = projectView(state, 1, bundle);
+    const row = view.planets.find((planet) => planet.id === target.id);
+    assert.ok(row && row.owned === false && row.intel?.env);
+  });
+
   it("does not leak hidden enemy data into the other seat's view", () => {
     const state = start(bundle, "HE", "WM");
     const before = canonicalJson(projectView(state, 1, bundle));

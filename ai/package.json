@@ -1,0 +1,19 @@
+{
+  "name": "@jason-stars/ai",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@jason-stars/contracts": "*",
+    "@jason-stars/engine": "*"
+  },
+  "scripts": {
+    "test": "tsx --test test/**/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "soak:ci": "tsx test/soak/ci.ts",
+    "soak:personas": "tsx test/soak/personas.ts"
+  }
+}

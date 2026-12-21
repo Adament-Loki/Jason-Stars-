@@ -5,6 +5,7 @@
   "workspaces": [
     "contracts",
     "engine",
+    "ai",
     "backend",
     "web"
   ],
@@ -15,6 +16,8 @@
     "db:migrate": "tsx backend/src/db/migrate-cli.ts",
     "db:reset": "tsx backend/src/db/reset-cli.ts",
     "design:balance": "tsx backend/src/design-balance.ts",
+    "soak:ci": "npm run soak:ci -w @jason-stars/ai",
+    "soak:personas": "npm run soak:personas -w @jason-stars/ai",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build -w @jason-stars/web",
     "start": "npm run build && npm run start -w @jason-stars/backend"

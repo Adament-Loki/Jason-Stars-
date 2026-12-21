@@ -10,6 +10,7 @@ import {
   type Seat,
 } from "@jason-stars/contracts";
 import { createUniverse } from "@jason-stars/engine";
+import { resolveSeatPersona } from "@jason-stars/ai";
 import { createGame, type RulesBundle } from "@jason-stars/engine/game";
 import { raceFromJson, racePublicSummary, raceToJson, validate, type Race } from "@jason-stars/engine/race";
 import type { Universe } from "@jason-stars/contracts";
@@ -210,7 +211,10 @@ function persistGame(
   if (seatProblems.length > 0) return { ok: false, problems: seatProblems };
   const checked = checkSeats(seatsInput as Seat[]);
   if (!checked.ok) return checked;
-  const diplomacy = buildInitialDiplomacy(settings, checked.seats);
+  const seats = checked.seats.map((seat) => seat.kind === "ai" && seat.ai
+    ? { ...seat, ai: { persona: resolveSeatPersona(seat.ai.persona, settings.seed, seat.num) } }
+    : seat);
+  const diplomacy = buildInitialDiplomacy(settings, seats);
   if (diplomacyInput !== undefined && JSON.stringify(diplomacyInput) !== JSON.stringify(diplomacy)) {
     return { ok: false, problems: [{ path: "diplomacy", message: "Initial diplomacy must match the server result." }] };
   }
@@ -218,7 +222,7 @@ function persistGame(
     ? createUniverse({
       size: settings.size,
       seed: settings.seed,
-      players: checked.seats.length,
+      players: seats.length,
       events: settings.randomEvents,
       density: settings.density,
       playerPositions: settings.playerPositions,
@@ -228,7 +232,7 @@ function persistGame(
     const expected = createUniverse({
       size: settings.size,
       seed: settings.seed,
-      players: checked.seats.length,
+      players: seats.length,
       events: settings.randomEvents,
       density: settings.density,
       playerPositions: settings.playerPositions,
@@ -241,7 +245,7 @@ function persistGame(
   try {
     opening = createGame({
       settings,
-      seats: checked.seats,
+      seats,
       initialDiplomacy: diplomacy,
       universe: universe as Universe,
       rules,
@@ -259,7 +263,7 @@ function persistGame(
     universeJson: JSON.stringify(universe),
     diplomacyJson: JSON.stringify(diplomacy),
     rulesVersion: rules.hash,
-    seats: checked.seats.map((seat) => ({
+    seats: seats.map((seat) => ({
       num: seat.num,
       kind: seat.kind,
       aiJson: seat.ai === null ? null : JSON.stringify(seat.ai),

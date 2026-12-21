@@ -21,6 +21,7 @@ import {
   type RulesBundle,
   type RulesFile,
 } from "@jason-stars/engine/game";
+import { playTurn, readMemory, resolveSeatPersona } from "@jason-stars/ai";
 import type { GameStore, StoredGame, StoredOrders } from "./db/store.js";
 
 export type TurnStatus = {
@@ -327,14 +328,14 @@ export function submitTurn(
     }
     saveOrders(store, game.id, { ...loaded.orders, submitted: true, year: state.year, expectedStateVersion: state.stateVersion }, loaded.draftVersion);
   }
-  playAiSeats(store, game, state);
+  playAiSeats(store, game, state, rules);
   let generated = generateIfReady(store, game, state, rules);
   let next = readState(store, game.id);
   let guard = 0;
   while (generated && next.status === "active" && next.winners.length === 0 && guard < 500) {
     const humanPlayer = next.players.find((player) => player.num === human);
     if (!humanPlayer || humanPlayer.status === "active") break;
-    playAiSeats(store, game, next);
+    playAiSeats(store, game, next, rules);
     if (!generateIfReady(store, game, next, rules)) break;
     next = readState(store, game.id);
     guard += 1;
@@ -381,19 +382,51 @@ export function keepPlaying(store: GameStore, game: StoredGame, rules: RulesBund
   return statusOf(store, game, state);
 }
 
-function playAiSeats(store: GameStore, game: StoredGame, state: GameState): void {
+function playAiSeats(store: GameStore, game: StoredGame, state: GameState, rules: RulesBundle): void {
   for (const player of state.players) {
     if (player.status !== "active") continue;
     const seat = state.seats.find((item) => item.num === player.num);
     if (!seat || seat.kind !== "ai") continue;
     const loaded = loadOrders(store, game.id, state, player.num);
-    saveOrders(store, game.id, {
-      ...loaded.orders,
-      ops: loaded.orders.ops,
-      submitted: true,
-      year: state.year,
-      expectedStateVersion: state.stateVersion,
-    }, loaded.draftVersion);
+    if (loaded.submitted && loaded.orders.year === state.year) continue;
+    const view = projectView(state, player.num, rules, {
+      gameId: game.id,
+      events: eventsForView(store, game.id, state.year),
+      includeDerived: true,
+    });
+    const persona = resolveSeatPersona(seat.ai?.persona ?? { choice: "balanced", axes: { research: 50, expansion: 50, aggression: 40 } }, state.gameSeed, player.num);
+    const played = playTurn({
+      view,
+      messages: view.messages,
+      memory: readMemory(parseMemory(store.getAiMemory(game.id, player.num))),
+      persona,
+      gameSeed: state.gameSeed,
+      size: state.size,
+      rules,
+    });
+    const orders = acceptedAiOrders(state, played.orders, rules);
+    saveOrders(store, game.id, orders, loaded.draftVersion);
+    store.putAiMemory(game.id, player.num, JSON.stringify(played.memory));
+  }
+}
+
+function acceptedAiOrders(state: GameState, orders: TurnOrders, rules: RulesBundle): TurnOrders {
+  const ops: OrderOp[] = [];
+  for (const op of orders.ops) {
+    const trial: TurnOrders = { ...orders, ops: [...ops, op], submitted: false, year: state.year, expectedStateVersion: state.stateVersion };
+    const messages = validateOrders(state, trial, rules).filter((message) => message.severity === "error");
+    if (messages.length > 0) continue;
+    ops.push(op);
+  }
+  return { ...orders, ops, submitted: true, year: state.year, expectedStateVersion: state.stateVersion };
+}
+
+function parseMemory(raw: string | undefined): unknown {
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw) as unknown;
+  } catch {
+    return {};
   }
 }
 
