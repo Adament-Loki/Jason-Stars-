@@ -12,7 +12,9 @@ npm test
 npm run dev
 ```
 
-Vite serves the map and proxies `/api` to the backend on port 3001. `npm run dev` also starts the tech editor. Open it from the Tech editor button. It reads `tech-tree/scale42`. No feature flag is required.
+Open `http://127.0.0.1:5173/` for the launcher: Continue, Open, and New Game. Vite proxies `/api` to the backend on port 3001. Admin tools, including the universe map and the tech editor, are at `/admin`. The tech editor reads `tech-tree/scale42`. No feature flag is required.
+
+Saved games and the race library are in `data/jason-stars.sqlite`. Override the path with `JASON_STARS_DB`. Stop the server and run `npm run db:reset` to delete that file and start empty. Launcher routes, export format, teams, and victory are in `docs/game-launcher.md`.
 
 ```bash
 npm run typecheck
@@ -20,7 +22,7 @@ npm run build
 npm start
 ```
 
-`npm start` builds the client and serves it, with the API, from one Node process.
+`npm start` builds the client and serves it, with the API, from one Node process at `http://127.0.0.1:3001/`.
 
 ## Layout
 
@@ -31,7 +33,7 @@ npm start
 - `tech-tree/scale42` — 42-level research tech tree (250 components, 41 hulls). Player docs: `docs/research-tree.md`. Validate with `npm run validate-tech`.
 - `race-icons` — 25 original race portraits and matching sigils. Players name their own races.
 
-The web client imports `@jason-stars/engine/race`, `@jason-stars/engine/research/client`, `@jason-stars/engine/events/client`, and `@jason-stars/engine/design/client` only. Accounts, WebSockets, and PostgreSQL are not part of this slice.
+The web client imports `@jason-stars/engine/race`, `@jason-stars/engine/research/client`, `@jason-stars/engine/events/client`, and `@jason-stars/engine/design/client` only. Local play stores games in SQLite. Accounts, WebSockets, and PostgreSQL are not part of this slice.
 
 ## Ship designer
 
