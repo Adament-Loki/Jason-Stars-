@@ -21,8 +21,8 @@ Each step is its own pull request into `feature/game-engine`. The final cumulati
 | GL8 race library | `cursor/gl-08-race-library-55bf` | #82 | merged `26b40bb` |
 | GL9 Players | `cursor/gl-09-players-55bf` | #83 | merged `6bc0135` |
 | GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | #84 | merged `ab03b9c` |
-| GL11 game window | `cursor/gl-11-game-window-55bf` | | open |
-| GL12 docs and full flow | `cursor/gl-12-docs-55bf` | | pending |
+| GL11 game window | `cursor/gl-11-game-window-55bf` | #85 | merged `29a0fd6` |
+| GL12 docs and full flow | `cursor/gl-12-docs-55bf` | | open |
 
 ## Rebase log
 
@@ -76,3 +76,5 @@ ASSUMPTION: Players seats start with no race, so Next stays disabled until every
 ASSUMPTION: The Players and Game parameters screens read victory defaults and ranges from `GET /api/game-config`, which returns `game.config.json`. Create posts the reviewed settings, seats, and diplomacy, then opens the game.
 
 ASSUMPTION: The game window links Research, Ship Designer, and Battle to `/admin?view=research`, `/admin?view=designer`, and `/admin?view=battle` so those admin screens open directly.
+
+ASSUMPTION: `npm run db:reset` deletes the SQLite file and its WAL companions, then recreates an empty migrated database. Stop the server before running it.

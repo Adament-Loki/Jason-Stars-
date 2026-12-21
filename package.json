@@ -13,6 +13,7 @@
     "test": "npm run test --workspaces --if-present",
     "validate-tech": "tsx backend/src/validate-tech.ts",
     "db:migrate": "tsx backend/src/db/migrate-cli.ts",
+    "db:reset": "tsx backend/src/db/reset-cli.ts",
     "design:balance": "tsx backend/src/design-balance.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build -w @jason-stars/web",

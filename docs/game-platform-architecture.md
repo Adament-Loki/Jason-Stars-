@@ -15,6 +15,10 @@ This is a proposal for a new, long-lived, server-authoritative platform for cust
 
 **System of record.** Submitted turn plans are input, not state; the committed server game state is the system of record and the only authority for later turns, reconnects, and client views, and clients never hold a competing state.
 
+## Local play addendum
+
+Local play stores games and the race library in SQLite through `GameStore`. The file is `data/jason-stars.sqlite`, or `JASON_STARS_DB` when that is set. This is the store for one machine and one human seat. [ADR-004](#adr-004-persistence) stays proposed for hosted play. PostgreSQL is still the recommended store if that ADR is adopted.
+
 ---
 
 ## 1. Problem and non-goals
