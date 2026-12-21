@@ -5,7 +5,7 @@ import { setTimeout as delay } from "node:timers/promises";
 const LOCK = "/tmp/jason-stars-games-e2e.lock";
 const STALE_MS = 120_000;
 
-/** Launcher tests share one SQLite file. This keeps them from deleting each other's games. */
+/** Launcher tests share one SQLite file. This keeps them from deleting each other's games and races. */
 export async function withGamesLock(run: () => Promise<void>): Promise<void> {
   const token = await acquire();
   try {
