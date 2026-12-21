@@ -39,7 +39,7 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | E13 AI baseline | `cursor/ge-13-ai-baseline-55bf` | #100 | merged `49c6251` |
 | E13 victory e2e | `cursor/ge-13-victory-e2e-55bf` | #101 | merged `199e04d` |
 | E14 AI full | `cursor/ge-14-ai-full-55bf` | #102 | merged `7c97b62` |
-| E15 acceptance | `cursor/ge-15-acceptance-55bf` | | open |
+| E15 acceptance | `cursor/ge-15-acceptance-55bf` | #103 | open |
 
 ## Rebase log
 
