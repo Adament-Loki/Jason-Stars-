@@ -25,8 +25,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | GL12 docs and full flow | `cursor/gl-12-docs-55bf` | #86 | merged `98466ac` |
 | E0 setup and designer patch | `cursor/ge-00-setup-55bf` | #87 | merged `ac19311` |
 | E1 contracts | `cursor/ge-01-contracts-55bf` | #88 | merged `9a77ac8` |
-| E2 create game | `cursor/ge-02-create-game-55bf` | #89 | open |
-| E3 turn economy | `cursor/ge-03-turn-economy-55bf` | | pending |
+| E2 create game | `cursor/ge-02-create-game-55bf` | #89 | merged `5165e1e` |
+| E3 turn economy | `cursor/ge-03-turn-economy-55bf` | | open |
 | E4 fleets | `cursor/ge-04-fleets-55bf` | | pending |
 | E5 combat | `cursor/ge-05-combat-55bf` | | pending |
 | E6 space and events | `cursor/ge-06-space-events-55bf` | | pending |
@@ -91,3 +91,15 @@ ASSUMPTION: Contracts define `ResearchState` with the same fields as `engine/src
 ASSUMPTION: Game JSON Schema `$id` values omit the `game/` directory prefix (`game-state.schema.json`) so Ajv can resolve sibling `$ref`s. Battle plans still `$ref` the existing `battle-plan.schema.json`. `PlayerIntel.players` keys are strings because JSON object keys are strings. `FleetIntel` and `DesignIntel` follow the PlayerView fields in spec §10.3.
 
 ASSUMPTION: Starting surface minerals are 500 kt of each mineral, the midpoint of the craig-stars random range 300–1000, because the spec wants a deterministic `game.config.json` value. Homeworld factories and mines start at 10, matching the craig-stars race defaults. Defenses start at 10; the per-PRT tables in `cs/prt.go` were not recovered. A JoAT or WM second planet starts at 25,000 colonists, 5 factories, 5 mines, and 5 defenses. Accelerated start multiplies surface minerals by 1.25 and floors the result. The growth-based population bonus waits until growth factors are in the turn economy. AR starts on the `space-station` hull. JoAT and WM receive their starting stargate or mass driver even when the race is below the part's tech. If no unowned planet within 100 ly is at least 50% habitable, the second colony is skipped. HE starts with the mini colony ship and Settler's Delight, and not the ordinary colony ship. Mystery trader stays null. The initial scan waits for E7. `stateVersion` starts at 0 and `engineVersion` is `e2`. The rules hash includes the battle plan templates because the engine cannot read files. Generalized Research locks every research field. Planet positions and names stay on `GameState`; `PlayerIntel` records ownership, and an owned planet's intel is filled. `defensesPct` stores the defense count clamped to 100. Create stores the rules bundle and pins the hash, and it calls `createGame` so a bad race fails, but the full `GameState` is not persisted until E8. Homeworld fit does not rewrite the stored universe document.
+
+ASSUMPTION: Turn mining uses the craig-stars formula `concentration × mines × mineOutput / 1000`, not the spec wording `mines × mout/10 × conc%`. Homeworld concentration is floored at 30 while the planet is owned. Depletion stores `mineYears` on each planet. `slowTech` is copied onto `GameState` at creation so `generateTurn` does not need the settings document. Economy constants live in `game.config.json`.
+
+ASSUMPTION: Population growth reuses the race-wizard formula so the preview matches the turn. Overcrowd dieoff uses the craig-stars rates. IL adds 10% population on a 100% planet that has a starbase. AR population capacity is the starbase hull maximum, and AR does not mine in E3; remote mining waits for E4.
+
+ASSUMPTION: `applyResearchTurn` is called unchanged with the step-15 research pool and a temporary 100% budget, because the function applies `budgetPct` itself. IL weapons research costs 25% more. Step 16 writes `designSlotBonus` from `designCap`.
+
+ASSUMPTION: E3 production builds mines, factories, defenses, and scanners, including auto items and partial builds. Ships, starbases, packets, alchemy, and terraform stay in the queue and stop production for the year until E4 and E6. Fleet split, merge, cargo transfer, and minefield detonation are validated and skipped with `deferred`. Starting planets keep an empty queue.
+
+ASSUMPTION: Spec §7 steps that are not built yet are named no-op exports in `engine/src/game/steps/later.ts`, and `generateTurn` still calls them in order. Each built step has its own module.
+
+ASSUMPTION: Score uses the craig-stars Stars! formula. Population scores 1 point per 100,000 colonists, capped at 6. Tech scores each of the 8 fields with the Stars! bands, then scales that tech total by 26/42. Victory stays a no-op until E11. Golden turn fixtures omit `expected-views` until `projectView` exists. The fifth E3 golden is the AR economy; the colonization race waits for E4. `engineVersion` is `e3`.

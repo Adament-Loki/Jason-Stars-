@@ -39,7 +39,7 @@ describe("create game", () => {
     const state = start(bundle, universe, [seat(1, "JoAT"), seat(2, "HE")]);
     assert.equal(JSON.stringify(universe), before);
     assert.equal(state.year, 2400);
-    assert.equal(state.engineVersion, "e2");
+    assert.equal(state.engineVersion, "e3");
     assert.equal(state.rulesVersion, bundle.hash);
     const human = state.players[0];
     const he = state.players[1];

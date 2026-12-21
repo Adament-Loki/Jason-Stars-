@@ -67,6 +67,44 @@ export type OrderOp =
   | { op: "setMinefieldDetonate"; minefieldId: string; value: boolean }
   | { op: "resign"; confirm: true };
 
+/**
+ * Validation codes for order ops (spec §10.4).
+ * unknownOp, tooManyOps, notOwner, missingObject, badTempId, invalidResearch,
+ * invalidQueue, arInstallations, unknownDesign, designInvalid, designCap,
+ * designLocked, designInUse, unknownPlanet, unknownFleet, unknownTemplate,
+ * lockedRelation, unknownPlayer, badRelation, messageTooLong, badPlan,
+ * planLimit, resignUnconfirmed, badWaypoint, deferred.
+ */
+export const ORDER_ERROR_CODES = [
+  "unknownOp",
+  "tooManyOps",
+  "notOwner",
+  "missingObject",
+  "badTempId",
+  "invalidResearch",
+  "invalidQueue",
+  "arInstallations",
+  "unknownDesign",
+  "designInvalid",
+  "designCap",
+  "designLocked",
+  "designInUse",
+  "unknownPlanet",
+  "unknownFleet",
+  "unknownTemplate",
+  "lockedRelation",
+  "unknownPlayer",
+  "badRelation",
+  "messageTooLong",
+  "badPlan",
+  "planLimit",
+  "resignUnconfirmed",
+  "badWaypoint",
+  "deferred",
+] as const;
+
+export type OrderErrorCode = (typeof ORDER_ERROR_CODES)[number];
+
 export type TurnOrders = {
   schema: "turnOrders";
   schemaVersion: 1;

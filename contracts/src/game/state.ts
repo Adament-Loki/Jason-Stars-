@@ -45,6 +45,8 @@ export type PlanetState = {
   terraformedDelta: Env;
   bombedThisYear: boolean;
   settledYear: number | null;
+  /** Mine-years toward the next concentration drop, one counter per mineral. */
+  mineYears: Minerals;
 };
 
 export type TransportAction =
@@ -228,6 +230,8 @@ export type GameState = {
   stateVersion: number;
   size: Size;
   settingsHash: string;
+  /** Copied from settings at creation so a turn can price research without the settings document. */
+  slowTech: boolean;
   status: GameStatus;
   winners: number[];
   seats: Seat[];

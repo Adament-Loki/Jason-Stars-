@@ -382,7 +382,8 @@
         "routeTarget",
         "terraformedDelta",
         "bombedThisYear",
-        "settledYear"
+        "settledYear",
+        "mineYears"
       ],
       "properties": {
         "id": {
@@ -505,6 +506,9 @@
             "integer",
             "null"
           ]
+        },
+        "mineYears": {
+          "$ref": "#/$defs/minerals"
         }
       }
     },
@@ -2121,6 +2125,7 @@
         "terraformedDelta",
         "bombedThisYear",
         "settledYear",
+        "mineYears",
         "owned"
       ],
       "properties": {
@@ -2244,6 +2249,9 @@
             "integer",
             "null"
           ]
+        },
+        "mineYears": {
+          "$ref": "#/$defs/minerals"
         },
         "owned": {
           "const": true
