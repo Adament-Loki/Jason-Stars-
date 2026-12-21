@@ -3,6 +3,7 @@ import type { ShipDesign } from "../design.js";
 import type { Relation } from "./diplomacy.js";
 import type { RaceSnapshot } from "./seat.js";
 import type { ResearchState } from "./research-state.js";
+import type { HazardIntel } from "../events.js";
 import type {
   DesignIntel,
   FleetIntel,
@@ -13,6 +14,10 @@ import type {
   PlanetState,
   Salvage,
 } from "./state.js";
+
+export type MinefieldView =
+  | Minefield
+  | { id: string; owner: number; x: number; y: number; radius: number; kind: string; seenYear: number };
 
 export type ValidationMessage = {
   severity: "error" | "warning";
@@ -53,10 +58,11 @@ export type PlayerView = {
   >;
   fleets: Array<(FleetState & { owned: true }) | (FleetIntel & { owned: false })>;
   designs: { own: ShipDesign[]; intel: DesignIntel[] };
-  minefields: Minefield[];
+  minefields: MinefieldView[];
   wormholes: { id: string; a?: { x: number; y: number }; b?: { x: number; y: number }; stability?: string }[];
   packets: MineralPacket[];
   salvage: Salvage[];
+  hazards: HazardIntel[];
   mysteryTraders: { id: string; num: number; x: number; y: number; destination: { x: number; y: number }; warp: number }[];
   messages: GameEvent[];
   battles: { id: string; location: string }[];

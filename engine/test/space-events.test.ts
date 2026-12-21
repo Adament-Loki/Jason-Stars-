@@ -16,6 +16,7 @@ import { createUniverse } from "../src/index.js";
 import { NEUTRAL_MODIFIERS } from "../src/design/availability.js";
 import { designValidity, validateDesignFull } from "../src/design/validate.js";
 import { createGame, generateTurn, loadBundle } from "../src/game/index.js";
+import { writeViews } from "./golden-views.js";
 import { defaultRace, raceToJson } from "../src/race/race.js";
 import { racePublicSummary } from "../src/race/rules.js";
 import type { LibraryFile } from "../src/research/library.js";
@@ -213,13 +214,14 @@ function traderState(bundle: ReturnType<typeof loadRules>, minerals: number): Ga
   return state;
 }
 
-function record(name: string, state: GameState, orders: Record<number, TurnOrders>, result: { state: GameState; events: unknown }): void {
+function record(name: string, state: GameState, orders: Record<number, TurnOrders>, result: { state: GameState; events: import("@jason-stars/contracts").GameEvent[] }): void {
   const dir = join(goldenRoot, name);
   mkdirSync(dir, { recursive: true });
   writeOrCheck(join(dir, "state.json"), state);
   writeOrCheck(join(dir, "orders.json"), orders);
   writeOrCheck(join(dir, "expected-state.json"), result.state);
   writeOrCheck(join(dir, "expected-events.json"), result.events);
+  writeViews(dir, result.state, result.events, loadRules(), writeOrCheck);
 }
 
 function writeOrCheck(path: string, value: unknown): void {

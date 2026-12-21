@@ -3,7 +3,7 @@
   "$id": "game-player-view.schema.json",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "schemaVersion", "gameId", "year", "stateVersion", "rulesVersion", "me", "players", "planets", "fleets", "designs", "minefields", "wormholes", "packets", "salvage", "mysteryTraders", "messages", "battles", "draft"],
+  "required": ["schema", "schemaVersion", "gameId", "year", "stateVersion", "rulesVersion", "me", "players", "planets", "fleets", "designs", "minefields", "wormholes", "packets", "salvage", "hazards", "mysteryTraders", "messages", "battles", "draft"],
   "properties": {
     "schema": { "const": "playerView" },
     "schemaVersion": { "const": 1 },
@@ -66,10 +66,11 @@
         "intel": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/designIntel" } }
       }
     },
-    "minefields": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/minefield" } },
+    "minefields": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/minefieldView" } },
     "wormholes": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/wormholeView" } },
     "packets": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/packet" } },
     "salvage": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/salvage" } },
+    "hazards": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/hazardIntel" } },
     "mysteryTraders": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/mysteryTraderView" } },
     "messages": { "type": "array", "items": { "$ref": "game-event.schema.json" } },
     "battles": {

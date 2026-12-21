@@ -1686,7 +1686,8 @@
         "minefields",
         "wormholes",
         "packets",
-        "salvage"
+        "salvage",
+        "hazards"
       ],
       "properties": {
         "planets": {
@@ -1803,8 +1804,48 @@
           "items": {
             "$ref": "#/$defs/salvage"
           }
+        },
+        "hazards": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/hazardIntel"
+          }
         }
       }
+    },
+    "hazardIntel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "x", "y", "radius", "firstSeenYear", "lastSeenYear", "stale"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["asteroidField", "ionicNebula", "methaneCloud"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "radius": { "type": "number" },
+        "firstSeenYear": { "type": "integer" },
+        "lastSeenYear": { "type": "integer" },
+        "stale": { "type": "boolean" }
+      }
+    },
+    "minefieldView": {
+      "oneOf": [
+        { "$ref": "#/$defs/minefield" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "owner", "x", "y", "radius", "kind", "seenYear"],
+          "properties": {
+            "id": { "type": "string" },
+            "owner": { "type": "integer" },
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "radius": { "type": "number" },
+            "kind": { "type": "string" },
+            "seenYear": { "type": "integer" }
+          }
+        }
+      ]
     },
     "productionTemplate": {
       "type": "object",

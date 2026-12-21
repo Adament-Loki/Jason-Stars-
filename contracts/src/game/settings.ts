@@ -153,6 +153,17 @@ export type MinefieldProfile = {
   canDetonate: boolean;
 };
 
+/** Scanner, cloak, and fog constants. */
+export type GameScan = {
+  cloakCap: number;
+  wmCloakPercent: number;
+  starbaseCloakPercent: number;
+  nasRangeFactor: number;
+  populationError: number;
+  joatPenPerElectronics: number;
+  packetPenRange: number;
+};
+
 export type GameConfig = {
   schema: "gameConfig";
   schemaVersion: 1;
@@ -161,6 +172,7 @@ export type GameConfig = {
   start: GameStart;
   economy: GameEconomy;
   space: GameSpace;
+  scan: GameScan;
   homeworldCaps: Record<SizeName, number>;
   densityFactors: Record<Density, number>;
   positionFactors: Record<PlayerPositions, number>;

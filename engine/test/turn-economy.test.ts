@@ -15,6 +15,7 @@ import { createUniverse } from "../src/index.js";
 import { canonicalJson } from "../src/battle/seed.js";
 import { sha256Hex } from "../src/design/sha256.js";
 import { allSeatsIn, createGame, generateTurn, loadBundle, NOOP_STEPS, TURN_STEPS } from "../src/game/index.js";
+import { writeViews } from "./golden-views.js";
 import { defaultRace, raceToJson } from "../src/race/race.js";
 import { racePublicSummary } from "../src/race/rules.js";
 import type { BattlePlan } from "@jason-stars/contracts";
@@ -114,6 +115,7 @@ describe("turn economy", () => {
       writeOrCheck(join(dir, "orders.json"), scenario.orders);
       writeOrCheck(join(dir, "expected-state.json"), first.state);
       writeOrCheck(join(dir, "expected-events.json"), first.events);
+      writeViews(dir, first.state, first.events, bundle, writeOrCheck);
     }
   });
 

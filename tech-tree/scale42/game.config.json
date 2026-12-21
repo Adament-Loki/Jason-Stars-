@@ -155,5 +155,14 @@
         { "techLevels": 144, "rewards": [{ "mineralsGiven": 5000, "reward": 1 }, { "mineralsGiven": 6200, "reward": 1 }, { "mineralsGiven": 7400, "reward": 1 }, { "mineralsGiven": 8600, "reward": 1 }, { "mineralsGiven": 9800, "reward": 1 }] }
       ]
     }
+  },
+  "scan": {
+    "cloakCap": 90,
+    "wmCloakPercent": 70,
+    "starbaseCloakPercent": 20,
+    "nasRangeFactor": 2,
+    "populationError": 0.2,
+    "joatPenPerElectronics": 10,
+    "packetPenRange": 0
   }
 }

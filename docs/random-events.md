@@ -28,7 +28,7 @@ ASSUMPTION: Mystery Trader messages are `mtSpawned`, `mtCourseChanged`, `mtAnoth
 
 ASSUMPTION: Initial hazards and wormhole pairs are placed at year 2400 on their own streams, so planet positions stay the same. A site that fails 50 tries is skipped.
 
-ASSUMPTION: Step 31 ionicCloakScan is unwired. Cloak detection is cloakDetectionWithIonic until a scan step exists. A battle with no environment is unchanged.
+ASSUMPTION: Step 31 scan builds intel and calls ionicCloakScan. An ionic nebula sets cloak to 0 for detection. A battle with no environment is unchanged.
 
 ## What is in the repo
 

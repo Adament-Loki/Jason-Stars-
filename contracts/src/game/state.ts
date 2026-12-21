@@ -1,6 +1,6 @@
 import type { BattlePlan, BattleRecord } from "../battle.js";
 import type { ShipDesign } from "../design.js";
-import type { Hazard, ScheduledEvent, WormholePair } from "../events.js";
+import type { Hazard, HazardIntel, ScheduledEvent, WormholePair } from "../events.js";
 import type { Size } from "../index.js";
 import type { InitialDiplomacy, Relation } from "./diplomacy.js";
 import type { GameStatus } from "./game.js";
@@ -207,6 +207,7 @@ export type PlayerIntel = {
   wormholes: Record<string, { a?: { x: number; y: number }; b?: { x: number; y: number }; stability?: string; seenYear: number }>;
   packets: PacketIntel[];
   salvage: SalvageIntel[];
+  hazards: Record<string, HazardIntel>;
 };
 
 export type ProductionTemplate = { id: string; name: string; items: QueueItem[] };

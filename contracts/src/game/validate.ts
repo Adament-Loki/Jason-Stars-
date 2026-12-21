@@ -27,6 +27,7 @@ export function parseGameConfig(input: unknown): { ok: true; value: GameConfig }
   const start = parseStart(input.start, problems);
   const economy = parseEconomy(input.economy, problems);
   if (!isRecord(input.space)) problems.push({ path: "space", message: "Space constants must be an object." });
+  if (!isRecord(input.scan)) problems.push({ path: "scan", message: "Scan constants must be an object." });
   if (problems.length > 0 || nameMax === undefined || !homeworldCaps || !densityFactors || !positionFactors || !start || !economy) {
     return { ok: false, problems };
   }

@@ -10,7 +10,8 @@
     "payload": {
       "battleId": "b1",
       "locationId": "space:375.9691218349602:561.0311474484998",
-      "endReason": "roundLimit"
+      "endReason": "roundLimit",
+      "summaryOnly": []
     }
   },
   {
