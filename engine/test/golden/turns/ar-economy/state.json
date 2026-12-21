@@ -1,8 +1,8 @@
 {
   "schema": "gameState",
   "schemaVersion": 1,
-  "engineVersion": "e4",
-  "rulesVersion": "e85cd4313938697903302773b7fd2f385d4aba1f09f168875b129ece9992e982",
+  "engineVersion": "e5",
+  "rulesVersion": "d567a42e9e1a6099d1b25c4d52105c04c5308e5d0a156ba3975fad0c71303617",
   "gameSeed": 1,
   "year": 2400,
   "stateVersion": 0,
@@ -50895,6 +50895,7 @@
   "minefields": [],
   "packets": [],
   "salvage": [],
+  "battles": [],
   "wormholes": [],
   "mysteryTrader": null,
   "hazards": [],

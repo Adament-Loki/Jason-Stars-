@@ -1120,6 +1120,18 @@
         }
       }
     },
+    "storedBattle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "year", "locationId", "audiences", "record"],
+      "properties": {
+        "id": { "type": "string" },
+        "year": { "type": "integer" },
+        "locationId": { "type": "string" },
+        "audiences": { "type": "array", "items": { "type": "integer" } },
+        "record": { "type": "object" }
+      }
+    },
     "salvage": {
       "type": "object",
       "additionalProperties": false,

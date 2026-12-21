@@ -84,6 +84,12 @@
     "scoreEscortPower": 1,
     "scoreCapitalPower": 2000,
     "scoreTechScaleNum": 26,
-    "scoreTechScaleDen": 42
+    "scoreTechScaleDen": 42,
+    "basicDefenseCoverage": 2.39,
+    "smartDefenseCoverageFactor": 0.5,
+    "invasionDefenseCoverageFactor": 0.75,
+    "wmInvasionAttackBonus": 2,
+    "ilInvasionDefendBonus": 2,
+    "ilBombKillFactor": 0.5
   }
 }

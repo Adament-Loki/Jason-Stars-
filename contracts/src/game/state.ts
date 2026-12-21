@@ -1,4 +1,4 @@
-import type { BattlePlan } from "../battle.js";
+import type { BattlePlan, BattleRecord } from "../battle.js";
 import type { ShipDesign } from "../design.js";
 import type { Hazard, ScheduledEvent, WormholePair } from "../events.js";
 import type { Size } from "../index.js";
@@ -139,6 +139,14 @@ export type Salvage = {
   createdYear: number;
 };
 
+export type StoredBattle = {
+  id: string;
+  year: number;
+  locationId: string;
+  audiences: number[];
+  record: BattleRecord;
+};
+
 export type MysteryTrader = {
   id: string;
   num: number;
@@ -246,6 +254,7 @@ export type GameState = {
   minefields: Minefield[];
   packets: MineralPacket[];
   salvage: Salvage[];
+  battles: StoredBattle[];
   wormholes: WormholePair[];
   mysteryTrader: MysteryTraderState | null;
   hazards: Hazard[];

@@ -34,7 +34,7 @@ import { raceFromJson, type Race } from "../race/race.js";
 import { validate } from "../race/rules.js";
 import type { RulesBundle } from "./rules.js";
 
-export const ENGINE_VERSION = "e4";
+export const ENGINE_VERSION = "e5";
 
 const ZERO: Minerals = { ironium: 0, boranium: 0, germanium: 0 };
 const ZERO_ENV = { grav: 0, temp: 0, rad: 0 };
@@ -151,6 +151,7 @@ export function createGame(input: {
     minefields: [],
     packets: [],
     salvage: [],
+    battles: [],
     wormholes: input.universe.wormholePairs ? input.universe.wormholePairs.map((pair) => ({ ...pair })) : [],
     mysteryTrader: null,
     hazards: input.universe.hazards ? input.universe.hazards.map((hazard) => ({ ...hazard })) : [],

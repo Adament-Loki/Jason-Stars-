@@ -368,6 +368,7 @@ export type {
   ProductionTemplate,
   QueueItem,
   Salvage,
+  StoredBattle,
   TransportOp,
   SalvageIntel,
   Waypoint,

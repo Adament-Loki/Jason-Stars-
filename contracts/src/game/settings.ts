@@ -90,6 +90,12 @@ export type GameEconomy = {
   scoreCapitalPower: number;
   scoreTechScaleNum: number;
   scoreTechScaleDen: number;
+  basicDefenseCoverage: number;
+  smartDefenseCoverageFactor: number;
+  invasionDefenseCoverageFactor: number;
+  wmInvasionAttackBonus: number;
+  ilInvasionDefendBonus: number;
+  ilBombKillFactor: number;
 };
 
 export type GameConfig = {

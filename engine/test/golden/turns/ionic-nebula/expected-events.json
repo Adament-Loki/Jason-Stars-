@@ -1,0 +1,16 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "battle",
+    "audience": [
+      1,
+      2
+    ],
+    "payload": {
+      "battleId": "b1",
+      "locationId": "space:375.9691218349602:561.0311474484998",
+      "endReason": "roundLimit"
+    }
+  }
+]
