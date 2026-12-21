@@ -35,8 +35,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | E9 planet, research, designer | `cursor/ge-09-planet-research-designer-55bf` | #96 | merged `8fbdcf1` |
 | E10 fleet, reports, history | `cursor/ge-10-fleet-reports-55bf` | #97 | merged `22ae682` |
 | E11 victory | `cursor/ge-11-victory-55bf` | #98 | merged `d3d05aa` |
-| E12 race rules | `cursor/ge-12-race-rules-55bf` | #99 | open |
-| E13 AI baseline | `cursor/ge-13-ai-baseline-55bf` | | pending |
+| E12 race rules | `cursor/ge-12-race-rules-55bf` | #99 | merged `f6dbe4b` |
+| E13 AI baseline | `cursor/ge-13-ai-baseline-55bf` | | open |
 | E14 AI full | `cursor/ge-14-ai-full-55bf` | | pending |
 | E15 acceptance | `cursor/ge-15-acceptance-55bf` | | pending |
 
@@ -117,6 +117,8 @@ ASSUMPTION: E11 copies victory settings onto `GameState` at creation. A saved ga
 ASSUMPTION: E10 route estimates include asteroid-hit risk from `estimateHazardRisk` and a shorter wormhole from `wormholeShortcut`. Team relations stay locked in the diplomacy panel. History years load the stored player view and turn off order edits. Battle reports open `BattleScreen` from the stored battle record.
 
 ASSUMPTION: E9 keeps production templates, hab, and per-planet resources on `derived` so `PlayerView` goldens stay unchanged. The live view asks for derived data. Research and designer saves in a game become `setResearch` and design order ops on the human draft. The standalone research turn button stays off in a game, because the turn service applies research. Design caps come from `designCap`, and the next Construction unlock is the next of 10, 14, … 42.
+
+ASSUMPTION: E13 runs each AI seat in process when the human submits. The AI reads that seat's `PlayerView`, messages, public map size, and the public rules bundle, and writes orders plus `ai_memory`. Custom axes that match a preset's displayed axes use that preset's stars-ai tables, so a pole and Balanced both round-trip. Other custom axes blend with `t = (axis − 50) / 50`. Random is resolved from `${gameSeed}:persona:${seat}` at game start and stored on the seat. Soak games call the engine directly with AI seats, because a local HTTP game still needs one human. The CI soak uses seed 40, where both homeworlds have nearby worlds, and fails on any rejected AI op. Until a seat owns 3 planets it will settle the best scanned world, including a poor habitability, because the next world above the persona minimum can lie beyond a 20-year trip. An orbiting fleet with any scanner writes a planet report, including a range-0 scanner, matching spec §8.
 
 ASSUMPTION: E12 keeps one hook per PRT package item and per LRT in `race-rules.ts`. The checklist is generated from `engine/src/race/data.ts`. Hyper Expansion's lower planetary resistance cost has no effect because this engine has no planetary-resistance cost. JoAT stargate ships take damage and do not vanish. Inner Love colonists reproduce on ships after radiating-engine dieoff, folded into that named step so the turn stays at 35 steps. Inner Love repair multiplies the base rate by `ilRepairFactor`. Transport colonists add 30% of their population output, capped at 15% of empire production, and the extra resources join the research pool. Cheap Engines halve engine resource cost and can destroy a ship that travels above warp 6 while still within its design warp. Bleeding Edge Technology doubles new-level cost and halves the miniaturisation cost factor. War Monger builds the same defense count as other races because planet state stores a count, not a defense type. Design `raceModifiers` apply Improved Fuel Efficiency, Advanced Starbases, Regenerating Shields, and Advanced Capital Ships. No Penetrating Sensors still doubles range in scan, so that LRT is not also applied as a design scan factor.
 

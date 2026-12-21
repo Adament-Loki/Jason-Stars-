@@ -49,6 +49,7 @@ export type ScanSource = {
   penRange: number;
   tachyon: number;
   orbitPlanetId: string | null;
+  orbitScan: boolean;
 };
 
 const JOAT_HULLS = new Set(["scout", "destroyer", "frigate"]);
@@ -78,6 +79,7 @@ export function scanSources(state: GameState, rules: RulesBundle, specs: Map<str
         penRange: planetScan.penRange,
         tachyon: 0,
         orbitPlanetId: planet.id,
+        orbitScan: false,
       });
     }
     if (planet.starbase) {
@@ -91,6 +93,7 @@ export function scanSources(state: GameState, rules: RulesBundle, specs: Map<str
           penRange: scaledPen(player, spec.penScanRange),
           tachyon: tachyonCount(state, rules, planet.starbase.designId),
           orbitPlanetId: planet.id,
+          orbitScan: false,
         });
       }
     }
@@ -100,16 +103,18 @@ export function scanSources(state: GameState, rules: RulesBundle, specs: Map<str
     let range = 0;
     let penRange = 0;
     let tachyon = 0;
+    let scanner = false;
     for (const token of fleet.tokens) {
       const spec = specs.get(token.designId);
       const design = state.designs.find((item) => item.id === token.designId);
       range = Math.max(range, spec?.scanRange ?? 0);
       penRange = Math.max(penRange, spec?.penScanRange ?? 0, joatPen(player, rules, design));
       tachyon += tachyonCount(state, rules, token.designId) * token.quantity;
+      if (designHasScanner(state, rules, design)) scanner = true;
     }
     range = scaledRange(player, rules, range);
     penRange = scaledPen(player, penRange);
-    if (range <= 0 && penRange <= 0) continue;
+    if (range <= 0 && penRange <= 0 && !scanner) continue;
     sources.push({
       name: fleet.name,
       x: fleet.x,
@@ -118,6 +123,7 @@ export function scanSources(state: GameState, rules: RulesBundle, specs: Map<str
       penRange,
       tachyon,
       orbitPlanetId: fleet.orbiting,
+      orbitScan: scanner || range > 0 || penRange > 0,
     });
   }
   if (packetPenScan(player)) {
@@ -132,6 +138,7 @@ export function scanSources(state: GameState, rules: RulesBundle, specs: Map<str
         penRange: pen,
         tachyon: 0,
         orbitPlanetId: null,
+        orbitScan: false,
       });
     }
   }
@@ -184,7 +191,7 @@ function scanPlayer(
       intel.planets[planet.id] = ownedReport(player, planet, state.designs, year);
       continue;
     }
-    const orbit = sources.some((source) => source.orbitPlanetId === planet.id && (source.range > 0 || source.penRange > 0));
+    const orbit = sources.some((source) => source.orbitPlanetId === planet.id && source.orbitScan);
     const pen = sources.some((source) => boardDistance(source.x, source.y, planet.x, planet.y, edgeX, edgeY) <= source.penRange);
     const battle = state.battles.some(
       (row) => row.year === year && row.locationId === planet.id && row.audiences.includes(player.num),
@@ -489,6 +496,13 @@ function scaledRange(player: PlayerState, rules: RulesBundle, range: number): nu
 
 function scaledPen(player: PlayerState, pen: number): number {
   return noPenetratingSensors(player) ? 0 : pen;
+}
+
+function designHasScanner(state: GameState, rules: RulesBundle, design: ShipDesign | undefined): boolean {
+  if (!design) return false;
+  const hull = rules.registry.hulls.get(design.hullId) ?? rules.registry.parts.get(design.hullId);
+  if (!hull) return false;
+  return readFits(design, hull, rules.registry).some((fit) => fit.slotType === "Scanner" || fit.part.category === "Scanner");
 }
 
 function joatPen(player: PlayerState, rules: RulesBundle, design: ShipDesign | undefined): number {

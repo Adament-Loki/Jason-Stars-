@@ -1,0 +1,6 @@
+{
+  "turnBudgetMs": 45000,
+  "simSamples": 96,
+  "lookahead": 3,
+  "mistakes": 0
+}
