@@ -35,7 +35,7 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | E9 planet, research, designer | `cursor/ge-09-planet-research-designer-55bf` | #96 | merged `8fbdcf1` |
 | E10 fleet, reports, history | `cursor/ge-10-fleet-reports-55bf` | #97 | merged `22ae682` |
 | E11 victory | `cursor/ge-11-victory-55bf` | #98 | merged `d3d05aa` |
-| E12 race rules | `cursor/ge-12-race-rules-55bf` | | open |
+| E12 race rules | `cursor/ge-12-race-rules-55bf` | #99 | open |
 | E13 AI baseline | `cursor/ge-13-ai-baseline-55bf` | | pending |
 | E14 AI full | `cursor/ge-14-ai-full-55bf` | | pending |
 | E15 acceptance | `cursor/ge-15-acceptance-55bf` | | pending |
