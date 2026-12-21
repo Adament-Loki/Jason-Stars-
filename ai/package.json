@@ -14,6 +14,7 @@
     "test": "tsx --test test/**/*.test.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "soak:ci": "tsx test/soak/ci.ts",
-    "soak:personas": "tsx test/soak/personas.ts"
+    "soak:personas": "tsx test/soak/personas.ts",
+    "soak:nightly": "tsx test/soak/nightly.ts"
   }
 }

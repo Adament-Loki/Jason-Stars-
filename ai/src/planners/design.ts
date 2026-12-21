@@ -22,6 +22,19 @@ export function planDesign(world: World, plan: StrategicPlan, draft: TurnDraft):
   if ((plan.preset === "militarist" || (plan.objective.attack ?? 0) >= 1.4) && !hasArmed(world, draft)) {
     offer(world, draft, "destroyer", `Escort ${world.view.year}`, "weapon");
   }
+  if (enemyUsesTorpedoes(world) && world.view.hazards.some((hazard) => hazard.kind === "methaneCloud" && !hazard.stale) && !hasBeam(world, draft)) {
+    offer(world, draft, "destroyer", `Beam ${world.view.year}`, "weapon");
+  }
+}
+
+function enemyUsesTorpedoes(world: World): boolean {
+  return world.view.designs.intel.some((design) => design.slots?.some((slot) => slot.partId && world.rules.registry.parts.get(slot.partId)?.slotType === "Torpedo"));
+}
+
+function hasBeam(world: World, draft: TurnDraft): boolean {
+  const beam = (design: { slots: { partId: string | null }[] }) => design.slots.some((slot) => slot.partId && world.rules.registry.parts.get(slot.partId)?.slotType === "Beam");
+  if (world.designs.some((design) => beam(design))) return true;
+  return draft.ops.some((op) => op.op === "createDesign" && beam(op.design));
 }
 
 function offer(

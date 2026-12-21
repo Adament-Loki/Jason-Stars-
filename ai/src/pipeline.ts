@@ -3,14 +3,19 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const strength = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../config/strength.json"), "utf8")) as { turnBudgetMs: number };
+import { planBattlePlans } from "./planners/battle-plans.js";
 import { planColonize } from "./planners/colonize.js";
 import { planDesign } from "./planners/design.js";
 import { planDiplomacy } from "./planners/diplomacy.js";
 import { planEconomy } from "./planners/economy.js";
+import { planEvents } from "./planners/events.js";
 import { planExplore } from "./planners/explore.js";
 import { planFleets } from "./planners/fleets.js";
 import { planMilitary } from "./planners/military.js";
+import { planMinefields } from "./planners/minefields.js";
+import { planPackets } from "./planners/packets.js";
 import { planResearch } from "./planners/research.js";
+import { planStargates } from "./planners/stargates.js";
 import { buildWorld } from "./state/world.js";
 import { applyDoctrine } from "./strategy/doctrine.js";
 import { buildPlan } from "./strategy/persona.js";
@@ -31,15 +36,21 @@ export function planTurn(input: PlayInput): { draft: TurnDraft; plan: StrategicP
     ops: [],
     claimed: new Set(),
     jobs: {},
+    traces: [],
   };
   const steps = [
     () => planDesign(world, plan, draft),
     () => planDiplomacy(world, plan, draft),
+    () => planBattlePlans(world, plan, draft),
+    () => planEvents(world, plan, draft),
     () => planMilitary(world, plan, draft),
     () => planResearch(world, plan, draft),
     () => planEconomy(world, plan, draft),
+    () => planPackets(world, draft),
     () => planColonize(world, plan, draft),
     () => planExplore(world, plan, draft),
+    () => planStargates(world, draft),
+    () => planMinefields(world, draft),
     () => planFleets(world, draft),
   ];
   for (const step of steps) {
@@ -52,6 +63,7 @@ export function planTurn(input: PlayInput): { draft: TurnDraft; plan: StrategicP
     memory: {
       claimed: [...draft.claimed].filter((id) => !id.startsWith("scout:") && !id.startsWith("war:")).slice(-40),
       jobs: draft.jobs,
+      traces: draft.traces.slice(-20),
       ...(goals.length > 0 ? { goals } : {}),
     },
   };

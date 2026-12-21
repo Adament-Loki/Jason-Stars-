@@ -2,6 +2,7 @@ import type { FleetState, Waypoint } from "@jason-stars/contracts";
 import { here, needsRefuel, orbitingOwn, refuelTrip } from "../policies/fuel.js";
 import { warpForDistance } from "../policies/warp.js";
 import { distance, isColonizer, nearestOwned, specOf, type SeenPlanet, type World } from "../state/world.js";
+import { artifactBonus } from "./events.js";
 import type { StrategicPlan, TurnDraft } from "../types.js";
 
 export function planColonize(world: World, plan: StrategicPlan, draft: TurnDraft): void {
@@ -9,7 +10,7 @@ export function planColonize(world: World, plan: StrategicPlan, draft: TurnDraft
   const minHab = plan.preset === "technologist"
     ? (world.owned.length < 3 ? 1 : 45)
     : settled ? (plan.preset === "expansionist" ? Math.min(plan.minHab, 30) : plan.preset === "militarist" ? 20 : plan.minHab) : 1;
-  const known = world.seen.filter((planet) => openWorld(planet, minHab) && (planet.hab ?? 0) >= 1 && !draft.claimed.has(planet.id));
+  const known = world.seen.filter((planet) => openWorld(planet, minHab) && (planet.hab ?? 0) >= 1 && !draft.claimed.has(planet.id) && !draft.claimed.has(`warn:${planet.id}`));
   const fallback = (world.owned.length < 3 || plan.preset === "expansionist") && known.length === 0
     ? world.seen.filter((planet) => planet.hab !== null && !(planet.ownerKnown && planet.owner !== null) && !draft.claimed.has(planet.id))
     : [];
@@ -174,7 +175,8 @@ function openWorld(planet: SeenPlanet, minHab: number): boolean {
 function score(world: World, planet: SeenPlanet, plan: StrategicPlan): number {
   const home = nearestOwned(world, planet.x, planet.y);
   const dist = home ? distance(world, home.x, home.y, planet.x, planet.y) : 999;
-  return (planet.hab ?? 0) * (plan.mission.colonize ?? 1) - dist * 0.15;
+  const hot = world.view.messages.some((message) => (message.type === "mineralDiscovery" || message.type === "asteroidImpact") && message.payload.planetId === planet.id) ? 8 : 0;
+  return (planet.hab ?? 0) * (plan.mission.colonize ?? 1) - dist * 0.15 + artifactBonus(plan) + hot;
 }
 
 function busy(fleet: FleetState): boolean {
