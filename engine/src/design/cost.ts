@@ -34,7 +34,11 @@ export function designCost(
     if (starbase && fit.part.category !== "Orbital") {
       sb = designConfig.starbaseComponentCostFactor * modifiers.starbaseCostFactor;
     }
-    add(raw, scale(listCost(fit.part, registry), factor * fit.quantity * sb));
+    const fitted = scale(listCost(fit.part, registry), factor * fit.quantity * sb);
+    if (fit.part.category === "Engine" && ctx.lrts.includes("CheapEngines")) {
+      fitted.resources *= designConfig.cheapEngineResourceFactor;
+    }
+    add(raw, fitted);
   }
   return {
     raw,

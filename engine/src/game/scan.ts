@@ -455,7 +455,7 @@ function revealPlayer(intel: PlayerState["intel"], state: GameState, owner: numb
   const other = state.players.find((player) => player.num === owner);
   if (!other) return;
   const raceName = typeof other.race.name === "string" ? other.race.name : other.name;
-  const prt = typeof other.race.prt === "string" ? other.race.prt : undefined;
+  const prt = prtOf(other) || undefined;
   intel.players[String(owner)] = prt
     ? { name: other.name, raceName, prt, seenYear: year }
     : { name: other.name, raceName, seenYear: year };

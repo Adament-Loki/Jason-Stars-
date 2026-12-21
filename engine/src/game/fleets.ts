@@ -5,7 +5,7 @@ import { createRng } from "../rng.js";
 import { fuelMg } from "../research/fitting.js";
 import { readFits } from "../design/spec.js";
 import type { TechPart } from "../research/library.js";
-import { lrtsOf } from "./race-rules.js";
+import { improvedFuelEfficiency } from "./race-rules.js";
 import type { TurnContext } from "./context.js";
 
 /** Spec §4.2 stores whole colonists. Cargo capacity is in kT, and 100 colonists fill 1 kT. */
@@ -144,7 +144,7 @@ export function fleetFreeWarp(ctx: TurnContext, fleet: FleetState): number {
 }
 
 export function fuelFactor(player: PlayerState | undefined): number {
-  return player && lrtsOf(player).includes("ImprovedFuelEfficiency") ? IFE_FUEL_FACTOR : 1;
+  return player && improvedFuelEfficiency(player) ? IFE_FUEL_FACTOR : 1;
 }
 
 /** Fuel in mg for the whole fleet. Cargo rides on the ships; maneuver engines are ignored. */

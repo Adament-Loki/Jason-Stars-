@@ -2,6 +2,7 @@ import type { Minerals } from "@jason-stars/contracts";
 import { emit, type TurnContext } from "../context.js";
 import { homeworldConc, miningOutput, depleteConcentration } from "../formulas/economy.js";
 import {
+  COLONISTS_PER_KT,
   RADIATING_DIEOFF,
   REPAIR,
   REMOTE_MINE_OUTPUT,
@@ -10,6 +11,7 @@ import {
   dockCapacity,
   dropEmptyFleets,
   ensureWaypoint,
+  fleetCargoCapacity,
   fleetFuelCapacity,
   fleetMiningRate,
   orbitingPlanet,
@@ -17,14 +19,16 @@ import {
   playerByNum,
   specOf,
 } from "../fleets.js";
-import { lrtsOf, prtOf } from "../race-rules.js";
+import { ilRepairFactor, ilReproduces, remoteMinesOwnWorlds } from "../race-rules.js";
+import { growPopulation, populationModifiers } from "../../race/growth.js";
+import { raceFromJson } from "../../race/race.js";
 import { applyTransport, mergeInto, scrapFleet } from "./fleet-tasks.js";
 import { colonizeWaypoint as colonizeAt } from "./fleet-colonize.js";
 import { resolveColonistDrops } from "./invade.js";
 
 const MINERALS: (keyof Minerals)[] = ["ironium", "boranium", "germanium"];
 
-/** Step 10. Radiating engines kill colonists aboard. IL breeding waits for the race-rules step. */
+/** Step 10. Radiating engines kill colonists aboard. IL colonists then reproduce on the ships. */
 export function fleetRadiatingEngineDieoff(ctx: TurnContext): void {
   for (const fleet of orderedFleets(ctx.state)) {
     if (fleet.cargo.colonists <= 0) continue;
@@ -33,6 +37,21 @@ export function fleetRadiatingEngineDieoff(ctx: TurnContext): void {
     if (lost <= 0) continue;
     fleet.cargo.colonists -= lost;
     emit(ctx, "radiatingDieoff", [fleet.owner], { fleetId: fleet.id, colonists: lost });
+  }
+  fleetReproduce(ctx);
+}
+
+/** Folded into step 10 so the named turn stays at 35 steps. */
+export function fleetReproduce(ctx: TurnContext): void {
+  for (const fleet of orderedFleets(ctx.state)) {
+    const player = playerByNum(ctx.state, fleet.owner);
+    if (!player || !ilReproduces(player) || fleet.cargo.colonists <= 0) continue;
+    const cap = Math.max(0, Math.floor(fleetCargoCapacity(ctx, fleet) * COLONISTS_PER_KT));
+    if (cap <= 0) continue;
+    const race = raceFromJson(player.race);
+    const factors = populationModifiers(race);
+    const next = growPopulation(fleet.cargo.colonists, cap, race.growth, 100, factors.growthNum, factors.growthDen);
+    if (next > fleet.cargo.colonists) fleet.cargo.colonists = Math.min(cap, next);
   }
 }
 
@@ -43,7 +62,7 @@ export function fleetRemoteMineAR(ctx: TurnContext): void {
     if (waypoint.task.kind !== "remoteMine") continue;
     const player = playerByNum(ctx.state, fleet.owner);
     const planet = orbitingPlanet(ctx.state, fleet);
-    if (!player || prtOf(player) !== "AR" || !planet || planet.owner !== fleet.owner) continue;
+    if (!player || !remoteMinesOwnWorlds(player) || !planet || planet.owner !== fleet.owner) continue;
     remoteMine(ctx, fleet.id, planet.id);
   }
 }
@@ -86,7 +105,7 @@ export function waypoint1(ctx: TurnContext): void {
   dropEmptyFleets(ctx.state);
 }
 
-/** Step 28. Repair damaged ships. Inner Strength is not an LRT in this library, so the base rates stand. */
+/** Step 28. Repair damaged ships. Inner Love multiplies the repair rate. */
 export function fleetRepair(ctx: TurnContext): void {
   for (const fleet of orderedFleets(ctx.state)) {
     const player = playerByNum(ctx.state, fleet.owner);
@@ -102,6 +121,7 @@ export function fleetRepair(ctx: TurnContext): void {
     }
     const bonus = fleet.tokens.reduce((best, token) => Math.max(best, specOf(ctx, token.designId)?.utility.repairBonus ?? 0), 0);
     rate += bonus;
+    rate *= ilRepairFactor(player, ctx.rules.gameConfig.economy);
     for (const token of fleet.tokens) {
       if (token.damagedQuantity <= 0 && token.damagePerShip <= 0) continue;
       const armor = Math.max(1, specOf(ctx, token.designId)?.armor ?? 1);
@@ -115,7 +135,6 @@ export function fleetRepair(ctx: TurnContext): void {
       emit(ctx, "fleetIdle", [fleet.owner], { fleetId: fleet.id, idleTurns: fleet.idleTurns });
     }
   }
-  void lrtsOf;
 }
 
 function remoteMine(ctx: TurnContext, fleetId: string, planetId: string): void {

@@ -274,6 +274,13 @@ function parseEconomy(value: unknown, problems: FieldProblem[]): GameEconomy | u
   const wmInvasionAttackBonus = positiveNumber(value.wmInvasionAttackBonus, "economy.wmInvasionAttackBonus", problems);
   const ilInvasionDefendBonus = positiveNumber(value.ilInvasionDefendBonus, "economy.ilInvasionDefendBonus", problems);
   const ilBombKillFactor = nonNegativeNumber(value.ilBombKillFactor, "economy.ilBombKillFactor", problems);
+  const ilRepairFactor = optionalNumber(value.ilRepairFactor, 2, "economy.ilRepairFactor", problems);
+  const ilTransportOutput = optionalNumber(value.ilTransportOutput, 0.3, "economy.ilTransportOutput", problems);
+  const ilTransportCap = optionalNumber(value.ilTransportCap, 0.15, "economy.ilTransportCap", problems);
+  const cheapEngineFailChance = optionalNumber(value.cheapEngineFailChance, 0.1, "economy.cheapEngineFailChance", problems);
+  const cheapEngineFailWarp = optionalNumber(value.cheapEngineFailWarp, 6, "economy.cheapEngineFailWarp", problems);
+  const bleedingEdgeCostFactor = optionalNumber(value.bleedingEdgeCostFactor, 2, "economy.bleedingEdgeCostFactor", problems);
+  const bleedingEdgeMiniFactor = optionalNumber(value.bleedingEdgeMiniFactor, 0.5, "economy.bleedingEdgeMiniFactor", problems);
   if (
     mineralDecayFactor === undefined || minMineralConcentration === undefined || homeworldConcFloor === undefined
     || overcrowdResourcePenalty === undefined || overcrowdResourceMax === undefined || overcrowdDieoffRate === undefined
@@ -288,6 +295,9 @@ function parseEconomy(value: unknown, problems: FieldProblem[]): GameEconomy | u
     || basicDefenseCoverage === undefined || smartDefenseCoverageFactor === undefined
     || invasionDefenseCoverageFactor === undefined || wmInvasionAttackBonus === undefined
     || ilInvasionDefendBonus === undefined || ilBombKillFactor === undefined
+    || ilRepairFactor === undefined || ilTransportOutput === undefined || ilTransportCap === undefined
+    || cheapEngineFailChance === undefined || cheapEngineFailWarp === undefined || bleedingEdgeCostFactor === undefined
+    || bleedingEdgeMiniFactor === undefined
   ) return undefined;
   return {
     mineralDecayFactor,
@@ -328,7 +338,19 @@ function parseEconomy(value: unknown, problems: FieldProblem[]): GameEconomy | u
     wmInvasionAttackBonus,
     ilInvasionDefendBonus,
     ilBombKillFactor,
+    ilRepairFactor,
+    ilTransportOutput,
+    ilTransportCap,
+    cheapEngineFailChance,
+    cheapEngineFailWarp,
+    bleedingEdgeCostFactor,
+    bleedingEdgeMiniFactor,
   };
+}
+
+function optionalNumber(value: unknown, fallback: number, path: string, problems: FieldProblem[]): number | undefined {
+  if (value === undefined) return fallback;
+  return nonNegativeNumber(value, path, problems);
 }
 
 function parseCost(value: unknown, path: string, problems: FieldProblem[]): MineralCost | undefined {

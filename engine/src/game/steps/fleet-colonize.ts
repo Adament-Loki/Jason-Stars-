@@ -6,6 +6,7 @@ import { raceFromJson } from "../../race/race.js";
 import { defaultEventsConfig } from "../../events/config.js";
 import { rollArtifact } from "../../events/artifacts.js";
 import { emit, type TurnContext } from "../context.js";
+import { lrtsOf, prtOf, researchSlowTech } from "../race-rules.js";
 import { isEnemy } from "../combat.js";
 import {
   colonizerReady,
@@ -78,8 +79,8 @@ function bankArtifact(ctx: TurnContext, playerNum: number, planetId: string): vo
   const next = (player.research.level[field] ?? 0) + 1;
   const race = raceFromJson(player.race);
   const profile = researchProfileFromRace({
-    prt: race.prt,
-    lrts: race.lrts,
+    prt: prtOf(player),
+    lrts: lrtsOf(player),
     rates: race.rates,
     tech: race.tech,
     ...(race.rates8 ? { rates8: race.rates8 } : {}),
@@ -96,7 +97,7 @@ function bankArtifact(ctx: TurnContext, playerNum: number, planetId: string): vo
       nextLevel: next,
       totalLevels: total,
       factor,
-      slowTech: ctx.state.slowTech,
+      slowTech: researchSlowTech(player, ctx.state.slowTech),
     });
   } catch {
     nextCost = 500;

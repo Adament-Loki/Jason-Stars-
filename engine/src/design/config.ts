@@ -22,6 +22,7 @@ export type DesignConfig = {
   };
   featureFlags: { FEATURE_BALANCE_SANDBOX: boolean };
   raceModifiers: Readonly<Record<string, unknown>>;
+  cheapEngineResourceFactor: number;
   ui: { undoLimit: number; longPressMs: number; tileScaleMin: number; tileScaleMax: number };
   designCaps: {
     standalone: { ship: number; starbase: number };
@@ -110,6 +111,7 @@ export function parseDesignConfig(document: unknown): { ok: true; config: Design
     },
     featureFlags: { FEATURE_BALANCE_SANDBOX: flags?.FEATURE_BALANCE_SANDBOX === true },
     raceModifiers: asRecord(source.raceModifiers) ?? {},
+    cheapEngineResourceFactor: typeof source.cheapEngineResourceFactor === "number" ? source.cheapEngineResourceFactor : 0.5,
     ui: {
       undoLimit: numberAt(ui, "undoLimit", "ui.undoLimit"),
       longPressMs: numberAt(ui, "longPressMs", "ui.longPressMs"),

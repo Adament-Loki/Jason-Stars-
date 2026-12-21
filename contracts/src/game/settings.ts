@@ -96,6 +96,13 @@ export type GameEconomy = {
   wmInvasionAttackBonus: number;
   ilInvasionDefendBonus: number;
   ilBombKillFactor: number;
+  ilRepairFactor: number;
+  ilTransportOutput: number;
+  ilTransportCap: number;
+  cheapEngineFailChance: number;
+  cheapEngineFailWarp: number;
+  bleedingEdgeCostFactor: number;
+  bleedingEdgeMiniFactor: number;
 };
 
 /** Space, packet, stargate, salvage, terraform, and Mystery Trader constants. */
