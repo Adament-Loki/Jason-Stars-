@@ -10,6 +10,8 @@ const ALLOWED = [
   "@jason-stars/engine/design",
   "@jason-stars/engine/research",
   "@jason-stars/engine/game/client",
+  "@jason-stars/engine/events/client",
+  "@jason-stars/engine/battle",
 ];
 
 describe("ai boundary", () => {

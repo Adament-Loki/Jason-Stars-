@@ -1,5 +1,8 @@
 import { here, needsRefuel, orbitingDock, refuelTrip, retreatIfDry } from "../policies/fuel.js";
+import { chooseRoute } from "../policies/route.js";
 import { warpForDistance } from "../policies/warp.js";
+import { tactics } from "../tactics.js";
+import { note } from "../trace.js";
 import { distance } from "../state/world.js";
 import { nearestOwned, type World } from "../state/world.js";
 import type { TurnDraft } from "../types.js";
@@ -33,14 +36,23 @@ export function planFleets(world: World, draft: TurnDraft): void {
       draft.jobs[fleet.id] = "hold";
       continue;
     }
-    draft.ops.push({
-      op: "setWaypoints",
-      fleetId: fleet.id,
-      waypoints: [
-        here(fleet),
-        { target: { kind: "planet", id: home.id }, warp: warpForDistance(world, fleet, distance(world, fleet.x, fleet.y, home.x, home.y), false), task: { kind: "none" } },
-      ],
+    const requested = warpForDistance(world, fleet, distance(world, fleet.x, fleet.y, home.x, home.y), false);
+    const route = chooseRoute({
+      from: { x: fleet.x, y: fleet.y },
+      to: { x: home.x, y: home.y },
+      edge: Math.max(world.size.x, world.size.y),
+      requestedWarp: requested,
+      role: "freighter",
+      riskWeight: tactics().riskWeight.balanced,
+      hazards: world.view.hazards,
+      stops: world.owned.map((planet) => ({ id: planet.id, x: planet.x, y: planet.y })),
+      wormholes: world.view.wormholes,
     });
+    const waypoints = [here(fleet)];
+    if (route.via) waypoints.push({ target: { kind: "planet" as const, id: route.via.id }, warp: route.warp, task: { kind: "none" as const } });
+    waypoints.push({ target: { kind: "planet", id: home.id }, warp: route.warp, task: { kind: "none" } });
+    draft.ops.push({ op: "setWaypoints", fleetId: fleet.id, waypoints });
+    if (route.reason) note(draft, route.reason);
     draft.jobs[fleet.id] = "return";
   }
 }

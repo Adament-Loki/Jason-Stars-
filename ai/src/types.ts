@@ -13,6 +13,7 @@ export type AiMemory = {
   claimed: string[];
   jobs: Record<string, string>;
   goals?: AiGoal[];
+  traces?: string[];
 };
 
 export type AiGoal = {
@@ -38,6 +39,7 @@ export type PlayResult = {
   orders: TurnOrders;
   memory: AiMemory;
   rejected: number;
+  traces: string[];
 };
 
 export type WeightTable = Record<string, number>;
@@ -66,6 +68,7 @@ export type TurnDraft = {
   ops: OrderOp[];
   claimed: Set<string>;
   jobs: Record<string, string>;
+  traces: string[];
 };
 
 export const FIELDS8: Field8[] = [

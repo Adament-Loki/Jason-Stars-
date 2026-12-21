@@ -1,34 +1,43 @@
-import type { StrategicPlan, TurnDraft } from "../types.js";
+import { isTeammate, knownPlayers, lockedPlayers, relationTo } from "../relations.js";
 import type { World } from "../state/world.js";
+import { note } from "../trace.js";
+import type { StrategicPlan, TurnDraft } from "../types.js";
 
 export function planDiplomacy(world: World, plan: StrategicPlan, draft: TurnDraft): void {
   const aggressive = plan.preset === "militarist" || (plan.objective.attack ?? 0) >= 1.4;
+  const locked = lockedPlayers(world);
+  const struck = attackers(world);
+  for (const other of knownPlayers(world)) {
+    if (locked.has(other) || isTeammate(world, other)) continue;
+    const current = relationTo(world, other);
+    if (current === "friend" && !aggressive) {
+      note(draft, `kept alliance with player ${other}`);
+      continue;
+    }
+    if (current === "friend" && aggressive) {
+      draft.ops.push({ op: "setRelation", playerNum: other, relation: "enemy" });
+      note(draft, `broke alliance with player ${other}`);
+      continue;
+    }
+    if (current === "enemy") continue;
+    if (aggressive || struck.has(other)) {
+      draft.ops.push({ op: "setRelation", playerNum: other, relation: "enemy" });
+      note(draft, `declared player ${other} an enemy`);
+    }
+  }
   if (!aggressive) return;
-  const locked = lockedOf(world);
-  const known = new Set<number>();
-  for (const planet of world.seen) {
-    if (planet.ownerKnown && planet.owner !== null && planet.owner !== world.me) known.add(planet.owner);
-  }
-  for (const fleet of world.view.fleets) {
-    if (!fleet.owned && fleet.owner !== world.me) known.add(fleet.owner);
-  }
-  for (const player of world.view.players) {
-    if (player.num !== world.me && player.status === "active") known.add(player.num);
-  }
-  for (const other of known) {
-    if (locked.has(other)) continue;
-    if (world.view.me.relations[String(other)] === "friend") continue;
-    if (world.view.me.relations[String(other)] === "enemy") continue;
-    draft.ops.push({ op: "setRelation", playerNum: other, relation: "enemy" });
-  }
   for (const battlePlan of world.view.me.battlePlans) {
     if (battlePlan.attackWho === "enemiesAndNeutrals" || battlePlan.attackWho === "everyone") continue;
     draft.ops.push({ op: "updateBattlePlan", plan: { ...battlePlan, attackWho: "enemiesAndNeutrals" } });
   }
 }
 
-function lockedOf(world: World): Set<number> {
-  const raw = world.view.derived?.lockedRelations;
-  if (!Array.isArray(raw)) return new Set();
-  return new Set(raw.filter((item): item is number => typeof item === "number"));
+function attackers(world: World): Set<number> {
+  const hit = new Set<number>();
+  for (const message of world.view.messages) {
+    if (message.type !== "bombed" && message.type !== "invaded" && message.type !== "battle") continue;
+    const player = message.payload.player ?? message.payload.attacker;
+    if (typeof player === "number" && player !== world.me) hit.add(player);
+  }
+  return hit;
 }

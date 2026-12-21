@@ -7,3 +7,4 @@ export { estimateProduction, estimateRoute } from "./estimates.js";
 export type { ProductionEstimate, RouteEstimate } from "./estimates.js";
 export { projectView } from "./view.js";
 export type { ViewOptions } from "./view.js";
+export { catalogFromRegistry } from "./battle-catalog.js";

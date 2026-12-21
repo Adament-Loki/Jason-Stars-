@@ -13,6 +13,7 @@ export function readMemory(raw: unknown): AiMemory {
     claimed: Array.isArray(source.claimed) ? source.claimed.filter((item) => typeof item === "string") : [],
     jobs: source.jobs && typeof source.jobs === "object" ? { ...source.jobs } : {},
     ...(Array.isArray(source.goals) ? { goals: source.goals } : {}),
+    ...(Array.isArray(source.traces) ? { traces: source.traces.filter((item) => typeof item === "string").slice(-20) } : {}),
   };
 }
 
@@ -28,5 +29,5 @@ export function playTurn(input: PlayInput): PlayResult {
     ops: planned.draft.ops,
     submitted: true,
   };
-  return { orders, memory: planned.memory, rejected: 0 };
+  return { orders, memory: planned.memory, rejected: 0, traces: planned.memory.traces ?? [] };
 }
