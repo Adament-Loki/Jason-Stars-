@@ -24,8 +24,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | GL11 game window | `cursor/gl-11-game-window-55bf` | #85 | merged `29a0fd6` |
 | GL12 docs and full flow | `cursor/gl-12-docs-55bf` | #86 | merged `98466ac` |
 | E0 setup and designer patch | `cursor/ge-00-setup-55bf` | #87 | merged `ac19311` |
-| E1 contracts | `cursor/ge-01-contracts-55bf` | | open |
-| E2 create game | `cursor/ge-02-create-game-55bf` | | pending |
+| E1 contracts | `cursor/ge-01-contracts-55bf` | #88 | merged `9a77ac8` |
+| E2 create game | `cursor/ge-02-create-game-55bf` | #89 | open |
 | E3 turn economy | `cursor/ge-03-turn-economy-55bf` | | pending |
 | E4 fleets | `cursor/ge-04-fleets-55bf` | | pending |
 | E5 combat | `cursor/ge-05-combat-55bf` | | pending |
@@ -89,3 +89,5 @@ ASSUMPTION: `designCap` applies `continueEvery` only after the last `designCaps.
 ASSUMPTION: Contracts define `ResearchState` with the same fields as `engine/src/research/turn.ts` so the contracts package stays free of an engine import. `PlayerState.race` is the launcher `RaceSnapshot`. `GameState` stores `seats` (including `team`), `initialDiplomacy`, `status`, and `winners` as player numbers. `raceSpec` stays an open object until E2 fills the derived numbers.
 
 ASSUMPTION: Game JSON Schema `$id` values omit the `game/` directory prefix (`game-state.schema.json`) so Ajv can resolve sibling `$ref`s. Battle plans still `$ref` the existing `battle-plan.schema.json`. `PlayerIntel.players` keys are strings because JSON object keys are strings. `FleetIntel` and `DesignIntel` follow the PlayerView fields in spec §10.3.
+
+ASSUMPTION: Starting surface minerals are 500 kt of each mineral, the midpoint of the craig-stars random range 300–1000, because the spec wants a deterministic `game.config.json` value. Homeworld factories and mines start at 10, matching the craig-stars race defaults. Defenses start at 10; the per-PRT tables in `cs/prt.go` were not recovered. A JoAT or WM second planet starts at 25,000 colonists, 5 factories, 5 mines, and 5 defenses. Accelerated start multiplies surface minerals by 1.25 and floors the result. The growth-based population bonus waits until growth factors are in the turn economy. AR starts on the `space-station` hull. JoAT and WM receive their starting stargate or mass driver even when the race is below the part's tech. If no unowned planet within 100 ly is at least 50% habitable, the second colony is skipped. HE starts with the mini colony ship and Settler's Delight, and not the ordinary colony ship. Mystery trader stays null. The initial scan waits for E7. `stateVersion` starts at 0 and `engineVersion` is `e2`. The rules hash includes the battle plan templates because the engine cannot read files. Generalized Research locks every research field. Planet positions and names stay on `GameState`; `PlayerIntel` records ownership, and an owned planet's intel is filled. `defensesPct` stores the defense count clamped to 100. Create stores the rules bundle and pins the hash, and it calls `createGame` so a bad race fails, but the full `GameState` is not persisted until E8. Homeworld fit does not rewrite the stored universe document.

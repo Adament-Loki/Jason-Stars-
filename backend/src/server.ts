@@ -33,6 +33,8 @@ import { defaultTechRoot, openTechLibrary, type TechLibrary } from "./tech-libra
 import { loadGameConfig } from "./game-config.js";
 import type { GameConfig } from "@jason-stars/contracts";
 import { handleGames } from "./games-http.js";
+import { loadRulesBundle } from "./rules-bundle.js";
+import type { RulesBundle } from "@jason-stars/engine/game";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -70,7 +72,11 @@ export function createUniverseServer(
   const db = options.gameStore ? undefined : openDatabase(options.dbPath ?? ":memory:");
   if (db) migrate(db);
   const gameStore = options.gameStore ?? new SqliteGameStore(db!);
-  const gameConfig = options.gameConfig ?? loadGameConfig(options.techRoot ?? defaultTechRoot());
+  const techRoot = options.techRoot ?? defaultTechRoot();
+  const gameConfig = options.gameConfig ?? loadGameConfig(techRoot);
+  const loadedRules = loadRulesBundle(techRoot);
+  if (!loadedRules.ok) throw new Error(`rules bundle failed to load:\n${loadedRules.problems.join("\n")}`);
+  const rules = loadedRules.bundle;
   const staticRoot = options.staticRoot === undefined ? undefined : resolve(options.staticRoot);
   const nodeEnv = options.nodeEnv ?? "development";
   const tech = openTechLibrary(options.techRoot ?? defaultTechRoot(), {
@@ -103,7 +109,7 @@ export function createUniverseServer(
   }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir, gameStore, gameConfig).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir, gameStore, gameConfig, rules).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -134,11 +140,12 @@ async function handle(
   sandboxDir: string,
   gameStore: GameStore,
   gameConfig: GameConfig,
+  rules: RulesBundle,
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
 
   if (path.startsWith("/api/games") || path.startsWith("/api/races") || path === "/api/game-config") {
-    if (await handleGames(request, response, path, gameStore, gameConfig)) return;
+    if (await handleGames(request, response, path, gameStore, gameConfig, rules)) return;
   }
 
   if (path.startsWith("/api/tech-editor")) {

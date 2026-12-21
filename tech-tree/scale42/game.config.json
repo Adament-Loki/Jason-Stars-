@@ -37,5 +37,19 @@
     "highestScoreAfterYears": { "min": 30, "max": 900 },
     "criteriaRequired": { "min": 1, "max": 7 },
     "minYears": { "min": 50, "max": 500 }
+  },
+  "start": {
+    "concFloor": 30,
+    "maxMineralsConc": 100,
+    "surfaceKt": 500,
+    "normal": { "population": 45000, "factories": 10, "mines": 10, "defenses": 10, "scanner": true },
+    "accelerated": { "population": 45000, "factories": 10, "mines": 10, "defenses": 10, "scanner": true, "surfaceMultiplier": 1.25 },
+    "second": { "rangeLy": 100, "minHabPercent": 50, "population": 25000, "factories": 5, "mines": 5, "defenses": 5, "scanner": true },
+    "ar": { "factories": 0, "mines": 0, "defenses": 0, "scanner": false, "starbaseHullId": "space-station" },
+    "starbaseHullId": "space-station",
+    "joatOrbitalPartId": "stargate-100-250",
+    "wmOrbitalPartId": "mass-driver-5",
+    "heEnginePartId": "settlers-delight",
+    "secondPlanetPrt": ["JoAT", "WM"]
   }
 }

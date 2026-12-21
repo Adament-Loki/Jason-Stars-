@@ -30,11 +30,36 @@ export type GameSettings = {
 
 export type Range = { min: number; max: number };
 
+export type StartStock = {
+  population: number;
+  factories: number;
+  mines: number;
+  defenses: number;
+  scanner: boolean;
+};
+
+/** Starting empire numbers. Surface minerals and the concentration floor are shared. */
+export type GameStart = {
+  concFloor: number;
+  maxMineralsConc: number;
+  surfaceKt: number;
+  normal: StartStock;
+  accelerated: StartStock & { surfaceMultiplier: number };
+  second: StartStock & { rangeLy: number; minHabPercent: number };
+  ar: { factories: number; mines: number; defenses: number; scanner: boolean; starbaseHullId: string };
+  starbaseHullId: string;
+  joatOrbitalPartId: string;
+  wmOrbitalPartId: string;
+  heEnginePartId: string;
+  secondPlanetPrt: string[];
+};
+
 export type GameConfig = {
   schema: "gameConfig";
   schemaVersion: 1;
   nameMax: number;
   startYear: number;
+  start: GameStart;
   homeworldCaps: Record<SizeName, number>;
   densityFactors: Record<Density, number>;
   positionFactors: Record<PlayerPositions, number>;

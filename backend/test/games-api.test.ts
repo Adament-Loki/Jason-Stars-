@@ -18,7 +18,7 @@ const config = loadGameConfig();
 
 describe("games api", () => {
   it("creates, lists, opens, exports, imports, and deletes a game", async () => {
-    await withServer(async (base) => {
+    await withServer(async (base, store) => {
       const created = await json(await fetch(`${base}/api/games`, post(gameBody())));
       assert.equal(typeof created.id, "string");
       const listed = await json(await fetch(`${base}/api/games`));
@@ -42,6 +42,10 @@ describe("games api", () => {
       }).toDocument();
       assert.deepEqual(detail.universe, expected);
       assert.deepEqual(detail.initialDiplomacy, buildInitialDiplomacy(detail.settings, seats()));
+      const stored = store.getGame(created.id);
+      assert.ok(stored);
+      assert.equal(stored.rulesVersion.length, 64);
+      assert.equal(typeof store.getRulesBundle(stored.rulesVersion), "string");
       const exported = await json(await fetch(`${base}/api/games/${created.id}/export`));
       assert.equal(exported.schema, "jason-stars.game");
       const imported = await json(await fetch(`${base}/api/games/import`, post(exported)));
