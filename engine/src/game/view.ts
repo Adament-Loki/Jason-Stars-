@@ -436,6 +436,9 @@ function derivedOf(
       items: template.items.map((item) => ({ ...item })),
     })),
     nextConstructionUnlock: nextConstructionUnlock(player.research.level.construction),
+    lockedRelations: state.initialDiplomacy.relations
+      .filter((row) => row.from === player.num && row.locked)
+      .map((row) => row.to),
   };
 }
 

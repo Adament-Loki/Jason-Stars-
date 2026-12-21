@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import type { GameEvent, Planet, PlanetState, PlayerView, Universe, WormholeStability } from "@jason-stars/contracts";
+import type { BattleRecord, FleetState, GameEvent, Planet, PlanetState, PlayerView, Universe, WormholeStability } from "@jason-stars/contracts";
 import { ShipDesigner } from "../designer/ShipDesigner";
 import { MapCanvas, type MapIntel } from "../MapCanvas";
 import { ResearchScreen } from "../research/ResearchScreen";
 import { navigate } from "../router";
+import { BattlePlanEditor, FleetPanel } from "./FleetPanel";
+import { BattleViewer, DiplomacyPanel, MessagesPanel, ReportsPanel } from "./GameReports";
 import { GameSession, type GameHeader, type TurnStatus } from "./GameSession";
 import { PlanetPanel } from "./PlanetPanel";
 import "./game-window.css";
@@ -18,7 +20,10 @@ export function GameWindow({ id }: { id: string }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedPoint, setSelectedPoint] = useState<{ x: number; y: number } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [screen, setScreen] = useState<"map" | "research" | "designer">("map");
+  const [screen, setScreen] = useState<"map" | "research" | "designer" | "reports" | "diplomacy" | "plans">("map");
+  const [historyYear, setHistoryYear] = useState<number | null>(null);
+  const [scores, setScores] = useState<{ num: number; name: string; score: number; status: string }[]>([]);
+  const [battle, setBattle] = useState<BattleRecord | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -28,6 +33,8 @@ export function GameWindow({ id }: { id: string }) {
     setError(null);
     setSelectedId(null);
     setSelectedPoint(null);
+    setHistoryYear(null);
+    setBattle(null);
     const session = new GameSession(id);
     void session.open().then(async (result) => {
       if (cancelled) return;
@@ -40,16 +47,18 @@ export function GameWindow({ id }: { id: string }) {
         return;
       }
       try {
-        const [nextView, nextStatus, nextMessages] = await Promise.all([
+        const [nextView, nextStatus, nextMessages, nextScores] = await Promise.all([
           session.view(true),
           session.status(),
           session.messages(),
+          session.scores(),
         ]);
         if (cancelled) return;
         setHeader(result);
         setView(nextView);
         setStatus(nextStatus);
         setMessages(nextMessages);
+        setScores(nextScores);
       } catch {
         if (!cancelled) setError("Could not load that game.");
       }
@@ -60,15 +69,40 @@ export function GameWindow({ id }: { id: string }) {
   }, [id]);
 
   async function refresh(session: GameSession) {
-    const [nextView, nextStatus, nextMessages] = await Promise.all([
+    const [nextView, nextStatus, nextMessages, nextScores] = await Promise.all([
       session.view(true),
       session.status(),
       session.messages(),
+      session.scores(),
     ]);
     setView(nextView);
     setStatus(nextStatus);
     setMessages(nextMessages);
+    setScores(nextScores);
+    setHistoryYear(null);
     setHeader((current) => current ? { ...current, year: nextStatus.year } : current);
+  }
+
+  async function openHistory(year: number) {
+    if (!status) return;
+    if (year === status.year) {
+      await refresh(new GameSession(id));
+      return;
+    }
+    const session = new GameSession(id);
+    const [nextView, nextMessages] = await Promise.all([session.history(year), session.messages(year)]);
+    setView(nextView);
+    setMessages(nextMessages);
+    setHistoryYear(year);
+  }
+
+  async function openBattle(battleId: string) {
+    try {
+      const stored = await new GameSession(id).battle(battleId);
+      setBattle(stored.record);
+    } catch {
+      setError("Could not load that battle.");
+    }
   }
 
   async function submit() {
@@ -135,8 +169,16 @@ export function GameWindow({ id }: { id: string }) {
   const selected = view.planets.find((planet) => planet.id === selectedId) ?? null;
   const selectedFleet = view.fleets.find((fleet) => fleet.id === selectedId) ?? null;
   const ownedPlanets = view.planets.filter((planet): planet is PlanetState & { owned: true } => planet.owned);
+  const ownedFleets = view.fleets.filter((fleet): fleet is FleetState & { owned: true } => fleet.owned);
   const ownedSelected = selected?.owned ? selected : null;
+  const ownedFleet = selectedFleet?.owned ? selectedFleet : null;
   const unlock = typeof view.derived?.nextConstructionUnlock === "number" ? view.derived.nextConstructionUnlock : null;
+  const readOnly = historyYear !== null;
+  const years = Array.from({ length: status.year - 2399 }, (_, index) => 2400 + index);
+
+  if (battle) {
+    return <BattleViewer record={battle} onClose={() => setBattle(null)} />;
+  }
 
   if (screen === "designer") {
     return (
@@ -152,17 +194,27 @@ export function GameWindow({ id }: { id: string }) {
         <div>
           <p className="eyebrow">Game</p>
           <h1>{header.name}</h1>
-          <p className="game-window-meta">Year {status.year}</p>
-          <p>{status.submitted ? "Submitted" : "Orders open"}</p>
+          <p className="game-window-meta">Year {historyYear ?? status.year}{historyYear ? " · history" : ""}</p>
+          <p>{readOnly ? "History" : status.submitted ? "Submitted" : "Orders open"}</p>
           <p className="game-window-caps">
             Designs {view.me.designSlots.ship[0]}/{view.me.designSlots.ship[1]} ships, {view.me.designSlots.starbase[0]}/{view.me.designSlots.starbase[1]} starbases
             {unlock ? ` · next +2/+2 at Construction ${unlock}` : ""}
           </p>
         </div>
         <div className="game-window-actions">
-          <button type="button" onClick={() => setScreen(screen === "research" ? "map" : "research")}>{screen === "research" ? "Map" : "Research"}</button>
+          <button type="button" onClick={() => setScreen("map")}>Map</button>
+          <button type="button" onClick={() => setScreen("research")}>Research</button>
           <button type="button" onClick={() => setScreen("designer")}>Ship Designer</button>
-          {status.submitted
+          <button type="button" onClick={() => setScreen("plans")}>Battle plans</button>
+          <button type="button" onClick={() => setScreen("diplomacy")}>Diplomacy</button>
+          <button type="button" onClick={() => setScreen("reports")}>Reports</button>
+          <label>
+            History
+            <select aria-label="History year" value={historyYear ?? status.year} onChange={(event) => void openHistory(Number(event.target.value))}>
+              {years.map((year) => <option key={year} value={year}>{year}</option>)}
+            </select>
+          </label>
+          {readOnly ? null : status.submitted
             ? <button type="button" disabled={busy} onClick={() => void unsubmit()}>Unsubmit</button>
             : <button type="button" disabled={busy} onClick={() => void submit()}>Submit turn</button>}
           <button type="button" onClick={() => navigate("/")}>Back to launcher</button>
@@ -171,7 +223,19 @@ export function GameWindow({ id }: { id: string }) {
       {error ? <p className="game-window-error" role="alert">{error}</p> : null}
       {screen === "research" ? (
         <div className="game-window-research">
-          <ResearchScreen gameId={id} submitted={status.submitted} onChanged={() => refresh(new GameSession(id))} />
+          <ResearchScreen gameId={id} submitted={status.submitted || readOnly} onChanged={() => refresh(new GameSession(id))} />
+        </div>
+      ) : screen === "plans" ? (
+        <div className="game-window-research">
+          <BattlePlanEditor gameId={id} plans={view.me.battlePlans} submitted={status.submitted || readOnly} onChanged={() => refresh(new GameSession(id))} />
+        </div>
+      ) : screen === "diplomacy" ? (
+        <div className="game-window-research">
+          <DiplomacyPanel gameId={id} view={view} submitted={status.submitted || readOnly} onChanged={() => refresh(new GameSession(id))} />
+        </div>
+      ) : screen === "reports" ? (
+        <div className="game-window-research">
+          <ReportsPanel view={view} scores={scores} onOpenBattle={(battleId) => void openBattle(battleId)} />
         </div>
       ) : (
       <div className="game-window-body">
@@ -184,6 +248,7 @@ export function GameWindow({ id }: { id: string }) {
               intel={intelFromView(view)}
               onSelect={(planet: Planet | null) => setSelectedId(planet?.id ?? null)}
               onSelectPoint={setSelectedPoint}
+              onSelectFleet={setSelectedId}
             />
           </div>
         </section>
@@ -198,6 +263,16 @@ export function GameWindow({ id }: { id: string }) {
               ))}
             </ul>
           </section>
+          <section aria-label="Fleets">
+            <h2>Fleets</h2>
+            <ul className="game-planets">
+              {ownedFleets.map((fleet) => (
+                <li key={fleet.id}>
+                  <button type="button" onClick={() => setSelectedId(fleet.id)}>{fleet.name}</button>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section aria-label="Selection">
             <h2>Selection</h2>
             {ownedSelected ? (
@@ -205,29 +280,37 @@ export function GameWindow({ id }: { id: string }) {
                 gameId={id}
                 view={view}
                 planet={ownedSelected}
+                submitted={status.submitted || readOnly}
+                onChanged={() => refresh(new GameSession(id))}
+              />
+            ) : ownedFleet ? (
+              <FleetPanel
+                gameId={id}
+                view={view}
+                fleet={ownedFleet}
                 submitted={status.submitted}
+                readOnly={readOnly}
                 onChanged={() => refresh(new GameSession(id))}
               />
             ) : selected && !selected.owned ? (
               <p>{selected.name}{selected.intel ? " · scanned" : " · unexplored"}</p>
             ) : selectedFleet ? (
-              <p>{selectedFleet.owned ? selectedFleet.name : "Seen fleet"}</p>
+              <p>Seen fleet</p>
             ) : selectedPoint ? (
               <p>({selectedPoint.x}, {selectedPoint.y})</p>
             ) : (
               <p>Click a planet or a point on the map.</p>
             )}
           </section>
-          <section aria-label="Messages">
-            <h2>Messages</h2>
-            {messages.length === 0 ? <p>No messages for this year.</p> : (
-              <ul className="game-messages">
-                {messages.map((message) => (
-                  <li key={`${message.year}-${message.seq}`}>{message.type}</li>
-                ))}
-              </ul>
-            )}
-          </section>
+          <MessagesPanel
+            gameId={id}
+            view={view}
+            messages={messages}
+            submitted={status.submitted || readOnly}
+            onGo={setSelectedId}
+            onOpenBattle={(battleId) => void openBattle(battleId)}
+            onChanged={() => refresh(new GameSession(id))}
+          />
         </aside>
       </div>
       )}

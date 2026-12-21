@@ -84,6 +84,34 @@ export class GameSession {
     };
   }
 
+  async estimateRoute(fleetId: string): Promise<{
+    years: number;
+    fuelMg: number;
+    fuelOut: boolean;
+    legs: { distanceLy: number; warp: number; years: number; fuelMg: number; fuelOut: boolean; expectedHits: number; expectedDamage: number; shortcut: { id: string; distance: number } | null }[];
+  }> {
+    const response = await fetch(`/api/games/${this.id}/estimates/route`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ fleetId }),
+    });
+    if (!response.ok) throw new Error("Could not estimate the route.");
+    return response.json() as Promise<{
+      years: number;
+      fuelMg: number;
+      fuelOut: boolean;
+      legs: { distanceLy: number; warp: number; years: number; fuelMg: number; fuelOut: boolean; expectedHits: number; expectedDamage: number; shortcut: { id: string; distance: number } | null }[];
+    }>;
+  }
+
+  async scores(): Promise<{ num: number; name: string; score: number; status: string }[]> {
+    return readJson(`/api/games/${this.id}/scores`);
+  }
+
+  async battle(battleId: string): Promise<{ id: string; record: import("@jason-stars/contracts").BattleRecord }> {
+    return readJson(`/api/games/${this.id}/battles/${encodeURIComponent(battleId)}`);
+  }
+
   async estimateProduction(planetId: string): Promise<{ years: number; blocked: boolean; reason: string | null }> {
     const response = await fetch(`/api/games/${this.id}/estimates/production`, {
       method: "POST",

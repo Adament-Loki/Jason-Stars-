@@ -127,6 +127,9 @@ describe("fleets and movement", () => {
     ];
     const estimate = estimateRoute(state, fleet, bundle);
     assert.ok(estimate.years >= 1);
+    assert.equal(typeof estimate.legs[0]?.expectedHits, "number");
+    assert.equal(typeof estimate.legs[0]?.expectedDamage, "number");
+    assert.ok(estimate.legs[0]?.shortcut === null || typeof estimate.legs[0]?.shortcut?.id === "string");
     assert.equal(fleet.x, state.fleets.find((item) => item.id === fleet.id)?.x);
   });
 });
