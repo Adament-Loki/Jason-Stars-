@@ -24,16 +24,14 @@ ASSUMPTION: Comet strike and planetary change stay selectable. The old any-plane
 
 ASSUMPTION: Wormhole pairs can open and collapse during the game. Jump, jiggle, and degrade stay with movement.
 
-ASSUMPTION: The Mystery Trader message names between mtSpawned and mtAlreadyRewarded are not in this repo yet, so the message union lists those two ends until that section is present.
+ASSUMPTION: Mystery Trader messages are `mtSpawned`, `mtCourseChanged`, `mtAnotherPass`, `mtLeft`, `mtMet`, `mtMetNoReward`, and `mtAlreadyRewarded`.
 
 ASSUMPTION: Initial hazards and wormhole pairs are placed at year 2400 on their own streams, so planet positions stay the same. A site that fails 50 tries is skipped.
 
-ASSUMPTION: Step 31 ionicCloakScan is unwired. Cloak detection is cloakDetectionWithIonic until a scan step exists. A battle with no environment is unchanged.
+ASSUMPTION: Step 31 scan builds intel and calls ionicCloakScan. An ionic nebula sets cloak to 0 for detection. A battle with no environment is unchanged.
 
 ## What is in the repo
 
-Settings, placement, asteroid crossings, ionic shields, methane torpedoes, wormhole collapse and spawn, collision, mineral discovery, artifacts, Mystery Trader spawn rolls, comet and planetary chances, the map layers, and the route estimates are pure functions or battle changes. The year-by-year hooks stay unwired. There is no turn pipeline, so a 100-year soak is not run here. `engine/test/golden/events-year-2410.json` locks one seeded snapshot of those pure functions.
-
-ASSUMPTION: A 100-year game soak waits until generateTurn exists. The golden covers the pure rolls only.
+Settings, placement, asteroid crossings, ionic shields, methane torpedoes, wormhole collapse and spawn, collision, mineral discovery, artifacts, Mystery Trader spawn rolls, comet and planetary chances, the map layers, and the route estimates are pure functions or battle changes. E6 wires those functions into `generateTurn`. `engine/test/space-events.test.ts` runs a 100-year soak with every event rate at High. `engine/test/golden/events-year-2410.json` still locks one seeded snapshot of the pure functions.
 
 No open questions. The defaults above are the ones this work records.

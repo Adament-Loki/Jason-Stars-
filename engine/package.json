@@ -11,7 +11,9 @@
     "./events/client": "./src/events/client.ts",
     "./battle": "./src/battle/index.ts",
     "./design": "./src/design/index.ts",
-    "./design/client": "./src/design/client.ts"
+    "./design/client": "./src/design/client.ts",
+    "./game": "./src/game/index.ts",
+    "./game/client": "./src/game/client.ts"
   },
   "dependencies": {
     "@jason-stars/contracts": "*",

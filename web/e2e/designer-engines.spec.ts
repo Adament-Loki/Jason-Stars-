@@ -5,6 +5,7 @@ test("ships show engine advice and starbases do not", async ({ page }) => {
   await openDesigner(page);
   const engines = page.getByRole("region", { name: "Engines" });
   await expect(engines).toContainText("Battle speed");
+  await expect(engines).toContainText("Travel only");
   await expect(engines).toContainText("mq");
   await page.getByRole("button", { name: "Starbases" }).click();
   await expect(page.getByLabel("Design name")).toHaveValue("Starbase", { timeout: 15_000 });

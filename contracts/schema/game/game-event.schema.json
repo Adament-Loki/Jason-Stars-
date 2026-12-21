@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game-event.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["seq", "year", "type", "audience", "payload"],
+  "properties": {
+    "seq": { "type": "integer" },
+    "year": { "type": "integer" },
+    "type": { "type": "string", "minLength": 1 },
+    "audience": {
+      "oneOf": [
+        { "const": "all" },
+        { "type": "array", "items": { "type": "integer" } }
+      ]
+    },
+    "payload": { "type": "object" }
+  }
+}

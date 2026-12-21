@@ -1,0 +1,19 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "mineHit",
+    "audience": [
+      2,
+      1
+    ],
+    "payload": {
+      "fleetId": "f4",
+      "minefieldId": "m1",
+      "damage": 500,
+      "shipsLost": 1,
+      "x": 863,
+      "y": 75
+    }
+  }
+]

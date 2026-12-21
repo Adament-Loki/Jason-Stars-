@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game-player-view.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schemaVersion", "gameId", "year", "stateVersion", "rulesVersion", "me", "players", "planets", "fleets", "designs", "minefields", "wormholes", "packets", "salvage", "hazards", "mysteryTraders", "messages", "battles", "draft"],
+  "properties": {
+    "schema": { "const": "playerView" },
+    "schemaVersion": { "const": 1 },
+    "gameId": { "type": "string" },
+    "year": { "type": "integer" },
+    "stateVersion": { "type": "integer" },
+    "rulesVersion": { "type": "string" },
+    "me": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "race", "raceSpec", "research", "relations", "battlePlans", "designSlots", "stats"],
+      "properties": {
+        "num": { "type": "integer" },
+        "race": { "type": "object" },
+        "raceSpec": { "type": "object" },
+        "research": { "$ref": "game-defs.schema.json#/$defs/researchState" },
+        "relations": { "type": "object", "additionalProperties": { "enum": ["friend", "neutral", "enemy"] } },
+        "battlePlans": { "type": "array", "items": { "$ref": "battle-plan.schema.json" } },
+        "designSlots": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ship", "starbase"],
+          "properties": {
+            "ship": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } },
+            "starbase": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } }
+          }
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["score", "rank"],
+          "properties": { "score": { "type": "number" }, "rank": { "type": "integer" } }
+        }
+      }
+    },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["num", "name", "raceName", "color", "status", "score"],
+        "properties": {
+          "num": { "type": "integer" },
+          "name": { "type": "string" },
+          "raceName": { "type": "string" },
+          "color": { "type": "string" },
+          "status": { "enum": ["active", "dead", "resigned"] },
+          "score": { "type": "number" }
+        }
+      }
+    },
+    "planets": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/planetView" } },
+    "fleets": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/fleetView" } },
+    "designs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["own", "intel"],
+      "properties": {
+        "own": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/shipDesign" } },
+        "intel": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/designIntel" } }
+      }
+    },
+    "minefields": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/minefieldView" } },
+    "wormholes": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/wormholeView" } },
+    "packets": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/packet" } },
+    "salvage": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/salvage" } },
+    "hazards": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/hazardIntel" } },
+    "mysteryTraders": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/mysteryTraderView" } },
+    "messages": { "type": "array", "items": { "$ref": "game-event.schema.json" } },
+    "battles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "location"],
+        "properties": { "id": { "type": "string" }, "location": { "type": "string" } }
+      }
+    },
+    "draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applied", "draftVersion", "submitted"],
+      "properties": {
+        "applied": { "type": "boolean" },
+        "draftVersion": { "type": "integer" },
+        "submitted": { "type": "boolean" }
+      }
+    },
+    "derived": { "type": "object" }
+  }
+}

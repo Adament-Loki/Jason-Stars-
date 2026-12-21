@@ -6,7 +6,7 @@ mkdirSync(ARTIFACTS, { recursive: true });
 
 async function openHost(page: Page, host: "Ship Editor" | "Ship Designer") {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: host, exact: true }).click();
   await expect(page.getByLabel("Design name")).toBeVisible({ timeout: 15_000 });
   await expect(page.locator("button.part-row").first()).toBeVisible();

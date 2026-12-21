@@ -1,0 +1,67 @@
+{
+  "balanced": {
+    "name": "Balanced",
+    "objective": { "expand": 1, "develop": 1, "research": 1, "defend": 1, "attack": 0.8, "scout": 1, "logistics": 1 },
+    "research": { "energy": 1, "weapons": 1, "propulsion": 1, "construction": 1, "electronics": 1, "biotechnology": 1 },
+    "mission": { "scan": 1, "colonize": 1, "defend": 1, "attack": 0.8, "transport": 1, "mine": 1 },
+    "planet": { "factories": 1, "mines": 1, "defenses": 1, "ships": 1, "research": 1 },
+    "risk": 0.5,
+    "minHab": 40,
+    "scout": 0.5,
+    "defenseRadius": 100,
+    "attackRatio": 1.25,
+    "selectivity": 0.4
+  },
+  "expansionist": {
+    "name": "Expansionist",
+    "objective": { "expand": 1.55, "develop": 0.95, "research": 1, "defend": 0.85, "attack": 0.65, "scout": 1.45, "logistics": 1.25 },
+    "research": { "energy": 0.85, "weapons": 0.7, "propulsion": 1.6, "construction": 1.2, "electronics": 1.25, "biotechnology": 1.2 },
+    "mission": { "scan": 1.55, "colonize": 1.7, "defend": 0.85, "attack": 0.6, "transport": 1.35, "mine": 1 },
+    "planet": { "factories": 1.1, "mines": 0.95, "defenses": 0.65, "ships": 1.1, "research": 0.9 },
+    "risk": 0.65,
+    "minHab": 30,
+    "scout": 0.85,
+    "defenseRadius": 80,
+    "attackRatio": 1.45,
+    "selectivity": 0.2
+  },
+  "industrialist": {
+    "name": "Industrialist",
+    "objective": { "expand": 0.95, "develop": 1.65, "research": 1, "defend": 1.05, "attack": 0.65, "scout": 0.85, "logistics": 1.25 },
+    "research": { "energy": 1.05, "weapons": 0.75, "propulsion": 0.95, "construction": 1.5, "electronics": 0.9, "biotechnology": 1.05 },
+    "mission": { "scan": 0.85, "colonize": 1, "defend": 1.05, "attack": 0.6, "transport": 1.45, "mine": 1.45 },
+    "planet": { "factories": 1.65, "mines": 1.5, "defenses": 1, "ships": 0.9, "research": 1 },
+    "risk": 0.35,
+    "minHab": 40,
+    "scout": 0.35,
+    "defenseRadius": 105,
+    "attackRatio": 1.5,
+    "selectivity": 0.45
+  },
+  "technologist": {
+    "name": "Technologist",
+    "objective": { "expand": 0.9, "develop": 1, "research": 1.75, "defend": 0.95, "attack": 0.7, "scout": 1, "logistics": 0.9 },
+    "research": { "energy": 1.2, "weapons": 1.1, "propulsion": 1.2, "construction": 1.2, "electronics": 1.65, "biotechnology": 1.2 },
+    "mission": { "scan": 1.05, "colonize": 0.9, "defend": 0.95, "attack": 0.7, "transport": 0.9, "mine": 0.85 },
+    "planet": { "factories": 1, "mines": 0.9, "defenses": 0.85, "ships": 0.85, "research": 1.65 },
+    "risk": 0.4,
+    "minHab": 45,
+    "scout": 0.55,
+    "defenseRadius": 100,
+    "attackRatio": 1.35,
+    "selectivity": 0.55
+  },
+  "militarist": {
+    "name": "Militarist",
+    "objective": { "expand": 0.85, "develop": 0.9, "research": 1, "defend": 1.25, "attack": 1.7, "scout": 0.9, "logistics": 0.85 },
+    "research": { "energy": 1.3, "weapons": 1.7, "propulsion": 1.25, "construction": 1.4, "electronics": 1.1, "biotechnology": 0.65 },
+    "mission": { "scan": 0.85, "colonize": 0.8, "defend": 1.35, "attack": 1.75, "transport": 0.75, "mine": 0.7 },
+    "planet": { "factories": 1, "mines": 1.05, "defenses": 1.35, "ships": 1.55, "research": 0.9 },
+    "risk": 0.75,
+    "minHab": 45,
+    "scout": 0.6,
+    "defenseRadius": 130,
+    "attackRatio": 0.95,
+    "selectivity": 0.25
+  }
+}

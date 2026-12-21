@@ -24,7 +24,7 @@ test("random event rates round-trip into the generate request", async ({ page })
   await page.route("**/api/sandbox/sets", (route) => route.fulfill({ status: 404, body: "" }));
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Random events" }).click();
   const dialog = page.getByRole("dialog", { name: "Random events" });
   await expect(dialog).toBeVisible();

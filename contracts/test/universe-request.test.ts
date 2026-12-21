@@ -51,6 +51,17 @@ describe("parseUniverseRequest", () => {
     }
   });
 
+  it("accepts density and player positions and rejects unknown names", () => {
+    const parsed = parseUniverseRequest({ ...request(1), density: "packed", playerPositions: "distant" });
+    assert.equal(parsed.ok, true);
+    if (parsed.ok) {
+      assert.equal(parsed.value.density, "packed");
+      assert.equal(parsed.value.playerPositions, "distant");
+    }
+    assert.deepEqual(parseUniverseRequest({ ...request(1), density: "wide" }), { ok: false, reason: "bodyInvalid" });
+    assert.deepEqual(parseUniverseRequest({ ...request(1), playerPositions: "near" }), { ok: false, reason: "bodyInvalid" });
+  });
+
   it("rejects a seed that is not a uint32", () => {
     for (const seed of [-1, 1.5, SEED_MAX + 1, Number.NaN, "1"]) {
       const parsed = parseUniverseRequest({ ...request(1), seed });

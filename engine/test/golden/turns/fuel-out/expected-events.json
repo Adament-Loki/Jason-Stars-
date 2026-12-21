@@ -1,0 +1,14 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "outOfFuel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "fleetId": "f1",
+      "warp": 1
+    }
+  }
+]

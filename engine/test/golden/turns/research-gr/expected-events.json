@@ -1,0 +1,301 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 4
+    }
+  },
+  {
+    "seq": 2,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 5
+    }
+  },
+  {
+    "seq": 3,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 6
+    }
+  },
+  {
+    "seq": 4,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 7
+    }
+  },
+  {
+    "seq": 5,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 8
+    }
+  },
+  {
+    "seq": 6,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 9
+    }
+  },
+  {
+    "seq": 7,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 10
+    }
+  },
+  {
+    "seq": 8,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 11
+    }
+  },
+  {
+    "seq": 9,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 12
+    }
+  },
+  {
+    "seq": 10,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 13
+    }
+  },
+  {
+    "seq": 11,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 14
+    }
+  },
+  {
+    "seq": 12,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 15
+    }
+  },
+  {
+    "seq": 13,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 16
+    }
+  },
+  {
+    "seq": 14,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 17
+    }
+  },
+  {
+    "seq": 15,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 18
+    }
+  },
+  {
+    "seq": 16,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 19
+    }
+  },
+  {
+    "seq": 17,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 20
+    }
+  },
+  {
+    "seq": 18,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 21
+    }
+  },
+  {
+    "seq": 19,
+    "year": 2400,
+    "type": "techLevel",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "field": "energy",
+      "level": 22
+    }
+  },
+  {
+    "seq": 20,
+    "year": 2400,
+    "type": "partUnlocked",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "partId": "heavy-dispenser-50",
+      "name": "Heavy Dispenser 50"
+    }
+  },
+  {
+    "seq": 21,
+    "year": 2400,
+    "type": "partUnlocked",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "partId": "bear-neutrino-barrier",
+      "name": "Bear Neutrino Barrier"
+    }
+  },
+  {
+    "seq": 22,
+    "year": 2400,
+    "type": "partUnlocked",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "partId": "gorilla-delagator",
+      "name": "Gorilla Delagator"
+    }
+  },
+  {
+    "seq": 23,
+    "year": 2400,
+    "type": "partUnlocked",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "playerNum": 1,
+      "partId": "wolverine-diffuse-shield",
+      "name": "Wolverine Diffuse Shield"
+    }
+  }
+]
