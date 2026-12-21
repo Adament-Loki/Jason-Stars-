@@ -45,13 +45,17 @@ export type AllocationDraft = {
   grPrimary?: string;
 };
 
-export async function fetchResearchState(): Promise<ResearchStateDoc> {
-  return readResearch(await fetch("/api/research/state"));
+export function researchBase(gameId?: string): string {
+  return gameId ? `/api/games/${encodeURIComponent(gameId)}/research` : "/api/research";
 }
 
-export async function saveAllocation(body: AllocationDraft): Promise<ResearchStateDoc> {
+export async function fetchResearchState(gameId?: string): Promise<ResearchStateDoc> {
+  return readResearch(await fetch(gameId ? researchBase(gameId) : "/api/research/state"));
+}
+
+export async function saveAllocation(body: AllocationDraft, gameId?: string): Promise<ResearchStateDoc> {
   return readResearch(
-    await fetch("/api/research/allocation", {
+    await fetch(gameId ? researchBase(gameId) : "/api/research/allocation", {
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
@@ -104,17 +108,17 @@ export type PartDocument = {
   };
 };
 
-export async function fetchTree(query: URLSearchParams): Promise<TreeDocument> {
-  return readResearch(await fetch(`/api/research/tree?${query.toString()}`));
+export async function fetchTree(query: URLSearchParams, gameId?: string): Promise<TreeDocument> {
+  return readResearch(await fetch(`${researchBase(gameId)}/tree?${query.toString()}`));
 }
 
-export async function fetchPart(id: string): Promise<PartDocument> {
-  return readResearch(await fetch(`/api/research/parts/${encodeURIComponent(id)}`));
+export async function fetchPart(id: string, gameId?: string): Promise<PartDocument> {
+  return readResearch(await fetch(`${researchBase(gameId)}/parts/${encodeURIComponent(id)}`));
 }
 
-export async function focusPart(partId: string): Promise<ResearchStateDoc> {
+export async function focusPart(partId: string, gameId?: string): Promise<ResearchStateDoc> {
   return readResearch(
-    await fetch("/api/research/focus", {
+    await fetch(`${researchBase(gameId)}/focus`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ partId }),

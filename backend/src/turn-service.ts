@@ -184,7 +184,13 @@ export function liveView(
     gameId,
     events: eventsForView(store, gameId, state.year),
     draft: { applied: draft, draftVersion: loaded.draftVersion, submitted: loaded.submitted },
+    includeDerived: true,
   });
+}
+
+export function draftState(store: GameStore, gameId: string, state: GameState, seat: number, rules: RulesBundle): GameState {
+  const loaded = loadOrders(store, gameId, state, seat);
+  return applyDraft(state, loaded.orders, rules);
 }
 
 export function statusOf(store: GameStore, game: StoredGame, state: GameState): TurnStatus {
@@ -292,6 +298,7 @@ export function validateDraft(
       gameId,
       events: eventsForView(store, gameId, state.year),
       draft: { applied: true, draftVersion: loaded.draftVersion, submitted: loaded.submitted },
+      includeDerived: true,
     }),
   };
 }

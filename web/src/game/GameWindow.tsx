@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
-import type { GameEvent, Planet, PlayerView, Universe, WormholeStability } from "@jason-stars/contracts";
+import type { GameEvent, Planet, PlanetState, PlayerView, Universe, WormholeStability } from "@jason-stars/contracts";
+import { ShipDesigner } from "../designer/ShipDesigner";
 import { MapCanvas, type MapIntel } from "../MapCanvas";
+import { ResearchScreen } from "../research/ResearchScreen";
 import { navigate } from "../router";
 import { GameSession, type GameHeader, type TurnStatus } from "./GameSession";
+import { PlanetPanel } from "./PlanetPanel";
 import "./game-window.css";
 
 export function GameWindow({ id }: { id: string }) {
@@ -15,6 +18,7 @@ export function GameWindow({ id }: { id: string }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedPoint, setSelectedPoint] = useState<{ x: number; y: number } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [screen, setScreen] = useState<"map" | "research" | "designer">("map");
 
   useEffect(() => {
     let cancelled = false;
@@ -130,6 +134,17 @@ export function GameWindow({ id }: { id: string }) {
   const universe = universeFromView(header, view);
   const selected = view.planets.find((planet) => planet.id === selectedId) ?? null;
   const selectedFleet = view.fleets.find((fleet) => fleet.id === selectedId) ?? null;
+  const ownedPlanets = view.planets.filter((planet): planet is PlanetState & { owned: true } => planet.owned);
+  const ownedSelected = selected?.owned ? selected : null;
+  const unlock = typeof view.derived?.nextConstructionUnlock === "number" ? view.derived.nextConstructionUnlock : null;
+
+  if (screen === "designer") {
+    return (
+      <div className="game-window game-window-overlay">
+        <ShipDesigner host="empire" gameId={id} onClose={() => { setScreen("map"); void refresh(new GameSession(id)); }} />
+      </div>
+    );
+  }
 
   return (
     <div className="game-window">
@@ -139,8 +154,14 @@ export function GameWindow({ id }: { id: string }) {
           <h1>{header.name}</h1>
           <p className="game-window-meta">Year {status.year}</p>
           <p>{status.submitted ? "Submitted" : "Orders open"}</p>
+          <p className="game-window-caps">
+            Designs {view.me.designSlots.ship[0]}/{view.me.designSlots.ship[1]} ships, {view.me.designSlots.starbase[0]}/{view.me.designSlots.starbase[1]} starbases
+            {unlock ? ` · next +2/+2 at Construction ${unlock}` : ""}
+          </p>
         </div>
         <div className="game-window-actions">
+          <button type="button" onClick={() => setScreen(screen === "research" ? "map" : "research")}>{screen === "research" ? "Map" : "Research"}</button>
+          <button type="button" onClick={() => setScreen("designer")}>Ship Designer</button>
           {status.submitted
             ? <button type="button" disabled={busy} onClick={() => void unsubmit()}>Unsubmit</button>
             : <button type="button" disabled={busy} onClick={() => void submit()}>Submit turn</button>}
@@ -148,6 +169,11 @@ export function GameWindow({ id }: { id: string }) {
         </div>
       </header>
       {error ? <p className="game-window-error" role="alert">{error}</p> : null}
+      {screen === "research" ? (
+        <div className="game-window-research">
+          <ResearchScreen gameId={id} submitted={status.submitted} onChanged={() => refresh(new GameSession(id))} />
+        </div>
+      ) : (
       <div className="game-window-body">
         <section className="map-panel" aria-label="Universe map">
           <div className="map-body">
@@ -162,10 +188,28 @@ export function GameWindow({ id }: { id: string }) {
           </div>
         </section>
         <aside className="game-window-side">
+          <section aria-label="Planets">
+            <h2>Planets</h2>
+            <ul className="game-planets">
+              {ownedPlanets.map((planet) => (
+                <li key={planet.id}>
+                  <button type="button" onClick={() => setSelectedId(planet.id)}>{planet.name}</button>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section aria-label="Selection">
             <h2>Selection</h2>
-            {selected ? (
-              <p>{selected.name}{selected.owned ? " · yours" : selected.intel ? " · scanned" : " · unexplored"}</p>
+            {ownedSelected ? (
+              <PlanetPanel
+                gameId={id}
+                view={view}
+                planet={ownedSelected}
+                submitted={status.submitted}
+                onChanged={() => refresh(new GameSession(id))}
+              />
+            ) : selected && !selected.owned ? (
+              <p>{selected.name}{selected.intel ? " · scanned" : " · unexplored"}</p>
             ) : selectedFleet ? (
               <p>{selectedFleet.owned ? selectedFleet.name : "Seen fleet"}</p>
             ) : selectedPoint ? (
@@ -186,6 +230,7 @@ export function GameWindow({ id }: { id: string }) {
           </section>
         </aside>
       </div>
+      )}
     </div>
   );
 }

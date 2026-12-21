@@ -38,9 +38,11 @@ import { beginDrag, cancelDrag, takeSwallowedClick, type DragSession } from "./u
 import { HullBuilder } from "./HullBuilder";
 import "./designer.css";
 
-export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: () => void }) {
+export function ShipDesigner(props: { host?: "empire" | "standalone"; gameId?: string; onClose: () => void }) {
   const host = props.host ?? "empire";
-  const base = host === "empire" ? "/api/empire/designs" : "/api/designs";
+  const base = props.gameId
+    ? `/api/games/${encodeURIComponent(props.gameId)}/designs`
+    : host === "empire" ? "/api/empire/designs" : "/api/designs";
   const [kind, setKind] = useState<"ship" | "starbase">("ship");
   const [designs, setDesigns] = useState<DesignSummary[]>([]);
   const [layout, setLayout] = useState<DesignerLayout>(() => readLayout());
@@ -648,7 +650,7 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
   }
 
   return (
-    <div className="designer" data-host={host} data-ship-cap={session?.shipCap ?? ""} tabIndex={-1} onKeyDown={onKey}>
+    <div className="designer" data-host={host} data-ship-cap={session?.shipCap ?? ""} data-starbase-cap={session?.starbaseCap ?? ""} tabIndex={-1} onKeyDown={onKey}>
       <div className="designer-frame">
         <DesignerToolbar
           kind={kind}
@@ -680,6 +682,14 @@ export function ShipDesigner(props: { host?: "empire" | "standalone"; onClose: (
           onHelp={() => setHelp(true)}
           onClose={props.onClose}
         />
+        {session && props.gameId ? (
+          <p className="designer-caps">
+            {session.shipCap} ship designs, {session.starbaseCap} starbase designs
+            {typeof (session as { nextConstructionUnlock?: number | null }).nextConstructionUnlock === "number"
+              ? ` · next +2/+2 at Construction ${(session as { nextConstructionUnlock?: number }).nextConstructionUnlock}`
+              : ""}
+          </p>
+        ) : null}
         {mode === "builder" && host === "standalone" ? <HullBuilder base={base} previewAs={previewAs} onOpenDesign={() => setMode("design")} /> : (
         <div
           className="designer-grid"

@@ -45,6 +45,7 @@ export function App() {
   if (route.name === "launcher") return <Launcher />;
   if (route.name === "races") return <RaceLibrary />;
   if (route.name === "new") return <NewGame step={route.step} />;
+  if (route.name === "game" && params.get("tech-tree") === "1") return <TechTreeWindow gameId={route.id} />;
   if (route.name === "game") return <GameWindow id={route.id} />;
   return <NotFound />;
 }

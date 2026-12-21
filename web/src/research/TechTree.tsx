@@ -45,7 +45,7 @@ export function openTechTree(): void {
   tab.focus();
 }
 
-export function TechTreeWindow() {
+export function TechTreeWindow(props: { gameId?: string | undefined } = {}) {
   useEffect(() => {
     const previous = document.title;
     document.title = "Tech tree · Jason Stars";
@@ -63,12 +63,12 @@ export function TechTreeWindow() {
         </div>
         <TechEditorGate />
       </header>
-      <TechTree onChanged={publishResearchChanged} />
+      <TechTree {...(props.gameId ? { gameId: props.gameId } : {})} onChanged={publishResearchChanged} />
     </main>
   );
 }
 
-export function TechTree({ onChanged }: { onChanged: () => void }) {
+export function TechTree({ onChanged, gameId }: { onChanged: () => void; gameId?: string | undefined }) {
   const [text, setText] = useState("");
   const [type, setType] = useState("");
   const [state, setState] = useState("");
@@ -91,7 +91,7 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
     if (planetary) query.set("planetary", "1");
     let cancelled = false;
     const timer = window.setTimeout(() => {
-      fetchTree(query)
+      fetchTree(query, gameId)
         .then((document) => {
           if (cancelled) return;
           setParts(document.parts);
@@ -105,7 +105,7 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [text, type, state, showUnusable, combined, planetary]);
+  }, [text, type, state, showUnusable, combined, planetary, gameId]);
 
   useEffect(() => {
     if (!selectedId) {
@@ -113,7 +113,7 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
       return;
     }
     let cancelled = false;
-    fetchPart(selectedId)
+    fetchPart(selectedId, gameId)
       .then((document) => {
         if (!cancelled) setDetail(document.part);
       })
@@ -123,7 +123,7 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
     return () => {
       cancelled = true;
     };
-  }, [selectedId, parts]);
+  }, [selectedId, parts, gameId]);
 
   useEffect(() => {
     if (selectedId) publishSelection(selectedId);
@@ -146,7 +146,7 @@ export function TechTree({ onChanged }: { onChanged: () => void }) {
     if (!detail || !detail.researchable || !detail.available) return;
     setError(null);
     try {
-      await focusPart(detail.id);
+      await focusPart(detail.id, gameId);
       setNotice(`Allocation set for ${detail.name}.`);
       onChanged();
     } catch (reason) {
