@@ -27,10 +27,21 @@ describe("designer overhaul engine", () => {
   });
 
   it("continues construction caps through level 42", () => {
+    const unlocks = [10, 14, 18, 22, 26, 30, 34, 38, 42];
     assert.equal(designCap(config, "ship", 0), 12);
     assert.equal(designCap(config, "starbase", 0), 4);
-    assert.equal(designCap(config, "ship", 26), 26);
-    assert.equal(designCap(config, "starbase", 26), 18);
+    assert.equal(designCap(config, "ship", 9), 12);
+    assert.equal(designCap(config, "starbase", 9), 4);
+    for (const [index, level] of unlocks.entries()) {
+      assert.equal(designCap(config, "ship", level), 12 + (index + 1) * 2);
+      assert.equal(designCap(config, "starbase", level), 4 + (index + 1) * 2);
+      if (level < 42) {
+        assert.equal(designCap(config, "ship", level + 1), 12 + (index + 1) * 2);
+        assert.equal(designCap(config, "starbase", level + 1), 4 + (index + 1) * 2);
+      }
+    }
+    assert.equal(designCap(config, "ship", 26), 22);
+    assert.equal(designCap(config, "starbase", 26), 14);
     assert.equal(designCap(config, "ship", 42), 30);
     assert.equal(designCap(config, "starbase", 42), 22);
     assert.equal(config.designCaps.standalone.ship, 100);
@@ -70,7 +81,7 @@ describe("designer overhaul engine", () => {
   });
 
   it("inverts engine count with the battle kernel", () => {
-    const limits = { minMq: 2, maxMq: 10, starbase: false, warMonger: false, movementBonus: 0 };
+    const limits = { minMq: 2, maxMq: 16, starbase: false, warMonger: false, movementBonus: 0 };
     let found: number | null = null;
     for (let count = 1; count <= 6; count += 1) {
       const mass = 100 + count * 10;
@@ -86,6 +97,7 @@ describe("designer overhaul engine", () => {
     assert.ok(advice);
     assert.equal(advice.targetMq, 8);
     assert.equal(advice.usableFloorMq, 4);
+    assert.equal(advice.travelOnlyMq, advice.currentMq);
     const manual = engineAdviceForDesign(ship("scout", "Scout", [
       { slotIndex: 0, partId: "quick-jump-5", quantity: 1 },
     ]), registry, open, config);
@@ -94,6 +106,24 @@ describe("designer overhaul engine", () => {
     const base = registry.hulls.get("space-station");
     assert.ok(base);
     assert.equal(engineAdviceForDesign(ship("space-station", "Starbase", []), registry, open, config), null);
+  });
+
+  it("counts a fitted battle engine in the advice", () => {
+    const travelOnly = engineAdviceForDesign(ship("battleship", "Travel", [
+      { slotIndex: 0, partId: "quick-jump-5", quantity: 3 },
+    ]), registry, open, config);
+    const withBattle = engineAdviceForDesign(ship("battleship", "Battle", [
+      { slotIndex: 0, partId: "quick-jump-5", quantity: 3 },
+      { slotIndex: 1, partId: "vector-thruster", quantity: 1 },
+    ]), registry, open, config);
+    assert.ok(travelOnly);
+    assert.ok(withBattle);
+    assert.equal(travelOnly.currentCount, 3);
+    assert.equal(withBattle.currentCount, 4);
+    assert.equal(travelOnly.travelOnlyMq, travelOnly.currentMq);
+    assert.equal(withBattle.travelOnlyMq, travelOnly.currentMq);
+    assert.equal(withBattle.currentMq >= withBattle.travelOnlyMq, true);
+    assert.equal(withBattle.idealSpeed, 7);
   });
 
   it("describes every component and hull", () => {
