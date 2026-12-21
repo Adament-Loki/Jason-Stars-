@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { withGamesLock } from "./games-lock";
 
 const PLAIN = {
   name: "File folk",
@@ -39,6 +40,7 @@ async function chooseBuiltin(page: Page, seat: number, name: string) {
 
 test("players seats, races, teams, and locked files", async ({ page, request }) => {
   test.setTimeout(180_000);
+  await withGamesLock(async () => {
   const existing = await request.get("/api/races");
   for (const race of await existing.json() as { id: string }[]) await request.delete(`/api/races/${race.id}`);
 
@@ -138,4 +140,5 @@ test("players seats, races, teams, and locked files", async ({ page, request }) 
 
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.screenshot({ path: "/opt/cursor/artifacts/launcher-players-1024.png", fullPage: true });
+  });
 });

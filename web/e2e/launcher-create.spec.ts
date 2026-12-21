@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { withGamesLock } from "./games-lock";
 
 test("create a game from the launcher and reject extra criteria", async ({ page, request }) => {
   test.setTimeout(120_000);
+  await withGamesLock(async () => {
   const games = await request.get("/api/games");
   for (const game of await games.json() as { id: string }[]) {
     await request.delete(`/api/games/${game.id}?confirm=1`);
@@ -64,7 +66,7 @@ test("create a game from the launcher and reject extra criteria", async ({ page,
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByRole("button", { name: "Create game" }).click();
   await expect(page).toHaveURL(/\/game\/.+/);
-  await expect(page.getByRole("heading", { name: "Game" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "First light" })).toBeVisible();
 
   const listed = await request.get("/api/games");
   const saved = await listed.json() as { id: string; name: string }[];
@@ -81,4 +83,5 @@ test("create a game from the launcher and reject extra criteria", async ({ page,
   await expect(page.getByText("First light · year 2400")).toBeVisible();
   await page.getByRole("button", { name: "Open..." }).click();
   await expect(page.getByRole("dialog").getByText("First light")).toBeVisible();
+  });
 });

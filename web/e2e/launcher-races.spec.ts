@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
+import { withGamesLock } from "./games-lock";
 
 const PLAIN = {
   name: "Imported folk",
@@ -41,6 +42,7 @@ async function finishWizard(page: Page) {
 
 test("race library new, import, locked edit, and delete", async ({ page, request }) => {
   test.setTimeout(180_000);
+  await withGamesLock(async () => {
   await clearLibrary(request);
   await page.addInitScript(() => {
     localStorage.removeItem("jason-stars.race");
@@ -62,8 +64,9 @@ test("race library new, import, locked edit, and delete", async ({ page, request
   await page.getByRole("button", { name: "New race" }).click();
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Library race");
   await finishWizard(page);
-  await expect(page.getByText("Library race")).toBeVisible();
-  await expect(page.getByText("Handicap")).toBeVisible();
+  const libraryRow = page.locator(".race-library-list li").filter({ hasText: "Library race" });
+  await expect(libraryRow).toBeVisible();
+  await expect(libraryRow.getByText("Handicap")).toBeVisible();
   await page.screenshot({ path: "/opt/cursor/artifacts/launcher-races-1440.png", fullPage: true });
 
   await page.locator('input[type="file"]').setInputFiles({
@@ -143,4 +146,5 @@ test("race library new, import, locked edit, and delete", async ({ page, request
 
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.screenshot({ path: "/opt/cursor/artifacts/launcher-races-1024.png", fullPage: true });
+  });
 });

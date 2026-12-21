@@ -32,7 +32,7 @@ test("launcher and admin routes reload, go back, and keep the tech editor query"
 
   await page.goto("/game/demo");
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Game" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Game not found" })).toBeVisible();
 
   await page.goto("/missing");
   await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();

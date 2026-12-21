@@ -20,8 +20,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | GL7 Game Editor | `cursor/gl-07-game-editor-55bf` | #81 | merged `372039d` |
 | GL8 race library | `cursor/gl-08-race-library-55bf` | #82 | merged `26b40bb` |
 | GL9 Players | `cursor/gl-09-players-55bf` | #83 | merged `6bc0135` |
-| GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | | open |
-| GL11 game window | `cursor/gl-11-game-window-55bf` | | pending |
+| GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | #84 | merged `ab03b9c` |
+| GL11 game window | `cursor/gl-11-game-window-55bf` | | open |
 | GL12 docs and full flow | `cursor/gl-12-docs-55bf` | | pending |
 | E0 setup and designer patch | `cursor/ge-00-setup-55bf` | | pending |
 | E1 contracts | `cursor/ge-01-contracts-55bf` | | pending |
@@ -77,3 +77,5 @@ ASSUMPTION: The race library is the `/races` screen, linked from the launcher fo
 ASSUMPTION: Players seats start with no race, so Next stays disabled until every seat has one. A locked race snapshot stays in memory only; sessionStorage keeps the public header and drops the plaintext. Random shows the Balanced axes until Create resolves the preset. Built-in races keep the default name "New race", and a repeated name gets " (2)".
 
 ASSUMPTION: The Players and Game parameters screens read victory defaults and ranges from `GET /api/game-config`, which returns `game.config.json`. Create posts the reviewed settings, seats, and diplomacy, then opens the game.
+
+ASSUMPTION: The game window links Research, Ship Designer, and Battle to `/admin?view=research`, `/admin?view=designer`, and `/admin?view=battle` so those admin screens open directly.

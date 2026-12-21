@@ -17,6 +17,7 @@ import { SandboxWindow } from "./sandbox/SandboxWindow";
 import { adminRedirect, matchRoute, navigate, splitPath, usePath } from "./router";
 import { Launcher } from "./launcher/Launcher";
 import { NewGame } from "./launcher/NewGame";
+import { GameWindow } from "./game/GameWindow";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -39,26 +40,22 @@ export function App() {
   if (route.name === "admin") {
     if (params.get("tech-editor") === "1") return <TechEditorWindow />;
     if (params.get("tech-tree") === "1") return <TechTreeWindow />;
-    return <GameApp />;
+    return <GameApp initialView={adminView(params.get("view"))} />;
   }
   if (route.name === "launcher") return <Launcher />;
   if (route.name === "races") return <RaceLibrary />;
   if (route.name === "new") return <NewGame step={route.step} />;
-  if (route.name === "game") return <RoutePlaceholder title="Game" />;
+  if (route.name === "game") return <GameWindow id={route.id} />;
   return <NotFound />;
 }
 
-function RoutePlaceholder({ title }: { title: string }) {
-  return (
-    <div className="route-page">
-      <main>
-        <p className="eyebrow">Jason Stars</p>
-        <h1>{title}</h1>
-        <p>This screen is not built yet.</p>
-        <p><a href="/" onClick={(event) => { event.preventDefault(); navigate("/"); }}>Back to the launcher</a></p>
-      </main>
-    </div>
-  );
+type AdminView = "universe" | "research" | "battle" | "lab" | "designer" | "editor" | "sandbox";
+
+function adminView(value: string | null): AdminView {
+  if (value === "research" || value === "designer" || value === "battle" || value === "editor" || value === "sandbox" || value === "lab") {
+    return value;
+  }
+  return "universe";
 }
 
 function NotFound() {
@@ -72,7 +69,7 @@ function NotFound() {
   );
 }
 
-function GameApp() {
+function GameApp({ initialView }: { initialView: AdminView }) {
   const [sizes, setSizes] = useState<Size[] | null>(null);
   const [size, setSize] = useState<SizeName>("small");
   const [seedText, setSeedText] = useState("");
@@ -87,7 +84,7 @@ function GameApp() {
   const [wizardOpen, setWizardOpen] = useState(false);
   const [eventsOpen, setEventsOpen] = useState(false);
   const [events, setEvents] = useState<RandomEventSettings>(() => defaultEventSettings());
-  const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer" | "editor" | "sandbox">("universe");
+  const [view, setView] = useState<AdminView>(initialView);
   const [battleLab, setBattleLab] = useState(false);
   const [sandboxOn, setSandboxOn] = useState(false);
 
