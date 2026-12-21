@@ -3,3 +3,5 @@ export { loadBundle, rulesVersion } from "./rules.js";
 export type { RulesBundle, RulesFile } from "./rules.js";
 export { allSeatsIn, generateTurn, NOOP_STEPS, TURN_STEPS, validateOrders } from "./turn.js";
 export type { TurnResult } from "./turn.js";
+export { estimateProduction, estimateRoute } from "./estimates.js";
+export type { ProductionEstimate, RouteEstimate } from "./estimates.js";

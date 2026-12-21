@@ -34,7 +34,7 @@ import { raceFromJson, type Race } from "../race/race.js";
 import { validate } from "../race/rules.js";
 import type { RulesBundle } from "./rules.js";
 
-export const ENGINE_VERSION = "e3";
+export const ENGINE_VERSION = "e4";
 
 const ZERO: Minerals = { ironium: 0, boranium: 0, germanium: 0 };
 const ZERO_ENV = { grav: 0, temp: 0, rad: 0 };
@@ -131,6 +131,11 @@ export function createGame(input: {
     size: input.universe.size,
     settingsHash: sha256Hex(new TextEncoder().encode(canonicalJson(input.settings))),
     slowTech: input.settings.slowTech,
+    randomEvents: {
+      schema: "randomEventSettings",
+      schemaVersion: 1,
+      rates: { ...input.settings.randomEvents.rates },
+    },
     status: "active",
     winners: [],
     seats: seats.map((seat) => ({ ...seat })),

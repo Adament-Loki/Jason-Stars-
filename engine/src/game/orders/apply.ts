@@ -107,10 +107,13 @@ function checkOp(
     case "setRepeatOrders":
       return ownedFleet(state, player, op.fleetId);
     case "splitFleet":
+      return checkSplit(state, player, op, temps);
     case "splitAll":
+      return checkSplitAll(state, player, op, temps);
     case "mergeFleets":
+      return checkMerge(state, player, op);
     case "transferCargo":
-      return err("deferred", "Fleet split, merge, and cargo transfers land with fleets.");
+      return checkTransfer(state, player, op);
     case "createDesign":
       return checkNewDesign(state, player, op.tempId, op.design, temps, rules);
     case "updateDesign":
@@ -215,6 +218,18 @@ function applyOp(ctx: TurnContext, player: PlayerState, op: OrderOp, temps: Map<
       if (fleet) fleet.repeatOrders = op.value;
       return;
     }
+    case "splitFleet":
+      applySplit(ctx, player, op, temps);
+      return;
+    case "splitAll":
+      applySplitAll(ctx, player, op, temps);
+      return;
+    case "mergeFleets":
+      applyMerge(ctx, player, op);
+      return;
+    case "transferCargo":
+      applyTransfer(ctx, player, op);
+      return;
     case "createDesign": {
       const id = `d${state.nextId.design}`;
       state.nextId.design += 1;
@@ -447,6 +462,224 @@ function designContext(player: PlayerState): DesignContext {
     ownedMtParts: [...player.mtPartsOwned],
     raceModifiers: { ...NEUTRAL_MODIFIERS },
   };
+}
+
+function checkSplit(
+  state: GameState,
+  player: PlayerState,
+  op: Extract<OrderOp, { op: "splitFleet" }>,
+  temps: ReadonlySet<string>,
+): ValidationMessage | null {
+  const owned = ownedFleet(state, player, op.fleetId);
+  if (owned) return owned;
+  if (!op.newFleetTempId.startsWith("tmp:") || temps.has(op.newFleetTempId)) return err("badTempId", "A split fleet needs a fresh tmp: id.");
+  const fleet = state.fleets.find((item) => item.id === op.fleetId);
+  if (!fleet) return err("unknownFleet", "No such fleet.");
+  let moving = 0;
+  for (const token of op.tokens) {
+    const have = fleet.tokens.find((item) => item.designId === token.designId)?.quantity ?? 0;
+    if (!Number.isInteger(token.quantity) || token.quantity <= 0 || token.quantity > have) return err("badWaypoint", "Split quantities must fit the fleet.");
+    moving += token.quantity;
+  }
+  const total = fleet.tokens.reduce((sum, token) => sum + token.quantity, 0);
+  if (moving <= 0 || moving >= total) return err("badWaypoint", "A split must leave ships in both fleets.");
+  return null;
+}
+
+function checkSplitAll(
+  state: GameState,
+  player: PlayerState,
+  op: Extract<OrderOp, { op: "splitAll" }>,
+  temps: ReadonlySet<string>,
+): ValidationMessage | null {
+  const owned = ownedFleet(state, player, op.fleetId);
+  if (owned) return owned;
+  if (!op.tempIdPrefix.startsWith("tmp:") || temps.has(op.tempIdPrefix)) return err("badTempId", "Split-all needs a fresh tmp: prefix.");
+  return null;
+}
+
+function checkMerge(state: GameState, player: PlayerState, op: Extract<OrderOp, { op: "mergeFleets" }>): ValidationMessage | null {
+  const owned = ownedFleet(state, player, op.targetFleetId);
+  if (owned) return owned;
+  const target = state.fleets.find((item) => item.id === op.targetFleetId);
+  if (!target) return err("unknownFleet", "No such fleet.");
+  for (const id of op.fleetIds) {
+    const problem = ownedFleet(state, player, id);
+    if (problem) return problem;
+    const fleet = state.fleets.find((item) => item.id === id);
+    if (!fleet || fleet.x !== target.x || fleet.y !== target.y) return err("badWaypoint", "Fleets must share a location to merge.");
+  }
+  return null;
+}
+
+function checkTransfer(state: GameState, player: PlayerState, op: Extract<OrderOp, { op: "transferCargo" }>): ValidationMessage | null {
+  const owned = ownedFleet(state, player, op.fleetId);
+  if (owned) return owned;
+  const fleet = state.fleets.find((item) => item.id === op.fleetId);
+  if (!fleet) return err("unknownFleet", "No such fleet.");
+  if (op.to.planet) {
+    const planet = state.planets.find((item) => item.id === op.to.planet);
+    if (!planet) return err("unknownPlanet", "No such planet.");
+    if (fleet.orbiting !== planet.id) return err("badWaypoint", "The fleet must be orbiting that planet.");
+  } else if (op.to.fleet) {
+    const other = state.fleets.find((item) => item.id === op.to.fleet);
+    if (!other) return err("unknownFleet", "No such fleet.");
+    if (other.x !== fleet.x || other.y !== fleet.y) return err("badWaypoint", "Fleets must share a location to transfer cargo.");
+  } else return err("missingObject", "Cargo needs a planet or a fleet.");
+  return null;
+}
+
+function applySplit(ctx: TurnContext, player: PlayerState, op: Extract<OrderOp, { op: "splitFleet" }>, temps: Map<string, string>): void {
+  const fleet = ctx.state.fleets.find((item) => item.id === op.fleetId && item.owner === player.num);
+  if (!fleet) return;
+  const id = `f${ctx.state.nextId.fleet}`;
+  ctx.state.nextId.fleet += 1;
+  temps.set(op.newFleetTempId, id);
+  const tokens = op.tokens.map((token) => {
+    const source = fleet.tokens.find((item) => item.designId === token.designId);
+    const damaged = source ? Math.min(source.damagedQuantity, token.quantity) : 0;
+    if (source) {
+      source.quantity -= token.quantity;
+      source.damagedQuantity = Math.max(0, source.damagedQuantity - damaged);
+    }
+    return { designId: token.designId, quantity: token.quantity, damagedQuantity: damaged, damagePerShip: source?.damagePerShip ?? 0 };
+  });
+  fleet.tokens = fleet.tokens.filter((token) => token.quantity > 0);
+  const share = Math.max(0, Math.min(1, op.cargoShare ?? 0));
+  const cargo = {
+    ironium: Math.trunc(fleet.cargo.ironium * share),
+    boranium: Math.trunc(fleet.cargo.boranium * share),
+    germanium: Math.trunc(fleet.cargo.germanium * share),
+    colonists: Math.trunc(fleet.cargo.colonists * share),
+  };
+  fleet.cargo.ironium -= cargo.ironium;
+  fleet.cargo.boranium -= cargo.boranium;
+  fleet.cargo.germanium -= cargo.germanium;
+  fleet.cargo.colonists -= cargo.colonists;
+  const fuel = Math.trunc(fleet.fuel * share);
+  fleet.fuel -= fuel;
+  const nums = ctx.state.fleets.filter((item) => item.owner === player.num).map((item) => item.num);
+  ctx.state.fleets.push({
+    ...fleet,
+    id,
+    num: (nums.length === 0 ? 0 : Math.max(...nums)) + 1,
+    name: fleet.name,
+    tokens,
+    cargo,
+    fuel,
+    waypoints: fleet.waypoints.map((waypoint) => ({ ...waypoint, target: { ...waypoint.target }, task: { ...waypoint.task } })),
+  });
+}
+
+function applySplitAll(ctx: TurnContext, player: PlayerState, op: Extract<OrderOp, { op: "splitAll" }>, temps: Map<string, string>): void {
+  const fleet = ctx.state.fleets.find((item) => item.id === op.fleetId && item.owner === player.num);
+  if (!fleet) return;
+  let index = 0;
+  const tokens = fleet.tokens.flatMap((token) => Array.from({ length: token.quantity }, () => ({ ...token, quantity: 1, damagedQuantity: token.damagedQuantity > 0 ? 1 : 0 })));
+  const keep = tokens.shift();
+  if (!keep) return;
+  fleet.tokens = [keep];
+  for (const token of tokens) {
+    index += 1;
+    const tempId = `${op.tempIdPrefix}${index}`;
+    applySplit(ctx, player, { op: "splitFleet", fleetId: fleet.id, tokens: [{ designId: token.designId, quantity: 1 }], newFleetTempId: tempId, cargoShare: 0 }, temps);
+  }
+}
+
+function applyMerge(ctx: TurnContext, player: PlayerState, op: Extract<OrderOp, { op: "mergeFleets" }>): void {
+  const target = ctx.state.fleets.find((item) => item.id === op.targetFleetId && item.owner === player.num);
+  if (!target) return;
+  for (const id of op.fleetIds) {
+    if (id === target.id) continue;
+    const source = ctx.state.fleets.find((item) => item.id === id && item.owner === player.num);
+    if (!source) continue;
+    for (const token of source.tokens) {
+      const existing = target.tokens.find((item) => item.designId === token.designId);
+      if (existing) {
+        existing.quantity += token.quantity;
+        existing.damagedQuantity += token.damagedQuantity;
+      } else target.tokens.push({ ...token });
+    }
+    target.cargo.ironium += source.cargo.ironium;
+    target.cargo.boranium += source.cargo.boranium;
+    target.cargo.germanium += source.cargo.germanium;
+    target.cargo.colonists += source.cargo.colonists;
+    target.fuel += source.fuel;
+    source.tokens = [];
+  }
+  ctx.state.fleets = ctx.state.fleets.filter((fleet) => fleet.tokens.some((token) => token.quantity > 0));
+}
+
+function applyTransfer(ctx: TurnContext, player: PlayerState, op: Extract<OrderOp, { op: "transferCargo" }>): void {
+  const fleet = ctx.state.fleets.find((item) => item.id === op.fleetId && item.owner === player.num);
+  if (!fleet) return;
+  if (op.to.planet) {
+    const planet = ctx.state.planets.find((item) => item.id === op.to.planet);
+    if (!planet) return;
+    movePlanetCargo(fleet, planet, op.delta);
+    return;
+  }
+  const other = ctx.state.fleets.find((item) => item.id === op.to.fleet);
+  if (!other) return;
+  moveFleetCargo(fleet, other, op.delta);
+}
+
+function movePlanetCargo(
+  fleet: { cargo: { ironium: number; boranium: number; germanium: number; colonists: number }; fuel: number },
+  planet: { owner: number | null; population: number; surface: { ironium: number; boranium: number; germanium: number } },
+  delta: { i: number; b: number; g: number; colonists: number; fuel: number },
+): void {
+  shiftAmount(fleet.cargo, "ironium", planet.surface, "ironium", delta.i);
+  shiftAmount(fleet.cargo, "boranium", planet.surface, "boranium", delta.b);
+  shiftAmount(fleet.cargo, "germanium", planet.surface, "germanium", delta.g);
+  if (delta.colonists > 0 && planet.owner !== null) {
+    const moved = Math.min(delta.colonists, Math.max(0, planet.population - 1));
+    planet.population -= moved;
+    fleet.cargo.colonists += moved;
+  } else if (delta.colonists < 0) {
+    const moved = Math.min(-delta.colonists, fleet.cargo.colonists);
+    fleet.cargo.colonists -= moved;
+    planet.population += moved;
+  }
+  fleet.fuel = Math.max(0, fleet.fuel + delta.fuel);
+}
+
+function moveFleetCargo(
+  fleet: { cargo: { ironium: number; boranium: number; germanium: number; colonists: number }; fuel: number },
+  other: { cargo: { ironium: number; boranium: number; germanium: number; colonists: number }; fuel: number },
+  delta: { i: number; b: number; g: number; colonists: number; fuel: number },
+): void {
+  shiftAmount(fleet.cargo, "ironium", other.cargo, "ironium", delta.i);
+  shiftAmount(fleet.cargo, "boranium", other.cargo, "boranium", delta.b);
+  shiftAmount(fleet.cargo, "germanium", other.cargo, "germanium", delta.g);
+  shiftAmount(fleet.cargo, "colonists", other.cargo, "colonists", delta.colonists);
+  if (delta.fuel > 0) {
+    const moved = Math.min(delta.fuel, other.fuel);
+    other.fuel -= moved;
+    fleet.fuel += moved;
+  } else if (delta.fuel < 0) {
+    const moved = Math.min(-delta.fuel, fleet.fuel);
+    fleet.fuel -= moved;
+    other.fuel += moved;
+  }
+}
+
+function shiftAmount(
+  fleet: Record<string, number>,
+  fleetKey: string,
+  other: Record<string, number>,
+  otherKey: string,
+  delta: number,
+): void {
+  if (delta > 0) {
+    const moved = Math.min(delta, other[otherKey] ?? 0);
+    other[otherKey] = (other[otherKey] ?? 0) - moved;
+    fleet[fleetKey] = (fleet[fleetKey] ?? 0) + moved;
+  } else if (delta < 0) {
+    const moved = Math.min(-delta, fleet[fleetKey] ?? 0);
+    fleet[fleetKey] = (fleet[fleetKey] ?? 0) - moved;
+    other[otherKey] = (other[otherKey] ?? 0) + moved;
+  }
 }
 
 function err(code: string, message: string): ValidationMessage {

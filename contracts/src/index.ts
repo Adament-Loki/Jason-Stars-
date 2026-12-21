@@ -368,6 +368,7 @@ export type {
   ProductionTemplate,
   QueueItem,
   Salvage,
+  TransportOp,
   SalvageIntel,
   Waypoint,
   WaypointTask,

@@ -1,7 +1,7 @@
 {
   "schema": "gameState",
   "schemaVersion": 1,
-  "engineVersion": "e3",
+  "engineVersion": "e4",
   "rulesVersion": "e85cd4313938697903302773b7fd2f385d4aba1f09f168875b129ece9992e982",
   "gameSeed": 1,
   "year": 2401,
@@ -16,6 +16,22 @@
   },
   "settingsHash": "96dc467f1e227e6d72fad41e2698557fa16242eb730e1fe2fdf28c43a32246a7",
   "slowTech": false,
+  "randomEvents": {
+    "schema": "randomEventSettings",
+    "schemaVersion": 1,
+    "rates": {
+      "asteroidField": "medium",
+      "ionicNebula": "medium",
+      "methaneCloud": "medium",
+      "wormhole": "medium",
+      "asteroidCollision": "medium",
+      "mysteryTrader": "medium",
+      "artifactDiscovery": "medium",
+      "mineralDiscovery": "medium",
+      "cometStrike": "medium",
+      "planetaryChange": "medium"
+    }
+  },
   "status": "active",
   "winners": [],
   "seats": [
@@ -50551,7 +50567,18 @@
         "colonists": 0
       },
       "fuel": 50,
-      "waypoints": [],
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-83"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
       "battlePlanId": "default",
       "repeatOrders": false,
       "heading": null,
@@ -50581,7 +50608,18 @@
         "colonists": 0
       },
       "fuel": 200,
-      "waypoints": [],
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-83"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
       "battlePlanId": "default",
       "repeatOrders": false,
       "heading": null,
@@ -50611,7 +50649,18 @@
         "colonists": 0
       },
       "fuel": 130,
-      "waypoints": [],
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-83"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
       "battlePlanId": "default",
       "repeatOrders": false,
       "heading": null,
@@ -50641,7 +50690,18 @@
         "colonists": 0
       },
       "fuel": 50,
-      "waypoints": [],
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-710"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
       "battlePlanId": "default",
       "repeatOrders": false,
       "heading": null,
@@ -50671,7 +50731,18 @@
         "colonists": 0
       },
       "fuel": 200,
-      "waypoints": [],
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-710"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
       "battlePlanId": "default",
       "repeatOrders": false,
       "heading": null,
@@ -50701,7 +50772,18 @@
         "colonists": 0
       },
       "fuel": 130,
-      "waypoints": [],
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-710"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
       "battlePlanId": "default",
       "repeatOrders": false,
       "heading": null,

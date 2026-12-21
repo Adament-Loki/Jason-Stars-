@@ -1,7 +1,7 @@
 {
   "schema": "gameState",
   "schemaVersion": 1,
-  "engineVersion": "e3",
+  "engineVersion": "e4",
   "rulesVersion": "e85cd4313938697903302773b7fd2f385d4aba1f09f168875b129ece9992e982",
   "gameSeed": 1,
   "year": 2400,
@@ -16,6 +16,22 @@
   },
   "settingsHash": "c5b63a2f723a4a7a0b1cb760dfa94988355bfb0ef68704ee6455e0880fe2789f",
   "slowTech": false,
+  "randomEvents": {
+    "schema": "randomEventSettings",
+    "schemaVersion": 1,
+    "rates": {
+      "asteroidField": "medium",
+      "ionicNebula": "medium",
+      "methaneCloud": "medium",
+      "wormhole": "medium",
+      "asteroidCollision": "medium",
+      "mysteryTrader": "medium",
+      "artifactDiscovery": "medium",
+      "mineralDiscovery": "medium",
+      "cometStrike": "medium",
+      "planetaryChange": "medium"
+    }
+  },
   "status": "active",
   "winners": [],
   "seats": [

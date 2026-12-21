@@ -4,6 +4,7 @@ import type { Hazard, ScheduledEvent, WormholePair } from "../events.js";
 import type { Size } from "../index.js";
 import type { InitialDiplomacy, Relation } from "./diplomacy.js";
 import type { GameStatus } from "./game.js";
+import type { RandomEventSettings } from "../events.js";
 import type { ResearchState } from "./research-state.js";
 import type { RaceSnapshot, Seat } from "./seat.js";
 
@@ -232,6 +233,8 @@ export type GameState = {
   settingsHash: string;
   /** Copied from settings at creation so a turn can price research without the settings document. */
   slowTech: boolean;
+  /** Copied from settings at creation so colonization can roll artifacts without the settings document. */
+  randomEvents: RandomEventSettings;
   status: GameStatus;
   winners: number[];
   seats: Seat[];

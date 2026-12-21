@@ -16,6 +16,22 @@
   },
   "settingsHash": "abc",
   "slowTech": false,
+  "randomEvents": {
+    "schema": "randomEventSettings",
+    "schemaVersion": 1,
+    "rates": {
+      "asteroidField": "medium",
+      "ionicNebula": "medium",
+      "methaneCloud": "medium",
+      "wormhole": "medium",
+      "asteroidCollision": "medium",
+      "mysteryTrader": "medium",
+      "artifactDiscovery": "medium",
+      "mineralDiscovery": "medium",
+      "cometStrike": "medium",
+      "planetaryChange": "medium"
+    }
+  },
   "status": "active",
   "winners": [],
   "seats": [
