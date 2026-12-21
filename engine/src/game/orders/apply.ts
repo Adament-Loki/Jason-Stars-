@@ -98,8 +98,21 @@ function checkOp(
       return checkItems(state, player, op.template.items, temps, false);
     case "deleteQueueTemplate":
       return player.productionTemplates.some((item) => item.id === op.id) ? null : err("unknownTemplate", "No such production template.");
-    case "setWaypoints":
-      return ownedFleet(state, player, op.fleetId) ?? (op.waypoints.length > 0 ? null : err("badWaypoint", "A fleet needs at least one waypoint."));
+    case "setWaypoints": {
+      const owned = ownedFleet(state, player, op.fleetId);
+      if (owned) return owned;
+      if (op.waypoints.length === 0) return err("badWaypoint", "A fleet needs at least one waypoint.");
+      for (const waypoint of op.waypoints) {
+        if (waypoint.target.kind === "mysteryTrader" && !(state.mysteryTrader?.traders.length)) {
+          return err("badWaypoint", "No Mystery Trader is in this game.");
+        }
+        if (waypoint.target.kind === "wormhole") {
+          const wormholeId = waypoint.target.id;
+          if (!state.wormholes.some((pair) => pair.id === wormholeId)) return err("badWaypoint", "No such wormhole.");
+        }
+      }
+      return null;
+    }
     case "setFleetName":
       return ownedFleet(state, player, op.fleetId) ?? (op.name.trim().length > 0 && op.name.length <= 32 ? null : err("badWaypoint", "Fleet name must be 1 to 32 characters."));
     case "setFleetBattlePlan":
@@ -133,8 +146,12 @@ function checkOp(
       return checkRelation(state, player, op.playerNum, op.relation);
     case "sendMessage":
       return checkMessage(state, player, op.toPlayer, op.text, rules.gameConfig.economy.messageMax);
-    case "setMinefieldDetonate":
-      return err("deferred", "Minefield detonation lands with fleets.");
+    case "setMinefieldDetonate": {
+      const field = state.minefields.find((item) => item.id === op.minefieldId);
+      if (!field) return err("missingObject", "No such minefield.");
+      if (field.owner !== player.num) return err("notOwner", "That minefield is not yours.");
+      return null;
+    }
     case "resign":
       return op.confirm === true ? null : err("resignUnconfirmed", "Resign needs confirmation.");
     default:
@@ -278,6 +295,11 @@ function applyOp(ctx: TurnContext, player: PlayerState, op: OrderOp, temps: Map<
     case "sendMessage":
       ctx.messages.push({ from: player.num, to: op.toPlayer, text: op.text });
       return;
+    case "setMinefieldDetonate": {
+      const field = state.minefields.find((item) => item.id === op.minefieldId);
+      if (field && field.owner === player.num) field.detonating = op.value;
+      return;
+    }
     case "resign":
       player.status = "dead";
       emit(ctx, "playerResigned", "all", { playerNum: player.num });

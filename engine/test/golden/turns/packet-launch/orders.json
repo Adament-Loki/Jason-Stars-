@@ -1,0 +1,34 @@
+{
+  "1": {
+    "schema": "turnOrders",
+    "schemaVersion": 1,
+    "gameId": "g1",
+    "year": 2400,
+    "playerNum": 1,
+    "expectedStateVersion": 0,
+    "ops": [
+      {
+        "op": "setQueue",
+        "planetId": "planet-83",
+        "items": [
+          {
+            "kind": "packet",
+            "mix": "ironium",
+            "quantity": 80
+          }
+        ]
+      }
+    ],
+    "submitted": true
+  },
+  "2": {
+    "schema": "turnOrders",
+    "schemaVersion": 1,
+    "gameId": "g1",
+    "year": 2400,
+    "playerNum": 2,
+    "expectedStateVersion": 0,
+    "ops": [],
+    "submitted": true
+  }
+}

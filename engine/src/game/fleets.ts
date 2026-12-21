@@ -200,6 +200,26 @@ export function waypointPoint(state: GameState, fleet: FleetState, waypoint: Way
     const other = fleetById(state, waypoint.target.id);
     return other ? { x: other.x, y: other.y } : null;
   }
+  if (waypoint.target.kind === "wormhole") {
+    const wormholeId = waypoint.target.id;
+    const end = waypoint.target.end;
+    const pair = state.wormholes.find((item) => item.id === wormholeId);
+    if (!pair) return null;
+    return end === "b" ? { x: pair.b.x, y: pair.b.y } : { x: pair.a.x, y: pair.a.y };
+  }
+  if (waypoint.target.kind === "mysteryTrader") {
+    const traders = state.mysteryTrader?.traders ?? [];
+    let best: { x: number; y: number } | null = null;
+    let bestDist = Number.POSITIVE_INFINITY;
+    for (const trader of traders) {
+      const dist = boardDistance(fleet.x, fleet.y, trader.x, trader.y, state.size.x, state.size.y);
+      if (dist < bestDist) {
+        best = { x: trader.x, y: trader.y };
+        bestDist = dist;
+      }
+    }
+    return best;
+  }
   return null;
 }
 

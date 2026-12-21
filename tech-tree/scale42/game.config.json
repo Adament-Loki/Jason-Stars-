@@ -91,5 +91,69 @@
     "wmInvasionAttackBonus": 2,
     "ilInvasionDefendBonus": 2,
     "ilBombKillFactor": 0.5
+  },
+  "space": {
+    "minefield": {
+      "standard": { "safeWarp": 4, "perLyChance": 0.003, "minDamage": 500, "damagePerEngine": 100, "minDamageRam": 600, "damagePerEngineRam": 125, "sweepFactor": 1, "minDecay": 10, "canDetonate": true },
+      "heavy": { "safeWarp": 6, "perLyChance": 0.01, "minDamage": 2000, "damagePerEngine": 500, "minDamageRam": 2500, "damagePerEngineRam": 600, "sweepFactor": 1, "minDecay": 10, "canDetonate": false },
+      "speedTrap": { "safeWarp": 5, "perLyChance": 0.035, "minDamage": 0, "damagePerEngine": 0, "minDamageRam": 0, "damagePerEngineRam": 0, "sweepFactor": 0.333333343, "minDecay": 2, "canDetonate": false },
+      "baseDecay": 0.02,
+      "planetDecay": 0.04,
+      "sdPlanetDecay": 0.01,
+      "detonateDecay": 0.25,
+      "sdDecayFactor": 0.5,
+      "maxDecay": 0.5,
+      "amLayFactor": 1.5,
+      "moveLayFactor": 0.5
+    },
+    "packet": {
+      "decayRate": { "1": 0.1, "2": 0.25, "3": 0.5 },
+      "maxOverwarp": 3,
+      "minDecay": 10,
+      "damageDivisor": 160
+    },
+    "stargate": { "maxRangeFactor": 5, "maxHullMassFactor": 5 },
+    "salvage": { "decayRate": 0.1, "decayMin": 10 },
+    "wormhole": {
+      "jiggleDistance": 10,
+      "jumpChance": {
+        "rockSolid": 0,
+        "stable": 0.005,
+        "mostlyStable": 0.02,
+        "average": 0.04,
+        "slightlyVolatile": 0.03,
+        "volatile": 0.06,
+        "extremelyVolatile": 0.04
+      },
+      "yearsToDegrade": {
+        "rockSolid": 10,
+        "stable": 5,
+        "mostlyStable": 5,
+        "average": 5,
+        "slightlyVolatile": 5,
+        "volatile": 5,
+        "extremelyVolatile": 0
+      }
+    },
+    "terraform": { "click": 2, "atCostFactor": 0.7, "ilCostFactor": 0.5, "atRangeBonus": 6 },
+    "alchemyMineralsEach": 1,
+    "ilEnvChance": 0.05,
+    "mysteryTrader": {
+      "minWarp": 7,
+      "maxWarp": 13,
+      "requestedBoonKt": 5000,
+      "chanceCourseChange": 25,
+      "chanceSpeedUpOnly": 3,
+      "chanceAgain": 2,
+      "chanceMaxTechGetsPart": 5,
+      "techBoon": [
+        { "techLevels": 79, "rewards": [{ "mineralsGiven": 5000, "reward": 6 }, { "mineralsGiven": 6200, "reward": 7 }, { "mineralsGiven": 7400, "reward": 8 }, { "mineralsGiven": 8600, "reward": 9 }, { "mineralsGiven": 9800, "reward": 10 }] },
+        { "techLevels": 95, "rewards": [{ "mineralsGiven": 5000, "reward": 5 }, { "mineralsGiven": 6200, "reward": 6 }, { "mineralsGiven": 7400, "reward": 7 }, { "mineralsGiven": 8600, "reward": 8 }, { "mineralsGiven": 9800, "reward": 9 }] },
+        { "techLevels": 111, "rewards": [{ "mineralsGiven": 5000, "reward": 4 }, { "mineralsGiven": 6200, "reward": 5 }, { "mineralsGiven": 7400, "reward": 6 }, { "mineralsGiven": 8600, "reward": 7 }, { "mineralsGiven": 9800, "reward": 8 }] },
+        { "techLevels": 127, "rewards": [{ "mineralsGiven": 5000, "reward": 3 }, { "mineralsGiven": 6200, "reward": 4 }, { "mineralsGiven": 7400, "reward": 5 }, { "mineralsGiven": 8600, "reward": 6 }, { "mineralsGiven": 9800, "reward": 7 }] },
+        { "techLevels": 143, "rewards": [{ "mineralsGiven": 5000, "reward": 2 }, { "mineralsGiven": 6200, "reward": 2 }, { "mineralsGiven": 7400, "reward": 2 }, { "mineralsGiven": 8600, "reward": 2 }, { "mineralsGiven": 9800, "reward": 2 }] },
+        { "techLevels": 144, "rewards": [{ "mineralsGiven": 5000, "reward": 1 }, { "mineralsGiven": 6200, "reward": 1 }, { "mineralsGiven": 7400, "reward": 1 }, { "mineralsGiven": 8600, "reward": 1 }, { "mineralsGiven": 9800, "reward": 1 }] }
+      ]
+    }
   }
 }

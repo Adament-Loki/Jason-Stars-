@@ -14,6 +14,11 @@ import {
 import { buildsInstallations, defenseCostFactor, factoryGermanium, raceNumber } from "../race-rules.js";
 import { emit, type TurnContext } from "../context.js";
 import { designById, designCostOf, dockCapacity, hullMass, spawnFleet } from "../fleets.js";
+import { NEUTRAL_MODIFIERS } from "../../design/availability.js";
+import { designValidity, validateDesignFull } from "../../design/validate.js";
+import { lrtsOf, prtOf, canAlchemy } from "../race-rules.js";
+import { launchPacket } from "./packets.js";
+import { alchemyOnce, autoTerraformTarget, terraformCost, terraformOnce } from "./terraform.js";
 
 type Funds = Cost & { ironium: number };
 
@@ -101,8 +106,19 @@ function buildItem(
   let quantity = auto ? cap : Math.min(item.quantity, cap);
   if (!auto && item.quantity > cap) quantity = cap;
   if (quantity <= 0) return { stop: false, built: 0, partial: false };
-  if (item.kind === "ship") {
-    const dock = dockCapacity(ctx, planet);
+    const terraform = autoTerraformTarget(item);
+    if (terraform || item.kind === "alchemy" || item.kind === "autoAlchemy" || item.kind === "packet" || item.kind === "autoPackets") {
+      return buildSpecial(ctx, player, planet, item, funds);
+    }
+    if (item.kind === "ship" || item.kind === "starbase") {
+      const design = designById(ctx.state, item.designId);
+      if (!design || !designLegal(ctx, player, design)) {
+        emit(ctx, "productionBlocked", [player.num], { planetId: planet.id, designId: item.designId, reason: "tech" });
+        return { keep: item, stop: true, built: 0, partial: false };
+      }
+    }
+    if (item.kind === "ship") {
+      const dock = dockCapacity(ctx, planet);
     const mass = hullMass(ctx, item.designId);
     if (dock === 0 || (dock > 0 && mass > dock)) {
       emit(ctx, "productionBlocked", [player.num], { planetId: planet.id, designId: item.designId, reason: "dock" });
@@ -206,6 +222,8 @@ function buildCap(player: PlayerState, planet: PlanetState, item: QueueItem, max
   if (item.kind === "scanner") return planet.scanner ? 0 : 1;
   if (item.kind === "starbase") return 1;
   if (item.kind === "ship") return item.quantity;
+  if (item.kind === "terraform" || item.kind === "alchemy" || item.kind === "packet") return item.quantity;
+  if (item.kind === "autoMaxTerraform" || item.kind === "autoMinTerraform" || item.kind === "autoAlchemy" || item.kind === "autoPackets") return 50;
   return 0;
 }
 
@@ -223,15 +241,107 @@ function itemCost(ctx: TurnContext, player: PlayerState, item: QueueItem, econom
 }
 
 function supported(kind: QueueItem["kind"]): boolean {
-  return kind === "mines" || kind === "factories" || kind === "defenses" || kind === "scanner" || kind === "autoMines" || kind === "autoFactories" || kind === "autoDefenses" || kind === "ship" || kind === "starbase";
+  return (
+    kind === "mines" ||
+    kind === "factories" ||
+    kind === "defenses" ||
+    kind === "scanner" ||
+    kind === "autoMines" ||
+    kind === "autoFactories" ||
+    kind === "autoDefenses" ||
+    kind === "ship" ||
+    kind === "starbase" ||
+    kind === "terraform" ||
+    kind === "autoMaxTerraform" ||
+    kind === "autoMinTerraform" ||
+    kind === "alchemy" ||
+    kind === "autoAlchemy" ||
+    kind === "packet" ||
+    kind === "autoPackets"
+  );
 }
 
 function installationKind(kind: QueueItem["kind"]): boolean {
-  return supported(kind);
+  return kind === "mines" || kind === "factories" || kind === "defenses" || kind === "scanner" || kind === "autoMines" || kind === "autoFactories" || kind === "autoDefenses";
+}
+
+function buildSpecial(
+  ctx: TurnContext,
+  player: PlayerState,
+  planet: PlanetState,
+  item: QueueItem,
+  funds: Funds,
+): { keep?: QueueItem; partialItem?: QueueItem; stop: boolean; built: number; partial: boolean } {
+  const terraform = autoTerraformTarget(item);
+  if (terraform) {
+    const cost = terraformCost(ctx, player);
+    let built = 0;
+    const limit = terraform === "once" ? item.quantity : 50;
+    const towardIdeal = terraform !== "min";
+    while (built < limit && funds.resources >= cost) {
+      if (!terraformOnce(ctx, player, planet, towardIdeal)) break;
+      funds.resources -= cost;
+      built += 1;
+    }
+    if (terraform === "once" && built < item.quantity) return { keep: withProgress(item, item.quantity - built, item.allocated ?? { resources: 0, ironium: 0, boranium: 0, germanium: 0 }), stop: true, built, partial: built > 0 };
+    if (terraform !== "once") return { keep: item, stop: false, built, partial: false };
+    return { stop: false, built, partial: false };
+  }
+  if (item.kind === "alchemy" || item.kind === "autoAlchemy") {
+    if (!canAlchemy(player)) {
+      emit(ctx, "orderSkipped", [player.num], { planetId: planet.id, code: "alchemy" });
+      return { stop: false, built: 0, partial: false };
+    }
+    const limit = item.kind === "autoAlchemy" ? 50 : item.quantity;
+    let built = 0;
+    while (built < limit && alchemyOnce(ctx, player, planet, funds)) built += 1;
+    if (item.kind === "autoAlchemy") return { keep: item, stop: false, built, partial: false };
+    if (built < item.quantity) return { keep: withProgress(item, item.quantity - built, item.allocated ?? { resources: 0, ironium: 0, boranium: 0, germanium: 0 }), stop: true, built, partial: built > 0 };
+    return { stop: false, built, partial: false };
+  }
+  if (item.kind === "packet" || item.kind === "autoPackets") {
+    planet.surface.ironium = funds.ironium;
+    planet.surface.boranium = funds.boranium;
+    planet.surface.germanium = funds.germanium;
+    if (item.kind === "packet") {
+      const launched = launchPacket(ctx, planet, player.num, item.mix, item.quantity);
+      funds.ironium = planet.surface.ironium;
+      funds.boranium = planet.surface.boranium;
+      funds.germanium = planet.surface.germanium;
+      if (!launched) return { keep: item, stop: true, built: 0, partial: false };
+      return { stop: false, built: 1, partial: false };
+    }
+    let built = 0;
+    while (built < 20 && launchPacket(ctx, planet, player.num, "mixed", 100)) built += 1;
+    funds.ironium = planet.surface.ironium;
+    funds.boranium = planet.surface.boranium;
+    funds.germanium = planet.surface.germanium;
+    return { keep: item, stop: built === 0, built, partial: false };
+  }
+  return { keep: item, stop: true, built: 0, partial: false };
+}
+
+function designLegal(ctx: TurnContext, player: PlayerState, design: NonNullable<ReturnType<typeof designById>>): boolean {
+  const messages = validateDesignFull(
+    design,
+    ctx.rules.registry,
+    {
+      techLevels: { ...player.research.level },
+      prt: prtOf(player),
+      lrts: lrtsOf(player),
+      ownedMtParts: [...player.mtPartsOwned],
+      raceModifiers: { ...NEUTRAL_MODIFIERS },
+    },
+    ctx.rules.designConfig,
+  );
+  return designValidity(messages).valid;
 }
 
 function withProgress(item: QueueItem, quantity: number, allocated: Cost): QueueItem {
-  return { ...item, quantity, allocated } as QueueItem;
+  const next = { ...item, quantity } as QueueItem;
+  if (allocated.resources + allocated.ironium + allocated.boranium + allocated.germanium > 0) next.allocated = { ...allocated };
+  else delete next.allocated;
+  return next;
 }
 
 function withoutAllocated(item: QueueItem): QueueItem {

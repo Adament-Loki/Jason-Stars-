@@ -43,6 +43,59 @@ export function canAlchemy(player: PlayerState): boolean {
   return lrtsOf(player).includes("MineralAlchemy");
 }
 
+export function advancedMinefields(player: PlayerState): boolean {
+  return lrtsOf(player).includes("AdvancedMinefields") && prtOf(player) !== "WM";
+}
+
+export function mineSafeWarpBonus(player: PlayerState): number {
+  return prtOf(player) === "WM" ? 1 : 0;
+}
+
+export function canLayMineKind(player: PlayerState, kind: "standard" | "heavy" | "speedTrap"): boolean {
+  if (kind === "standard") return true;
+  if (prtOf(player) === "WM") return false;
+  if (kind === "speedTrap" && prtOf(player) === "IL") return true;
+  return advancedMinefields(player);
+}
+
+export function canDetonateMines(player: PlayerState): boolean {
+  return advancedMinefields(player);
+}
+
+export function mineLayFactor(player: PlayerState): number {
+  return advancedMinefields(player) ? 1.5 : 1;
+}
+
+export function sdMineDecay(player: PlayerState): boolean {
+  return advancedMinefields(player);
+}
+
+export function terraformCostFactor(player: PlayerState, atCostFactor: number, ilCostFactor: number): number {
+  let factor = lrtsOf(player).includes("AdvancedTerraforming") || prtOf(player) === "IL" || prtOf(player) === "JoAT" ? atCostFactor : 1;
+  if (prtOf(player) === "IL") factor *= ilCostFactor;
+  return factor;
+}
+
+export function terraformRangeBonus(player: PlayerState, atRangeBonus: number): number {
+  return lrtsOf(player).includes("AdvancedTerraforming") || prtOf(player) === "IL" || prtOf(player) === "JoAT" ? atRangeBonus : 0;
+}
+
+export function canGateCargo(player: PlayerState): boolean {
+  return prtOf(player) === "JoAT";
+}
+
+export function shipsVanishInVoid(player: PlayerState): boolean {
+  return prtOf(player) !== "JoAT";
+}
+
+export function ilEnvironmentRoll(player: PlayerState): boolean {
+  return prtOf(player) === "IL";
+}
+
+export function orbitalTerraformAnyWorld(player: PlayerState): boolean {
+  return prtOf(player) === "IL";
+}
+
 export function generalizedResearch(player: PlayerState): boolean {
   return lrtsOf(player).includes("GeneralizedResearch");
 }

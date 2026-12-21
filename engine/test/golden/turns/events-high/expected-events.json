@@ -1,0 +1,26 @@
+[
+  {
+    "seq": 1,
+    "year": 2410,
+    "type": "hazardDetected",
+    "audience": [
+      2
+    ],
+    "payload": {
+      "hazardId": "hazard-14",
+      "text": "Scanners at Celbe detect methaneCloud, 70 ly across, near (855, 246)."
+    }
+  },
+  {
+    "seq": 2,
+    "year": 2410,
+    "type": "wormholeDetected",
+    "audience": [
+      2
+    ],
+    "payload": {
+      "wormholeId": "wormhole-4",
+      "text": "Scanners at Celbe detect a wormhole mouth near (766, 42)."
+    }
+  }
+]

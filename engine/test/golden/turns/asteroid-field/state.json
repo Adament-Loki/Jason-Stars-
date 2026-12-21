@@ -1,8 +1,8 @@
 {
   "schema": "gameState",
   "schemaVersion": 1,
-  "engineVersion": "e5",
-  "rulesVersion": "d567a42e9e1a6099d1b25c4d52105c04c5308e5d0a156ba3975fad0c71303617",
+  "engineVersion": "e6",
+  "rulesVersion": "3b3e65730aff07ac926bbe175e0f7f1442c600a64bb5c8246efc379684776586",
   "gameSeed": 1,
   "year": 2400,
   "stateVersion": 0,
@@ -50935,7 +50935,10 @@
   "salvage": [],
   "battles": [],
   "wormholes": [],
-  "mysteryTrader": null,
+  "mysteryTrader": {
+    "traders": [],
+    "nextNum": 1
+  },
   "hazards": [
     {
       "id": "h-test",
