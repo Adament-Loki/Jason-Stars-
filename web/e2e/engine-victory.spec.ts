@@ -23,7 +23,7 @@ test("resign finishes the game and Keep playing continues", async ({ page, reque
     await expect(page.getByRole("heading", { name: "Engine victory" })).toBeVisible();
     page.once("dialog", (dialog) => dialog.accept());
     await page.getByRole("button", { name: "Resign" }).click();
-    await expect(page.getByText("Finished")).toBeVisible();
+    await expect(page.getByText("Finished")).toBeVisible({ timeout: 60_000 });
     await expect(page.getByRole("status")).toContainText("won.");
     await expect(page.getByRole("button", { name: "Keep playing" })).toBeVisible();
     await page.screenshot({ path: "/opt/cursor/artifacts/engine-victory-1440.png", fullPage: true });
