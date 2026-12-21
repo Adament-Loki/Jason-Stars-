@@ -1,4 +1,4 @@
-import type { GameEvent, PlayerView, Size } from "@jason-stars/contracts";
+import type { GameEvent, OrderOp, PlayerView, Size, ValidationMessage } from "@jason-stars/contracts";
 
 export type TurnStatus = {
   year: number;
@@ -61,6 +61,37 @@ export class GameSession {
     const response = await fetch(`/api/games/${this.id}/unsubmit`, { method: "POST" });
     if (!response.ok) throw new Error("Could not unsubmit the turn.");
     return response.json() as Promise<TurnStatus>;
+  }
+
+  async appendOps(ops: OrderOp[]): Promise<{ draftVersion: number; accepted: number[]; rejected: { index: number; messages: ValidationMessage[] }[] }> {
+    const response = await fetch(`/api/games/${this.id}/orders/ops`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ops }),
+    });
+    const body = await response.json() as {
+      draftVersion?: number;
+      accepted?: number[];
+      rejected?: { index: number; messages: ValidationMessage[] }[];
+      message?: string;
+      problems?: { message: string }[];
+    };
+    if (!response.ok) throw new Error(body.message ?? body.problems?.[0]?.message ?? "Could not save those orders.");
+    return {
+      draftVersion: body.draftVersion ?? 0,
+      accepted: body.accepted ?? [],
+      rejected: body.rejected ?? [],
+    };
+  }
+
+  async estimateProduction(planetId: string): Promise<{ years: number; blocked: boolean; reason: string | null }> {
+    const response = await fetch(`/api/games/${this.id}/estimates/production`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ planetId }),
+    });
+    if (!response.ok) throw new Error("Could not estimate production.");
+    return response.json() as Promise<{ years: number; blocked: boolean; reason: string | null }>;
   }
 }
 

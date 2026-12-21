@@ -55,7 +55,7 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  grid-template-columns: minmax(0, 1fr) minmax(22rem, 28rem);
 }
 
 .game-window-side {
@@ -106,6 +106,118 @@
 .game-relations td {
   text-align: left;
   padding: 4px 6px 4px 0;
+}
+
+.game-window-caps {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.game-window-research,
+.game-window-overlay {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.game-planets {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.game-planets button {
+  width: 100%;
+  text-align: left;
+}
+
+.planet-panel h2,
+.planet-panel h3 {
+  margin: 0 0 8px;
+}
+
+.planet-stats {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+
+.planet-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.planet-stats dt,
+.planet-stats dd {
+  margin: 0;
+}
+
+.planet-eta,
+.planet-error {
+  margin: 0 0 8px;
+}
+
+.planet-error {
+  color: var(--danger-ink);
+}
+
+.planet-check {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.planet-add select,
+.planet-templates input {
+  min-width: 0;
+  width: 100%;
+}
+
+.planet-check input,
+.planet-queue input,
+.planet-add input,
+.planet-templates input {
+  width: auto;
+}
+
+.planet-queue input[type="number"],
+.planet-add input[type="number"] {
+  width: 4.5rem;
+}
+
+.planet-queue,
+.planet-templates ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.planet-queue li,
+.planet-templates li,
+.planet-add,
+.planet-templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.planet-add,
+.planet-templates {
+  margin-bottom: 12px;
+}
+
+.planet-add label,
+.planet-templates label {
+  display: grid;
+  gap: 4px;
 }
 
 @media (max-width: 900px) {

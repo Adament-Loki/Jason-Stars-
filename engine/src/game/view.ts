@@ -15,8 +15,12 @@ import type {
   Salvage,
   ShipDesign,
 } from "@jason-stars/contracts";
+import { NEUTRAL_MODIFIERS } from "../design/availability.js";
 import { designCap } from "../design/caps.js";
+import { computeDesignSpec } from "../design/spec.js";
 import { planetHabitability, type HabitabilityInput } from "../race/hab.js";
+import { planetMaxPopulation, resourcesPerYear } from "./formulas/economy.js";
+import { lrtsOf, prtOf } from "./race-rules.js";
 import type { RulesBundle } from "./rules.js";
 
 export type ViewOptions = {
@@ -126,7 +130,7 @@ export function projectView(state: GameState, seatNum: number, rules: RulesBundl
       ? { applied: options.draft.applied, draftVersion: options.draft.draftVersion, submitted: options.draft.submitted }
       : { applied: false, draftVersion: 0, submitted: false },
   };
-  if (options.includeDerived) view.derived = derivedOf(view, player);
+  if (options.includeDerived) view.derived = derivedOf(view, player, state, rules);
   return view;
 }
 
@@ -402,13 +406,62 @@ function designSlots(state: GameState, rules: RulesBundle, seatNum: number, cons
   };
 }
 
-function derivedOf(view: PlayerView, player: GameState["players"][number]): Record<string, unknown> {
+function derivedOf(
+  view: PlayerView,
+  player: GameState["players"][number],
+  state: GameState,
+  rules: RulesBundle,
+): Record<string, unknown> {
   const hab: Record<string, number> = {};
+  const planets: Record<string, { resources: number; maxPop: number }> = {};
   for (const planet of view.planets) {
-    if (planet.owned) hab[planet.id] = planetHabitability(raceHab(player), [planet.env.grav, planet.env.temp, planet.env.rad]);
-    else if (planet.intel?.habForMe !== undefined) hab[planet.id] = planet.intel.habForMe;
+    if (planet.owned) {
+      hab[planet.id] = planetHabitability(raceHab(player), [planet.env.grav, planet.env.temp, planet.env.rad]);
+      const stored = state.planets.find((item) => item.id === planet.id);
+      if (stored) {
+        const maxPop = planetMaxPopulation(player, stored, starbasePop(state, player, stored, rules), rules.gameConfig.economy);
+        planets[planet.id] = {
+          maxPop,
+          resources: resourcesPerYear(player, stored, maxPop, rules.gameConfig.economy),
+        };
+      }
+    } else if (planet.intel?.habForMe !== undefined) hab[planet.id] = planet.intel.habForMe;
   }
-  return { habForMe: hab };
+  return {
+    habForMe: hab,
+    planets,
+    productionTemplates: player.productionTemplates.map((template) => ({
+      id: template.id,
+      name: template.name,
+      items: template.items.map((item) => ({ ...item })),
+    })),
+    nextConstructionUnlock: nextConstructionUnlock(player.research.level.construction),
+  };
+}
+
+function starbasePop(
+  state: GameState,
+  player: GameState["players"][number],
+  planet: GameState["planets"][number],
+  rules: RulesBundle,
+): number {
+  if (!planet.starbase) return 0;
+  const design = state.designs.find((item) => item.id === planet.starbase?.designId);
+  if (!design) return 0;
+  return computeDesignSpec(design, rules.registry, {
+    techLevels: { ...player.research.level },
+    prt: prtOf(player),
+    lrts: lrtsOf(player),
+    ownedMtParts: [...player.mtPartsOwned],
+    raceModifiers: { ...NEUTRAL_MODIFIERS },
+  }, rules.designConfig).utility.maxPopulation;
+}
+
+function nextConstructionUnlock(level: number): number | null {
+  for (const step of [10, 14, 18, 22, 26, 30, 34, 38, 42]) {
+    if (step > level) return step;
+  }
+  return null;
 }
 
 function raceHab(player: GameState["players"][number]): HabitabilityInput {

@@ -2,10 +2,25 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import type { GameEvent, GameState, PlayerView, StoredBattle } from "@jason-stars/contracts";
 import { estimateProduction, estimateRoute, type RulesBundle } from "@jason-stars/engine/game";
 import type { GameStore } from "./db/store.js";
+import {
+  designHulls,
+  designList,
+  designParts,
+  designPreview,
+  designSession,
+  designUpgrade,
+  focusResearch,
+  mutateDesign,
+  researchDocument,
+  researchPart,
+  researchTree,
+  saveResearch,
+} from "./game-catalog.js";
 import { sendJson } from "./http.js";
 import {
   TurnError,
   appendOps,
+  draftState,
   ensureGameState,
   eventsForView,
   humanSeat,
@@ -22,7 +37,7 @@ import {
 
 const MAX_GAME_BODY = 2 * 1024 * 1024;
 
-const TURN_PATH = /^\/api\/games\/([^/]+)\/(view|orders|orders\/ops|orders\/validate|submit|unsubmit|status|messages|scores|keep-playing|estimates\/route|estimates\/production|battles\/([^/]+))$/;
+const TURN_PATH = /^\/api\/games\/([^/]+)\/(view|orders|orders\/ops|orders\/validate|submit|unsubmit|status|messages|scores|keep-playing|estimates\/route|estimates\/production|battles\/([^/]+)|research(?:\/.*)?|designs(?:\/.*)?)$/;
 
 export async function handleGameTurns(
   request: IncomingMessage,
@@ -149,7 +164,17 @@ export async function handleGameTurns(
     if (action === "estimates/production" && request.method === "POST") {
       const body = await readJson(request, response);
       if (body === undefined) return true;
-      sendJson(response, 200, productionEstimate(state, seat, body, rules));
+      sendJson(response, 200, productionEstimate(draftState(store, id, state, seat, rules), seat, body, rules));
+      return true;
+    }
+
+    if (action === "research" || action.startsWith("research/")) {
+      await handleGameResearch(request, response, action, url, store, id, state, seat, rules);
+      return true;
+    }
+
+    if (action === "designs" || action.startsWith("designs/")) {
+      await handleGameDesigns(request, response, action, url, store, id, state, seat, rules);
       return true;
     }
 
@@ -157,11 +182,127 @@ export async function handleGameTurns(
     return true;
   } catch (error) {
     if (error instanceof TurnError) {
-      sendJson(response, error.status, { problems: [{ path: error.path, message: error.message }] });
+      sendJson(response, error.status, {
+        message: error.message,
+        problems: [{ path: error.path, message: error.message }],
+      });
       return true;
     }
     throw error;
   }
+}
+
+async function handleGameResearch(
+  request: IncomingMessage,
+  response: ServerResponse,
+  action: string,
+  url: URL,
+  store: GameStore,
+  gameId: string,
+  state: GameState,
+  seat: number,
+  rules: RulesBundle,
+): Promise<void> {
+  if (action === "research" && request.method === "GET") {
+    sendJson(response, 200, researchDocument(store, gameId, state, seat, rules));
+    return;
+  }
+  if (action === "research" && request.method === "PUT") {
+    const body = await readJson(request, response);
+    if (body === undefined) return;
+    sendJson(response, 200, saveResearch(store, gameId, state, seat, rules, body));
+    return;
+  }
+  if (action === "research/tree" && request.method === "GET") {
+    sendJson(response, 200, researchTree(store, gameId, state, seat, rules, url.searchParams));
+    return;
+  }
+  if (action.startsWith("research/parts/") && request.method === "GET") {
+    const partId = decodeURIComponent(action.slice("research/parts/".length));
+    sendJson(response, 200, researchPart(store, gameId, state, seat, rules, partId));
+    return;
+  }
+  if (action === "research/focus" && request.method === "POST") {
+    const body = await readJson(request, response);
+    if (body === undefined) return;
+    sendJson(response, 200, focusResearch(store, gameId, state, seat, rules, body));
+    return;
+  }
+  sendJson(response, 405, { message: "Method not allowed.", problems: [{ path: "method", message: "Method not allowed." }] });
+}
+
+async function handleGameDesigns(
+  request: IncomingMessage,
+  response: ServerResponse,
+  action: string,
+  url: URL,
+  store: GameStore,
+  gameId: string,
+  state: GameState,
+  seat: number,
+  rules: RulesBundle,
+): Promise<void> {
+  const route = action.slice("designs".length) || "/";
+  if (route === "/session" && request.method === "GET") {
+    sendJson(response, 200, designSession(store, gameId, state, seat, rules));
+    return;
+  }
+  if (route === "/hulls" && request.method === "GET") {
+    sendJson(response, 200, { hulls: designHulls(store, gameId, state, seat, rules) });
+    return;
+  }
+  if (route === "/parts" && request.method === "GET") {
+    const hullId = url.searchParams.get("hullId") ?? "";
+    const slotText = url.searchParams.get("slotIndex");
+    const slotIndex = slotText === null || slotText === "" ? null : Number(slotText);
+    sendJson(response, 200, {
+      parts: designParts(store, gameId, state, seat, rules, hullId, slotIndex !== null && Number.isInteger(slotIndex) ? slotIndex : null, url.searchParams.get("showLocked") === "1"),
+    });
+    return;
+  }
+  if (route === "/" && request.method === "GET") {
+    const kind = url.searchParams.get("kind");
+    sendJson(response, 200, { designs: designList(store, gameId, state, seat, rules, kind === "ship" || kind === "starbase" ? kind : undefined) });
+    return;
+  }
+  if (route === "/preview" && request.method === "POST") {
+    const body = await readJson(request, response);
+    if (body === undefined) return;
+    sendJson(response, 200, designPreview(store, gameId, state, seat, rules, body));
+    return;
+  }
+  if (route === "/upgrade" && request.method === "POST") {
+    const body = await readJson(request, response);
+    if (body === undefined) return;
+    sendJson(response, 200, { cost: designUpgrade(store, gameId, state, seat, rules, body) });
+    return;
+  }
+  if (route === "/" && request.method === "POST") {
+    const body = await readJson(request, response);
+    if (body === undefined) return;
+    sendJson(response, 201, mutateDesign(store, gameId, state, seat, rules, "create", undefined, body, false));
+    return;
+  }
+  const copy = route.match(/^\/([^/]+)\/copy$/);
+  if (copy && request.method === "POST") {
+    const body = await readJson(request, response);
+    if (body === undefined) return;
+    sendJson(response, 201, mutateDesign(store, gameId, state, seat, rules, "copy", decodeURIComponent(copy[1] ?? ""), body, false));
+    return;
+  }
+  const one = route.match(/^\/([^/]+)$/);
+  if (one && request.method === "PUT") {
+    const body = await readJson(request, response);
+    if (body === undefined) return;
+    sendJson(response, 200, mutateDesign(store, gameId, state, seat, rules, "update", decodeURIComponent(one[1] ?? ""), body, false));
+    return;
+  }
+  if (one && request.method === "DELETE") {
+    mutateDesign(store, gameId, state, seat, rules, "delete", decodeURIComponent(one[1] ?? ""), {}, url.searchParams.get("confirm") === "destroy");
+    sendJson(response, 200, { ok: true });
+    return;
+  }
+  sendJson(response, 404, { message: "Not found.", problems: [{ path: "designs", message: "Not found." }] });
 }
 
 function routeEstimate(state: GameState, seat: number, body: unknown, rules: RulesBundle) {
