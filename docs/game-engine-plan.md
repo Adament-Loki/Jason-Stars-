@@ -25,7 +25,7 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | GL12 docs and full flow | `cursor/gl-12-docs-55bf` | #86 | merged `98466ac` |
 | E0 setup and designer patch | `cursor/ge-00-setup-55bf` | #87 | merged `ac19311` |
 | E1 contracts | `cursor/ge-01-contracts-55bf` | #88 | merged `9a77ac8` |
-| E2 create game | `cursor/ge-02-create-game-55bf` | | open |
+| E2 create game | `cursor/ge-02-create-game-55bf` | #89 | open |
 | E3 turn economy | `cursor/ge-03-turn-economy-55bf` | | pending |
 | E4 fleets | `cursor/ge-04-fleets-55bf` | | pending |
 | E5 combat | `cursor/ge-05-combat-55bf` | | pending |
