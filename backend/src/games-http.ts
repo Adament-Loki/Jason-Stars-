@@ -16,9 +16,10 @@ import { raceFromJson, racePublicSummary, raceToJson, validate, type Race } from
 import type { Universe } from "@jason-stars/contracts";
 import type { GameStore, StoredGame, StoredRace } from "./db/store.js";
 import { sendJson } from "./http.js";
+import { exportPlay, restorePlay, validatePlay } from "./game-play.js";
 import { ensureGameState, persistOpening, rulesForGame } from "./turn-service.js";
 
-const MAX_GAME_BODY = 2 * 1024 * 1024;
+const MAX_GAME_BODY = 32 * 1024 * 1024;
 export async function handleGames(
   request: IncomingMessage,
   response: ServerResponse,
@@ -119,7 +120,7 @@ export async function handleGames(
         sendJson(response, 404, { problems: [{ path: "id", message: "Game not found." }] });
         return true;
       }
-      sendJson(response, 200, exportDocument(game));
+      sendJson(response, 200, exportDocument(game, store));
       return true;
     }
   }
@@ -192,7 +193,20 @@ function importGame(
   if (!isRecord(body) || body.schema !== "jason-stars.game" || body.version !== 1) {
     return { ok: false, problems: [{ path: "schema", message: "Import needs a jason-stars.game version 1 document." }] };
   }
-  return persistGame(body.settings, body.seats, body.initialDiplomacy, store, config, rules, body.universe);
+  const created = persistGame(body.settings, body.seats, body.initialDiplomacy, store, config, rules, body.universe);
+  if (!created.ok || body.play === undefined) return created;
+  const checked = validatePlay(body.play);
+  if (!checked.ok) {
+    store.deleteGame(created.id);
+    return { ok: false, problems: [{ path: "play", message: checked.message }] };
+  }
+  try {
+    restorePlay(store, created.id, checked.play);
+  } catch (error) {
+    store.deleteGame(created.id);
+    return { ok: false, problems: [{ path: "play", message: error instanceof Error ? error.message : "Could not restore the played game." }] };
+  }
+  return created;
 }
 
 function persistGame(
@@ -389,7 +403,8 @@ function gameDocument(game: StoredGame, full: boolean) {
   };
 }
 
-function exportDocument(game: StoredGame) {
+function exportDocument(game: StoredGame, store: GameStore) {
+  const play = exportPlay(store, game.id);
   return {
     schema: "jason-stars.game",
     version: 1,
@@ -397,6 +412,7 @@ function exportDocument(game: StoredGame) {
     seats: game.seats.map((seat) => seatDocument(seat, true)),
     initialDiplomacy: JSON.parse(game.diplomacyJson) as unknown,
     universe: JSON.parse(game.universeJson) as unknown,
+    ...(play ? { play } : {}),
   };
 }
 
