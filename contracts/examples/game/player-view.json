@@ -1,0 +1,93 @@
+{
+  "schema": "playerView",
+  "schemaVersion": 1,
+  "gameId": "g1",
+  "year": 2400,
+  "stateVersion": 1,
+  "rulesVersion": "scale42",
+  "me": {
+    "num": 1,
+    "race": { "name": "Humanoids" },
+    "raceSpec": {},
+    "research": {
+      "level": { "energy": 0, "weapons": 0, "propulsion": 0, "construction": 0, "electronics": 0, "biotechnology": 0, "miniaturization": 0, "planetary": 0 },
+      "progress": { "energy": 0, "weapons": 0, "propulsion": 0, "construction": 0, "electronics": 0, "biotechnology": 0, "miniaturization": 0, "planetary": 0 },
+      "budgetPct": 15,
+      "allocation": { "energy": 15, "weapons": 15, "propulsion": 15, "construction": 15, "electronics": 10, "biotechnology": 10, "miniaturization": 10, "planetary": 10 },
+      "locks": { "energy": false, "weapons": false, "propulsion": false, "construction": false, "electronics": false, "biotechnology": false, "miniaturization": false, "planetary": false },
+      "grPrimary": "energy",
+      "lastPool": 0,
+      "lastShares": { "energy": 0, "weapons": 0, "propulsion": 0, "construction": 0, "electronics": 0, "biotechnology": 0, "miniaturization": 0, "planetary": 0 },
+      "lastTurnAllocation": { "energy": 0, "weapons": 0, "propulsion": 0, "construction": 0, "electronics": 0, "biotechnology": 0, "miniaturization": 0, "planetary": 0 },
+      "treasury": 0
+    },
+    "relations": { "2": "enemy" },
+    "battlePlans": [
+      { "schemaVersion": 1, "id": "default", "name": "Default", "targets": [{ "class": "any" }], "tactic": "maximizeDamageRatio", "attackWho": "enemies" }
+    ],
+    "designSlots": { "ship": [1, 12], "starbase": [0, 4] },
+    "stats": { "score": 0, "rank": 1 }
+  },
+  "players": [
+    { "num": 1, "name": "Jason", "raceName": "Humanoids", "color": "#8eb6ff", "status": "active", "score": 0 }
+  ],
+  "planets": [
+    {
+      "id": "planet-1",
+      "name": "Home",
+      "x": 100,
+      "y": 100,
+      "homeworld": true,
+      "owner": 1,
+      "env": { "grav": 0, "temp": 0, "rad": 0 },
+      "baseEnv": { "grav": 0, "temp": 0, "rad": 0 },
+      "conc": { "ironium": 50, "boranium": 50, "germanium": 50 },
+      "surface": { "ironium": 100, "boranium": 100, "germanium": 100 },
+      "population": 45000,
+      "factories": 10,
+      "mines": 10,
+      "defenses": 0,
+      "scanner": false,
+      "starbase": null,
+      "queue": [{ "kind": "autoFactories", "quantity": 10 }],
+      "leftoverToResearch": false,
+      "packetTarget": null,
+      "routeTarget": null,
+      "terraformedDelta": { "grav": 0, "temp": 0, "rad": 0 },
+      "bombedThisYear": false,
+      "settledYear": 2400,
+      "owned": true
+    },
+    { "id": "planet-2", "name": "Far", "x": 200, "y": 180, "owned": false, "intel": null }
+  ],
+  "fleets": [
+    {
+      "id": "f1",
+      "owner": 1,
+      "name": "Scout",
+      "num": 1,
+      "x": 100,
+      "y": 100,
+      "orbiting": "planet-1",
+      "tokens": [{ "designId": "d1", "quantity": 1, "damagedQuantity": 0, "damagePerShip": 0 }],
+      "cargo": { "ironium": 0, "boranium": 0, "germanium": 0, "colonists": 0 },
+      "fuel": 50,
+      "waypoints": [{ "target": { "kind": "planet", "id": "planet-1" }, "warp": 0, "task": { "kind": "none" } }],
+      "battlePlanId": "default",
+      "repeatOrders": false,
+      "heading": null,
+      "age": 0,
+      "idleTurns": 0,
+      "owned": true
+    }
+  ],
+  "designs": { "own": [], "intel": [] },
+  "minefields": [],
+  "wormholes": [],
+  "packets": [],
+  "salvage": [],
+  "mysteryTraders": [],
+  "messages": [],
+  "battles": [],
+  "draft": { "applied": false, "draftVersion": 0, "submitted": false }
+}

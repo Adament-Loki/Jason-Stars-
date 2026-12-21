@@ -349,6 +349,33 @@ export { PERSONA_AXES, PERSONA_PRESETS, RESEARCH_FIELDS, personaFor } from "./ga
 export type { InitialDiplomacy, InitialRelation, Relation } from "./game/diplomacy.js";
 export { buildInitialDiplomacy } from "./game/diplomacy.js";
 export type { GameStatus, GameSummary } from "./game/game.js";
+export type { ResearchField, ResearchState } from "./game/research-state.js";
+export { RESEARCH_STATE_FIELDS } from "./game/research-state.js";
+export type {
+  DesignIntel,
+  FleetIntel,
+  FleetState,
+  GameState,
+  Minefield,
+  MineralPacket,
+  MysteryTrader,
+  MysteryTraderState,
+  PacketIntel,
+  PlanetIntel,
+  PlanetState,
+  PlayerIntel,
+  PlayerState,
+  ProductionTemplate,
+  QueueItem,
+  Salvage,
+  SalvageIntel,
+  Waypoint,
+  WaypointTask,
+  WaypointTarget,
+} from "./game/state.js";
+export type { OrderOp, OrderOpKind, TurnOrders } from "./game/orders.js";
+export { ORDER_OPS } from "./game/orders.js";
+export type { GameEvent, PlayerView, ValidationMessage } from "./game/view.js";
 export type { RaceMeta, RaceSnapshot, RaceSource, Seat, SeatKind } from "./game/seat.js";
 export { ALLIANCE_LABELS, TEAM_LABELS } from "./game/seat.js";
 export type {
