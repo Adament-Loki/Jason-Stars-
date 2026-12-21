@@ -373,8 +373,8 @@ export type {
   WaypointTask,
   WaypointTarget,
 } from "./game/state.js";
-export type { OrderOp, OrderOpKind, TurnOrders } from "./game/orders.js";
-export { ORDER_OPS } from "./game/orders.js";
+export type { OrderErrorCode, OrderOp, OrderOpKind, TurnOrders } from "./game/orders.js";
+export { ORDER_ERROR_CODES, ORDER_OPS } from "./game/orders.js";
 export type { GameEvent, PlayerView, ValidationMessage } from "./game/view.js";
 export type { RaceMeta, RaceSnapshot, RaceSource, Seat, SeatKind } from "./game/seat.js";
 export { ALLIANCE_LABELS, TEAM_LABELS } from "./game/seat.js";
@@ -382,7 +382,9 @@ export type {
   Density,
   FieldProblem,
   GameConfig,
+  GameEconomy,
   GameSettings,
+  MineralCost,
   PlayerPositions,
   Range,
 } from "./game/settings.js";

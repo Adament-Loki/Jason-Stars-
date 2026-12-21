@@ -1,0 +1,15 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "production",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "planetId": "planet-83",
+      "resources": 45,
+      "research": 23
+    }
+  }
+]

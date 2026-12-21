@@ -6,7 +6,9 @@ import {
   PLAYER_POSITIONS,
   type FieldProblem,
   type GameConfig,
+  type GameEconomy,
   type GameSettings,
+  type MineralCost,
   type Range,
 } from "./settings.js";
 import { ALLIANCE_LABELS, TEAM_LABELS, type Seat } from "./seat.js";
@@ -23,12 +25,13 @@ export function parseGameConfig(input: unknown): { ok: true; value: GameConfig }
   const densityFactors = namedNumbers(input.densityFactors, DENSITIES, "densityFactors", problems);
   const positionFactors = namedNumbers(input.positionFactors, PLAYER_POSITIONS, "positionFactors", problems);
   const start = parseStart(input.start, problems);
-  if (problems.length > 0 || nameMax === undefined || !homeworldCaps || !densityFactors || !positionFactors || !start) {
+  const economy = parseEconomy(input.economy, problems);
+  if (problems.length > 0 || nameMax === undefined || !homeworldCaps || !densityFactors || !positionFactors || !start || !economy) {
     return { ok: false, problems };
   }
   return {
     ok: true,
-    value: { ...(input as GameConfig), start },
+    value: { ...(input as GameConfig), start, economy },
   };
 }
 
@@ -224,6 +227,112 @@ function inRange(value: unknown, range: Range): boolean {
 
 function axis(value: unknown): boolean {
   return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 100;
+}
+
+function parseEconomy(value: unknown, problems: FieldProblem[]): GameEconomy | undefined {
+  if (!isRecord(value)) {
+    problems.push({ path: "economy", message: "Economy values must be an object." });
+    return undefined;
+  }
+  const mineralDecayFactor = positiveInt(value.mineralDecayFactor, "economy.mineralDecayFactor", problems);
+  const minMineralConcentration = positiveInt(value.minMineralConcentration, "economy.minMineralConcentration", problems);
+  const homeworldConcFloor = nonNegativeInt(value.homeworldConcFloor, "economy.homeworldConcFloor", problems);
+  const overcrowdResourcePenalty = nonNegativeNumber(value.overcrowdResourcePenalty, "economy.overcrowdResourcePenalty", problems);
+  const overcrowdResourceMax = nonNegativeNumber(value.overcrowdResourceMax, "economy.overcrowdResourceMax", problems);
+  const overcrowdDieoffRate = nonNegativeNumber(value.overcrowdDieoffRate, "economy.overcrowdDieoffRate", problems);
+  const overcrowdDieoffRateMax = nonNegativeNumber(value.overcrowdDieoffRateMax, "economy.overcrowdDieoffRateMax", problems);
+  const baseMaxPopulation = positiveInt(value.baseMaxPopulation, "economy.baseMaxPopulation", problems);
+  const factoryGermanium = nonNegativeInt(value.factoryGermanium, "economy.factoryGermanium", problems);
+  const factoryGermaniumGe = nonNegativeInt(value.factoryGermaniumGe, "economy.factoryGermaniumGe", problems);
+  const defenseCost = parseCost(value.defenseCost, "economy.defenseCost", problems);
+  const scannerCost = parseCost(value.scannerCost, "economy.scannerCost", problems);
+  const alchemyResources = positiveInt(value.alchemyResources, "economy.alchemyResources", problems);
+  const terraformResources = positiveInt(value.terraformResources, "economy.terraformResources", problems);
+  const ilDefenseCostFactor = positiveNumber(value.ilDefenseCostFactor, "economy.ilDefenseCostFactor", problems);
+  const ilWeaponsCostFactor = positiveNumber(value.ilWeaponsCostFactor, "economy.ilWeaponsCostFactor", problems);
+  const ilStarbaseGrowthBonus = nonNegativeNumber(value.ilStarbaseGrowthBonus, "economy.ilStarbaseGrowthBonus", problems);
+  const arHabFloor = nonNegativeInt(value.arHabFloor, "economy.arHabFloor", problems);
+  const maxOps = positiveInt(value.maxOps, "economy.maxOps", problems);
+  const messageMax = positiveInt(value.messageMax, "economy.messageMax", problems);
+  const defensesPerHab = positiveInt(value.defensesPerHab, "economy.defensesPerHab", problems);
+  const defensesMin = nonNegativeInt(value.defensesMin, "economy.defensesMin", problems);
+  const defensesMax = positiveInt(value.defensesMax, "economy.defensesMax", problems);
+  const autoDefenseColonists = positiveInt(value.autoDefenseColonists, "economy.autoDefenseColonists", problems);
+  const scorePopPerPoint = positiveInt(value.scorePopPerPoint, "economy.scorePopPerPoint", problems);
+  const scorePopCap = positiveInt(value.scorePopCap, "economy.scorePopCap", problems);
+  const scoreStarbase = nonNegativeInt(value.scoreStarbase, "economy.scoreStarbase", problems);
+  const scoreResourcesPerPoint = positiveInt(value.scoreResourcesPerPoint, "economy.scoreResourcesPerPoint", problems);
+  const scoreEscortPower = nonNegativeInt(value.scoreEscortPower, "economy.scoreEscortPower", problems);
+  const scoreCapitalPower = positiveInt(value.scoreCapitalPower, "economy.scoreCapitalPower", problems);
+  const scoreTechScaleNum = positiveInt(value.scoreTechScaleNum, "economy.scoreTechScaleNum", problems);
+  const scoreTechScaleDen = positiveInt(value.scoreTechScaleDen, "economy.scoreTechScaleDen", problems);
+  if (
+    mineralDecayFactor === undefined || minMineralConcentration === undefined || homeworldConcFloor === undefined
+    || overcrowdResourcePenalty === undefined || overcrowdResourceMax === undefined || overcrowdDieoffRate === undefined
+    || overcrowdDieoffRateMax === undefined || baseMaxPopulation === undefined || factoryGermanium === undefined
+    || factoryGermaniumGe === undefined || !defenseCost || !scannerCost || alchemyResources === undefined
+    || terraformResources === undefined || ilDefenseCostFactor === undefined || ilWeaponsCostFactor === undefined
+    || ilStarbaseGrowthBonus === undefined || arHabFloor === undefined || maxOps === undefined || messageMax === undefined
+    || defensesPerHab === undefined || defensesMin === undefined || defensesMax === undefined
+    || autoDefenseColonists === undefined || scorePopPerPoint === undefined || scorePopCap === undefined
+    || scoreStarbase === undefined || scoreResourcesPerPoint === undefined || scoreEscortPower === undefined
+    || scoreCapitalPower === undefined || scoreTechScaleNum === undefined || scoreTechScaleDen === undefined
+  ) return undefined;
+  return {
+    mineralDecayFactor,
+    minMineralConcentration,
+    homeworldConcFloor,
+    overcrowdResourcePenalty,
+    overcrowdResourceMax,
+    overcrowdDieoffRate,
+    overcrowdDieoffRateMax,
+    baseMaxPopulation,
+    factoryGermanium,
+    factoryGermaniumGe,
+    defenseCost,
+    scannerCost,
+    alchemyResources,
+    terraformResources,
+    ilDefenseCostFactor,
+    ilWeaponsCostFactor,
+    ilStarbaseGrowthBonus,
+    arHabFloor,
+    maxOps,
+    messageMax,
+    defensesPerHab,
+    defensesMin,
+    defensesMax,
+    autoDefenseColonists,
+    scorePopPerPoint,
+    scorePopCap,
+    scoreStarbase,
+    scoreResourcesPerPoint,
+    scoreEscortPower,
+    scoreCapitalPower,
+    scoreTechScaleNum,
+    scoreTechScaleDen,
+  };
+}
+
+function parseCost(value: unknown, path: string, problems: FieldProblem[]): MineralCost | undefined {
+  if (!isRecord(value)) {
+    problems.push({ path, message: "Cost must be an object." });
+    return undefined;
+  }
+  const ironium = nonNegativeInt(value.ironium, `${path}.ironium`, problems);
+  const boranium = nonNegativeInt(value.boranium, `${path}.boranium`, problems);
+  const germanium = nonNegativeInt(value.germanium, `${path}.germanium`, problems);
+  const resources = nonNegativeInt(value.resources, `${path}.resources`, problems);
+  if (ironium === undefined || boranium === undefined || germanium === undefined || resources === undefined) return undefined;
+  return { ironium, boranium, germanium, resources };
+}
+
+function nonNegativeNumber(value: unknown, path: string, problems: FieldProblem[]): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    problems.push({ path, message: "Expected a non-negative number." });
+    return undefined;
+  }
+  return value;
 }
 
 function parseStart(value: unknown, problems: FieldProblem[]): GameConfig["start"] | undefined {

@@ -3,7 +3,7 @@
   "$id": "game-state.schema.json",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "schemaVersion", "engineVersion", "rulesVersion", "gameSeed", "year", "stateVersion", "size", "settingsHash", "status", "winners", "seats", "initialDiplomacy", "players", "planets", "fleets", "designs", "minefields", "packets", "salvage", "wormholes", "mysteryTrader", "hazards", "scheduledEvents", "nextId"],
+  "required": ["schema", "schemaVersion", "engineVersion", "rulesVersion", "gameSeed", "year", "stateVersion", "size", "settingsHash", "slowTech", "status", "winners", "seats", "initialDiplomacy", "players", "planets", "fleets", "designs", "minefields", "packets", "salvage", "wormholes", "mysteryTrader", "hazards", "scheduledEvents", "nextId"],
   "properties": {
     "schema": { "const": "gameState" },
     "schemaVersion": { "const": 1 },
@@ -14,6 +14,7 @@
     "stateVersion": { "type": "integer" },
     "size": { "$ref": "game-defs.schema.json#/$defs/size" },
     "settingsHash": { "type": "string" },
+    "slowTech": { "type": "boolean" },
     "status": { "enum": ["setup", "active", "finished"] },
     "winners": { "type": "array", "items": { "type": "integer" } },
     "seats": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/seat" } },

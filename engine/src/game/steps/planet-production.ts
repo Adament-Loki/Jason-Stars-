@@ -1,0 +1,251 @@
+import type { PlanetState, PlayerState, QueueItem } from "@jason-stars/contracts";
+import {
+  allocatePartial,
+  defenseCap,
+  maxInstallations,
+  nextPopulation,
+  planetHab,
+  planetMaxPopulation,
+  researchShare,
+  resourcesPerYear,
+  scaleCost,
+  type Cost,
+} from "../formulas/economy.js";
+import { buildsInstallations, defenseCostFactor, factoryGermanium, raceNumber } from "../race-rules.js";
+import { emit, type TurnContext } from "../context.js";
+
+type Funds = Cost & { ironium: number };
+
+/** Step 15. Resources, the research split, and the production queue. */
+export function planetProduction(ctx: TurnContext): void {
+  const economy = ctx.rules.gameConfig.economy;
+  for (const player of ctx.state.players) ctx.researchPool.set(player.num, 0);
+  const planets = [...ctx.state.planets].sort((left, right) => left.id.localeCompare(right.id));
+  for (const planet of planets) {
+    if (planet.owner === null || planet.population <= 0) continue;
+    const player = ctx.state.players.find((item) => item.num === planet.owner);
+    if (!player || player.status !== "active") continue;
+    const spec = planet.starbase ? ctx.specs.get(planet.starbase.designId) : undefined;
+    const maxPop = planetMaxPopulation(player, planet, spec?.utility.maxPopulation ?? 0, economy);
+    const resources = resourcesPerYear(player, planet, maxPop, economy);
+    const reserved = planet.leftoverToResearch ? 0 : researchShare(resources, player.research.budgetPct);
+    let available = resources - reserved;
+    const funds: Funds = {
+      resources: available,
+      ironium: planet.surface.ironium,
+      boranium: planet.surface.boranium,
+      germanium: planet.surface.germanium,
+    };
+    const built = runQueue(ctx, player, planet, funds, maxPop);
+    planet.surface = { ironium: funds.ironium, boranium: funds.boranium, germanium: funds.germanium };
+    planet.queue = built.queue;
+    const leftover = funds.resources;
+    const toResearch = reserved + leftover;
+    ctx.researchPool.set(player.num, (ctx.researchPool.get(player.num) ?? 0) + toResearch);
+    if (built.changed) {
+      emit(ctx, "production", [player.num], { planetId: planet.id, resources, research: toResearch });
+    }
+  }
+}
+
+function runQueue(
+  ctx: TurnContext,
+  player: PlayerState,
+  planet: PlanetState,
+  funds: Funds,
+  maxPop: number,
+): { queue: QueueItem[]; changed: boolean } {
+  const queue = planet.queue.map((item) => {
+    const copy = { ...item };
+    if (item.allocated) copy.allocated = { ...item.allocated };
+    else delete copy.allocated;
+    return copy;
+  });
+  let changed = false;
+  const next: QueueItem[] = [];
+  for (let index = 0; index < queue.length; index += 1) {
+    const item = queue[index];
+    if (!item) continue;
+    if (!buildsInstallations(player) && installationKind(item.kind)) {
+      emit(ctx, "orderSkipped", [player.num], { planetId: planet.id, code: "arInstallations" });
+      continue;
+    }
+    if (!supported(item.kind)) {
+      next.push(item, ...queue.slice(index + 1));
+      break;
+    }
+    const outcome = buildItem(ctx, player, planet, item, funds, maxPop);
+    changed = changed || outcome.built > 0 || outcome.partial;
+    if (outcome.partialItem) next.push(outcome.partialItem);
+    if (outcome.keep) next.push(outcome.keep);
+    if (outcome.stop) {
+      next.push(...queue.slice(index + 1));
+      break;
+    }
+  }
+  return { queue: next, changed };
+}
+
+function buildItem(
+  ctx: TurnContext,
+  player: PlayerState,
+  planet: PlanetState,
+  item: QueueItem,
+  funds: Funds,
+  maxPop: number,
+): { keep?: QueueItem; partialItem?: QueueItem; stop: boolean; built: number; partial: boolean } {
+  const economy = ctx.rules.gameConfig.economy;
+  const auto = item.kind.startsWith("auto");
+  const cap = buildCap(player, planet, item, maxPop, economy);
+  let quantity = auto ? cap : Math.min(item.quantity, cap);
+  if (!auto && item.quantity > cap) quantity = cap;
+  if (quantity <= 0) return { stop: false, built: 0, partial: false };
+  const cost = itemCost(player, item, economy);
+  let paid: Cost = item.allocated ? { ...item.allocated } : { resources: 0, ironium: 0, boranium: 0, germanium: 0 };
+  let built = 0;
+  while (quantity > 0) {
+    const have = addCost(funds, paid);
+    const affordable = divideCost(have, cost);
+    if (affordable > 0) {
+      const n = Math.min(quantity, affordable);
+      const spent = scaleCost(cost, n);
+      funds.resources = have.resources - spent.resources;
+      funds.ironium = have.ironium - spent.ironium;
+      funds.boranium = have.boranium - spent.boranium;
+      funds.germanium = have.germanium - spent.germanium;
+      paid = { resources: 0, ironium: 0, boranium: 0, germanium: 0 };
+      built += n;
+      quantity -= n;
+      applyBuilt(planet, item.kind, n);
+      continue;
+    }
+    if (auto && mineralShort(cost, have)) {
+      return { keep: item, stop: false, built, partial: false };
+    }
+    paid = allocatePartial(cost, have);
+    subtractCost(funds, paid);
+    break;
+  }
+  if (quantity <= 0) {
+    if (auto) return { keep: withoutAllocated(item), stop: false, built, partial: false };
+    return { stop: false, built, partial: false };
+  }
+  if (auto) {
+    const concrete = concreteOf(item.kind);
+    if (concrete && paid.resources + paid.ironium + paid.boranium + paid.germanium > 0) {
+      return {
+        partialItem: { kind: concrete, quantity: 1, allocated: paid },
+        keep: item,
+        stop: true,
+        built,
+        partial: true,
+      };
+    }
+    return { keep: item, stop: true, built, partial: false };
+  }
+  return {
+    keep: withProgress(item, Math.max(1, item.quantity - built), paid),
+    stop: true,
+    built,
+    partial: true,
+  };
+}
+
+function applyBuilt(planet: PlanetState, kind: QueueItem["kind"], count: number): void {
+  if (kind === "mines" || kind === "autoMines") planet.mines += count;
+  else if (kind === "factories" || kind === "autoFactories") planet.factories += count;
+  else if (kind === "defenses" || kind === "autoDefenses") planet.defenses += count;
+  else if (kind === "scanner") planet.scanner = true;
+}
+
+function buildCap(player: PlayerState, planet: PlanetState, item: QueueItem, maxPop: number, economy: TurnContext["rules"]["gameConfig"]["economy"]): number {
+  const hab = planetHab(player, planet);
+  const future = Math.min(maxPop, Math.max(planet.population, nextPopulation(player, planet, maxPop, economy)));
+  if (item.kind === "autoMines") {
+    const cap = Math.max(1, Math.min(Math.trunc((maxPop * raceNumber(player, "mop", 10)) / 10000), maxInstallations(raceNumber(player, "mop", 10), future)));
+    return Math.max(0, cap - planet.mines);
+  }
+  if (item.kind === "mines") return Math.max(0, Math.trunc((maxPop * raceNumber(player, "mop", 10)) / 10000) - planet.mines);
+  if (item.kind === "autoFactories") {
+    const cap = Math.max(1, Math.min(Math.trunc((maxPop * raceNumber(player, "fop", 10)) / 10000), maxInstallations(raceNumber(player, "fop", 10), future)));
+    return Math.max(0, cap - planet.factories);
+  }
+  if (item.kind === "factories") return Math.max(0, Math.trunc((maxPop * raceNumber(player, "fop", 10)) / 10000) - planet.factories);
+  if (item.kind === "autoDefenses") {
+    const cap = Math.min(defenseCap(hab, economy), Math.trunc((future + economy.autoDefenseColonists - 1) / economy.autoDefenseColonists));
+    return Math.max(0, cap - planet.defenses);
+  }
+  if (item.kind === "defenses") return Math.max(0, defenseCap(hab, economy) - planet.defenses);
+  if (item.kind === "scanner") return planet.scanner ? 0 : 1;
+  return 0;
+}
+
+function itemCost(player: PlayerState, item: QueueItem, economy: TurnContext["rules"]["gameConfig"]["economy"]): Cost {
+  if (item.kind === "mines" || item.kind === "autoMines") {
+    return { resources: raceNumber(player, "mcost", 5), ironium: 0, boranium: 0, germanium: 0 };
+  }
+  if (item.kind === "factories" || item.kind === "autoFactories") {
+    return { resources: raceNumber(player, "fcost", 10), ironium: 0, boranium: 0, germanium: factoryGermanium(player, economy) };
+  }
+  if (item.kind === "defenses" || item.kind === "autoDefenses") return scaleCost(economy.defenseCost, defenseCostFactor(player, economy));
+  if (item.kind === "scanner") return { ...economy.scannerCost };
+  return { resources: 0, ironium: 0, boranium: 0, germanium: 0 };
+}
+
+function supported(kind: QueueItem["kind"]): boolean {
+  return kind === "mines" || kind === "factories" || kind === "defenses" || kind === "scanner" || kind === "autoMines" || kind === "autoFactories" || kind === "autoDefenses";
+}
+
+function installationKind(kind: QueueItem["kind"]): boolean {
+  return supported(kind);
+}
+
+function withProgress(item: QueueItem, quantity: number, allocated: Cost): QueueItem {
+  return { ...item, quantity, allocated } as QueueItem;
+}
+
+function withoutAllocated(item: QueueItem): QueueItem {
+  const copy = { ...item };
+  delete copy.allocated;
+  return copy;
+}
+
+function concreteOf(kind: QueueItem["kind"]): "mines" | "factories" | "defenses" | null {
+  if (kind === "autoMines") return "mines";
+  if (kind === "autoFactories") return "factories";
+  if (kind === "autoDefenses") return "defenses";
+  return null;
+}
+
+function addCost(funds: Funds, paid: Cost): Cost {
+  return {
+    resources: funds.resources + paid.resources,
+    ironium: funds.ironium + paid.ironium,
+    boranium: funds.boranium + paid.boranium,
+    germanium: funds.germanium + paid.germanium,
+  };
+}
+
+function addCostInto(funds: Funds, paid: Cost): void {
+  funds.resources += paid.resources;
+  funds.ironium += paid.ironium;
+  funds.boranium += paid.boranium;
+  funds.germanium += paid.germanium;
+}
+
+function subtractCost(funds: Funds, cost: Cost): void {
+  funds.resources -= cost.resources;
+  funds.ironium -= cost.ironium;
+  funds.boranium -= cost.boranium;
+  funds.germanium -= cost.germanium;
+}
+
+function divideCost(have: Cost, cost: Cost): number {
+  const part = (need: number, got: number) => (need > 0 ? Math.trunc(got / need) : Number.POSITIVE_INFINITY);
+  const n = Math.min(part(cost.resources, have.resources), part(cost.ironium, have.ironium), part(cost.boranium, have.boranium), part(cost.germanium, have.germanium));
+  return Number.isFinite(n) ? Math.max(0, n) : 0;
+}
+
+function mineralShort(cost: Cost, have: Cost): boolean {
+  return (cost.ironium > 0 && have.ironium < cost.ironium) || (cost.boranium > 0 && have.boranium < cost.boranium) || (cost.germanium > 0 && have.germanium < cost.germanium);
+}

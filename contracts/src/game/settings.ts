@@ -54,12 +54,51 @@ export type GameStart = {
   secondPlanetPrt: string[];
 };
 
+export type MineralCost = { ironium: number; boranium: number; germanium: number; resources: number };
+
+/** Turn-economy constants. Mining, production, growth, and score read these. */
+export type GameEconomy = {
+  mineralDecayFactor: number;
+  minMineralConcentration: number;
+  homeworldConcFloor: number;
+  overcrowdResourcePenalty: number;
+  overcrowdResourceMax: number;
+  overcrowdDieoffRate: number;
+  overcrowdDieoffRateMax: number;
+  baseMaxPopulation: number;
+  factoryGermanium: number;
+  factoryGermaniumGe: number;
+  defenseCost: MineralCost;
+  scannerCost: MineralCost;
+  alchemyResources: number;
+  terraformResources: number;
+  ilDefenseCostFactor: number;
+  ilWeaponsCostFactor: number;
+  ilStarbaseGrowthBonus: number;
+  arHabFloor: number;
+  maxOps: number;
+  messageMax: number;
+  defensesPerHab: number;
+  defensesMin: number;
+  defensesMax: number;
+  autoDefenseColonists: number;
+  scorePopPerPoint: number;
+  scorePopCap: number;
+  scoreStarbase: number;
+  scoreResourcesPerPoint: number;
+  scoreEscortPower: number;
+  scoreCapitalPower: number;
+  scoreTechScaleNum: number;
+  scoreTechScaleDen: number;
+};
+
 export type GameConfig = {
   schema: "gameConfig";
   schemaVersion: 1;
   nameMax: number;
   startYear: number;
   start: GameStart;
+  economy: GameEconomy;
   homeworldCaps: Record<SizeName, number>;
   densityFactors: Record<Density, number>;
   positionFactors: Record<PlayerPositions, number>;
