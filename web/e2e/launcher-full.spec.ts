@@ -79,10 +79,9 @@ test("full launcher flow from an empty database through Continue", async ({ page
     await page.getByRole("button", { name: "Create game" }).click();
     await expect(page).toHaveURL(/\/game\/.+/);
     await expect(page.getByRole("heading", { name: "Full flow" })).toBeVisible();
-    await expect(page.getByText("Turn generation is not available yet")).toBeVisible();
-    await expect(page.getByRole("region", { name: "Players" }).getByText("Wizard folk")).toBeVisible();
-    await expect(page.getByRole("region", { name: "Players" }).getByText("Locked folk")).toBeVisible();
-    await expect(page.getByRole("region", { name: "Starting relations" }).getByText("friend").first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "Submit turn" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Messages" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Selection" })).toBeVisible();
     await shot(page, "game-window");
 
     await page.getByRole("button", { name: "Back to launcher" }).click();

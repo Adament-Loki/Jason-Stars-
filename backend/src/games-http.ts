@@ -15,6 +15,7 @@ import { raceFromJson, racePublicSummary, raceToJson, validate, type Race } from
 import type { Universe } from "@jason-stars/contracts";
 import type { GameStore, StoredGame, StoredRace } from "./db/store.js";
 import { sendJson } from "./http.js";
+import { ensureGameState, persistOpening, rulesForGame } from "./turn-service.js";
 
 const MAX_GAME_BODY = 2 * 1024 * 1024;
 export async function handleGames(
@@ -101,7 +102,14 @@ export async function handleGames(
         sendJson(response, 404, { problems: [{ path: "id", message: "Game not found." }] });
         return true;
       }
-      sendJson(response, 200, summaryOf(game));
+      try {
+        ensureGameState(store, game, rulesForGame(store, game, rules));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Could not open the game.";
+        sendJson(response, 500, { problems: [{ path: "game", message }] });
+        return true;
+      }
+      sendJson(response, 200, summaryOf(store.getGame(id) ?? game));
       return true;
     }
     if (action === "export" && request.method === "GET") {
@@ -229,8 +237,9 @@ function persistGame(
       return { ok: false, problems: [{ path: "universe", message: "Imported universe does not match the settings." }] };
     }
   }
+  let opening;
   try {
-    createGame({
+    opening = createGame({
       settings,
       seats: checked.seats,
       initialDiplomacy: diplomacy,
@@ -262,6 +271,7 @@ function persistGame(
       color: seat.color,
     })),
   });
+  persistOpening(store, stored.id, opening, rules);
   return { ok: true, id: stored.id };
 }
 

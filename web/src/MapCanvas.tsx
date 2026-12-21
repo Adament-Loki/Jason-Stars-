@@ -45,18 +45,26 @@ function readLayers(): Layers {
   }
 }
 
+export type MapIntel = {
+  fleets: { id: string; x: number; y: number; owned: boolean; color?: string }[];
+  minefields: { id: string; x: number; y: number; radius: number; owned: boolean }[];
+  fog?: boolean;
+};
+
 export function MapCanvas({
   universe,
   selectedId,
   selectedPoint,
   onSelect,
   onSelectPoint,
+  intel,
 }: {
   universe: Universe;
   selectedId: string | null;
   selectedPoint: SpacePoint | null;
   onSelect: (planet: Planet | null) => void;
   onSelectPoint: (point: SpacePoint) => void;
+  intel?: MapIntel;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewRef = useRef<View>({ scale: 1, offsetX: 0, offsetY: 0 });
@@ -85,7 +93,7 @@ export function MapCanvas({
     }
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(context, width, height, universe, viewRef.current, selectedId, selectedPoint, layers);
+    paint(context, width, height, universe, viewRef.current, selectedId, selectedPoint, layers, intel);
   };
 
   useEffect(() => {
@@ -134,7 +142,7 @@ export function MapCanvas({
 
   useEffect(() => {
     drawRef.current();
-  }, [selectedId, selectedPoint, layers]);
+  }, [selectedId, selectedPoint, layers, intel]);
 
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
@@ -364,8 +372,10 @@ function paintOverlays(
   view: View,
   layers: Layers,
   project: (x: number, y: number) => { sx: number; sy: number },
+  intel?: MapIntel,
 ): void {
   const overlays = overlaysFromUniverse(universe, false);
+  void intel;
   const edge = universe.size.x;
   for (const hazard of overlays.hazards) {
     if (!layers[hazard.kind]) continue;
@@ -460,6 +470,7 @@ function paint(
   selectedId: string | null,
   selectedPoint: SpacePoint | null,
   layers: Layers,
+  intel?: MapIntel,
 ): void {
   const extentX = universe.size.x;
   const extentY = universe.size.y;
@@ -496,7 +507,8 @@ function paint(
   }
   context.stroke();
 
-  paintOverlays(context, universe, view, layers, project);
+  paintOverlays(context, universe, view, layers, project, intel);
+  paintIntel(context, view, project, intel);
 
   const radius = planetRadius(view);
   let selected: { sx: number; sy: number } | null = null;
@@ -544,6 +556,11 @@ function paint(
 
   context.restore();
 
+  if (intel?.fog) {
+    context.fillStyle = "rgba(7, 11, 20, 0.18)";
+    context.fillRect(left, top, mapWidth, mapHeight);
+  }
+
   context.strokeStyle = "rgba(232, 238, 248, 0.72)";
   context.lineWidth = 1.5;
   context.strokeRect(left, top, mapWidth, mapHeight);
@@ -558,4 +575,33 @@ function paint(
   context.textAlign = "left";
   context.textBaseline = "bottom";
   context.fillText(`${extentY} ly`, origin.sx, far.sy - 6);
+}
+
+function paintIntel(
+  context: CanvasRenderingContext2D,
+  view: View,
+  project: (x: number, y: number) => { sx: number; sy: number },
+  intel?: MapIntel,
+): void {
+  if (!intel) return;
+  for (const field of intel.minefields) {
+    const point = project(field.x, field.y);
+    context.beginPath();
+    context.strokeStyle = field.owned ? "#f0c14a" : "#c98484";
+    context.lineWidth = 1.25;
+    context.setLineDash(field.owned ? [] : [3, 3]);
+    context.arc(point.sx, point.sy, Math.max(5, field.radius * view.scale), 0, Math.PI * 2);
+    context.stroke();
+    context.setLineDash([]);
+  }
+  for (const fleet of intel.fleets) {
+    const point = project(fleet.x, fleet.y);
+    context.fillStyle = fleet.color ?? (fleet.owned ? "#8eb6ff" : "#f0a0a0");
+    context.beginPath();
+    context.moveTo(point.sx, point.sy - 5);
+    context.lineTo(point.sx + 4, point.sy + 4);
+    context.lineTo(point.sx - 4, point.sy + 4);
+    context.closePath();
+    context.fill();
+  }
 }

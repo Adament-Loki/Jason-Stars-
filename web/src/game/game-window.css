@@ -36,6 +36,21 @@
   color: var(--accent);
 }
 
+.game-window-error {
+  margin: 0;
+  padding: 8px 20px;
+  color: var(--danger-ink);
+  background: var(--danger-bg);
+}
+
+.game-messages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
 .game-window-body {
   flex: 1;
   min-height: 0;

@@ -12,7 +12,7 @@ describe("local database", () => {
   it("migrates twice as a no-op", () => {
     const db = openDatabase(":memory:");
     try {
-      assert.deepEqual(migrate(db), ["001_init.sql", "002_rules_bundles.sql"]);
+      assert.deepEqual(migrate(db), ["001_init.sql", "002_rules_bundles.sql", "003_turns.sql"]);
       const first = db.prepare("SELECT version, applied_at FROM schema_migrations").all();
       assert.deepEqual(migrate(db), []);
       assert.deepEqual(db.prepare("SELECT version, applied_at FROM schema_migrations").all(), first);

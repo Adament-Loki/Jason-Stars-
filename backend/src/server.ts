@@ -33,6 +33,7 @@ import { defaultTechRoot, openTechLibrary, type TechLibrary } from "./tech-libra
 import { loadGameConfig } from "./game-config.js";
 import type { GameConfig } from "@jason-stars/contracts";
 import { handleGames } from "./games-http.js";
+import { handleGameTurns } from "./game-http.js";
 import { loadRulesBundle } from "./rules-bundle.js";
 import type { RulesBundle } from "@jason-stars/engine/game";
 
@@ -145,6 +146,7 @@ async function handle(
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
 
   if (path.startsWith("/api/games") || path.startsWith("/api/races") || path === "/api/game-config") {
+    if (await handleGameTurns(request, response, path, gameStore, rules)) return;
     if (await handleGames(request, response, path, gameStore, gameConfig, rules)) return;
   }
 
