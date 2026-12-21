@@ -7,9 +7,9 @@ export function designCap(config: DesignConfig, kind: "ship" | "starbase", const
   let extra = 0;
   let last = 0;
   for (const row of caps.construction) {
+    last = Math.max(last, row.level);
     if (level >= row.level) {
       extra += kind === "ship" ? row.ship : row.starbase;
-      last = Math.max(last, row.level);
     }
   }
   if (caps.continueEvery > 0 && level > last) {

@@ -21,18 +21,16 @@
     "standalone": { "ship": 100, "starbase": 100 },
     "base": { "ship": 12, "starbase": 4 },
     "construction": [
-      { "level": 4, "ship": 2, "starbase": 2 },
-      { "level": 8, "ship": 2, "starbase": 2 },
-      { "level": 12, "ship": 2, "starbase": 2 },
-      { "level": 16, "ship": 2, "starbase": 2 },
-      { "level": 20, "ship": 2, "starbase": 2 },
-      { "level": 24, "ship": 2, "starbase": 2 },
+      { "level": 10, "ship": 2, "starbase": 2 },
+      { "level": 14, "ship": 2, "starbase": 2 },
+      { "level": 18, "ship": 2, "starbase": 2 },
+      { "level": 22, "ship": 2, "starbase": 2 },
       { "level": 26, "ship": 2, "starbase": 2 }
     ],
     "continueEvery": 4,
     "continueThrough": 42,
-    "continueShip": 1,
-    "continueStarbase": 1
+    "continueShip": 2,
+    "continueStarbase": 2
   },
   "engineAdvice": { "targetMq": 8, "usableFloorMq": 4 },
   "hullBuilder": { "enabled": true }

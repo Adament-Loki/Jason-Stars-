@@ -22,7 +22,7 @@ Each step is its own pull request into `feature/game-engine`. The final cumulati
 | GL9 Players | `cursor/gl-09-players-55bf` | #83 | merged `6bc0135` |
 | GL10 parameters and create | `cursor/gl-10-parameters-create-55bf` | #84 | merged `ab03b9c` |
 | GL11 game window | `cursor/gl-11-game-window-55bf` | #85 | merged `29a0fd6` |
-| GL12 docs and full flow | `cursor/gl-12-docs-55bf` | | open |
+| GL12 docs and full flow | `cursor/gl-12-docs-55bf` | #86 | merged `98466ac` |
 
 ## Rebase log
 

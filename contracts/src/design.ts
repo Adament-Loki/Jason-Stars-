@@ -171,6 +171,7 @@ export type EngineAdvice = {
   engineMass: number;
   currentCount: number;
   currentMq: number;
+  travelOnlyMq: number;
   targetMq: number;
   usableFloorMq: number;
   nMin: number | null;
