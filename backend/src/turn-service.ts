@@ -28,7 +28,7 @@ export type TurnStatus = {
   stateVersion: number;
   status: string;
   submitted: boolean;
-  seats: { num: number; name: string; kind: "human" | "ai"; submitted: boolean; status: "active" | "dead" }[];
+  seats: { num: number; name: string; kind: "human" | "ai"; submitted: boolean; status: "active" | "dead" | "resigned" }[];
 };
 
 export class TurnError extends Error {
@@ -318,8 +318,9 @@ export function submitTurn(
   }
   if (state.status === "finished") throw new TurnError(409, "status", "This game is finished.");
   const human = humanSeat(game);
+  const humanPlayer = state.players.find((player) => player.num === human);
   const loaded = loadOrders(store, game.id, state, human);
-  if (!loaded.submitted) {
+  if (humanPlayer?.status === "active" && !loaded.submitted) {
     const messages = validateOrders(state, loaded.orders, rules);
     if (messages.some((message) => message.severity === "error")) {
       throw new TurnError(400, "orders", messages[0]?.message ?? "Those orders are invalid.");
@@ -327,8 +328,17 @@ export function submitTurn(
     saveOrders(store, game.id, { ...loaded.orders, submitted: true, year: state.year, expectedStateVersion: state.stateVersion }, loaded.draftVersion);
   }
   playAiSeats(store, game, state);
-  const generated = generateIfReady(store, game, state, rules);
-  const next = readState(store, game.id);
+  let generated = generateIfReady(store, game, state, rules);
+  let next = readState(store, game.id);
+  let guard = 0;
+  while (generated && next.status === "active" && next.winners.length === 0 && guard < 500) {
+    const humanPlayer = next.players.find((player) => player.num === human);
+    if (!humanPlayer || humanPlayer.status === "active") break;
+    playAiSeats(store, game, next);
+    if (!generateIfReady(store, game, next, rules)) break;
+    next = readState(store, game.id);
+    guard += 1;
+  }
   return { generated, status: statusOf(store, game, next) };
 }
 
@@ -389,8 +399,9 @@ function playAiSeats(store: GameStore, game: StoredGame, state: GameState): void
 
 function generateIfReady(store: GameStore, game: StoredGame, state: GameState, rules: RulesBundle): boolean {
   const human = humanSeat(game);
+  const humanPlayer = state.players.find((player) => player.num === human);
   const humanOrders = loadOrders(store, game.id, state, human);
-  if (!humanOrders.submitted) return false;
+  if (humanPlayer?.status === "active" && !humanOrders.submitted) return false;
   const active = state.players.filter((player) => player.status === "active");
   const orders = active.map((player) => loadOrders(store, game.id, state, player.num).orders);
   if (!allSeatsIn(active, orders)) return false;

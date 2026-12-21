@@ -2,7 +2,7 @@ import { planetMaxPopulation, resourcesPerYear } from "../formulas/economy.js";
 import { planetPopScore, scoreEmpire } from "../formulas/score.js";
 import { emit, type TurnContext } from "../context.js";
 
-/** Step 33. Scores and death. Victory stays a no-op until E11. */
+/** Step 33. Scores and death. Victory is checked after this step. */
 export function calculateScores(ctx: TurnContext): void {
   const economy = ctx.rules.gameConfig.economy;
   const rows = [...ctx.state.players].sort((left, right) => left.num - right.num).map((player) => {
@@ -61,7 +61,7 @@ export function calculateScores(ctx: TurnContext): void {
 
 export function checkDeath(ctx: TurnContext): void {
   for (const player of ctx.state.players) {
-    if (player.status === "dead") continue;
+    if (player.status !== "active") continue;
     const planets = ctx.state.planets.some((planet) => planet.owner === player.num && planet.population > 0);
     const fleets = ctx.state.fleets.some((fleet) => fleet.owner === player.num && fleet.tokens.some((token) => token.quantity > 0));
     if (!planets && !fleets) {

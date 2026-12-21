@@ -119,6 +119,39 @@ export function GameWindow({ id }: { id: string }) {
     }
   }
 
+  async function keepPlaying() {
+    setBusy(true);
+    try {
+      const session = new GameSession(id);
+      await session.keepPlaying();
+      await refresh(session);
+    } catch {
+      setError("Could not keep playing.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resign() {
+    if (!status) return;
+    if (!window.confirm("Resign this game? Your empire stays in play, and the turn no longer waits for you.")) return;
+    setBusy(true);
+    try {
+      const session = new GameSession(id);
+      const result = await session.appendOps([{ op: "resign", confirm: true }]);
+      if (result.rejected.length > 0) {
+        setError(result.rejected[0]?.messages[0]?.message ?? "Resign was rejected.");
+        return;
+      }
+      await session.submit(status.year);
+      await refresh(session);
+    } catch {
+      setError("Could not resign.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function unsubmit() {
     setBusy(true);
     try {
@@ -174,6 +207,11 @@ export function GameWindow({ id }: { id: string }) {
   const ownedFleet = selectedFleet?.owned ? selectedFleet : null;
   const unlock = typeof view.derived?.nextConstructionUnlock === "number" ? view.derived.nextConstructionUnlock : null;
   const readOnly = historyYear !== null;
+  const finished = status.status === "finished";
+  const winners = Array.isArray(view.derived?.winners) ? view.derived.winners as number[] : [];
+  const winnerNames = view.players.filter((player) => winners.includes(player.num)).map((player) => player.name);
+  const human = view.players.find((player) => player.num === view.me.num);
+  const resigned = human?.status === "resigned";
   const years = Array.from({ length: status.year - 2399 }, (_, index) => 2400 + index);
 
   if (battle) {
@@ -195,7 +233,8 @@ export function GameWindow({ id }: { id: string }) {
           <p className="eyebrow">Game</p>
           <h1>{header.name}</h1>
           <p className="game-window-meta">Year {historyYear ?? status.year}{historyYear ? " · history" : ""}</p>
-          <p>{readOnly ? "History" : status.submitted ? "Submitted" : "Orders open"}</p>
+          <p>{readOnly ? "History" : finished ? "Finished" : resigned ? "Resigned" : status.submitted ? "Submitted" : "Orders open"}</p>
+          {finished ? <p className="game-window-result" role="status">{winnerNames.length > 0 ? `${winnerNames.join(", ")} won.` : "The game is finished."}</p> : null}
           <p className="game-window-caps">
             Designs {view.me.designSlots.ship[0]}/{view.me.designSlots.ship[1]} ships, {view.me.designSlots.starbase[0]}/{view.me.designSlots.starbase[1]} starbases
             {unlock ? ` · next +2/+2 at Construction ${unlock}` : ""}
@@ -214,9 +253,11 @@ export function GameWindow({ id }: { id: string }) {
               {years.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>
           </label>
-          {readOnly ? null : status.submitted
+          {readOnly || finished || resigned ? null : status.submitted
             ? <button type="button" disabled={busy} onClick={() => void unsubmit()}>Unsubmit</button>
             : <button type="button" disabled={busy} onClick={() => void submit()}>Submit turn</button>}
+          {finished && !readOnly ? <button type="button" disabled={busy} onClick={() => void keepPlaying()}>Keep playing</button> : null}
+          {readOnly || finished || resigned ? null : <button type="button" disabled={busy} onClick={() => void resign()}>Resign</button>}
           <button type="button" onClick={() => navigate("/")}>Back to launcher</button>
         </div>
       </header>

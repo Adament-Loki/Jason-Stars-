@@ -301,7 +301,7 @@ function applyOp(ctx: TurnContext, player: PlayerState, op: OrderOp, temps: Map<
       return;
     }
     case "resign":
-      player.status = "dead";
+      player.status = "resigned";
       emit(ctx, "playerResigned", "all", { playerNum: player.num });
       return;
     default:

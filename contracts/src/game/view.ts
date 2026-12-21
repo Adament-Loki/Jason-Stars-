@@ -51,7 +51,7 @@ export type PlayerView = {
     designSlots: { ship: [number, number]; starbase: [number, number] };
     stats: { score: number; rank: number };
   };
-  players: { num: number; name: string; raceName: string; color: string; status: "active" | "dead"; score: number }[];
+  players: { num: number; name: string; raceName: string; color: string; status: "active" | "dead" | "resigned"; score: number }[];
   planets: Array<
     | (PlanetState & { owned: true })
     | { id: string; name: string; x: number; y: number; owned: false; intel: PlanetIntel | null }
