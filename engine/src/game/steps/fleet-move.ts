@@ -20,7 +20,7 @@ import {
   clampFuel,
   fleetFuelCapacity,
 } from "../fleets.js";
-import { canGateCargo, shipsVanishInVoid } from "../race-rules.js";
+import { canGateCargo, cheapEngines, shipsVanishInVoid } from "../race-rules.js";
 import { applyMineDamage, hitMinefields, planetGate, spaceOf } from "../space.js";
 import { hitAsteroids } from "./resolveAsteroidHits.js";
 
@@ -44,6 +44,7 @@ export function fleetMove(ctx: TurnContext): void {
     if (!dest) continue;
     const safe = fleetMaxSafeWarp(ctx, fleet);
     if (safe > 0 && warp > safe) explodeOverwarp(ctx, fleet, warp);
+    else failCheapEngines(ctx, fleet, warp);
     if (fleet.tokens.length === 0) continue;
     const from = { x: fleet.x, y: fleet.y };
     const total = distanceBetween(ctx.state, fleet.x, fleet.y, dest.x, dest.y);
@@ -103,6 +104,27 @@ function explodeOverwarp(ctx: TurnContext, fleet: FleetState, warp: number): voi
     let kept = 0;
     for (let ship = 0; ship < token.quantity; ship += 1) {
       if (rng() < OVERWARP_CHANCE) lost += 1;
+      else kept += 1;
+    }
+    token.quantity = kept;
+    token.damagedQuantity = Math.min(token.damagedQuantity, kept);
+  }
+  fleet.tokens = fleet.tokens.filter((token) => token.quantity > 0);
+  if (lost > 0) emit(ctx, "overwarpLoss", [fleet.owner], { fleetId: fleet.id, ships: lost, warp });
+}
+
+function failCheapEngines(ctx: TurnContext, fleet: FleetState, warp: number): void {
+  const player = playerByNum(ctx.state, fleet.owner);
+  const economy = ctx.rules.gameConfig.economy;
+  if (!player || !cheapEngines(player) || warp <= economy.cheapEngineFailWarp) return;
+  const rng = turnRng(ctx.state, `cheap-engine:${fleet.id}`);
+  let lost = 0;
+  for (const token of fleet.tokens) {
+    const max = ctx.specs.get(token.designId)?.maxWarp ?? 0;
+    if (warp > max) continue;
+    let kept = 0;
+    for (let ship = 0; ship < token.quantity; ship += 1) {
+      if (rng() < economy.cheapEngineFailChance) lost += 1;
       else kept += 1;
     }
     token.quantity = kept;

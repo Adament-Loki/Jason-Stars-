@@ -2,7 +2,7 @@ import type { PlanetState } from "@jason-stars/contracts";
 import { emit, type TurnContext } from "../context.js";
 import { defenseCap, planetHab } from "../formulas/economy.js";
 import { dropEmptyFleets, fleetById, playerByNum } from "../fleets.js";
-import { livesOnStarbases, prtOf } from "../race-rules.js";
+import { ilHardToAttack, livesOnStarbases, wmColonistsAttack } from "../race-rules.js";
 import { scrapFleet } from "./fleet-tasks.js";
 
 /** Ground combat for colonists dropped on an owned world. */
@@ -38,7 +38,7 @@ function invadePlanet(
   const coverage = defenseCoverage(ctx, planet, defender);
   const survival = 1 - coverage * economy.invasionDefenseCoverageFactor;
   const defendersKt = Math.trunc(planet.population / 100);
-  const defendBonus = defender && prtOf(defender) === "IL" ? economy.ilInvasionDefendBonus : 1;
+  const defendBonus = defender && ilHardToAttack(defender) ? economy.ilInvasionDefendBonus : 1;
   const defensePower = Math.trunc(defendersKt * defendBonus);
   const attackers = new Map<number, { colonists: number; fleetIds: string[]; colonize: boolean }>();
   for (const drop of drops) {
@@ -50,7 +50,7 @@ function invadePlanet(
   }
   const rows = [...attackers.entries()].sort((left, right) => left[0] - right[0]).map(([owner, row]) => {
     const player = playerByNum(ctx.state, owner);
-    const attackBonus = player && prtOf(player) === "WM" ? economy.wmInvasionAttackBonus : 1;
+    const attackBonus = player && wmColonistsAttack(player) ? economy.wmInvasionAttackBonus : 1;
     const power = player && livesOnStarbases(player)
       ? 0
       : Math.trunc(Math.trunc(row.colonists / 100) * attackBonus * survival);

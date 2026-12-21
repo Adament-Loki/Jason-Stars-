@@ -3,7 +3,14 @@ import { applyResearchTurn } from "../../research/turn.js";
 import { researchProfileFromRace } from "../../research/profile.js";
 import { raceFromJson } from "../../race/race.js";
 import { emit, type TurnContext } from "../context.js";
-import { generalizedResearch, weaponsResearchFactor } from "../race-rules.js";
+import {
+  bleedingEdgeTechnology,
+  generalizedResearch,
+  lrtsOf,
+  prtOf,
+  researchSlowTech,
+  weaponsResearchFactor,
+} from "../race-rules.js";
 
 /** Step 16. Spends the step-15 pool through applyResearchTurn, then refreshes design slots. */
 export function playerResearch(ctx: TurnContext): void {
@@ -12,8 +19,8 @@ export function playerResearch(ctx: TurnContext): void {
     if (player.status !== "active") continue;
     const race = raceFromJson(player.race);
     const profile = researchProfileFromRace({
-      prt: race.prt,
-      lrts: race.lrts,
+      prt: prtOf(player),
+      lrts: lrtsOf(player),
       rates: race.rates,
       tech: race.tech,
       ...(race.rates8 ? { rates8: race.rates8 } : {}),
@@ -23,6 +30,9 @@ export function playerResearch(ctx: TurnContext): void {
     if (!profile.ok) continue;
     const factors = { ...profile.profile.factors };
     factors.weapons = factors.weapons * weaponsResearchFactor(player, ctx.rules.gameConfig.economy);
+    if (bleedingEdgeTechnology(player)) {
+      factors.miniaturization = factors.miniaturization * ctx.rules.gameConfig.economy.bleedingEdgeMiniFactor;
+    }
     const pool = ctx.researchPool.get(player.num) ?? 0;
     const before = player.research.budgetPct;
     const result = applyResearchTurn({
@@ -31,9 +41,9 @@ export function playerResearch(ctx: TurnContext): void {
       config: ctx.rules.registry.config,
       costs: ctx.rules.registry.costs,
       factors,
-      slowTech: ctx.state.slowTech,
+      slowTech: researchSlowTech(player, ctx.state.slowTech),
       generalized: generalizedResearch(player),
-      prt: race.prt,
+      prt: prtOf(player),
       parts,
     });
     player.research = { ...result.state, budgetPct: before };

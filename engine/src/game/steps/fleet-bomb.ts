@@ -3,7 +3,7 @@ import { emit, type TurnContext } from "../context.js";
 import { isEnemy } from "../combat.js";
 import { defenseCap, planetHab } from "../formulas/economy.js";
 import { designById, orbitingPlanet, orderedFleets, playerByNum, turnRng } from "../fleets.js";
-import { livesOnStarbases, lrtsOf, prtOf } from "../race-rules.js";
+import { ilHardToAttack, livesOnStarbases, noConventionalBombs } from "../race-rules.js";
 
 type BombLoad = {
   killRate: number;
@@ -60,7 +60,7 @@ function bombPlayer(ctx: TurnContext, planet: PlanetState, owner: number, fleets
       structureRate += bomb.structureDestroyRate * bomb.quantity;
     }
   }
-  const hard = prtOf(defender) === "IL" ? economy.ilBombKillFactor : 1;
+  const hard = ilHardToAttack(defender) ? economy.ilBombKillFactor : 1;
   const smartRate = Math.round((1 - smartSurvival) * 1000 * (1 - coverage.smart) * hard);
   const rate = Math.round(normalRate * survival * hard);
   floor = Math.round(floor * survival * hard);
@@ -83,7 +83,7 @@ function bombPlayer(ctx: TurnContext, planet: PlanetState, owner: number, fleets
 }
 
 function bombsOf(ctx: TurnContext, fleet: FleetState, player: PlayerState): BombLoad[] {
-  const banned = lrtsOf(player).includes("NoConventionalBombs");
+  const banned = noConventionalBombs(player);
   const loads: BombLoad[] = [];
   for (const token of fleet.tokens) {
     const design = designById(ctx.state, token.designId);

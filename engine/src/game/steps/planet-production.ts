@@ -11,9 +11,9 @@ import {
   scaleCost,
   type Cost,
 } from "../formulas/economy.js";
-import { buildsInstallations, defenseCostFactor, factoryGermanium, raceNumber } from "../race-rules.js";
+import { buildsInstallations, defenseCostFactor, factoryGermanium, ilTransportResources, raceNumber } from "../race-rules.js";
 import { emit, type TurnContext } from "../context.js";
-import { designById, designCostOf, dockCapacity, hullMass, spawnFleet } from "../fleets.js";
+import { designById, designCostOf, dockCapacity, hullMass, orderedFleets, spawnFleet } from "../fleets.js";
 import { NEUTRAL_MODIFIERS } from "../../design/availability.js";
 import { designValidity, validateDesignFull } from "../../design/validate.js";
 import { lrtsOf, prtOf, canAlchemy } from "../race-rules.js";
@@ -26,6 +26,7 @@ type Funds = Cost & { ironium: number };
 export function planetProduction(ctx: TurnContext): void {
   const economy = ctx.rules.gameConfig.economy;
   for (const player of ctx.state.players) ctx.researchPool.set(player.num, 0);
+  const empireResources = new Map<number, number>();
   const planets = [...ctx.state.planets].sort((left, right) => left.id.localeCompare(right.id));
   for (const planet of planets) {
     if (planet.owner === null || planet.population <= 0) continue;
@@ -34,6 +35,7 @@ export function planetProduction(ctx: TurnContext): void {
     const spec = planet.starbase ? ctx.specs.get(planet.starbase.designId) : undefined;
     const maxPop = planetMaxPopulation(player, planet, spec?.utility.maxPopulation ?? 0, economy);
     const resources = resourcesPerYear(player, planet, maxPop, economy);
+    empireResources.set(player.num, (empireResources.get(player.num) ?? 0) + resources);
     const reserved = planet.leftoverToResearch ? 0 : researchShare(resources, player.research.budgetPct);
     let available = resources - reserved;
     const funds: Funds = {
@@ -51,6 +53,25 @@ export function planetProduction(ctx: TurnContext): void {
     if (built.changed) {
       emit(ctx, "production", [player.num], { planetId: planet.id, resources, research: toResearch });
     }
+  }
+  addTransportResources(ctx, empireResources);
+}
+
+function addTransportResources(ctx: TurnContext, empireResources: Map<number, number>): void {
+  const economy = ctx.rules.gameConfig.economy;
+  for (const player of [...ctx.state.players].sort((left, right) => left.num - right.num)) {
+    if (player.status !== "active" || !ilTransportResources(player)) continue;
+    const col = Math.max(1, raceNumber(player, "col", 10));
+    let produced = 0;
+    for (const fleet of orderedFleets(ctx.state)) {
+      if (fleet.owner !== player.num || fleet.cargo.colonists <= 0) continue;
+      const output = Math.trunc(fleet.cargo.colonists / (col * 100));
+      produced += Math.trunc(output * economy.ilTransportOutput);
+    }
+    const cap = Math.trunc((empireResources.get(player.num) ?? 0) * economy.ilTransportCap);
+    const added = Math.min(produced, cap);
+    if (added <= 0) continue;
+    ctx.researchPool.set(player.num, (ctx.researchPool.get(player.num) ?? 0) + added);
   }
 }
 

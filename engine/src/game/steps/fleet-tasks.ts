@@ -19,7 +19,7 @@ import {
   shipCount,
 } from "../fleets.js";
 import { isEnemy } from "../combat.js";
-import { lrtsOf } from "../race-rules.js";
+import { ultimateRecycling } from "../race-rules.js";
 
 const MINERALS = ["ironium", "boranium", "germanium"] as const;
 
@@ -94,7 +94,7 @@ function scrapReturn(
     resources += cost.resources * token.quantity;
   }
   const player = playerByNum(ctx.state, owner);
-  const recycling = player ? lrtsOf(player).includes("UltimateRecycling") : false;
+  const recycling = player ? ultimateRecycling(player) : false;
   const docked = planet.starbase !== null;
   let mineralFactor = 1 / 3;
   let resourceFactor = 0;

@@ -90,7 +90,14 @@
     "invasionDefenseCoverageFactor": 0.75,
     "wmInvasionAttackBonus": 2,
     "ilInvasionDefendBonus": 2,
-    "ilBombKillFactor": 0.5
+    "ilBombKillFactor": 0.5,
+    "ilRepairFactor": 2,
+    "ilTransportOutput": 0.3,
+    "ilTransportCap": 0.15,
+    "cheapEngineFailChance": 0.1,
+    "cheapEngineFailWarp": 6,
+    "bleedingEdgeCostFactor": 2,
+    "bleedingEdgeMiniFactor": 0.5
   },
   "space": {
     "minefield": {
