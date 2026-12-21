@@ -1,5 +1,6 @@
 import { here, needsRefuel, orbitingDock, refuelTrip, retreatIfDry } from "../policies/fuel.js";
-import { travelWarp } from "../policies/warp.js";
+import { warpForDistance } from "../policies/warp.js";
+import { distance } from "../state/world.js";
 import { nearestOwned, type World } from "../state/world.js";
 import type { TurnDraft } from "../types.js";
 
@@ -37,7 +38,7 @@ export function planFleets(world: World, draft: TurnDraft): void {
       fleetId: fleet.id,
       waypoints: [
         here(fleet),
-        { target: { kind: "planet", id: home.id }, warp: travelWarp(world, fleet), task: { kind: "none" } },
+        { target: { kind: "planet", id: home.id }, warp: warpForDistance(world, fleet, distance(world, fleet.x, fleet.y, home.x, home.y), false), task: { kind: "none" } },
       ],
     });
     draft.jobs[fleet.id] = "return";

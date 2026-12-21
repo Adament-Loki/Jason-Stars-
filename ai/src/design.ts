@@ -9,7 +9,7 @@ import {
 } from "@jason-stars/engine/design";
 import { hullFitMessage, slotAccepts } from "@jason-stars/engine/research";
 import type { TechPart } from "@jason-stars/engine/research";
-import type { World } from "./state/world.js";
+import { specOf, type World } from "./state/world.js";
 
 export function designContextOf(world: World): DesignContext {
   const base: DesignContext = {
@@ -35,7 +35,7 @@ export function synthesize(world: World, hullId: string, name: string, prefer: "
       || slot.type === "Engine"
       || (prefer === "bomb" && slot.type === "Bomb")
       || (prefer === "weapon" && slot.type === "Weapon")
-      || (prefer === "scan" && slot.type === "Scanner")
+      || (prefer === "scan" && (slot.type === "Scanner" || slot.type === "General" || slot.type === "Mechanical"))
       || (prefer === "colony" && slot.type === "Mechanical");
     if (!wanted) continue;
     const part = pickPart(world, hull, slot.type, ctx, prefer);
@@ -73,13 +73,13 @@ function pickPart(
   ctx: DesignContext,
   prefer: "bomb" | "weapon" | "scan" | "colony",
 ): TechPart | null {
-  if (slotType === "Engine") {
-    const starting = world.rules.registry.parts.get(world.rules.registry.config.propulsion.startingEngineId);
-    if (starting && fits(world, hull, slotType, starting, ctx)) return starting;
-  }
   if (prefer === "colony" && slotType === "Mechanical") {
     const module = world.rules.registry.parts.get("colonization-module");
     if (module && fits(world, hull, slotType, module, ctx)) return module;
+  }
+  if (prefer === "scan" && (slotType === "General" || slotType === "Mechanical")) {
+    const tank = world.rules.registry.parts.get("fuel-tank");
+    if (tank && fits(world, hull, slotType, tank, ctx)) return tank;
   }
   let best: TechPart | null = null;
   let bestScore = -1;
@@ -114,9 +114,30 @@ function numberStat(part: TechPart, key: string): number {
 }
 
 export function existingHull(world: World, hullId: string): ShipDesign | undefined {
-  return world.designs.find((design) => design.hullId === hullId && design.kind === "ship" && !design.obsolete);
+  const matches = world.designs.filter((design) => design.hullId === hullId && design.kind === "ship" && !design.obsolete);
+  if (matches.length === 0) return undefined;
+  return matches.slice().sort((left, right) => designRange(world, right) - designRange(world, left) || left.id.localeCompare(right.id))[0];
+}
+
+function designRange(world: World, design: ShipDesign): number {
+  try {
+    return specOf(world, design).rangeEmpty ?? 0;
+  } catch {
+    return 0;
+  }
 }
 
 export function shipSlotsFree(world: World): boolean {
   return world.view.me.designSlots.ship[0] < world.view.me.designSlots.ship[1];
+}
+
+export function designIsLegal(world: World, design: ShipDesign): boolean {
+  const messages = validateDesignFull(design, world.rules.registry, designContextOf(world), world.rules.designConfig, {
+    siblingNames: world.designs.filter((item) => item.id !== design.id).map((item) => item.name),
+  });
+  return designValidity(messages).valid;
+}
+
+export function legalStarbase(world: World): ShipDesign | undefined {
+  return world.designs.find((design) => design.kind === "starbase" && !design.obsolete && designIsLegal(world, design));
 }

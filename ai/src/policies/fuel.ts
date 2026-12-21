@@ -1,6 +1,6 @@
 import type { FleetState, Waypoint } from "@jason-stars/contracts";
 import { distance, nearestOwned, specOf, type OwnPlanet, type World } from "../state/world.js";
-import { travelWarp } from "./warp.js";
+import { travelWarp, warpForDistance } from "./warp.js";
 
 export function fuelCapacity(world: World, fleet: FleetState): number {
   return fleet.tokens.reduce((sum, token) => {
@@ -18,7 +18,9 @@ export function remainingRange(world: World, fleet: FleetState): number {
     if (!design) continue;
     const spec = specOf(world, design);
     if (spec.fuelCapacity <= 0) continue;
-    const empty = spec.rangeEmpty;
+    const warp = travelWarp(world, fleet);
+    const row = spec.ranges.find((item) => item.warp === warp);
+    const empty = row?.empty ?? spec.rangeEmpty;
     if (empty === null || empty <= 0) continue;
     range = Math.min(range, empty * (fleet.fuel / Math.max(1, spec.fuelCapacity)));
   }
@@ -55,9 +57,9 @@ export function needsRefuel(world: World, fleet: FleetState): boolean {
   return fleet.fuel < capacity * 0.3 || remainingRange(world, fleet) < 56;
 }
 
-export function canReach(world: World, fleet: FleetState, dest: { x: number; y: number }, roundTrip: boolean): boolean {
+export function canReach(world: World, fleet: FleetState, dest: { x: number; y: number }, roundTrip: boolean, margin = 0.95): boolean {
   const outbound = distance(world, fleet.x, fleet.y, dest.x, dest.y);
-  if (!roundTrip) return outbound <= remainingRange(world, fleet) * 0.95;
+  if (!roundTrip) return outbound <= remainingRange(world, fleet) * margin;
   const home = nearestDock(world, dest.x, dest.y);
   const back = home ? distance(world, dest.x, dest.y, home.x, home.y) : outbound;
   return outbound + back <= remainingRange(world, fleet) * 0.9;
@@ -70,7 +72,7 @@ export function refuelTrip(world: World, fleet: FleetState): Waypoint[] | null {
   if (!home) return null;
   return [
     here(fleet),
-    { target: { kind: "planet", id: home.id }, warp: travelWarp(world, fleet), task: { kind: "none" } },
+    { target: { kind: "planet", id: home.id }, warp: warpForDistance(world, fleet, distance(world, fleet.x, fleet.y, home.x, home.y), false), task: { kind: "none" } },
   ];
 }
 

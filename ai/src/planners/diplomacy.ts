@@ -21,6 +21,10 @@ export function planDiplomacy(world: World, plan: StrategicPlan, draft: TurnDraf
     if (world.view.me.relations[String(other)] === "enemy") continue;
     draft.ops.push({ op: "setRelation", playerNum: other, relation: "enemy" });
   }
+  for (const battlePlan of world.view.me.battlePlans) {
+    if (battlePlan.attackWho === "enemiesAndNeutrals" || battlePlan.attackWho === "everyone") continue;
+    draft.ops.push({ op: "updateBattlePlan", plan: { ...battlePlan, attackWho: "enemiesAndNeutrals" } });
+  }
 }
 
 function lockedOf(world: World): Set<number> {

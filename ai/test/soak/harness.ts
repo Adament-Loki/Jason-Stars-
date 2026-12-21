@@ -174,12 +174,17 @@ export function techTotal(state: GameState, seat: number): number {
   return Object.values(player.research.level).reduce((sum, level) => sum + level, 0);
 }
 
-export function aggressionOf(events: readonly GameEvent[], seat: number): number {
+export function aggressionOf(events: readonly GameEvent[], seat: number, state?: GameState): number {
   let score = 0;
   for (const event of events) {
     if (event.type === "bombed" && event.payload.player === seat) score += 1;
     if (event.type === "invaded" && event.payload.attacker === seat) score += 1;
-    if (event.type === "battle" && Array.isArray(event.audience) && event.audience.includes(seat)) score += 1;
+  }
+  const player = state?.players.find((item) => item.num === seat);
+  for (const battle of state?.battles ?? []) {
+    if (!battle.audiences.includes(seat)) continue;
+    const others = battle.record.players.filter((row) => row.participant && row.num !== seat).map((row) => row.num);
+    if (others.some((other) => player?.relations[String(other)] === "enemy")) score += 1;
   }
   return score;
 }

@@ -41,7 +41,7 @@ for (let rotation = 0; rotation < tests.ciRotations; rotation += 1) {
       const row = rows[preset];
       row.tech.push(techTotal(result.state, seat.num));
       row.planets.push(result.state.planets.filter((planet) => planet.owner === seat.num).length);
-      row.aggression.push(aggressionOf(result.events, seat.num));
+      row.aggression.push(aggressionOf(result.events, seat.num, result.state));
       row.rejected += result.rejected.filter((item) => item.seat === seat.num).length;
     }
     console.log(`persona game rotation ${rotation} copy ${copy} year ${result.state.year} rejected ${result.rejected.length}`);

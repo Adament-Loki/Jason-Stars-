@@ -1,6 +1,6 @@
 import type { Waypoint } from "@jason-stars/contracts";
 import { canReach, here } from "../policies/fuel.js";
-import { travelWarp } from "../policies/warp.js";
+import { warpForDistance } from "../policies/warp.js";
 import { distance, isArmed, isBomber, isColonizer, nearestOwned, type World } from "../state/world.js";
 import type { StrategicPlan, TurnDraft } from "../types.js";
 
@@ -19,7 +19,7 @@ export function planMilitary(world: World, plan: StrategicPlan, draft: TurnDraft
     if (!target) continue;
     const waypoints: Waypoint[] = [
       here(fleet),
-      { target: { kind: "planet", id: target.id }, warp: travelWarp(world, fleet), task: { kind: "none" } },
+      { target: { kind: "planet", id: target.id }, warp: warpForDistance(world, fleet, distance(world, fleet.x, fleet.y, target.x, target.y), false), task: { kind: "none" } },
     ];
     draft.ops.push({ op: "setWaypoints", fleetId: fleet.id, waypoints });
     draft.claimed.add(`war:${target.id}`);
@@ -35,6 +35,7 @@ function invade(world: World, draft: TurnDraft, enemies: World["seen"]): void {
     if (!isColonizer(world, fleet)) continue;
     if (draft.jobs[fleet.id]?.startsWith("colonize:")) continue;
     if (fleet.waypoints.length > 1 || fleet.heading) continue;
+    if (!canReach(world, fleet, target, false)) continue;
     const home = fleet.orbiting ? world.owned.find((planet) => planet.id === fleet.orbiting) : nearestOwned(world, fleet.x, fleet.y);
     if (!home) continue;
     const waypoints: Waypoint[] = [];
@@ -58,7 +59,7 @@ function invade(world: World, draft: TurnDraft, enemies: World["seen"]): void {
     }
     waypoints.push({
       target: { kind: "planet", id: target.id },
-      warp: travelWarp(world, fleet),
+      warp: warpForDistance(world, fleet, distance(world, fleet.x, fleet.y, target.x, target.y), true),
       task: { kind: "colonize" },
     });
     draft.ops.push({ op: "setWaypoints", fleetId: fleet.id, waypoints });

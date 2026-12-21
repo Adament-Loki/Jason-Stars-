@@ -4,7 +4,7 @@ import type { World } from "../state/world.js";
 
 export function planResearch(world: World, plan: StrategicPlan, draft: TurnDraft): void {
   const allocation = split(plan, world.view.me.research.level);
-  const budgetPct = plan.preset === "technologist" ? 55 : plan.objective.research && plan.objective.research >= 1.4 ? 25 : plan.budgetPct;
+  const budgetPct = plan.preset === "technologist" ? 15 : plan.objective.research && plan.objective.research >= 1.4 ? 25 : plan.budgetPct;
   if (world.generalized) {
     const primary = bestField(plan);
     draft.ops.push({
@@ -21,6 +21,7 @@ export function planResearch(world: World, plan: StrategicPlan, draft: TurnDraft
 function split(plan: StrategicPlan, levels?: Record<string, number>): Record<ResearchField, number> {
   const weights = FIELDS8.map((field) => {
     const base = Math.max(0.05, plan.research[field] ?? 1);
+    if (plan.preset === "militarist" && field === "propulsion" && (levels?.propulsion ?? 0) < 10) return base * 4;
     if (plan.preset !== "technologist" || !levels) return base;
     const lowest = Math.min(...FIELDS8.map((item) => levels[item] ?? 0));
     return (levels[field] ?? 0) <= lowest ? base * 3 : base;
