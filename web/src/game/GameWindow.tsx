@@ -1,37 +1,31 @@
 import { useEffect, useState } from "react";
-import type { InitialDiplomacy, Planet, Seat, Universe } from "@jason-stars/contracts";
-import { raceIconId, racePortraitIndex } from "@jason-stars/engine/race";
-import { MapCanvas } from "../MapCanvas";
-import { PERSONA_LABELS } from "../launcher/seats";
+import type { GameEvent, Planet, PlayerView, Universe, WormholeStability } from "@jason-stars/contracts";
+import { MapCanvas, type MapIntel } from "../MapCanvas";
 import { navigate } from "../router";
+import { GameSession, type GameHeader, type TurnStatus } from "./GameSession";
 import "./game-window.css";
 
-type GameDetail = {
-  id: string;
-  name: string;
-  year: number;
-  seats: PublicSeat[];
-  initialDiplomacy: InitialDiplomacy;
-  universe: Universe;
-};
-
-type PublicSeat = Omit<Seat, "raceSnapshot">;
-
 export function GameWindow({ id }: { id: string }) {
-  const [game, setGame] = useState<GameDetail | null>(null);
+  const [header, setHeader] = useState<GameHeader | null>(null);
+  const [view, setView] = useState<PlayerView | null>(null);
+  const [status, setStatus] = useState<TurnStatus | null>(null);
+  const [messages, setMessages] = useState<GameEvent[]>([]);
   const [missing, setMissing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedPoint, setSelectedPoint] = useState<{ x: number; y: number } | null>(null);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    setGame(null);
+    setHeader(null);
+    setView(null);
     setMissing(false);
     setError(null);
     setSelectedId(null);
     setSelectedPoint(null);
-    void loadGame(id).then((result) => {
+    const session = new GameSession(id);
+    void session.open().then(async (result) => {
       if (cancelled) return;
       if (result === "missing") {
         setMissing(true);
@@ -41,12 +35,64 @@ export function GameWindow({ id }: { id: string }) {
         setError("Could not load that game.");
         return;
       }
-      setGame(result);
+      try {
+        const [nextView, nextStatus, nextMessages] = await Promise.all([
+          session.view(true),
+          session.status(),
+          session.messages(),
+        ]);
+        if (cancelled) return;
+        setHeader(result);
+        setView(nextView);
+        setStatus(nextStatus);
+        setMessages(nextMessages);
+      } catch {
+        if (!cancelled) setError("Could not load that game.");
+      }
     });
     return () => {
       cancelled = true;
     };
   }, [id]);
+
+  async function refresh(session: GameSession) {
+    const [nextView, nextStatus, nextMessages] = await Promise.all([
+      session.view(true),
+      session.status(),
+      session.messages(),
+    ]);
+    setView(nextView);
+    setStatus(nextStatus);
+    setMessages(nextMessages);
+    setHeader((current) => current ? { ...current, year: nextStatus.year } : current);
+  }
+
+  async function submit() {
+    if (!status) return;
+    setBusy(true);
+    try {
+      const session = new GameSession(id);
+      await session.submit(status.year);
+      await refresh(session);
+    } catch {
+      setError("Could not submit the turn.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function unsubmit() {
+    setBusy(true);
+    try {
+      const session = new GameSession(id);
+      await session.unsubmit();
+      await refresh(session);
+    } catch {
+      setError("Could not unsubmit the turn.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   if (missing) {
     return (
@@ -59,7 +105,7 @@ export function GameWindow({ id }: { id: string }) {
     );
   }
 
-  if (error) {
+  if (error && !view) {
     return (
       <div className="route-page">
         <main>
@@ -71,7 +117,7 @@ export function GameWindow({ id }: { id: string }) {
     );
   }
 
-  if (!game) {
+  if (!header || !view || !status) {
     return (
       <div className="route-page">
         <main>
@@ -81,56 +127,62 @@ export function GameWindow({ id }: { id: string }) {
     );
   }
 
-  const selected = game.universe.planets.find((planet) => planet.id === selectedId) ?? null;
+  const universe = universeFromView(header, view);
+  const selected = view.planets.find((planet) => planet.id === selectedId) ?? null;
+  const selectedFleet = view.fleets.find((fleet) => fleet.id === selectedId) ?? null;
 
   return (
     <div className="game-window">
       <header className="game-window-bar">
         <div>
           <p className="eyebrow">Game</p>
-          <h1>{game.name}</h1>
-          <p className="game-window-meta">Year {game.year}</p>
-          <p>Turn generation is not available yet</p>
+          <h1>{header.name}</h1>
+          <p className="game-window-meta">Year {status.year}</p>
+          <p>{status.submitted ? "Submitted" : "Orders open"}</p>
         </div>
         <div className="game-window-actions">
-          <a href="/admin?view=research" onClick={(event) => { event.preventDefault(); navigate("/admin?view=research"); }}>Research</a>
-          <a href="/admin?view=designer" onClick={(event) => { event.preventDefault(); navigate("/admin?view=designer"); }}>Ship Designer</a>
-          <a href="/admin?view=battle" onClick={(event) => { event.preventDefault(); navigate("/admin?view=battle"); }}>Battle</a>
+          {status.submitted
+            ? <button type="button" disabled={busy} onClick={() => void unsubmit()}>Unsubmit</button>
+            : <button type="button" disabled={busy} onClick={() => void submit()}>Submit turn</button>}
           <button type="button" onClick={() => navigate("/")}>Back to launcher</button>
         </div>
       </header>
+      {error ? <p className="game-window-error" role="alert">{error}</p> : null}
       <div className="game-window-body">
         <section className="map-panel" aria-label="Universe map">
           <div className="map-body">
             <MapCanvas
-              universe={game.universe}
+              universe={universe}
               selectedId={selected?.id ?? null}
               selectedPoint={selectedPoint}
+              intel={intelFromView(view)}
               onSelect={(planet: Planet | null) => setSelectedId(planet?.id ?? null)}
               onSelectPoint={setSelectedPoint}
             />
           </div>
         </section>
         <aside className="game-window-side">
-          <section aria-label="Players">
-            <h2>Players</h2>
-            <ul className="game-players">
-              {game.seats.map((seat) => (
-                <li key={seat.num}>
-                  <img src={`/images/races/portraits/128/${raceIconId(racePortraitIndex(seat.raceMeta.portrait))}.png`} alt="" />
-                  <div>
-                    <p>{seat.raceMeta.name}</p>
-                    <p>{playerLabel(seat)}</p>
-                    <p>{seat.team ? `Team ${seat.team}` : "No team"} · {seat.alliance ? `Alliance ${seat.alliance}` : "No alliance"}</p>
-                    <p>Handicap {seat.raceMeta.handicapPoints}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+          <section aria-label="Selection">
+            <h2>Selection</h2>
+            {selected ? (
+              <p>{selected.name}{selected.owned ? " · yours" : selected.intel ? " · scanned" : " · unexplored"}</p>
+            ) : selectedFleet ? (
+              <p>{selectedFleet.owned ? selectedFleet.name : "Seen fleet"}</p>
+            ) : selectedPoint ? (
+              <p>({selectedPoint.x}, {selectedPoint.y})</p>
+            ) : (
+              <p>Click a planet or a point on the map.</p>
+            )}
           </section>
-          <section aria-label="Starting relations">
-            <h2>Starting relations</h2>
-            <RelationsTable seats={game.seats} diplomacy={game.initialDiplomacy} />
+          <section aria-label="Messages">
+            <h2>Messages</h2>
+            {messages.length === 0 ? <p>No messages for this year.</p> : (
+              <ul className="game-messages">
+                {messages.map((message) => (
+                  <li key={`${message.year}-${message.seq}`}>{message.type}</li>
+                ))}
+              </ul>
+            )}
           </section>
         </aside>
       </div>
@@ -138,53 +190,67 @@ export function GameWindow({ id }: { id: string }) {
   );
 }
 
-function RelationsTable({ seats, diplomacy }: { seats: PublicSeat[]; diplomacy: InitialDiplomacy }) {
-  return (
-    <table className="game-relations">
-      <thead>
-        <tr>
-          <th>From</th>
-          {seats.map((seat) => <th key={seat.num}>{seat.num}</th>)}
-        </tr>
-      </thead>
-      <tbody>
-        {seats.map((from) => (
-          <tr key={from.num}>
-            <th>{from.num}</th>
-            {seats.map((to) => (
-              <td key={to.num}>{from.num === to.num ? "—" : relationOf(diplomacy, from.num, to.num)}</td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
+function universeFromView(header: GameHeader, view: PlayerView): Universe {
+  return {
+    schema: "universe",
+    schemaVersion: 1,
+    size: header.universe.size,
+    seed: 0,
+    planets: view.planets.map((planet) => ({
+      id: planet.id,
+      name: planet.name,
+      x: planet.x,
+      y: planet.y,
+      homeworld: planet.owned,
+      baseRadiation: 50,
+      baseGravity: 50,
+      baseTemperature: 50,
+      iron: { concentration: 0, surfaceKt: 0 },
+      boron: { concentration: 0, surfaceKt: 0 },
+      germanium: { concentration: 0, surfaceKt: 0 },
+    })),
+    wormholes: [],
+    fleets: [],
+    mysteryTraderFleets: [],
+    mineFields: [],
+    hazards: view.hazards.map((hazard) => ({
+      id: hazard.id,
+      kind: hazard.kind,
+      x: hazard.x,
+      y: hazard.y,
+      radius: hazard.radius,
+      createdYear: hazard.firstSeenYear,
+      activeFromYear: hazard.firstSeenYear,
+      expiresYear: null,
+    })),
+    wormholePairs: view.wormholes.flatMap((pair) => {
+      if (!pair.a || !pair.b) return [];
+      return [{
+        id: pair.id,
+        a: pair.a,
+        b: pair.b,
+        stability: (pair.stability ?? "stable") as WormholeStability,
+        yearsAtPosition: 0,
+      }];
+    }),
+  };
 }
 
-function relationOf(diplomacy: InitialDiplomacy, from: number, to: number): string {
-  return diplomacy.relations.find((item) => item.from === from && item.to === to)?.relation ?? "—";
-}
-
-function playerLabel(seat: PublicSeat): string {
-  if (seat.kind === "human") return "Human";
-  const choice = seat.ai?.persona.resolvedPreset ?? seat.ai?.persona.choice ?? "balanced";
-  const label = choice === "custom" || choice === "random" ? PERSONA_LABELS.balanced : PERSONA_LABELS[choice];
-  return `AI · ${label}`;
-}
-
-async function loadGame(id: string): Promise<GameDetail | "missing" | "error"> {
-  const response = await fetch(`/api/games/${id}`);
-  if (response.status === 404) return "missing";
-  if (!response.ok) return "error";
-  const body = await response.json() as GameDetail;
-  if (!isUniverse(body.universe) || !Array.isArray(body.seats) || !body.initialDiplomacy) return "error";
-  const opened = await fetch(`/api/games/${id}/open`, { method: "POST" });
-  if (!opened.ok) return "error";
-  return body;
-}
-
-function isUniverse(value: unknown): value is Universe {
-  if (!value || typeof value !== "object") return false;
-  const universe = value as Partial<Universe>;
-  return universe.schema === "universe" && Array.isArray(universe.planets) && !!universe.size;
+function intelFromView(view: PlayerView): MapIntel {
+  return {
+    fog: true,
+    fleets: view.fleets.map((fleet) => {
+      const color = view.players.find((player) => player.num === fleet.owner)?.color;
+      return color
+        ? { id: fleet.id, x: fleet.x, y: fleet.y, owned: fleet.owned, color }
+        : { id: fleet.id, x: fleet.x, y: fleet.y, owned: fleet.owned };
+    }),
+    minefields: view.minefields.map((field) => ({
+      id: field.id,
+      x: field.x,
+      y: field.y,
+      radius: "radius" in field ? field.radius : Math.max(8, Math.sqrt(Math.max(1, field.mines))),
+      owned: field.owner === view.me.num,
+    })),
+  };
 }

@@ -82,6 +82,21 @@ export function allSeatsIn(seats: readonly Pick<Seat, "num">[], orders: readonly
   return seats.every((seat) => orders.some((row) => row.playerNum === seat.num && row.submitted));
 }
 
+/** Apply one seat's draft to a copy of the state. The committed state is unchanged. */
+export function applyDraft(state: GameState, orders: TurnOrders, rules: RulesBundle): GameState {
+  const ctx: TurnContext = {
+    state: cloneState(state),
+    rules,
+    events: [],
+    researchPool: new Map(),
+    messages: [],
+    specs: new Map(),
+    drops: [],
+  };
+  applyOrders(ctx, { [orders.playerNum]: orders });
+  return ctx.state;
+}
+
 export function generateTurn(
   state: GameState,
   ordersBySeat: Readonly<Record<number, TurnOrders>>,

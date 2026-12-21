@@ -58,6 +58,55 @@ export type StoredRace = {
 
 export type NewRace = Omit<StoredRace, "id" | "createdAt" | "updatedAt"> & { id?: string };
 
+export type StoredGameState = {
+  gameId: string;
+  year: number;
+  stateVersion: number;
+  stateJson: string;
+  rulesVersion: string;
+};
+
+export type StoredOrders = {
+  gameId: string;
+  year: number;
+  seat: number;
+  ordersJson: string;
+  submitted: boolean;
+  draftVersion: number;
+  updatedAt: string;
+};
+
+export type StoredView = {
+  gameId: string;
+  year: number;
+  seat: number;
+  viewJson: string;
+};
+
+export type StoredGameEvent = {
+  gameId: string;
+  year: number;
+  seq: number;
+  eventJson: string;
+};
+
+export type StoredGameBattle = {
+  gameId: string;
+  year: number;
+  battleId: string;
+  battleJson: string;
+};
+
+export type TurnCommit = {
+  gameId: string;
+  year: number;
+  status: string;
+  state: StoredGameState;
+  views: StoredView[];
+  events: StoredGameEvent[];
+  battles: StoredGameBattle[];
+};
+
 export interface GameStore {
   listGames(): StoredGame[];
   getGame(id: string): StoredGame | undefined;
@@ -71,6 +120,20 @@ export interface GameStore {
   deleteRace(id: string): boolean;
   putRulesBundle(hash: string, body: string): void;
   getRulesBundle(hash: string): string | undefined;
+  getState(gameId: string, year?: number): StoredGameState | undefined;
+  putState(state: StoredGameState): void;
+  getOrders(gameId: string, year: number, seat: number): StoredOrders | undefined;
+  listOrders(gameId: string, year: number): StoredOrders[];
+  putOrders(orders: StoredOrders): void;
+  getView(gameId: string, year: number, seat: number): StoredView | undefined;
+  putView(view: StoredView): void;
+  listEvents(gameId: string, year: number): StoredGameEvent[];
+  putEvents(events: StoredGameEvent[]): void;
+  getBattle(gameId: string, battleId: string): StoredGameBattle | undefined;
+  putBattles(battles: StoredGameBattle[]): void;
+  getAiMemory(gameId: string, seat: number): string | undefined;
+  putAiMemory(gameId: string, seat: number, memoryJson: string): void;
+  commitTurn(commit: TurnCommit): void;
 }
 
 const LAST_OPENED = "lastOpenedGameId";
@@ -125,6 +188,104 @@ export class SqliteGameStore implements GameStore {
     const result = this.db.prepare("DELETE FROM games WHERE id = ?").run(id);
     if (this.meta(LAST_OPENED) === id) this.db.prepare("DELETE FROM app_meta WHERE key = ?").run(LAST_OPENED);
     return result.changes > 0;
+  }
+
+  getState(gameId: string, year?: number): StoredGameState | undefined {
+    const row = year === undefined
+      ? this.db.prepare("SELECT * FROM game_states WHERE game_id = ? ORDER BY year DESC LIMIT 1").get(gameId) as StateRow | undefined
+      : this.db.prepare("SELECT * FROM game_states WHERE game_id = ? AND year = ?").get(gameId, year) as StateRow | undefined;
+    return row ? stateFromRow(row) : undefined;
+  }
+
+  putState(state: StoredGameState): void {
+    this.db.prepare(
+      `INSERT INTO game_states (game_id, year, state_version, state_json, rules_version)
+       VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(game_id, year) DO UPDATE SET
+         state_version = excluded.state_version, state_json = excluded.state_json, rules_version = excluded.rules_version`,
+    ).run(state.gameId, state.year, state.stateVersion, state.stateJson, state.rulesVersion);
+  }
+
+  getOrders(gameId: string, year: number, seat: number): StoredOrders | undefined {
+    const row = this.db.prepare("SELECT * FROM game_orders WHERE game_id = ? AND year = ? AND seat = ?").get(gameId, year, seat) as OrdersRow | undefined;
+    return row ? ordersFromRow(row) : undefined;
+  }
+
+  listOrders(gameId: string, year: number): StoredOrders[] {
+    const rows = this.db.prepare("SELECT * FROM game_orders WHERE game_id = ? AND year = ? ORDER BY seat").all(gameId, year) as OrdersRow[];
+    return rows.map(ordersFromRow);
+  }
+
+  putOrders(orders: StoredOrders): void {
+    this.db.prepare(
+      `INSERT INTO game_orders (game_id, year, seat, orders_json, submitted, draft_version, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(game_id, year, seat) DO UPDATE SET
+         orders_json = excluded.orders_json, submitted = excluded.submitted,
+         draft_version = excluded.draft_version, updated_at = excluded.updated_at`,
+    ).run(orders.gameId, orders.year, orders.seat, orders.ordersJson, orders.submitted ? 1 : 0, orders.draftVersion, orders.updatedAt);
+  }
+
+  getView(gameId: string, year: number, seat: number): StoredView | undefined {
+    const row = this.db.prepare("SELECT * FROM game_views WHERE game_id = ? AND year = ? AND seat = ?").get(gameId, year, seat) as ViewRow | undefined;
+    return row ? { gameId: row.game_id, year: row.year, seat: row.seat, viewJson: row.view_json } : undefined;
+  }
+
+  putView(view: StoredView): void {
+    this.db.prepare(
+      `INSERT INTO game_views (game_id, year, seat, view_json) VALUES (?, ?, ?, ?)
+       ON CONFLICT(game_id, year, seat) DO UPDATE SET view_json = excluded.view_json`,
+    ).run(view.gameId, view.year, view.seat, view.viewJson);
+  }
+
+  listEvents(gameId: string, year: number): StoredGameEvent[] {
+    const rows = this.db.prepare("SELECT * FROM game_events WHERE game_id = ? AND year = ? ORDER BY seq").all(gameId, year) as EventRow[];
+    return rows.map((row) => ({ gameId: row.game_id, year: row.year, seq: row.seq, eventJson: row.event_json }));
+  }
+
+  putEvents(events: StoredGameEvent[]): void {
+    const insert = this.db.prepare(
+      `INSERT INTO game_events (game_id, year, seq, event_json) VALUES (?, ?, ?, ?)
+       ON CONFLICT(game_id, year, seq) DO UPDATE SET event_json = excluded.event_json`,
+    );
+    for (const event of events) insert.run(event.gameId, event.year, event.seq, event.eventJson);
+  }
+
+  getBattle(gameId: string, battleId: string): StoredGameBattle | undefined {
+    const row = this.db.prepare("SELECT * FROM game_battles WHERE game_id = ? AND battle_id = ?").get(gameId, battleId) as BattleRow | undefined;
+    return row ? { gameId: row.game_id, year: row.year, battleId: row.battle_id, battleJson: row.battle_json } : undefined;
+  }
+
+  putBattles(battles: StoredGameBattle[]): void {
+    const insert = this.db.prepare(
+      `INSERT INTO game_battles (game_id, year, battle_id, battle_json) VALUES (?, ?, ?, ?)
+       ON CONFLICT(game_id, battle_id) DO UPDATE SET year = excluded.year, battle_json = excluded.battle_json`,
+    );
+    for (const battle of battles) insert.run(battle.gameId, battle.year, battle.battleId, battle.battleJson);
+  }
+
+  getAiMemory(gameId: string, seat: number): string | undefined {
+    const row = this.db.prepare("SELECT memory_json FROM ai_memory WHERE game_id = ? AND seat = ?").get(gameId, seat) as { memory_json: string } | undefined;
+    return row?.memory_json;
+  }
+
+  putAiMemory(gameId: string, seat: number, memoryJson: string): void {
+    this.db.prepare(
+      `INSERT INTO ai_memory (game_id, seat, memory_json) VALUES (?, ?, ?)
+       ON CONFLICT(game_id, seat) DO UPDATE SET memory_json = excluded.memory_json`,
+    ).run(gameId, seat, memoryJson);
+  }
+
+  commitTurn(commit: TurnCommit): void {
+    const write = this.db.transaction(() => {
+      this.putState(commit.state);
+      for (const view of commit.views) this.putView(view);
+      this.putEvents(commit.events);
+      this.putBattles(commit.battles);
+      const now = new Date().toISOString();
+      this.db.prepare("UPDATE games SET year = ?, status = ?, updated_at = ? WHERE id = ?").run(commit.year, commit.status, now, commit.gameId);
+    });
+    write();
   }
 
   touchGame(id: string): StoredGame | undefined {
@@ -204,6 +365,12 @@ export class MemoryGameStore implements GameStore {
   private readonly games = new Map<string, StoredGame>();
   private readonly races = new Map<string, StoredRace>();
   private readonly bundles = new Map<string, string>();
+  private readonly states = new Map<string, StoredGameState>();
+  private readonly orders = new Map<string, StoredOrders>();
+  private readonly views = new Map<string, StoredView>();
+  private readonly events = new Map<string, StoredGameEvent[]>();
+  private readonly battles = new Map<string, StoredGameBattle>();
+  private readonly memory = new Map<string, string>();
   private lastOpenedId: string | undefined;
 
   listGames(): StoredGame[] {
@@ -250,7 +417,102 @@ export class MemoryGameStore implements GameStore {
   deleteGame(id: string): boolean {
     const removed = this.games.delete(id);
     if (this.lastOpenedId === id) this.lastOpenedId = undefined;
+    for (const key of [...this.states.keys()]) if (key.startsWith(`${id}:`)) this.states.delete(key);
+    for (const key of [...this.orders.keys()]) if (key.startsWith(`${id}:`)) this.orders.delete(key);
+    for (const key of [...this.views.keys()]) if (key.startsWith(`${id}:`)) this.views.delete(key);
+    for (const key of [...this.events.keys()]) if (key.startsWith(`${id}:`)) this.events.delete(key);
+    for (const key of [...this.battles.keys()]) if (key.startsWith(`${id}:`)) this.battles.delete(key);
+    for (const key of [...this.memory.keys()]) if (key.startsWith(`${id}:`)) this.memory.delete(key);
     return removed;
+  }
+
+  getState(gameId: string, year?: number): StoredGameState | undefined {
+    if (year !== undefined) {
+      const row = this.states.get(`${gameId}:${year}`);
+      return row ? { ...row } : undefined;
+    }
+    let latest: StoredGameState | undefined;
+    for (const row of this.states.values()) {
+      if (row.gameId !== gameId) continue;
+      if (!latest || row.year > latest.year) latest = row;
+    }
+    return latest ? { ...latest } : undefined;
+  }
+
+  putState(state: StoredGameState): void {
+    this.states.set(`${state.gameId}:${state.year}`, { ...state });
+  }
+
+  getOrders(gameId: string, year: number, seat: number): StoredOrders | undefined {
+    const row = this.orders.get(`${gameId}:${year}:${seat}`);
+    return row ? { ...row } : undefined;
+  }
+
+  listOrders(gameId: string, year: number): StoredOrders[] {
+    return [...this.orders.values()]
+      .filter((row) => row.gameId === gameId && row.year === year)
+      .sort((left, right) => left.seat - right.seat)
+      .map((row) => ({ ...row }));
+  }
+
+  putOrders(orders: StoredOrders): void {
+    this.orders.set(`${orders.gameId}:${orders.year}:${orders.seat}`, { ...orders });
+  }
+
+  getView(gameId: string, year: number, seat: number): StoredView | undefined {
+    const row = this.views.get(`${gameId}:${year}:${seat}`);
+    return row ? { ...row } : undefined;
+  }
+
+  putView(view: StoredView): void {
+    this.views.set(`${view.gameId}:${view.year}:${view.seat}`, { ...view });
+  }
+
+  listEvents(gameId: string, year: number): StoredGameEvent[] {
+    return (this.events.get(`${gameId}:${year}`) ?? []).map((row) => ({ ...row }));
+  }
+
+  putEvents(events: StoredGameEvent[]): void {
+    if (events.length === 0) return;
+    const key = `${events[0]?.gameId}:${events[0]?.year}`;
+    const current = this.events.get(key) ?? [];
+    const next = [...current];
+    for (const event of events) {
+      const index = next.findIndex((row) => row.seq === event.seq);
+      if (index >= 0) next[index] = { ...event };
+      else next.push({ ...event });
+    }
+    next.sort((left, right) => left.seq - right.seq);
+    this.events.set(key, next);
+  }
+
+  getBattle(gameId: string, battleId: string): StoredGameBattle | undefined {
+    const row = this.battles.get(`${gameId}:${battleId}`);
+    return row ? { ...row } : undefined;
+  }
+
+  putBattles(battles: StoredGameBattle[]): void {
+    for (const battle of battles) this.battles.set(`${battle.gameId}:${battle.battleId}`, { ...battle });
+  }
+
+  getAiMemory(gameId: string, seat: number): string | undefined {
+    return this.memory.get(`${gameId}:${seat}`);
+  }
+
+  putAiMemory(gameId: string, seat: number, memoryJson: string): void {
+    this.memory.set(`${gameId}:${seat}`, memoryJson);
+  }
+
+  commitTurn(commit: TurnCommit): void {
+    this.putState(commit.state);
+    for (const view of commit.views) this.putView(view);
+    this.putEvents(commit.events);
+    this.putBattles(commit.battles);
+    const game = this.games.get(commit.gameId);
+    if (!game) return;
+    game.year = commit.year;
+    game.status = commit.status;
+    game.updatedAt = new Date().toISOString();
   }
 
   touchGame(id: string): StoredGame | undefined {
@@ -341,6 +603,28 @@ type RaceRow = {
   created_at: string;
   updated_at: string;
 };
+
+type StateRow = { game_id: string; year: number; state_version: number; state_json: string; rules_version: string };
+type OrdersRow = { game_id: string; year: number; seat: number; orders_json: string; submitted: number; draft_version: number; updated_at: string };
+type ViewRow = { game_id: string; year: number; seat: number; view_json: string };
+type EventRow = { game_id: string; year: number; seq: number; event_json: string };
+type BattleRow = { game_id: string; year: number; battle_id: string; battle_json: string };
+
+function stateFromRow(row: StateRow): StoredGameState {
+  return { gameId: row.game_id, year: row.year, stateVersion: row.state_version, stateJson: row.state_json, rulesVersion: row.rules_version };
+}
+
+function ordersFromRow(row: OrdersRow): StoredOrders {
+  return {
+    gameId: row.game_id,
+    year: row.year,
+    seat: row.seat,
+    ordersJson: row.orders_json,
+    submitted: row.submitted === 1,
+    draftVersion: row.draft_version,
+    updatedAt: row.updated_at,
+  };
+}
 
 function seatFromRow(row: SeatRow): StoredSeat {
   return {

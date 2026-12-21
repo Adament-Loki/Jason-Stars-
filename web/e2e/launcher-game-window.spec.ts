@@ -30,11 +30,9 @@ test("game window shows the stored universe and handles a missing id", async ({ 
   await page.goto(`/game/${first.id}`);
   await expect(page.getByRole("heading", { name: "Window light" })).toBeVisible();
   await expect(page.getByText("Year 2400")).toBeVisible();
-  await expect(page.getByText("Turn generation is not available yet")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Submit turn" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Back to launcher" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Research" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Ship Designer" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Battle" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Messages" })).toBeVisible();
 
   const detail = await request.get(`/api/games/${first.id}`);
   const stored = await detail.json() as {
@@ -47,10 +45,7 @@ test("game window shows the stored universe and handles a missing id", async ({ 
   await expect(page.getByLabel(
     `${stored.universe.size.name} universe, ${stored.universe.size.x} by ${stored.universe.size.y} light years, ${stored.universe.planets.length} planets. Click a point to read its coordinates.`,
   )).toBeVisible();
-  await expect(page.getByRole("region", { name: "Players" }).getByText(stored.seats[0]?.raceMeta.name ?? "").first()).toBeVisible();
-  await expect(page.getByRole("region", { name: "Players" }).getByText("Human")).toBeVisible();
-  await expect(page.getByRole("region", { name: "Starting relations" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Starting relations" }).getByText("enemy").first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Selection" })).toBeVisible();
 
   await page.screenshot({ path: "/opt/cursor/artifacts/launcher-game-window-1440.png", fullPage: true });
   await page.setViewportSize({ width: 1024, height: 768 });
@@ -62,10 +57,6 @@ test("game window shows the stored universe and handles a missing id", async ({ 
   await expect(page.getByLabel(
     `${stored.universe.size.name} universe, ${stored.universe.size.x} by ${stored.universe.size.y} light years, ${stored.universe.planets.length} planets. Click a point to read its coordinates.`,
   )).toBeVisible();
-
-  await page.getByRole("link", { name: "Research" }).click();
-  await expect(page).toHaveURL(/\/admin\?view=research$/);
-  await expect(page.getByRole("heading", { name: "Research", exact: true, level: 1 })).toBeVisible();
 
   await page.goto("/");
   await expect(page.getByText("Window light · year 2400")).toBeVisible();
