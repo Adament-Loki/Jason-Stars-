@@ -134,6 +134,13 @@ export interface GameStore {
   getAiMemory(gameId: string, seat: number): string | undefined;
   putAiMemory(gameId: string, seat: number, memoryJson: string): void;
   commitTurn(commit: TurnCommit): void;
+  listStates(gameId: string): StoredGameState[];
+  listAllOrders(gameId: string): StoredOrders[];
+  listViews(gameId: string): StoredView[];
+  listAllEvents(gameId: string): StoredGameEvent[];
+  listBattles(gameId: string): StoredGameBattle[];
+  listAiMemory(gameId: string): { seat: number; memoryJson: string }[];
+  setGameProgress(gameId: string, year: number, status: string): void;
 }
 
 const LAST_OPENED = "lastOpenedGameId";
@@ -286,6 +293,40 @@ export class SqliteGameStore implements GameStore {
       this.db.prepare("UPDATE games SET year = ?, status = ?, updated_at = ? WHERE id = ?").run(commit.year, commit.status, now, commit.gameId);
     });
     write();
+  }
+
+  listStates(gameId: string): StoredGameState[] {
+    const rows = this.db.prepare("SELECT * FROM game_states WHERE game_id = ? ORDER BY year").all(gameId) as StateRow[];
+    return rows.map(stateFromRow);
+  }
+
+  listAllOrders(gameId: string): StoredOrders[] {
+    const rows = this.db.prepare("SELECT * FROM game_orders WHERE game_id = ? ORDER BY year, seat").all(gameId) as OrdersRow[];
+    return rows.map(ordersFromRow);
+  }
+
+  listViews(gameId: string): StoredView[] {
+    const rows = this.db.prepare("SELECT * FROM game_views WHERE game_id = ? ORDER BY year, seat").all(gameId) as ViewRow[];
+    return rows.map((row) => ({ gameId: row.game_id, year: row.year, seat: row.seat, viewJson: row.view_json }));
+  }
+
+  listAllEvents(gameId: string): StoredGameEvent[] {
+    const rows = this.db.prepare("SELECT * FROM game_events WHERE game_id = ? ORDER BY year, seq").all(gameId) as EventRow[];
+    return rows.map((row) => ({ gameId: row.game_id, year: row.year, seq: row.seq, eventJson: row.event_json }));
+  }
+
+  listBattles(gameId: string): StoredGameBattle[] {
+    const rows = this.db.prepare("SELECT * FROM game_battles WHERE game_id = ? ORDER BY year, battle_id").all(gameId) as BattleRow[];
+    return rows.map((row) => ({ gameId: row.game_id, year: row.year, battleId: row.battle_id, battleJson: row.battle_json }));
+  }
+
+  listAiMemory(gameId: string): { seat: number; memoryJson: string }[] {
+    const rows = this.db.prepare("SELECT seat, memory_json FROM ai_memory WHERE game_id = ? ORDER BY seat").all(gameId) as { seat: number; memory_json: string }[];
+    return rows.map((row) => ({ seat: row.seat, memoryJson: row.memory_json }));
+  }
+
+  setGameProgress(gameId: string, year: number, status: string): void {
+    this.db.prepare("UPDATE games SET year = ?, status = ?, updated_at = ? WHERE id = ?").run(year, status, new Date().toISOString(), gameId);
   }
 
   touchGame(id: string): StoredGame | undefined {
@@ -512,6 +553,57 @@ export class MemoryGameStore implements GameStore {
     if (!game) return;
     game.year = commit.year;
     game.status = commit.status;
+    game.updatedAt = new Date().toISOString();
+  }
+
+  listStates(gameId: string): StoredGameState[] {
+    return [...this.states.values()]
+      .filter((row) => row.gameId === gameId)
+      .sort((left, right) => left.year - right.year)
+      .map((row) => ({ ...row }));
+  }
+
+  listAllOrders(gameId: string): StoredOrders[] {
+    return [...this.orders.values()]
+      .filter((row) => row.gameId === gameId)
+      .sort((left, right) => left.year - right.year || left.seat - right.seat)
+      .map((row) => ({ ...row }));
+  }
+
+  listViews(gameId: string): StoredView[] {
+    return [...this.views.values()]
+      .filter((row) => row.gameId === gameId)
+      .sort((left, right) => left.year - right.year || left.seat - right.seat)
+      .map((row) => ({ ...row }));
+  }
+
+  listAllEvents(gameId: string): StoredGameEvent[] {
+    return [...this.events.values()]
+      .flat()
+      .filter((row) => row.gameId === gameId)
+      .sort((left, right) => left.year - right.year || left.seq - right.seq)
+      .map((row) => ({ ...row }));
+  }
+
+  listBattles(gameId: string): StoredGameBattle[] {
+    return [...this.battles.values()]
+      .filter((row) => row.gameId === gameId)
+      .sort((left, right) => left.year - right.year || left.battleId.localeCompare(right.battleId))
+      .map((row) => ({ ...row }));
+  }
+
+  listAiMemory(gameId: string): { seat: number; memoryJson: string }[] {
+    return [...this.memory.entries()]
+      .filter(([key]) => key.startsWith(`${gameId}:`))
+      .map(([key, memoryJson]) => ({ seat: Number(key.slice(gameId.length + 1)), memoryJson }))
+      .sort((left, right) => left.seat - right.seat);
+  }
+
+  setGameProgress(gameId: string, year: number, status: string): void {
+    const game = this.games.get(gameId);
+    if (!game) return;
+    game.year = year;
+    game.status = status;
     game.updatedAt = new Date().toISOString();
   }
 

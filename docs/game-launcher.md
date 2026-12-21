@@ -1,6 +1,6 @@
 # Game launcher
 
-Local play starts at `/`. Saved games and the race library live in a SQLite file on this machine. The game window at `/game/:id` shows the stored universe. Turn generation is not available yet.
+Local play starts at `/`. Saved games and the race library live in a SQLite file on this machine. The game window at `/game/:id` plays the stored game. Turns, storage, AI, and victory are in `docs/game-engine.md`.
 
 ## Run
 
@@ -57,11 +57,12 @@ That deletes the database file and recreates an empty migrated database. `npm ru
   "settings": {},
   "seats": [],
   "initialDiplomacy": {},
-  "universe": {}
+  "universe": {},
+  "play": {}
 }
 ```
 
-Open → Import game file posts that document to `POST /api/games/import`. Import validates the settings, seats, diplomacy, and universe, then stores a new id. Import does not mark the game opened, so Continue stays on the previous game until the imported game is opened.
+`play` is present once the game has a stored state. It carries the year, status, yearly states, orders, views, events, battles, and AI memory. Open → Import game file posts that document to `POST /api/games/import`. Import validates the settings, seats, diplomacy, and universe, then stores a new id. When `play` is present, import restores that played state. A file without `play` still opens at year 2400. Import does not mark the game opened, so Continue stays on the previous game until the imported game is opened.
 
 ## Race library and locked races
 
