@@ -57,6 +57,7 @@ export function MapCanvas({
   selectedPoint,
   onSelect,
   onSelectPoint,
+  onSelectFleet,
   intel,
 }: {
   universe: Universe;
@@ -64,6 +65,7 @@ export function MapCanvas({
   selectedPoint: SpacePoint | null;
   onSelect: (planet: Planet | null) => void;
   onSelectPoint: (point: SpacePoint) => void;
+  onSelectFleet?: (fleetId: string) => void;
   intel?: MapIntel;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -210,6 +212,12 @@ export function MapCanvas({
           if (!canvas) return;
           const point = pointAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
           if (!point) return;
+          const fleetId = fleetAt(canvas, universe, viewRef.current, event.clientX, event.clientY, intel);
+          if (fleetId && onSelectFleet) {
+            setNote(null);
+            onSelectFleet(fleetId);
+            return;
+          }
           const planet = planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
           if (planet) {
             setNote(null);
@@ -286,6 +294,33 @@ function pointAt(
   const y = universe.size.y - (clientY - rect.top - view.offsetY) / view.scale;
   if (x < 0 || y < 0 || x > universe.size.x || y > universe.size.y) return null;
   return { x, y };
+}
+
+function fleetAt(
+  canvas: HTMLCanvasElement,
+  universe: Universe,
+  view: View,
+  clientX: number,
+  clientY: number,
+  intel?: MapIntel,
+): string | null {
+  if (!intel) return null;
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  let best: string | null = null;
+  let bestDistance = 100;
+  for (const fleet of intel.fleets) {
+    const point = toScreen(fleet.x, fleet.y, universe.size.y, view);
+    const dx = point.sx - x;
+    const dy = point.sy - y;
+    const distance = dx * dx + dy * dy;
+    if (distance <= bestDistance) {
+      best = fleet.id;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }
 
 function planetAt(

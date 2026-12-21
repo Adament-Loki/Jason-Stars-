@@ -157,7 +157,7 @@ export async function handleGameTurns(
     if (action === "estimates/route" && request.method === "POST") {
       const body = await readJson(request, response);
       if (body === undefined) return true;
-      sendJson(response, 200, routeEstimate(state, seat, body, rules));
+      sendJson(response, 200, routeEstimate(draftState(store, id, state, seat, rules), seat, body, rules));
       return true;
     }
 

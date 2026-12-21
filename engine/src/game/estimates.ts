@@ -21,8 +21,19 @@ import {
 import type { RulesBundle } from "./rules.js";
 import type { TurnContext } from "./context.js";
 import { lrtsOf, prtOf } from "./race-rules.js";
+import { defaultEventsConfig } from "../events/config.js";
+import { estimateHazardRisk, wormholeShortcut } from "../events/route.js";
 
-export type RouteLeg = { distanceLy: number; warp: number; years: number; fuelMg: number; fuelOut: boolean };
+export type RouteLeg = {
+  distanceLy: number;
+  warp: number;
+  years: number;
+  fuelMg: number;
+  fuelOut: boolean;
+  expectedHits: number;
+  expectedDamage: number;
+  shortcut: { id: string; distance: number } | null;
+};
 export type RouteEstimate = { legs: RouteLeg[]; years: number; fuelMg: number; fuelOut: boolean };
 
 export type ProductionEstimate = { years: number; blocked: boolean; reason: string | null };
@@ -46,7 +57,29 @@ export function estimateRoute(state: GameState, fleet: FleetState, rules: RulesB
     const years = warp <= 0 ? 0 : Math.ceil(distanceLy / (warp * warp));
     const need = fleetFuelCost(ctx, fleet, warp, distanceLy);
     const short = need > fuel;
-    legs.push({ distanceLy, warp: warp || maxWarp, years, fuelMg: need, fuelOut: short });
+    const profile = defaultEventsConfig.minefield.standard;
+    const risk = estimateHazardRisk({
+      from: { x, y },
+      to: point,
+      warp: warp || maxWarp,
+      edge: state.size.x,
+      hazards: state.hazards,
+      safeWarp: profile.safeWarp,
+      perLyChance: profile.perLyChance,
+      perHitDamage: profile.perHitDamage,
+      damageFactor: defaultEventsConfig.hazards.asteroidField.damageFactor,
+    });
+    const shortcut = wormholeShortcut({ x, y }, point, state.wormholes, state.size.x);
+    legs.push({
+      distanceLy,
+      warp: warp || maxWarp,
+      years,
+      fuelMg: need,
+      fuelOut: short,
+      expectedHits: risk.expectedHits,
+      expectedDamage: risk.expectedDamage,
+      shortcut,
+    });
     fuel = Math.max(0, fuel - need);
     fuelOut = fuelOut || short;
     x = point.x;
