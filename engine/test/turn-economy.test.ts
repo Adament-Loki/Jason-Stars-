@@ -37,7 +37,7 @@ describe("turn economy", () => {
     assert.equal(TURN_STEPS[17], "planetGrow");
     assert.equal(TURN_STEPS[33], "calculateScores");
     assert.equal(TURN_STEPS[34], "finish");
-    assert.ok(NOOP_STEPS.includes("fleetMove"));
+    assert.equal((NOOP_STEPS as readonly string[]).includes("fleetMove"), false);
     assert.ok(NOOP_STEPS.includes("checkVictory"));
     assert.equal((NOOP_STEPS as readonly string[]).includes("planetMine"), false);
   });

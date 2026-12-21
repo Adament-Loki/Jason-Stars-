@@ -13,6 +13,7 @@ import {
 } from "../formulas/economy.js";
 import { buildsInstallations, defenseCostFactor, factoryGermanium, raceNumber } from "../race-rules.js";
 import { emit, type TurnContext } from "../context.js";
+import { designById, designCostOf, dockCapacity, hullMass, spawnFleet } from "../fleets.js";
 
 type Funds = Cost & { ironium: number };
 
@@ -100,7 +101,15 @@ function buildItem(
   let quantity = auto ? cap : Math.min(item.quantity, cap);
   if (!auto && item.quantity > cap) quantity = cap;
   if (quantity <= 0) return { stop: false, built: 0, partial: false };
-  const cost = itemCost(player, item, economy);
+  if (item.kind === "ship") {
+    const dock = dockCapacity(ctx, planet);
+    const mass = hullMass(ctx, item.designId);
+    if (dock === 0 || (dock > 0 && mass > dock)) {
+      emit(ctx, "productionBlocked", [player.num], { planetId: planet.id, designId: item.designId, reason: "dock" });
+      return { keep: item, stop: true, built: 0, partial: false };
+    }
+  }
+  const cost = itemCost(ctx, player, item, economy);
   let paid: Cost = item.allocated ? { ...item.allocated } : { resources: 0, ironium: 0, boranium: 0, germanium: 0 };
   let built = 0;
   while (quantity > 0) {
@@ -117,6 +126,8 @@ function buildItem(
       built += n;
       quantity -= n;
       applyBuilt(planet, item.kind, n);
+      finishShip(ctx, player, planet, item, n);
+      if (item.kind === "starbase") finishStarbase(ctx, player, planet, item);
       continue;
     }
     if (auto && mineralShort(cost, have)) {
@@ -155,7 +166,23 @@ function applyBuilt(planet: PlanetState, kind: QueueItem["kind"], count: number)
   if (kind === "mines" || kind === "autoMines") planet.mines += count;
   else if (kind === "factories" || kind === "autoFactories") planet.factories += count;
   else if (kind === "defenses" || kind === "autoDefenses") planet.defenses += count;
-  else if (kind === "scanner") planet.scanner = true;
+  else   if (kind === "scanner") planet.scanner = true;
+}
+
+function finishShip(ctx: TurnContext, player: PlayerState, planet: PlanetState, item: QueueItem, count: number): void {
+  if (item.kind !== "ship" || count <= 0) return;
+  const design = designById(ctx.state, item.designId);
+  if (!design || design.kind !== "ship") return;
+  spawnFleet(ctx, planet, player.num, design, count);
+  emit(ctx, "shipsBuilt", [player.num], { planetId: planet.id, designId: design.id, quantity: count });
+}
+
+function finishStarbase(ctx: TurnContext, player: PlayerState, planet: PlanetState, item: QueueItem): void {
+  if (item.kind !== "starbase") return;
+  const design = designById(ctx.state, item.designId);
+  if (!design || design.kind !== "starbase") return;
+  planet.starbase = { designId: design.id, damage: 0 };
+  emit(ctx, "starbaseBuilt", [player.num], { planetId: planet.id, designId: design.id });
 }
 
 function buildCap(player: PlayerState, planet: PlanetState, item: QueueItem, maxPop: number, economy: TurnContext["rules"]["gameConfig"]["economy"]): number {
@@ -177,10 +204,12 @@ function buildCap(player: PlayerState, planet: PlanetState, item: QueueItem, max
   }
   if (item.kind === "defenses") return Math.max(0, defenseCap(hab, economy) - planet.defenses);
   if (item.kind === "scanner") return planet.scanner ? 0 : 1;
+  if (item.kind === "starbase") return 1;
+  if (item.kind === "ship") return item.quantity;
   return 0;
 }
 
-function itemCost(player: PlayerState, item: QueueItem, economy: TurnContext["rules"]["gameConfig"]["economy"]): Cost {
+function itemCost(ctx: TurnContext, player: PlayerState, item: QueueItem, economy: TurnContext["rules"]["gameConfig"]["economy"]): Cost {
   if (item.kind === "mines" || item.kind === "autoMines") {
     return { resources: raceNumber(player, "mcost", 5), ironium: 0, boranium: 0, germanium: 0 };
   }
@@ -189,11 +218,12 @@ function itemCost(player: PlayerState, item: QueueItem, economy: TurnContext["ru
   }
   if (item.kind === "defenses" || item.kind === "autoDefenses") return scaleCost(economy.defenseCost, defenseCostFactor(player, economy));
   if (item.kind === "scanner") return { ...economy.scannerCost };
+  if (item.kind === "ship" || item.kind === "starbase") return designCostOf(ctx, item.designId);
   return { resources: 0, ironium: 0, boranium: 0, germanium: 0 };
 }
 
 function supported(kind: QueueItem["kind"]): boolean {
-  return kind === "mines" || kind === "factories" || kind === "defenses" || kind === "scanner" || kind === "autoMines" || kind === "autoFactories" || kind === "autoDefenses";
+  return kind === "mines" || kind === "factories" || kind === "defenses" || kind === "scanner" || kind === "autoMines" || kind === "autoFactories" || kind === "autoDefenses" || kind === "ship" || kind === "starbase";
 }
 
 function installationKind(kind: QueueItem["kind"]): boolean {

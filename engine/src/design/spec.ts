@@ -163,7 +163,7 @@ export function computeDesignSpec(
       mineLaying: sumStat(fits, "mineLayingRate") * (1 + stat(hull, "mineLayingBonus")),
       mining: sumStat(fits, "miningRate"),
       terraform: sumStat(fits, "terraformRate"),
-      colonizer: fits.some((fit) => fit.part.stats.colonizer === true),
+      colonizer: fits.some((fit) => fit.part.stats.colonizer === true || fit.part.stats.colonizationModule === true),
       canJump: fits.some((fit) => fit.part.stats.canJump === true),
       shipRepair: sumStat(fits, "shipRepair"),
       dockCapacity: hull.stats.dockCapacity === undefined ? null : stat(hull, "dockCapacity"),

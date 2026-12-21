@@ -12,26 +12,20 @@ import {
   detonateMines,
   fleetBattle,
   fleetBomb,
-  fleetColonize,
-  fleetLoad,
-  fleetMove,
-  fleetRadiatingEngineDieoff,
-  fleetRefuel,
-  fleetRemoteMineAR,
-  fleetRepair,
-  fleetScrap,
   fleetSweepMines,
   fleetTransferOwner,
-  fleetUnload,
   mysteryTraderMeet,
   mysteryTraderMove,
   packetMove,
   permaform,
   randomEvents,
   scan,
-  waypoint1,
   wormholeJiggle,
 } from "./steps/later.js";
+import { fleetColonize } from "./steps/fleet-colonize.js";
+import { fleetLoad, fleetScrap, fleetUnload } from "./steps/fleet-tasks.js";
+import { fleetMove } from "./steps/fleet-move.js";
+import { fleetRadiatingEngineDieoff, fleetRefuel, fleetRemoteMineAR, fleetRepair, waypoint1 } from "./steps/fleet-care.js";
 import { NOOP_STEPS } from "./steps/noop.js";
 import { planetGrow } from "./steps/planet-grow.js";
 import { planetInit } from "./steps/planet-init.js";
