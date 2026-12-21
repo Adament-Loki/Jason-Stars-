@@ -69,6 +69,8 @@ export interface GameStore {
   getRace(id: string): StoredRace | undefined;
   putRace(race: NewRace): StoredRace;
   deleteRace(id: string): boolean;
+  putRulesBundle(hash: string, body: string): void;
+  getRulesBundle(hash: string): string | undefined;
 }
 
 const LAST_OPENED = "lastOpenedGameId";
@@ -108,6 +110,15 @@ export class SqliteGameStore implements GameStore {
     const stored = this.getGame(id);
     if (!stored) throw new Error("game was not stored");
     return stored;
+  }
+
+  putRulesBundle(hash: string, body: string): void {
+    this.db.prepare("INSERT INTO rules_bundles (hash, body) VALUES (?, ?) ON CONFLICT(hash) DO NOTHING").run(hash, body);
+  }
+
+  getRulesBundle(hash: string): string | undefined {
+    const row = this.db.prepare("SELECT body FROM rules_bundles WHERE hash = ?").get(hash) as { body: string } | undefined;
+    return row?.body;
   }
 
   deleteGame(id: string): boolean {
@@ -192,6 +203,7 @@ export class SqliteGameStore implements GameStore {
 export class MemoryGameStore implements GameStore {
   private readonly games = new Map<string, StoredGame>();
   private readonly races = new Map<string, StoredRace>();
+  private readonly bundles = new Map<string, string>();
   private lastOpenedId: string | undefined;
 
   listGames(): StoredGame[] {
@@ -225,6 +237,14 @@ export class MemoryGameStore implements GameStore {
     };
     this.games.set(id, stored);
     return cloneGame(stored);
+  }
+
+  putRulesBundle(hash: string, body: string): void {
+    if (!this.bundles.has(hash)) this.bundles.set(hash, body);
+  }
+
+  getRulesBundle(hash: string): string | undefined {
+    return this.bundles.get(hash);
   }
 
   deleteGame(id: string): boolean {

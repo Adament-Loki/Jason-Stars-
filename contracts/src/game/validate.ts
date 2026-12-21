@@ -22,12 +22,13 @@ export function parseGameConfig(input: unknown): { ok: true; value: GameConfig }
   const homeworldCaps = sizeMap(input.homeworldCaps, "homeworldCaps", problems);
   const densityFactors = namedNumbers(input.densityFactors, DENSITIES, "densityFactors", problems);
   const positionFactors = namedNumbers(input.positionFactors, PLAYER_POSITIONS, "positionFactors", problems);
-  if (problems.length > 0 || nameMax === undefined || !homeworldCaps || !densityFactors || !positionFactors) {
+  const start = parseStart(input.start, problems);
+  if (problems.length > 0 || nameMax === undefined || !homeworldCaps || !densityFactors || !positionFactors || !start) {
     return { ok: false, problems };
   }
   return {
     ok: true,
-    value: input as GameConfig,
+    value: { ...(input as GameConfig), start },
   };
 }
 
@@ -223,6 +224,115 @@ function inRange(value: unknown, range: Range): boolean {
 
 function axis(value: unknown): boolean {
   return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 100;
+}
+
+function parseStart(value: unknown, problems: FieldProblem[]): GameConfig["start"] | undefined {
+  if (!isRecord(value)) {
+    problems.push({ path: "start", message: "Start values must be an object." });
+    return undefined;
+  }
+  const concFloor = nonNegativeInt(value.concFloor, "start.concFloor", problems);
+  const maxMineralsConc = nonNegativeInt(value.maxMineralsConc, "start.maxMineralsConc", problems);
+  const surfaceKt = nonNegativeInt(value.surfaceKt, "start.surfaceKt", problems);
+  const normal = parseStock(value.normal, "start.normal", problems);
+  const acceleratedStock = parseStock(value.accelerated, "start.accelerated", problems);
+  const surfaceMultiplier = isRecord(value.accelerated) ? positiveNumber(value.accelerated.surfaceMultiplier, "start.accelerated.surfaceMultiplier", problems) : undefined;
+  const secondStock = parseStock(value.second, "start.second", problems);
+  const rangeLy = isRecord(value.second) ? nonNegativeInt(value.second.rangeLy, "start.second.rangeLy", problems) : undefined;
+  const minHabPercent = isRecord(value.second) ? nonNegativeInt(value.second.minHabPercent, "start.second.minHabPercent", problems) : undefined;
+  const ar = parseAr(value.ar, problems);
+  const starbaseHullId = text(value.starbaseHullId, "start.starbaseHullId", problems);
+  const joatOrbitalPartId = text(value.joatOrbitalPartId, "start.joatOrbitalPartId", problems);
+  const wmOrbitalPartId = text(value.wmOrbitalPartId, "start.wmOrbitalPartId", problems);
+  const heEnginePartId = text(value.heEnginePartId, "start.heEnginePartId", problems);
+  const secondPlanetPrt = stringList(value.secondPlanetPrt, "start.secondPlanetPrt", problems);
+  if (
+    concFloor === undefined || maxMineralsConc === undefined || surfaceKt === undefined || !normal || !acceleratedStock
+    || surfaceMultiplier === undefined || !secondStock || rangeLy === undefined || minHabPercent === undefined || !ar
+    || !starbaseHullId || !joatOrbitalPartId || !wmOrbitalPartId || !heEnginePartId || !secondPlanetPrt
+  ) return undefined;
+  return {
+    concFloor,
+    maxMineralsConc,
+    surfaceKt,
+    normal,
+    accelerated: { ...acceleratedStock, surfaceMultiplier },
+    second: { ...secondStock, rangeLy, minHabPercent },
+    ar,
+    starbaseHullId,
+    joatOrbitalPartId,
+    wmOrbitalPartId,
+    heEnginePartId,
+    secondPlanetPrt,
+  };
+}
+
+function parseStock(value: unknown, path: string, problems: FieldProblem[]): GameConfig["start"]["normal"] | undefined {
+  if (!isRecord(value)) {
+    problems.push({ path, message: "Starting stock must be an object." });
+    return undefined;
+  }
+  const population = nonNegativeInt(value.population, `${path}.population`, problems);
+  const factories = nonNegativeInt(value.factories, `${path}.factories`, problems);
+  const mines = nonNegativeInt(value.mines, `${path}.mines`, problems);
+  const defenses = nonNegativeInt(value.defenses, `${path}.defenses`, problems);
+  const scanner = flag(value.scanner, `${path}.scanner`, problems);
+  if (population === undefined || factories === undefined || mines === undefined || defenses === undefined || scanner === undefined) return undefined;
+  return { population, factories, mines, defenses, scanner };
+}
+
+function parseAr(value: unknown, problems: FieldProblem[]): GameConfig["start"]["ar"] | undefined {
+  if (!isRecord(value)) {
+    problems.push({ path: "start.ar", message: "AR start values must be an object." });
+    return undefined;
+  }
+  const factories = nonNegativeInt(value.factories, "start.ar.factories", problems);
+  const mines = nonNegativeInt(value.mines, "start.ar.mines", problems);
+  const defenses = nonNegativeInt(value.defenses, "start.ar.defenses", problems);
+  const scanner = flag(value.scanner, "start.ar.scanner", problems);
+  const starbaseHullId = text(value.starbaseHullId, "start.ar.starbaseHullId", problems);
+  if (factories === undefined || mines === undefined || defenses === undefined || scanner === undefined || !starbaseHullId) return undefined;
+  return { factories, mines, defenses, scanner, starbaseHullId };
+}
+
+function nonNegativeInt(value: unknown, path: string, problems: FieldProblem[]): number | undefined {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+    problems.push({ path, message: "Expected a non-negative integer." });
+    return undefined;
+  }
+  return value;
+}
+
+function positiveNumber(value: unknown, path: string, problems: FieldProblem[]): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) {
+    problems.push({ path, message: "Expected a positive number." });
+    return undefined;
+  }
+  return value;
+}
+
+function flag(value: unknown, path: string, problems: FieldProblem[]): boolean | undefined {
+  if (typeof value !== "boolean") {
+    problems.push({ path, message: "Expected a boolean." });
+    return undefined;
+  }
+  return value;
+}
+
+function text(value: unknown, path: string, problems: FieldProblem[]): string | undefined {
+  if (typeof value !== "string" || value.length === 0) {
+    problems.push({ path, message: "Expected text." });
+    return undefined;
+  }
+  return value;
+}
+
+function stringList(value: unknown, path: string, problems: FieldProblem[]): string[] | undefined {
+  if (!Array.isArray(value) || value.some((item) => typeof item !== "string" || item.length === 0)) {
+    problems.push({ path, message: "Expected a list of names." });
+    return undefined;
+  }
+  return [...value];
 }
 
 function positiveInt(value: unknown, path: string, problems: FieldProblem[]): number | undefined {

@@ -10,19 +10,20 @@ import {
   type Seat,
 } from "@jason-stars/contracts";
 import { createUniverse } from "@jason-stars/engine";
+import { createGame, type RulesBundle } from "@jason-stars/engine/game";
 import { raceFromJson, racePublicSummary, raceToJson, validate, type Race } from "@jason-stars/engine/race";
+import type { Universe } from "@jason-stars/contracts";
 import type { GameStore, StoredGame, StoredRace } from "./db/store.js";
 import { sendJson } from "./http.js";
 
 const MAX_GAME_BODY = 2 * 1024 * 1024;
-const RULES_VERSION = "scale42";
-
 export async function handleGames(
   request: IncomingMessage,
   response: ServerResponse,
   path: string,
   store: GameStore,
   config: GameConfig,
+  rules: RulesBundle,
 ): Promise<boolean> {
   if (!path.startsWith("/api/games") && !path.startsWith("/api/races") && path !== "/api/game-config") return false;
   const url = new URL(request.url ?? "/", "http://127.0.0.1");
@@ -49,7 +50,7 @@ export async function handleGames(
   if (path === "/api/games" && request.method === "POST") {
     const body = await readJson(request, response);
     if (body === undefined) return true;
-    const created = createFromBody(body, store, config);
+    const created = createFromBody(body, store, config, rules);
     if (!created.ok) {
       sendJson(response, 400, { problems: created.problems });
       return true;
@@ -60,7 +61,7 @@ export async function handleGames(
   if (path === "/api/games/import" && request.method === "POST") {
     const body = await readJson(request, response);
     if (body === undefined) return true;
-    const created = importGame(body, store, config);
+    const created = importGame(body, store, config, rules);
     if (!created.ok) {
       sendJson(response, 400, { problems: created.problems });
       return true;
@@ -167,20 +168,22 @@ function createFromBody(
   body: unknown,
   store: GameStore,
   config: GameConfig,
+  rules: RulesBundle,
 ): { ok: true; id: string } | { ok: false; problems: { path: string; message: string }[] } {
   if (!isRecord(body)) return { ok: false, problems: [{ path: "body", message: "Body must be an object." }] };
-  return persistGame(body.settings, body.seats, body.diplomacy, store, config);
+  return persistGame(body.settings, body.seats, body.diplomacy, store, config, rules);
 }
 
 function importGame(
   body: unknown,
   store: GameStore,
   config: GameConfig,
+  rules: RulesBundle,
 ): { ok: true; id: string } | { ok: false; problems: { path: string; message: string }[] } {
   if (!isRecord(body) || body.schema !== "jason-stars.game" || body.version !== 1) {
     return { ok: false, problems: [{ path: "schema", message: "Import needs a jason-stars.game version 1 document." }] };
   }
-  return persistGame(body.settings, body.seats, body.initialDiplomacy, store, config, body.universe);
+  return persistGame(body.settings, body.seats, body.initialDiplomacy, store, config, rules, body.universe);
 }
 
 function persistGame(
@@ -189,6 +192,7 @@ function persistGame(
   diplomacyInput: unknown,
   store: GameStore,
   config: GameConfig,
+  rules: RulesBundle,
   universeInput?: unknown,
 ): { ok: true; id: string } | { ok: false; problems: { path: string; message: string }[] } {
   const problems = validateGameSettings(settingsInput, config);
@@ -225,6 +229,19 @@ function persistGame(
       return { ok: false, problems: [{ path: "universe", message: "Imported universe does not match the settings." }] };
     }
   }
+  try {
+    createGame({
+      settings,
+      seats: checked.seats,
+      initialDiplomacy: diplomacy,
+      universe: universe as Universe,
+      rules,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Could not create the game.";
+    return { ok: false, problems: [{ path: "game", message }] };
+  }
+  store.putRulesBundle(rules.hash, rules.body);
   const stored = store.createGame({
     name: settings.name,
     status: "active",
@@ -232,7 +249,7 @@ function persistGame(
     settingsJson: JSON.stringify(settings),
     universeJson: JSON.stringify(universe),
     diplomacyJson: JSON.stringify(diplomacy),
-    rulesVersion: RULES_VERSION,
+    rulesVersion: rules.hash,
     seats: checked.seats.map((seat) => ({
       num: seat.num,
       kind: seat.kind,
