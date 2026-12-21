@@ -115,6 +115,11 @@
   padding: 4px 6px 4px 0;
 }
 
+.game-window-result {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
 .game-window-caps {
   margin: 4px 0 0;
   font-size: 13px;

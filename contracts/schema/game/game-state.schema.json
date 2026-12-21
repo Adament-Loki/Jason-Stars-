@@ -24,6 +24,7 @@
         "rates": { "type": "object" }
       }
     },
+    "victory": { "type": "object" },
     "status": { "enum": ["setup", "active", "finished"] },
     "winners": { "type": "array", "items": { "type": "integer" } },
     "seats": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/seat" } },

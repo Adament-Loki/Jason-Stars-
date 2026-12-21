@@ -5,6 +5,7 @@ import type { Size } from "../index.js";
 import type { InitialDiplomacy, Relation } from "./diplomacy.js";
 import type { GameStatus } from "./game.js";
 import type { RandomEventSettings } from "../events.js";
+import type { VictoryConditions } from "./victory.js";
 import type { ResearchState } from "./research-state.js";
 import type { RaceSnapshot, Seat } from "./seat.js";
 
@@ -226,7 +227,7 @@ export type PlayerState = {
   techGainedFromBattle: string[];
   intel: PlayerIntel;
   stats: { score: number; rank: number; resources: number; planets: number; ships: Record<string, number>; techSum: number };
-  status: "active" | "dead";
+  status: "active" | "dead" | "resigned";
   achievedVictory: boolean;
 };
 
@@ -244,6 +245,8 @@ export type GameState = {
   slowTech: boolean;
   /** Copied from settings at creation so colonization can roll artifacts without the settings document. */
   randomEvents: RandomEventSettings;
+  /** Copied from settings at creation so a turn can judge victory without the settings document. */
+  victory?: VictoryConditions;
   status: GameStatus;
   winners: number[];
   seats: Seat[];

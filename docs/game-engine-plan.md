@@ -33,8 +33,8 @@ The launcher is not on `main`. Part A runs GL0 to GL12 on this branch, then Part
 | E7 scan and fog | `cursor/ge-07-scan-fog-55bf` | #94 | merged `b61cdc2` |
 | E8 turn service | `cursor/ge-08-turn-service-55bf` | #95 | merged `7243b37` |
 | E9 planet, research, designer | `cursor/ge-09-planet-research-designer-55bf` | #96 | merged `8fbdcf1` |
-| E10 fleet, reports, history | `cursor/ge-10-fleet-reports-55bf` | | open |
-| E11 victory | `cursor/ge-11-victory-55bf` | | pending |
+| E10 fleet, reports, history | `cursor/ge-10-fleet-reports-55bf` | #97 | merged `22ae682` |
+| E11 victory | `cursor/ge-11-victory-55bf` | | open |
 | E12 race rules | `cursor/ge-12-race-rules-55bf` | | pending |
 | E13 AI baseline | `cursor/ge-13-ai-baseline-55bf` | | pending |
 | E14 AI full | `cursor/ge-14-ai-full-55bf` | | pending |
@@ -111,6 +111,8 @@ ASSUMPTION: Battle records are stored on `GameState.battles` with participant au
 ASSUMPTION: Space constants live in `game.config.json` `space` and follow craig-stars. Mine sweep uses fitted weapon power because scale42 has no mine-sweep stat. One terraform click moves an axis by 2 on the −200..200 scale. Advanced Terraforming multiplies terraform cost by 0.7 and adds 6 range. Inner Strength halves that cost again. Alchemy spends `alchemyResources` and adds 1 kT of each mineral. A `mysteryTrader` waypoint aims at the closest trader because the contract target has no id. Planet scanner range for hazard detection is 150 until E7 reads the built scanner. Hazard intel storage waits for E7; E6 writes detection messages. Named turn steps stay at 35 by folding sibling actions into the named step: new packets move inside `wormholeJiggle`, mine laying inside `decayMines`, and Mystery Trader spawn inside `mysteryTraderMeet`. Step 31 `scan` runs hazard and wormhole detection only. `ionicCloakScan` stays unwired until E7. A Mystery Trader ship gift is three ships of an existing player design. `engineVersion` is `e6`.
 
 ASSUMPTION: E8 stores one `game_states` row per year and keeps yearly `game_views`. A repeated submit names the year it is turning in; if that year has already generated, the server returns the current status and does not generate again. Until E13, each AI seat submits its standing orders unchanged, which start empty. Draft views apply the human draft with `applyDraft`. History `GET view?year=` returns the stored view for that year. Messages for the open year are the events from the turn that just resolved. `POST keep-playing` reopens a finished game. The game window map is built from the human `PlayerView`, so hidden hazards and fleets stay off the map.
+
+ASSUMPTION: E11 copies victory settings onto `GameState` at creation. A saved game without that field uses the rules defaults. Years elapsed are `year - startYear`, checked before the year advances, and last team standing also waits for the minimum years. Team planets, production, and capital ships are summed. A seat meets tech and score conditions for its whole team. Second place ignores teammates. Alliance members stay separate. After Keep playing, a recorded winner list stops a second finish. Resign sets the seat to `resigned`. After the human seat is no longer active, submit keeps generating AI turns until the game finishes or a winner list is already recorded.
 
 ASSUMPTION: E10 route estimates include asteroid-hit risk from `estimateHazardRisk` and a shorter wormhole from `wormholeShortcut`. Team relations stay locked in the diplomacy panel. History years load the stored player view and turn off order edits. Battle reports open `BattleScreen` from the stored battle record.
 

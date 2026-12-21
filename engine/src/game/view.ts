@@ -439,6 +439,8 @@ function derivedOf(
     lockedRelations: state.initialDiplomacy.relations
       .filter((row) => row.from === player.num && row.locked)
       .map((row) => row.to),
+    gameStatus: state.status,
+    winners: [...state.winners],
   };
 }
 

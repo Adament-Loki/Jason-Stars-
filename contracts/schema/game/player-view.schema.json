@@ -50,7 +50,7 @@
           "name": { "type": "string" },
           "raceName": { "type": "string" },
           "color": { "type": "string" },
-          "status": { "enum": ["active", "dead"] },
+          "status": { "enum": ["active", "dead", "resigned"] },
           "score": { "type": "number" }
         }
       }

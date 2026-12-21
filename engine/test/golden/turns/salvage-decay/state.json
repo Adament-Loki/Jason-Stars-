@@ -32,6 +32,23 @@
       "planetaryChange": "medium"
     }
   },
+  "victory": {
+    "enabled": {
+      "ownPlanetsPct": 60,
+      "attainTech": {
+        "level": 35,
+        "fields": 4
+      },
+      "exceedScore": 11000,
+      "exceedSecondPlacePct": 100,
+      "productionCapacityK": 100,
+      "capitalShips": 100,
+      "highestScoreAfterYears": 100
+    },
+    "criteriaRequired": 1,
+    "minYears": 50,
+    "lastPlayerStanding": true
+  },
   "status": "active",
   "winners": [],
   "seats": [

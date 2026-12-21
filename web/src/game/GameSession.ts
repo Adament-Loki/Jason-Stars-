@@ -5,7 +5,7 @@ export type TurnStatus = {
   stateVersion: number;
   status: string;
   submitted: boolean;
-  seats: { num: number; name: string; kind: "human" | "ai"; submitted: boolean; status: "active" | "dead" }[];
+  seats: { num: number; name: string; kind: "human" | "ai"; submitted: boolean; status: "active" | "dead" | "resigned" }[];
 };
 
 export type GameHeader = {
@@ -55,6 +55,12 @@ export class GameSession {
     if (!response.ok) throw new Error("Could not submit the turn.");
     const body = await response.json() as { status: TurnStatus };
     return body.status;
+  }
+
+  async keepPlaying(): Promise<TurnStatus> {
+    const response = await fetch(`/api/games/${this.id}/keep-playing`, { method: "POST" });
+    if (!response.ok) throw new Error("Could not keep playing.");
+    return response.json() as Promise<TurnStatus>;
   }
 
   async unsubmit(): Promise<TurnStatus> {

@@ -137,6 +137,12 @@ export function createGame(input: {
       schemaVersion: 1,
       rates: { ...input.settings.randomEvents.rates },
     },
+    victory: {
+      enabled: { ...input.settings.victory.enabled },
+      criteriaRequired: input.settings.victory.criteriaRequired,
+      minYears: input.settings.victory.minYears,
+      lastPlayerStanding: true,
+    },
     status: "active",
     winners: [],
     seats: seats.map((seat) => ({ ...seat })),
