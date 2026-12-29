@@ -18,14 +18,14 @@ export type GameHeader = {
 export class GameSession {
   constructor(readonly id: string) {}
 
-  async open(): Promise<GameHeader | "missing" | "error"> {
+  async open(): Promise<GameHeader | "missing" | { error: string }> {
     const detail = await fetch(`/api/games/${this.id}`);
     if (detail.status === 404) return "missing";
-    if (!detail.ok) return "error";
+    if (!detail.ok) return { error: await problemMessage(detail, "Could not load that game.") };
     const body = await detail.json() as GameHeader;
-    if (!body.universe?.size) return "error";
+    if (!body.universe?.size) return { error: "The saved game is missing its universe." };
     const opened = await fetch(`/api/games/${this.id}/open`, { method: "POST" });
-    if (!opened.ok) return "error";
+    if (!opened.ok) return { error: await problemMessage(opened, "Could not open that game.") };
     return body;
   }
 
@@ -131,6 +131,18 @@ export class GameSession {
 
 async function readJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
-  if (!response.ok) throw new Error(`Request failed: ${path}`);
+  if (!response.ok) throw new Error(await problemMessage(response, `Request failed: ${path}`));
   return response.json() as Promise<T>;
+}
+
+async function problemMessage(response: Response, fallback: string): Promise<string> {
+  try {
+    const body = await response.json() as { message?: string; problems?: { message?: string }[] };
+    const problem = body.problems?.find((item) => typeof item.message === "string" && item.message)?.message;
+    if (problem) return problem;
+    if (typeof body.message === "string" && body.message) return body.message;
+  } catch {
+    // The body was not JSON.
+  }
+  return fallback;
 }

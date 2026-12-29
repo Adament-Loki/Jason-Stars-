@@ -19,8 +19,8 @@ describe("public handicap points", () => {
     assert.equal(summary.name, "New race");
     assert.equal(summary.plural, "New races");
     assert.equal(summary.prt, "WM");
-    assert.equal(summary.portrait, 0);
-    assert.equal(summary.sigil, 0);
+    assert.equal(summary.portrait, 20);
+    assert.equal(summary.sigil, 20);
     assert.equal(handicap(wm).points, 50);
     assert.deepEqual(validate(wm), []);
   });

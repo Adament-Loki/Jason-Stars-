@@ -37,6 +37,7 @@ import {
   raceFromJson,
   raceIconId,
   racePortraitIndex,
+  racePublicSummary,
   raceSigilIndex,
   raceToJson,
   sigilId,
@@ -196,6 +197,18 @@ describe("16.2 default races", () => {
       assert.equal(balance(race), PRTS_BY_ID[id].pool);
       assert.deepEqual(validate(race), []);
     }
+  });
+
+  it("gives each default PRT a distinct portrait and sigil", () => {
+    const portraits = new Set<number>();
+    const sigils = new Set<number>();
+    for (const id of PRTS) {
+      const summary = racePublicSummary(defaultRace(id));
+      portraits.add(summary.portrait);
+      sigils.add(summary.sigil);
+    }
+    assert.equal(portraits.size, PRTS.length);
+    assert.equal(sigils.size, PRTS.length);
   });
 
   it("loads the JoAT default JSON", () => {

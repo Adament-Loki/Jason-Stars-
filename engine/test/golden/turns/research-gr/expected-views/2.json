@@ -10,9 +10,9 @@
     "race": {
       "name": "IL 2",
       "plural": "New races",
-      "icon": 0,
-      "portrait": 0,
-      "sigil": null,
+      "icon": 14,
+      "portrait": 14,
+      "sigil": 14,
       "prt": "IL",
       "lrts": [
         "AdvancedStarbases",

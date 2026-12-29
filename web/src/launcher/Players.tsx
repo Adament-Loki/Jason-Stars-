@@ -15,6 +15,7 @@ import {
   racePortraitIndex,
   racePublicSummary,
   raceToJson,
+  validate,
   type PrtId,
 } from "@jason-stars/engine/race";
 import { RaceWizard } from "../race/Wizard";
@@ -64,6 +65,7 @@ export function Players({
   const [unlock, setUnlock] = useState<{ pending: PendingRace; tries: number; error: string | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const dragFrom = useRef<number | null>(null);
+  const fileInputs = useRef<Record<string, HTMLInputElement | null>>({});
 
   useEffect(() => {
     if (draft.seats.length !== seats.length || draft.seats.some((seat, index) => seat.id !== seats[index]?.id)) {
@@ -103,6 +105,11 @@ export function Players({
     }
     try {
       const opened = openRaceDocument(envelope);
+      const problems = validate(opened.race);
+      if (problems.length > 0) {
+        setError(problems.join("; "));
+        return;
+      }
       applyRace(seatId, source, opened.race, false);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "That file is not a race file.");
@@ -147,6 +154,12 @@ export function Players({
     try {
       const plain = await unlockRaceFile(unlock.pending.envelope, password);
       const race = raceFromJson(JSON.parse(plain) as unknown);
+      const problems = validate(race);
+      if (problems.length > 0) {
+        setUnlock(null);
+        setError(problems.join("; "));
+        return;
+      }
       applyRace(unlock.pending.seatId, unlock.pending.source, race, true);
       setUnlock(null);
     } catch (caught) {
@@ -245,6 +258,8 @@ export function Players({
               <label className="seat-file">
                 File
                 <input
+                  ref={(node) => { fileInputs.current[seat.id] = node; }}
+                  className="seat-file-input"
                   type="file"
                   accept=".json,application/json"
                   aria-label={`Load race file for seat ${index + 1}`}
@@ -261,6 +276,14 @@ export function Players({
                     });
                   }}
                 />
+                <button
+                  type="button"
+                  className="seat-file-name"
+                  title={seat.race?.source.kind === "file" ? seat.race.source.fileName : "Choose a race file"}
+                  onClick={() => fileInputs.current[seat.id]?.click()}
+                >
+                  {seat.race?.source.kind === "file" ? seat.race.source.fileName : "Choose file"}
+                </button>
               </label>
               <button type="button" onClick={() => setWizardSeat(seat.id)}>New race...</button>
               <label>

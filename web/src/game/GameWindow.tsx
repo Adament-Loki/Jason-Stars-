@@ -42,8 +42,8 @@ export function GameWindow({ id }: { id: string }) {
         setMissing(true);
         return;
       }
-      if (result === "error") {
-        setError("Could not load that game.");
+      if (typeof result === "object" && "error" in result) {
+        setError(result.error);
         return;
       }
       try {
@@ -59,9 +59,11 @@ export function GameWindow({ id }: { id: string }) {
         setStatus(nextStatus);
         setMessages(nextMessages);
         setScores(nextScores);
-      } catch {
-        if (!cancelled) setError("Could not load that game.");
+      } catch (caught) {
+        if (!cancelled) setError(caught instanceof Error && caught.message ? caught.message : "Could not load that game.");
       }
+    }).catch((caught: unknown) => {
+      if (!cancelled) setError(caught instanceof Error && caught.message ? caught.message : "Could not load that game.");
     });
     return () => {
       cancelled = true;

@@ -886,22 +886,24 @@ function LrtPage({ editor }: { editor: Editor }) {
                 onMouseEnter={() => setNotedId(lrt.id)}
                 onFocus={() => setNotedId(lrt.id)}
               >
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  disabled={blocked && !checked}
-                  aria-describedby={
-                    [notedId === lrt.id ? `lrt-note-${lrt.id}` : null, reasonId].filter(Boolean).join(" ") || undefined
-                  }
-                  onChange={(event) => {
-                    const next = event.target.checked
-                      ? [...race.lrts, lrt.id]
-                      : race.lrts.filter((name) => name !== lrt.id);
-                    setRace({ ...race, lrts: next });
-                    setNotedId(lrt.id);
-                  }}
-                />
-                {lrt.name}
+                <span className="lrt-check-row">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    disabled={blocked && !checked}
+                    aria-describedby={
+                      [notedId === lrt.id ? `lrt-note-${lrt.id}` : null, reasonId].filter(Boolean).join(" ") || undefined
+                    }
+                    onChange={(event) => {
+                      const next = event.target.checked
+                        ? [...race.lrts, lrt.id]
+                        : race.lrts.filter((name) => name !== lrt.id);
+                      setRace({ ...race, lrts: next });
+                      setNotedId(lrt.id);
+                    }}
+                  />
+                  <span className="lrt-name">{lrt.name}</span>
+                </span>
                 {blocked ? (
                   <span id="wm-minefields" className="field-error">
                     War Monger cannot take this trait
