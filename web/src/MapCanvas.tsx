@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Planet, Universe } from "@jason-stars/contracts";
 import { hazardCopies, overlaysFromUniverse, wormholeSegments, type MapHazard } from "@jason-stars/engine/events/client";
+import { coveredBySensors, sensorReach, wrapCopies, type SensorDisc } from "./map-fog";
 
 type View = {
   scale: number;
@@ -49,6 +50,8 @@ export type MapIntel = {
   fleets: { id: string; x: number; y: number; owned: boolean; color?: string }[];
   minefields: { id: string; x: number; y: number; radius: number; owned: boolean }[];
   fog?: boolean;
+  sensors?: SensorDisc[];
+  knownPlanetIds?: string[];
 };
 
 export function MapCanvas({
@@ -59,6 +62,7 @@ export function MapCanvas({
   onSelectPoint,
   onSelectFleet,
   intel,
+  focusPoint,
 }: {
   universe: Universe;
   selectedId: string | null;
@@ -67,6 +71,7 @@ export function MapCanvas({
   onSelectPoint: (point: SpacePoint) => void;
   onSelectFleet?: (fleetId: string) => void;
   intel?: MapIntel;
+  focusPoint?: SpacePoint | null;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewRef = useRef<View>({ scale: 1, offsetX: 0, offsetY: 0 });
@@ -74,6 +79,8 @@ export function MapCanvas({
   const drawRef = useRef<() => void>(() => {});
   const fitRef = useRef<() => void>(() => {});
   const dragRef = useRef<Drag | null>(null);
+  const centeredRef = useRef(false);
+  const pannedRef = useRef(false);
   const [layers, setLayers] = useState<Layers>(readLayers);
   const [note, setNote] = useState<string | null>(null);
 
@@ -96,6 +103,11 @@ export function MapCanvas({
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     paint(context, width, height, universe, viewRef.current, selectedId, selectedPoint, layers, intel);
+    canvas.dataset.viewScale = String(viewRef.current.scale);
+    canvas.dataset.viewOffsetX = String(viewRef.current.offsetX);
+    canvas.dataset.viewOffsetY = String(viewRef.current.offsetY);
+    canvas.dataset.mapCentered = centeredRef.current ? "1" : "0";
+    canvas.dataset.fog = intel?.fog ? "1" : "0";
   };
 
   useEffect(() => {
@@ -107,40 +119,48 @@ export function MapCanvas({
       if (!next) return;
       fitScaleRef.current = next.scale;
       viewRef.current = next;
+      centeredRef.current = true;
+      pannedRef.current = false;
+      drawRef.current();
+    };
+
+    const layout = () => {
+      const fitted = fitView(canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
+      if (!fitted) return;
+      fitScaleRef.current = fitted.scale;
+      if (intel?.fog) {
+        if (focusPoint && !pannedRef.current) {
+          const next = centerOn(
+            canvas.clientWidth,
+            canvas.clientHeight,
+            universe,
+            focusPoint,
+            intel.sensors ?? [],
+            fitted.scale,
+          );
+          if (next) {
+            viewRef.current = next;
+            centeredRef.current = true;
+          }
+        } else if (centeredRef.current) {
+          clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
+        } else {
+          viewRef.current = fitted;
+        }
+      } else if (!pannedRef.current) {
+        viewRef.current = fitted;
+      } else {
+        clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
+      }
       drawRef.current();
     };
 
     fitRef.current = fit;
-    fit();
-    const observer = new ResizeObserver(() => fit());
+    layout();
+    const observer = new ResizeObserver(() => layout());
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [universe]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const onWheel = (event: WheelEvent) => {
-      event.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      zoomAt(
-        viewRef.current,
-        fitScaleRef.current,
-        event.clientX - rect.left,
-        event.clientY - rect.top,
-        event.deltaY < 0 ? 1.12 : 1 / 1.12,
-        canvas.clientWidth,
-        canvas.clientHeight,
-        universe.size.x,
-        universe.size.y,
-      );
-      drawRef.current();
-    };
-
-    canvas.addEventListener("wheel", onWheel, { passive: false });
-    return () => canvas.removeEventListener("wheel", onWheel);
-  }, [universe]);
+  }, [universe.size.x, universe.size.y, focusPoint?.x, focusPoint?.y, intel?.fog]);
 
   useEffect(() => {
     drawRef.current();
@@ -199,6 +219,8 @@ export function MapCanvas({
           viewRef.current.offsetY += event.clientY - drag.y;
           drag.x = event.clientX;
           drag.y = event.clientY;
+          pannedRef.current = true;
+          centeredRef.current = true;
           clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
           drawRef.current();
           return;
@@ -212,20 +234,20 @@ export function MapCanvas({
           if (!canvas) return;
           const point = pointAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
           if (!point) return;
-          const fleetId = fleetAt(canvas, universe, viewRef.current, event.clientX, event.clientY, intel);
-          if (fleetId && onSelectFleet) {
-            setNote(null);
-            onSelectFleet(fleetId);
-            return;
-          }
-          const planet = planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
+          const planet = planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY, intel);
           if (planet) {
             setNote(null);
             onSelect(planet);
             onSelectPoint({ x: planet.x, y: planet.y });
             return;
           }
-          const hazard = hazardAt(canvas, universe, viewRef.current, layers, event.clientX, event.clientY);
+          const fleetId = fleetAt(canvas, universe, viewRef.current, event.clientX, event.clientY, intel);
+          if (fleetId && onSelectFleet) {
+            setNote(null);
+            onSelectFleet(fleetId);
+            return;
+          }
+          const hazard = hazardAt(canvas, universe, viewRef.current, layers, event.clientX, event.clientY, intel);
           if (hazard) {
             setNote(hazardNote(hazard));
             onSelect(null);
@@ -311,6 +333,7 @@ function fleetAt(
   let best: string | null = null;
   let bestDistance = 100;
   for (const fleet of intel.fleets) {
+    if (!fleetVisible(fleet, universe, intel)) continue;
     const point = toScreen(fleet.x, fleet.y, universe.size.y, view);
     const dx = point.sx - x;
     const dy = point.sy - y;
@@ -329,6 +352,7 @@ function planetAt(
   view: View,
   clientX: number,
   clientY: number,
+  intel?: MapIntel,
 ): Planet | null {
   const rect = canvas.getBoundingClientRect();
   const x = clientX - rect.left;
@@ -339,6 +363,7 @@ function planetAt(
   let bestDistance = reach2;
 
   for (const planet of universe.planets) {
+    if (!planetVisible(planet, universe, intel)) continue;
     const { sx, sy } = toScreen(planet.x, planet.y, universe.size.y, view);
     const dx = sx - x;
     const dy = sy - y;
@@ -371,6 +396,54 @@ function fitView(width: number, height: number, extentX: number, extentY: number
     offsetX: (width - extentX * scale) / 2,
     offsetY: (height - extentY * scale) / 2,
   };
+}
+
+function centerOn(
+  width: number,
+  height: number,
+  universe: Universe,
+  focus: SpacePoint,
+  sensors: readonly SensorDisc[],
+  fitScale: number,
+): View | null {
+  if (width < 2 || height < 2) return null;
+  const reach = Math.max(90, 50, ...sensors.map((sensor) => sensorReach(sensor)));
+  const span = reach * 3.2;
+  const desired = Math.min(width, height) / span;
+  const minCenter = Math.max(
+    focus.x > 1 ? (width / 2) / focus.x : fitScale,
+    universe.size.x - focus.x > 1 ? (width / 2) / (universe.size.x - focus.x) : fitScale,
+    focus.y > 1 ? (height / 2) / focus.y : fitScale,
+    universe.size.y - focus.y > 1 ? (height / 2) / (universe.size.y - focus.y) : fitScale,
+  );
+  const scale = clamp(Math.max(desired, minCenter), fitScale, fitScale * 48);
+  const view = {
+    scale,
+    offsetX: width / 2 - focus.x * scale,
+    offsetY: height / 2 - (universe.size.y - focus.y) * scale,
+  };
+  clampView(view, width, height, universe.size.x, universe.size.y);
+  return view;
+}
+
+function planetVisible(planet: Planet, universe: Universe, intel?: MapIntel): boolean {
+  if (!intel?.fog) return true;
+  if (intel.knownPlanetIds?.includes(planet.id)) return true;
+  return coveredBySensors(planet.x, planet.y, intel.sensors ?? [], universe.size.x, universe.size.y);
+}
+
+function fleetVisible(
+  fleet: { x: number; y: number; owned: boolean },
+  universe: Universe,
+  intel?: MapIntel,
+): boolean {
+  if (!intel?.fog || fleet.owned) return true;
+  return coveredBySensors(fleet.x, fleet.y, intel.sensors ?? [], universe.size.x, universe.size.y);
+}
+
+function hazardVisible(hazard: MapHazard, universe: Universe, intel?: MapIntel): boolean {
+  if (!intel?.fog) return true;
+  return coveredBySensors(hazard.x, hazard.y, intel.sensors ?? [], universe.size.x, universe.size.y, hazard.radius);
 }
 
 function zoomAt(
@@ -410,10 +483,10 @@ function paintOverlays(
   intel?: MapIntel,
 ): void {
   const overlays = overlaysFromUniverse(universe, false);
-  void intel;
   const edge = universe.size.x;
   for (const hazard of overlays.hazards) {
     if (!layers[hazard.kind]) continue;
+    if (!hazardVisible(hazard, universe, intel)) continue;
     const style = hazard.kind === "asteroidField"
       ? { fill: "rgba(228, 220, 200, 0.2)", stroke: "#e4dcc8", dash: [5, 4] }
       : hazard.kind === "ionicNebula"
@@ -443,6 +516,12 @@ function paintOverlays(
     context.lineWidth = 1.25;
     context.setLineDash([2, 3]);
     for (const pair of overlays.wormholes) {
+      if (intel?.fog) {
+        const sensors = intel.sensors ?? [];
+        const seen = coveredBySensors(pair.a.x, pair.a.y, sensors, universe.size.x, universe.size.y)
+          || coveredBySensors(pair.b.x, pair.b.y, sensors, universe.size.x, universe.size.y);
+        if (!seen) continue;
+      }
       for (const [from, to] of wormholeSegments(pair.a, pair.b, edge)) {
         const start = project(from.x, from.y);
         const end = project(to.x, to.y);
@@ -478,6 +557,7 @@ function hazardAt(
   layers: Layers,
   clientX: number,
   clientY: number,
+  intel?: MapIntel,
 ): MapHazard | null {
   const rect = canvas.getBoundingClientRect();
   const x = clientX - rect.left;
@@ -485,6 +565,7 @@ function hazardAt(
   const overlays = overlaysFromUniverse(universe, false);
   for (const hazard of overlays.hazards) {
     if (!layers[hazard.kind]) continue;
+    if (!hazardVisible(hazard, universe, intel)) continue;
     const reach = hazard.radius * view.scale;
     for (const copy of hazardCopies(hazard, universe.size.x)) {
       const point = toScreen(copy.x, copy.y, universe.size.y, view);
@@ -542,13 +623,16 @@ function paint(
   }
   context.stroke();
 
+  if (intel?.fog) paintFog(context, universe, view, left, top, mapWidth, mapHeight, intel);
+
   paintOverlays(context, universe, view, layers, project, intel);
-  paintIntel(context, view, project, intel);
+  paintIntel(context, universe, view, project, selectedId, intel);
 
   const radius = planetRadius(view);
   let selected: { sx: number; sy: number } | null = null;
   context.fillStyle = "#f5f8ff";
   for (const planet of universe.planets) {
+    if (!planetVisible(planet, universe, intel)) continue;
     const point = project(planet.x, planet.y);
     if (planet.homeworld) {
       context.beginPath();
@@ -591,11 +675,6 @@ function paint(
 
   context.restore();
 
-  if (intel?.fog) {
-    context.fillStyle = "rgba(7, 11, 20, 0.18)";
-    context.fillRect(left, top, mapWidth, mapHeight);
-  }
-
   context.strokeStyle = "rgba(232, 238, 248, 0.72)";
   context.lineWidth = 1.5;
   context.strokeRect(left, top, mapWidth, mapHeight);
@@ -612,14 +691,46 @@ function paint(
   context.fillText(`${extentY} ly`, origin.sx, far.sy - 6);
 }
 
+function paintFog(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  view: View,
+  left: number,
+  top: number,
+  mapWidth: number,
+  mapHeight: number,
+  intel: MapIntel,
+): void {
+  context.save();
+  context.beginPath();
+  context.rect(left, top, mapWidth, mapHeight);
+  for (const sensor of intel.sensors ?? []) {
+    const radius = Math.max(2, sensorReach(sensor) * view.scale);
+    for (const copy of wrapCopies(sensor.x, sensor.y, universe.size.x, universe.size.y)) {
+      const point = toScreen(copy.x, copy.y, universe.size.y, view);
+      context.moveTo(point.sx + radius, point.sy);
+      context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+    }
+  }
+  context.clip("evenodd");
+  context.fillStyle = "rgba(3, 6, 12, 0.88)";
+  context.fillRect(left, top, mapWidth, mapHeight);
+  context.restore();
+}
+
 function paintIntel(
   context: CanvasRenderingContext2D,
+  universe: Universe,
   view: View,
   project: (x: number, y: number) => { sx: number; sy: number },
+  selectedId: string | null,
   intel?: MapIntel,
 ): void {
   if (!intel) return;
   for (const field of intel.minefields) {
+    if (intel.fog && !field.owned && !coveredBySensors(field.x, field.y, intel.sensors ?? [], universe.size.x, universe.size.y, field.radius)) {
+      continue;
+    }
     const point = project(field.x, field.y);
     context.beginPath();
     context.strokeStyle = field.owned ? "#f0c14a" : "#c98484";
@@ -630,6 +741,7 @@ function paintIntel(
     context.setLineDash([]);
   }
   for (const fleet of intel.fleets) {
+    if (!fleetVisible(fleet, universe, intel)) continue;
     const point = project(fleet.x, fleet.y);
     context.fillStyle = fleet.color ?? (fleet.owned ? "#8eb6ff" : "#f0a0a0");
     context.beginPath();
@@ -638,5 +750,12 @@ function paintIntel(
     context.lineTo(point.sx - 4, point.sy + 4);
     context.closePath();
     context.fill();
+    if (fleet.id === selectedId) {
+      context.strokeStyle = "#8eb6ff";
+      context.lineWidth = 1.5;
+      context.beginPath();
+      context.arc(point.sx, point.sy, 8, 0, Math.PI * 2);
+      context.stroke();
+    }
   }
 }

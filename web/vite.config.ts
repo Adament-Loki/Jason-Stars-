@@ -7,6 +7,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
+const apiTarget = process.env.JASON_STARS_API ?? "http://127.0.0.1:3001";
 const imageRoot = path.resolve(here, "../tech-tree/scale42/images");
 const raceImageRoot = path.resolve(here, "../race-icons/images");
 const TECH_IMAGE = /^\/images\/(?:components|hulls)(?:\/128)?\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/;
@@ -81,8 +82,8 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 5173,
     proxy: {
-      "/api": "http://127.0.0.1:3001",
-      "/images": "http://127.0.0.1:3001",
+      "/api": apiTarget,
+      "/images": apiTarget,
     },
   },
 });

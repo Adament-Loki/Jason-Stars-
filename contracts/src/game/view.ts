@@ -63,6 +63,7 @@ export type PlayerView = {
   packets: MineralPacket[];
   salvage: Salvage[];
   hazards: HazardIntel[];
+  sensors: { x: number; y: number; range: number; penRange: number }[];
   mysteryTraders: { id: string; num: number; x: number; y: number; destination: { x: number; y: number }; warp: number }[];
   messages: GameEvent[];
   battles: { id: string; location: string }[];

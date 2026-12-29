@@ -7227,6 +7227,20 @@
   "packets": [],
   "salvage": [],
   "hazards": [],
+  "sensors": [
+    {
+      "x": 379.98985797889367,
+      "y": 74.1000146158443,
+      "range": 50,
+      "penRange": 0
+    },
+    {
+      "x": 379.98985797889367,
+      "y": 74.1000146158443,
+      "range": 0,
+      "penRange": 0
+    }
+  ],
   "mysteryTraders": [],
   "messages": [
     {

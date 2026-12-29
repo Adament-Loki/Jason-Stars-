@@ -44,6 +44,17 @@ describe("scan, fog, and views", () => {
     }
   });
 
+  it("puts the seat's scan sources on the player view", () => {
+    const state = start(bundle, "JoAT", "HE");
+    const view = projectView(state, 1, bundle);
+    assert.ok(view.sensors.length > 0);
+    const home = state.planets.find((planet) => planet.owner === 1 && planet.homeworld);
+    assert.ok(home);
+    assert.equal(view.sensors.some((sensor) => sensor.x === home.x && sensor.y === home.y && sensor.range > 0), true);
+    const other = projectView(state, 2, bundle);
+    assert.equal(other.sensors.some((sensor) => sensor.x === home.x && sensor.y === home.y), false);
+  });
+
   it("records a planet report when a fleet orbits with any scanner", () => {
     const state = start(bundle, "HE", "JoAT");
     const scout = state.fleets.find((fleet) => fleet.owner === 1);
