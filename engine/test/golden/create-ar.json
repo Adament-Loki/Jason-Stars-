@@ -59,9 +59,9 @@
       "raceSnapshot": {
         "name": "AR 1",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 9,
+        "portrait": 9,
+        "sigil": 9,
         "prt": "AR",
         "lrts": [],
         "lo": [
@@ -132,8 +132,8 @@
         "name": "AR 1",
         "plural": "New races",
         "prt": "AR",
-        "portrait": 0,
-        "sigil": 0,
+        "portrait": 9,
+        "sigil": 9,
         "handicapPoints": 1200
       },
       "raceSource": {
@@ -160,9 +160,9 @@
       "raceSnapshot": {
         "name": "IL 2",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 14,
+        "portrait": 14,
+        "sigil": 14,
         "prt": "IL",
         "lrts": [
           "AdvancedStarbases",
@@ -236,8 +236,8 @@
         "name": "IL 2",
         "plural": "New races",
         "prt": "IL",
-        "portrait": 0,
-        "sigil": 0,
+        "portrait": 14,
+        "sigil": 14,
         "handicapPoints": 300
       },
       "raceSource": {
@@ -276,9 +276,9 @@
       "race": {
         "name": "AR 1",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 9,
+        "portrait": 9,
+        "sigil": 9,
         "prt": "AR",
         "lrts": [],
         "lo": [
@@ -639,9 +639,9 @@
       "race": {
         "name": "IL 2",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 14,
+        "portrait": 14,
+        "sigil": 14,
         "prt": "IL",
         "lrts": [
           "AdvancedStarbases",

@@ -162,9 +162,9 @@
       "raceSnapshot": {
         "name": "IL 2",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 14,
+        "portrait": 14,
+        "sigil": 14,
         "prt": "IL",
         "lrts": [
           "AdvancedStarbases",
@@ -238,8 +238,8 @@
         "name": "IL 2",
         "plural": "New races",
         "prt": "IL",
-        "portrait": 0,
-        "sigil": 0,
+        "portrait": 14,
+        "sigil": 14,
         "handicapPoints": 300
       },
       "raceSource": {
@@ -729,9 +729,9 @@
       "race": {
         "name": "IL 2",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 14,
+        "portrait": 14,
+        "sigil": 14,
         "prt": "IL",
         "lrts": [
           "AdvancedStarbases",

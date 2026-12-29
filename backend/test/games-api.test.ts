@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
+import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   buildInitialDiplomacy,
   defaultGameSettings,
@@ -10,7 +13,7 @@ import {
   type Seat,
 } from "@jason-stars/contracts";
 import { createUniverse } from "@jason-stars/engine";
-import { defaultRace, racePublicSummary, raceToJson } from "@jason-stars/engine/race";
+import { defaultRace, raceFromJson, racePublicSummary, raceToJson, validate } from "@jason-stars/engine/race";
 import { loadGameConfig } from "../src/game-config.js";
 import { createUniverseServer } from "../src/server.js";
 
@@ -77,6 +80,40 @@ describe("games api", () => {
       const created = await json(await fetch(`${base}/api/games`, post({ settings: settings(), seats: [lying, aiSeat(2)] })));
       const full = await json(await fetch(`${base}/api/games/${created.id}?full=1`));
       assert.equal(full.seats[0].raceMeta.handicapPoints, racePublicSummary(defaultRace()).handicapPoints);
+    });
+  });
+
+  it("creates and opens a game from the Ancient Protectors race file", async () => {
+    await withServer(async (base) => {
+      const raw = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "fixtures/ancient-protectors.race.json"), "utf8")) as {
+        race: unknown;
+      };
+      const race = raceFromJson(raw.race);
+      assert.deepEqual(validate(race), []);
+      const summary = racePublicSummary(race);
+      const human = humanSeat(1, {
+        raceSnapshot: raceToJson(race) as unknown as Seat["raceSnapshot"],
+        raceMeta: { ...summary },
+        raceSource: { kind: "file", fileName: "Ancient-Protectors.race.json" },
+      });
+      const body = {
+        settings: settings(),
+        seats: [human, aiSeat(2)],
+        diplomacy: buildInitialDiplomacy(settings(), [human, aiSeat(2)]),
+      };
+      const createdResponse = await fetch(`${base}/api/games`, post(body));
+      assert.equal(createdResponse.status, 201);
+      const created = await json(createdResponse);
+      const opened = await fetch(`${base}/api/games/${created.id}/open`, { method: "POST" });
+      assert.equal(opened.status, 200);
+      const viewResponse = await fetch(`${base}/api/games/${created.id}/view?draft=1`);
+      assert.equal(viewResponse.status, 200);
+      const view = await json(viewResponse);
+      assert.equal(view.me.race.name, "Ancient Protectors");
+      assert.equal(view.me.race.prt, "AR");
+      assert.equal(view.players[0].name, "Ancient Protectors");
+      const status = await json(await fetch(`${base}/api/games/${created.id}/status`));
+      assert.equal(status.seats[0].name, "Ancient Protectors");
     });
   });
 

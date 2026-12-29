@@ -59,9 +59,9 @@
       "raceSnapshot": {
         "name": "IL 1",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 14,
+        "portrait": 14,
+        "sigil": 14,
         "prt": "IL",
         "lrts": [
           "AdvancedStarbases",
@@ -135,8 +135,8 @@
         "name": "IL 1",
         "plural": "New races",
         "prt": "IL",
-        "portrait": 0,
-        "sigil": 0,
+        "portrait": 14,
+        "sigil": 14,
         "handicapPoints": 300
       },
       "raceSource": {
@@ -163,9 +163,9 @@
       "raceSnapshot": {
         "name": "HE 2",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 4,
+        "portrait": 4,
+        "sigil": 4,
         "prt": "HE",
         "lrts": [],
         "lo": [
@@ -236,8 +236,8 @@
         "name": "HE 2",
         "plural": "New races",
         "prt": "HE",
-        "portrait": 0,
-        "sigil": 0,
+        "portrait": 4,
+        "sigil": 4,
         "handicapPoints": 1200
       },
       "raceSource": {
@@ -276,9 +276,9 @@
       "race": {
         "name": "IL 1",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 14,
+        "portrait": 14,
+        "sigil": 14,
         "prt": "IL",
         "lrts": [
           "AdvancedStarbases",
@@ -645,9 +645,9 @@
       "race": {
         "name": "HE 2",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 4,
+        "portrait": 4,
+        "sigil": 4,
         "prt": "HE",
         "lrts": [],
         "lo": [

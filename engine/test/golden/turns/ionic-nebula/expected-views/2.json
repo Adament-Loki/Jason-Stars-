@@ -10,9 +10,9 @@
     "race": {
       "name": "HE 2",
       "plural": "New races",
-      "icon": 0,
-      "portrait": 0,
-      "sigil": null,
+      "icon": 4,
+      "portrait": 4,
+      "sigil": 4,
       "prt": "HE",
       "lrts": [],
       "lo": [

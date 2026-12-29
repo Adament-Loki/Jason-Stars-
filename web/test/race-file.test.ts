@@ -78,7 +78,7 @@ describe("locked race files", () => {
     assert.equal(file.meta.locked, false);
     assert.equal(file.meta.formatVersion, 2);
     assert.equal(file.meta.handicapPoints, 3450);
-    assert.equal(file.meta.sigil, 0);
+    assert.equal(file.meta.sigil, 20);
     assert.equal(file.race.handicap_use, "SurfaceMinerals");
     assert.equal(file.race.tech[1], 0);
     const opened = openRaceDocument(file);

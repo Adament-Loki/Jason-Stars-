@@ -214,14 +214,24 @@ export function sigilId(index: number): string {
   return `generic-${String(safe - RACE_ICON_COUNT + 1).padStart(2, "0")}`;
 }
 
+/** Built-in PRT looks. Custom races keep whatever portrait and sigil the player picks. */
+const DEFAULT_PRT_LOOK: Record<PrtId, { portrait: number; sigil: number | null }> = {
+  JoAT: { portrait: 0, sigil: null },
+  HE: { portrait: 4, sigil: 4 },
+  AR: { portrait: 9, sigil: 9 },
+  IL: { portrait: 14, sigil: 14 },
+  WM: { portrait: 20, sigil: 20 },
+};
+
 export function defaultRace(prt: PrtId = "JoAT"): Race {
   const def = PRTS_BY_ID[prt];
+  const look = DEFAULT_PRT_LOOK[prt];
   return {
     name: "New race",
     plural: "New races",
-    icon: 0,
-    portrait: 0,
-    sigil: null,
+    icon: look.portrait,
+    portrait: look.portrait,
+    sigil: look.sigil,
     prt,
     lrts: [...def.baked],
     lo: [40, 40, 40],

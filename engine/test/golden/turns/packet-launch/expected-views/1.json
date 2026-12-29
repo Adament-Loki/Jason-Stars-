@@ -10,9 +10,9 @@
     "race": {
       "name": "WM 1",
       "plural": "New races",
-      "icon": 0,
-      "portrait": 0,
-      "sigil": null,
+      "icon": 20,
+      "portrait": 20,
+      "sigil": 20,
       "prt": "WM",
       "lrts": [],
       "lo": [

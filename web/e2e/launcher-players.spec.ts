@@ -72,6 +72,15 @@ test("players seats, races, teams, and locked files", async ({ page, request }) 
     buffer: Buffer.from(JSON.stringify(PLAIN)),
   });
   await expect(page.locator(".seat-row").nth(1).locator(".seat-race-summary")).toContainText("File folk");
+  await expect(page.locator(".seat-row").nth(1).locator(".seat-file-name")).toHaveText("file.race.json");
+  await expect(page.locator(".seat-row").nth(1).getByRole("button", { name: "Choose file" })).toHaveCount(0);
+  await page.getByLabel("Load race file for seat 2").setInputFiles({
+    name: "file-again.race.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ ...PLAIN, name: "File folk two", plural: "File folk twos" })),
+  });
+  await expect(page.locator(".seat-row").nth(1).locator(".seat-race-summary")).toContainText("File folk two");
+  await expect(page.locator(".seat-row").nth(1).locator(".seat-file-name")).toHaveText("file-again.race.json");
 
   await page.locator(".seat-row").nth(2).getByRole("button", { name: "New race..." }).click();
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Wizard folk");

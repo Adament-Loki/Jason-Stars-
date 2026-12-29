@@ -768,6 +768,7 @@ dialog.race-file-dialog[open] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 12px;
+  align-items: start;
 }
 
 .lrt-note {
@@ -794,17 +795,33 @@ dialog.race-file-dialog[open] {
 }
 
 .race-wizard label.lrt-check {
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
   color: var(--ink);
   min-width: 0;
   padding: 4px 6px;
   border-radius: 6px;
 }
 
+.race-wizard label.lrt-check .lrt-check-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.race-wizard label.lrt-check .lrt-name {
+  min-width: 0;
+}
+
 .race-wizard label.lrt-check input {
   width: auto;
+}
+
+.race-wizard label.lrt-check .field-error {
+  margin: 0 0 0 24px;
 }
 
 .race-wizard label.lrt-check.is-noted {

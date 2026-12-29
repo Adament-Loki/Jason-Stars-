@@ -10,9 +10,9 @@
     "race": {
       "name": "AR 1",
       "plural": "New races",
-      "icon": 0,
-      "portrait": 0,
-      "sigil": null,
+      "icon": 9,
+      "portrait": 9,
+      "sigil": 9,
       "prt": "AR",
       "lrts": [],
       "lo": [

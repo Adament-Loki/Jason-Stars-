@@ -1,0 +1,93 @@
+{
+  "schema": "raceFile",
+  "meta": {
+    "formatVersion": 2,
+    "name": "Ancient Protectors",
+    "plural": "The Birds",
+    "portrait": 2,
+    "sigil": 37,
+    "handicapPoints": 1,
+    "locked": false
+  },
+  "race": {
+    "name": "Ancient Protectors",
+    "plural": "The Birds",
+    "icon": 2,
+    "portrait": 2,
+    "sigil": 37,
+    "prt": "AR",
+    "lrts": [
+      "ImprovedFuelEfficiency",
+      "NoRamScoopEngines",
+      "AdvancedTerraforming",
+      "AdvancedRemoteMining",
+      "AdvancedStarbases",
+      "RegeneratingShields",
+      "AdvancedCapitalShips",
+      "AdvancedMinefields"
+    ],
+    "lo": [
+      30,
+      30,
+      30
+    ],
+    "hi": [
+      170,
+      170,
+      170
+    ],
+    "imm": [
+      false,
+      false,
+      false
+    ],
+    "growth": 15,
+    "col": 10,
+    "fout": 10,
+    "fcost": 10,
+    "fop": 10,
+    "ge": false,
+    "mout": 10,
+    "mcost": 5,
+    "mop": 10,
+    "ar_res": 10,
+    "rates": [
+      0,
+      0,
+      2,
+      0,
+      2,
+      1
+    ],
+    "tech": [
+      5,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "rates8": {
+      "Energy": 0,
+      "Weapons": 0,
+      "Propulsion": 2,
+      "Construction": 0,
+      "Electronics": 2,
+      "Biotechnology": 1,
+      "Miniaturization": 2,
+      "Planetary/Orbital": 2
+    },
+    "tech8": {
+      "Energy": 5,
+      "Weapons": 1,
+      "Propulsion": 1,
+      "Construction": 1,
+      "Electronics": 1,
+      "Biotechnology": 1,
+      "Miniaturization": 0,
+      "Planetary/Orbital": 0
+    },
+    "exp_tech3": false,
+    "handicap_use": "SurfaceMinerals"
+  }
+}

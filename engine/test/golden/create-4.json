@@ -162,9 +162,9 @@
       "raceSnapshot": {
         "name": "HE 2",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 4,
+        "portrait": 4,
+        "sigil": 4,
         "prt": "HE",
         "lrts": [],
         "lo": [
@@ -235,8 +235,8 @@
         "name": "HE 2",
         "plural": "New races",
         "prt": "HE",
-        "portrait": 0,
-        "sigil": 0,
+        "portrait": 4,
+        "sigil": 4,
         "handicapPoints": 1200
       },
       "raceSource": {
@@ -263,9 +263,9 @@
       "raceSnapshot": {
         "name": "AR 3",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 9,
+        "portrait": 9,
+        "sigil": 9,
         "prt": "AR",
         "lrts": [],
         "lo": [
@@ -336,8 +336,8 @@
         "name": "AR 3",
         "plural": "New races",
         "prt": "AR",
-        "portrait": 0,
-        "sigil": 0,
+        "portrait": 9,
+        "sigil": 9,
         "handicapPoints": 1200
       },
       "raceSource": {
@@ -364,9 +364,9 @@
       "raceSnapshot": {
         "name": "WM 4",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 20,
+        "portrait": 20,
+        "sigil": 20,
         "prt": "WM",
         "lrts": [],
         "lo": [
@@ -437,8 +437,8 @@
         "name": "WM 4",
         "plural": "New races",
         "prt": "WM",
-        "portrait": 0,
-        "sigil": 0,
+        "portrait": 20,
+        "sigil": 20,
         "handicapPoints": 300
       },
       "raceSource": {
@@ -998,9 +998,9 @@
       "race": {
         "name": "HE 2",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 4,
+        "portrait": 4,
+        "sigil": 4,
         "prt": "HE",
         "lrts": [],
         "lo": [
@@ -1373,9 +1373,9 @@
       "race": {
         "name": "AR 3",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 9,
+        "portrait": 9,
+        "sigil": 9,
         "prt": "AR",
         "lrts": [],
         "lo": [
@@ -1748,9 +1748,9 @@
       "race": {
         "name": "WM 4",
         "plural": "New races",
-        "icon": 0,
-        "portrait": 0,
-        "sigil": null,
+        "icon": 20,
+        "portrait": 20,
+        "sigil": 20,
         "prt": "WM",
         "lrts": [],
         "lo": [
