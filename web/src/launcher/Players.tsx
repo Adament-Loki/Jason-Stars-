@@ -10,7 +10,6 @@ import {
 import {
   PRTS,
   PRTS_BY_ID,
-  defaultRace,
   raceFromJson,
   raceIconId,
   racePortraitIndex,
@@ -30,6 +29,7 @@ import type { DraftRace, DraftSeat, NewGameDraft } from "./draft";
 import { forgetRace, recalledRace, rememberRace } from "./seat-memory";
 import {
   PERSONA_LABELS,
+  builtinDraftRace,
   moveHuman,
   moveSeat,
   personaAxes,
@@ -137,7 +137,9 @@ export function Players({
   }
 
   function chooseBuiltin(seatId: string, prt: PrtId) {
-    applyRace(seatId, { kind: "builtin", prt }, defaultRace(prt), false);
+    patchSeat(seatId, { race: builtinDraftRace(prt) });
+    forgetRace(seatId);
+    setError(null);
   }
 
   async function submitUnlock(password: string) {
@@ -161,20 +163,22 @@ export function Players({
 
   return (
     <div className="players-screen">
-      <label>
-        Number of players
-        <input
-          type="number"
-          min={1}
-          max={cap}
-          value={draft.players}
-          onChange={(event) => {
-            const players = Number(event.target.value);
-            onChange({ players, seats: syncSeats(seats, players) });
-          }}
-        />
-      </label>
-      <p className="seat-count">{humans} human, {seats.length - humans} AI</p>
+      <div className="players-toolbar">
+        <label>
+          Number of players
+          <input
+            type="number"
+            min={1}
+            max={cap}
+            value={draft.players}
+            onChange={(event) => {
+              const players = Number(event.target.value);
+              onChange({ players, seats: syncSeats(seats, players) });
+            }}
+          />
+        </label>
+        <p className="seat-count">{humans} human, {seats.length - humans} AI</p>
+      </div>
       {error ? <p className="banner" role="alert">{error}</p> : null}
       {contradiction ? <p className="banner" role="alert">{contradiction}</p> : null}
       <ol className="seat-list">
@@ -202,95 +206,87 @@ export function Players({
                 <button type="button" disabled={index === 0} onClick={() => write(moveSeat(seats, index, index - 1))}>Up</button>
                 <button type="button" disabled={index === seats.length - 1} onClick={() => write(moveSeat(seats, index, index + 1))}>Down</button>
               </div>
-              <label>
+              <label className="seat-color">
                 Colour
                 <input
                   type="color"
+                  aria-label={`Colour for seat ${index + 1}`}
                   value={seat.color}
                   onChange={(event) => patchSeat(seat.id, { color: event.target.value })}
                 />
               </label>
-              <div className="seat-race">
-                {seat.race ? (
-                  <p className="seat-race-summary">
-                    <img src={`/images/races/portraits/128/${raceIconId(racePortraitIndex(seat.race.meta.portrait))}.png`} alt="" />
-                    <span>{seat.race.meta.name}</span>
-                    <span>{seat.race.meta.prt || "—"}</span>
-                    <span>Handicap {seat.race.meta.handicapPoints}</span>
-                    {seat.race.locked && !recalledRace(seat.id) && !seat.race.snapshot ? <span>Password needed</span> : null}
-                  </p>
-                ) : <p>No race chosen.</p>}
-                <label>
-                  Race
-                  <select
-                    aria-label={`Race for seat ${index + 1}`}
-                    value=""
-                    onChange={(event) => {
-                      const value = event.target.value;
-                      if (value.startsWith("lib:")) void chooseLibrary(seat.id, value.slice(4));
-                      if (value.startsWith("prt:")) chooseBuiltin(seat.id, value.slice(4) as PrtId);
-                    }}
-                  >
-                    <option value="">Choose a race</option>
-                    {library.map((race) => <option key={race.id} value={`lib:${race.id}`}>{race.name}{race.locked ? " (locked)" : ""}</option>)}
-                    {PRTS.map((prt) => <option key={prt} value={`prt:${prt}`}>{PRTS_BY_ID[prt].name}</option>)}
-                  </select>
-                </label>
-                <label>
-                  Load race file...
-                  <input
-                    type="file"
-                    accept=".json,application/json"
-                    aria-label={`Load race file for seat ${index + 1}`}
-                    onChange={(event) => {
-                      const file = event.target.files?.[0];
-                      event.target.value = "";
-                      if (!file) return;
-                      void file.text().then((text) => {
-                        try {
-                          void fillFromEnvelope(seat.id, { kind: "file", fileName: file.name }, JSON.parse(text) as unknown);
-                        } catch {
-                          setError("That file is not a race file.");
-                        }
-                      });
-                    }}
+              {seat.race ? (
+                <p className="seat-race-summary">
+                  <img
+                    className="seat-portrait"
+                    src={`/images/races/portraits/128/${raceIconId(racePortraitIndex(seat.race.meta.portrait))}.png`}
+                    alt=""
                   />
-                </label>
-                <button type="button" onClick={() => setWizardSeat(seat.id)}>New race...</button>
-              </div>
-              <fieldset>
-                <legend>Player</legend>
-                <label>
-                  <input
-                    type="radio"
-                    name={`kind-${seat.id}`}
-                    checked={seat.kind === "human"}
-                    onChange={() => write(moveHuman(seats, index))}
-                  />
-                  Human
-                </label>
-                <label>
-                  <input
-                    type="radio"
-                    name={`kind-${seat.id}`}
-                    checked={seat.kind === "ai"}
-                    disabled={seat.kind === "human"}
-                    onChange={() => undefined}
-                  />
-                  AI
-                </label>
-              </fieldset>
+                  <span className="seat-race-name">{seat.race.meta.name}</span>
+                </p>
+              ) : <p className="seat-race-summary">No race chosen.</p>}
+              <label>
+                Race
+                <select
+                  aria-label={`Race for seat ${index + 1}`}
+                  value={raceSelectValue(seat)}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    if (value.startsWith("lib:")) void chooseLibrary(seat.id, value.slice(4));
+                    if (value.startsWith("prt:")) chooseBuiltin(seat.id, value.slice(4) as PrtId);
+                  }}
+                >
+                  {seat.race && raceSelectValue(seat) === "" ? <option value="">{seat.race.meta.name}</option> : null}
+                  {!seat.race ? <option value="">Choose a race</option> : null}
+                  {library.map((race) => <option key={race.id} value={`lib:${race.id}`}>{race.name}{race.locked ? " (locked)" : ""}</option>)}
+                  {PRTS.map((prt) => <option key={prt} value={`prt:${prt}`}>{PRTS_BY_ID[prt].name}</option>)}
+                </select>
+              </label>
+              <label className="seat-file">
+                File
+                <input
+                  type="file"
+                  accept=".json,application/json"
+                  aria-label={`Load race file for seat ${index + 1}`}
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = "";
+                    if (!file) return;
+                    void file.text().then((text) => {
+                      try {
+                        void fillFromEnvelope(seat.id, { kind: "file", fileName: file.name }, JSON.parse(text) as unknown);
+                      } catch {
+                        setError("That file is not a race file.");
+                      }
+                    });
+                  }}
+                />
+              </label>
+              <button type="button" onClick={() => setWizardSeat(seat.id)}>New race...</button>
+              <label>
+                Player
+                <select
+                  aria-label={`Player for seat ${index + 1}`}
+                  value={seat.kind}
+                  onChange={(event) => {
+                    if (event.target.value === "human") write(moveHuman(seats, index));
+                  }}
+                >
+                  <option value="human">Human</option>
+                  <option value="ai">AI</option>
+                </select>
+              </label>
               {seat.kind === "ai" ? (
                 <label>
                   Persona
                   <select
                     aria-label={`Persona for seat ${index + 1}`}
                     value={seat.persona}
+                    title={`Research ${axes.research}, expansion ${axes.expansion}, aggression ${axes.aggression}`}
                     onChange={(event) => patchSeat(seat.id, { persona: event.target.value as DraftSeat["persona"] })}
                   >
                     {Object.entries(PERSONA_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                   </select>
-                  <span className="persona-axes">Research {axes.research}, expansion {axes.expansion}, aggression {axes.aggression}</span>
                 </label>
               ) : null}
               <label>
@@ -315,7 +311,8 @@ export function Players({
                   {ALLIANCE_LABELS.map((alliance) => <option key={alliance} value={alliance}>Alliance {alliance}</option>)}
                 </select>
               </label>
-              <p className="seat-relations">Starting relations: {friends.length === 0 ? "no friends" : `friends with ${friends.join(", ")}`}</p>
+              <p className="seat-relations">{friends.length === 0 ? "No friends" : `Friends ${friends.join(", ")}`}</p>
+              {seat.race?.locked && !recalledRace(seat.id) && !seat.race.snapshot ? <span>Password needed</span> : null}
               {rowProblem ? <p role="alert">{rowProblem}</p> : null}
             </li>
           );
@@ -371,4 +368,10 @@ export function playersReady(draft: NewGameDraft): boolean {
   const seats = syncSeats(draft.seats, draft.players);
   if (seats.some((seat) => seat.race?.locked && !recalledRace(seat.id) && !seat.race.snapshot)) return false;
   return validateSeats(settingsForDraft({ ...draft, seats }), seatsForValidation({ ...draft, seats })).length === 0;
+}
+
+function raceSelectValue(seat: DraftSeat): string {
+  if (seat.race?.source.kind === "builtin") return `prt:${seat.race.source.prt}`;
+  if (seat.race?.source.kind === "library") return `lib:${seat.race.source.raceId}`;
+  return "";
 }

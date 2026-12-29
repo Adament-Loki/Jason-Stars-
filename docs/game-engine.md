@@ -7,13 +7,14 @@ The launcher screens, race library, teams, and alliances are in `docs/game-launc
 ## Play a game
 
 1. Run `npm run dev` and open `http://127.0.0.1:5173/`.
-2. Choose **New Game**. The Game Editor sets the name, size, density, player positions, seed, and random-event rates.
-3. On Players, pick a race for every seat. Exactly one seat is Human. Each AI seat has a persona. A team is permanent and teammates win together. An alliance is a starting friendship that can be broken later.
-4. On Game parameters, review victory and create the game. The window opens at year 2400.
-5. On the map, set planet queues, fleet waypoints, research, and designs. Submit turn. The AI seats play from their own views, then the year advances.
-6. Reports lists planets, fleets, designs, battles, and scores. Messages lists the events from the turn that just resolved. History opens a stored year and turns order edits off.
-7. A winner needs at least 50 years. Last team standing is always on. After a finish, Keep playing continues the same game. Resign leaves that seat idle.
-8. Back to launcher returns to Continue. Continue reopens the last opened game, including a finished one.
+2. Choose **New Game**. The Game Editor sets the name, size, density, and player positions. The seed is generated and kept with the draft.
+3. Random events sets the rate for each event kind.
+4. On Players, each seat starts with a race. Exactly one seat is Human. Each AI seat has a persona. A team is permanent and teammates win together. An alliance is a starting friendship that can be broken later.
+5. On Game parameters, review victory and create the game. The window opens at year 2400.
+6. On the map, set planet queues, fleet waypoints, research, and designs. Submit turn. The AI seats play from their own views, then the year advances.
+7. Reports lists planets, fleets, designs, battles, and scores. Messages lists the events from the turn that just resolved. History opens a stored year and turns order edits off.
+8. A winner needs at least 50 years. Last team standing is always on. After a finish, Keep playing continues the same game. Resign leaves that seat idle.
+9. Back to launcher returns to Continue. Continue reopens the last opened game, including a finished one.
 
 Saved games live in `data/jason-stars.sqlite`, or `JASON_STARS_DB`. Stop the server before `npm run db:reset`.
 

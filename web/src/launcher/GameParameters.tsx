@@ -1,15 +1,11 @@
-import { useState } from "react";
 import {
-  buildInitialDiplomacy,
   defaultVictory,
   validateGameSettings,
   type GameConfig,
   type Size,
   type VictoryConditions,
 } from "@jason-stars/contracts";
-import { navigate } from "../router";
-import { clearDraft, universeSummary, type NewGameDraft } from "./draft";
-import { playersReady } from "./Players";
+import { universeSummary, type NewGameDraft } from "./draft";
 import { allianceLines, eventsSummary, teamLines, victorySummary } from "./review";
 import { PERSONA_LABELS, seatsForValidation, settingsForDraft, syncSeats } from "./seats";
 
@@ -29,29 +25,44 @@ export function GameParameters({
   draft,
   sizes,
   config,
+  loading,
+  error,
+  createError,
+  onRetry,
   onChange,
-  onCreated,
 }: {
   draft: NewGameDraft;
   sizes: Size[];
   config: GameConfig | null;
+  loading: boolean;
+  error: string | null;
+  createError: string | null;
+  onRetry: () => void;
   onChange: (patch: Partial<NewGameDraft>) => void;
-  onCreated: () => void;
 }) {
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  if (!config) return <p>Loading game defaults.</p>;
+  if (!config) {
+    return (
+      <div className="game-parameters">
+        {error ? (
+          <>
+            <p className="banner" role="alert">{error}</p>
+            <button type="button" onClick={onRetry}>Retry</button>
+          </>
+        ) : (
+          <p>{loading ? "Loading game defaults." : "Game defaults are unavailable."}</p>
+        )}
+      </div>
+    );
+  }
 
   const defaults = config.victoryDefaults;
   const ranges = config.victoryRanges;
   const victory = draft.victory ?? defaultVictory(config);
   const seats = seatsForValidation({ ...draft, seats: syncSeats(draft.seats, draft.players) });
-  const settings = settingsForDraft({ ...draft, victory });
-  const problems = validateGameSettings(settings, config);
+  const problems = validateGameSettings(settingsForDraft({ ...draft, victory }), config);
   const size = sizes.find((item) => item.name === draft.size);
   const teams = teamLines(seats);
   const alliances = allianceLines(seats, draft.computerAlliances);
-  const ready = playersReady(draft) && problems.length === 0;
 
   function setVictory(next: VictoryConditions) {
     onChange({ victory: next });
@@ -63,42 +74,6 @@ export function GameParameters({
     else if (key === "attainTech") enabled.attainTech = { ...defaults.attainTech };
     else enabled[key] = defaults[key];
     setVictory({ ...victory, enabled });
-  }
-
-  async function createGame() {
-    if (!ready || busy) return;
-    setBusy(true);
-    setError(null);
-    try {
-      const body = {
-        settings,
-        seats,
-        diplomacy: buildInitialDiplomacy(settings, seats),
-      };
-      const created = await fetch("/api/games", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      if (!created.ok) {
-        const payload = await created.json() as { problems?: { message: string }[] };
-        setError(payload.problems?.[0]?.message ?? "Could not create the game.");
-        return;
-      }
-      const game = await created.json() as { id: string };
-      const opened = await fetch(`/api/games/${game.id}/open`, { method: "POST" });
-      if (!opened.ok) {
-        setError("The game was saved but could not be opened.");
-        return;
-      }
-      clearDraft();
-      onCreated();
-      navigate(`/game/${game.id}`);
-    } catch {
-      setError("Could not create the game.");
-    } finally {
-      setBusy(false);
-    }
   }
 
   return (
@@ -204,7 +179,7 @@ export function GameParameters({
         <p>Allies do not share victory.</p>
       </fieldset>
       {problems.length > 0 ? <p className="banner" role="alert">{problems[0]?.message}</p> : null}
-      {error ? <p className="banner" role="alert">{error}</p> : null}
+      {createError ? <p className="banner" role="alert">{createError}</p> : null}
       <section className="game-review" aria-label="Review">
         <h2>Review</h2>
         <p>{size ? universeSummary(draft.size, size.x, size.maxPlayers, draft.density) : draft.size}</p>
@@ -230,7 +205,6 @@ export function GameParameters({
         <ul>{victorySummary(victory).map((line) => <li key={line}>{line}</li>)}</ul>
         {teams.length > 0 ? <p>Team-mates win together.</p> : null}
       </section>
-      <button type="button" disabled={!ready || busy} onClick={() => void createGame()}>Create game</button>
     </div>
   );
 }

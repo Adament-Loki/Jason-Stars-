@@ -4,9 +4,18 @@ import {
   withUniqueRaceNames,
   type GameSettings,
   type PersonaChoice,
+  type RaceMeta,
   type Seat,
 } from "@jason-stars/contracts";
-import type { DraftSeat, NewGameDraft } from "./draft";
+import {
+  PRTS,
+  PRTS_BY_ID,
+  defaultRace,
+  racePublicSummary,
+  raceToJson,
+  type PrtId,
+} from "@jason-stars/engine/race";
+import type { DraftRace, DraftSeat, NewGameDraft } from "./draft";
 import { recalledRace } from "./seat-memory";
 
 export const SEAT_COLORS = [
@@ -30,6 +39,39 @@ export const PERSONA_LABELS: Record<Exclude<PersonaChoice, "custom">, string> = 
   industrialist: "Industrialist",
   random: "Random",
 };
+
+const AI_PERSONAS = Object.keys(PERSONA_LABELS) as Exclude<PersonaChoice, "custom">[];
+
+export function builtinDraftRace(prt: PrtId): DraftRace {
+  const def = PRTS_BY_ID[prt];
+  const race = { ...defaultRace(prt), name: def.name, plural: def.name };
+  const summary = racePublicSummary(race);
+  const meta: RaceMeta = {
+    name: summary.name,
+    plural: summary.plural,
+    portrait: summary.portrait,
+    sigil: summary.sigil,
+    handicapPoints: summary.handicapPoints,
+    prt: summary.prt,
+  };
+  return {
+    source: { kind: "builtin", prt },
+    meta,
+    locked: false,
+    snapshot: raceToJson(race) as unknown as DraftRace["snapshot"],
+  };
+}
+
+export function assignRandomSeats(seats: DraftSeat[]): DraftSeat[] {
+  return seats.map((seat) => {
+    if (seat.race) return seat;
+    return {
+      ...seat,
+      persona: seat.kind === "ai" ? pick(AI_PERSONAS) : seat.persona,
+      race: builtinDraftRace(pick(PRTS)),
+    };
+  });
+}
 
 export function syncSeats(seats: DraftSeat[], count: number): DraftSeat[] {
   const next = seats.slice(0, count).map((seat, index) => ({ ...seat, color: seat.color || colorFor(index) }));
@@ -132,4 +174,10 @@ function blankSeat(index: number): DraftSeat {
 
 function colorFor(index: number): string {
   return SEAT_COLORS[index % SEAT_COLORS.length] ?? SEAT_COLORS[0];
+}
+
+function pick<T>(items: readonly T[]): T {
+  const bytes = new Uint32Array(1);
+  crypto.getRandomValues(bytes);
+  return items[(bytes[0] ?? 0) % items.length] ?? items[0]!;
 }

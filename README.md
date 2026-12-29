@@ -19,7 +19,7 @@ Saved games and the race library are in `data/jason-stars.sqlite`. Override the 
 ## Play a game
 
 1. `npm run dev`, then open `http://127.0.0.1:5173/`.
-2. New Game walks the Game Editor, Players, and Game parameters. One seat is human. The other seats are AI.
+2. New Game walks the Game Editor, Random events, Players, and Game parameters. One seat is human. The other seats are AI.
 3. In the game window, set production, research, waypoints, and designs, then Submit turn.
 4. Reports and Messages show battles and events. History opens an earlier year.
 5. A winner needs at least 50 years. Back to launcher, then Continue, reopens the game.

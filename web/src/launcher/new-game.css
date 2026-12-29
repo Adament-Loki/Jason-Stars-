@@ -1,5 +1,5 @@
 .new-game {
-  max-width: 980px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 24px 16px 32px;
   display: grid;
@@ -89,13 +89,28 @@
 
 .players-screen {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
-.players-screen label,
-.seat-row label {
+.players-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: end;
+}
+
+.players-screen label {
   display: grid;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.seat-row label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   gap: 4px;
+  font-size: 12px;
 }
 
 .seat-list {
@@ -103,39 +118,72 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
-}
-
-.seat-row {
-  display: grid;
-  gap: 8px;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-}
-
-.seat-order,
-.seat-race,
-.seat-race-summary,
-.seat-row fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.seat-row fieldset label,
-.seat-race label {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
   gap: 6px;
 }
 
-.seat-race-summary img {
-  width: 36px;
-  height: 36px;
+.seat-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-items: center;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.seat-order,
+.seat-race-summary {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.seat-row select,
+.seat-row input[type="number"] {
+  min-height: 28px;
+  max-width: 9.5rem;
+}
+
+.seat-row .seat-relations {
+  margin: 0;
+  font-size: 12px;
+}
+
+.seat-color input {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.seat-file input {
+  max-width: 5.5rem;
+  font-size: 11px;
+}
+
+.seat-race-summary img,
+.seat-portrait {
+  width: 24px;
+  height: 24px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 4px;
+}
+
+.seat-race-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.seat-row button {
+  min-height: 28px;
+  padding: 2px 8px;
+  white-space: nowrap;
 }
 
 .persona-axes,

@@ -14,6 +14,9 @@ test("create a game from the launcher and reject extra criteria", async ({ page,
   await page.getByRole("button", { name: "New Game" }).click();
   await expect(page).toHaveURL(/\/new\/editor$/);
   await page.getByLabel("Game name").fill("First light");
+  await expect(page.getByLabel("Seed")).toHaveCount(0);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page).toHaveURL(/\/new\/events$/);
   await page.getByRole("button", { name: "Next" }).click();
   await expect(page).toHaveURL(/\/new\/players$/);
 
@@ -33,6 +36,8 @@ test("create a game from the launcher and reject extra criteria", async ({ page,
   await expect(page.getByText("Last team standing is always on.")).toBeVisible();
   await expect(page.getByText("10 of 10 events on, 0 high")).toBeVisible();
   await expect(page.getByRole("button", { name: "Create game" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Next" })).toHaveCount(0);
+  await expect(page.getByText("Loading game defaults.")).toHaveCount(0);
 
   await page.getByRole("spinbutton", { name: "Criteria required" }).fill("2");
   for (const name of [

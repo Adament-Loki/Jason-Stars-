@@ -9,6 +9,7 @@ describe("router", () => {
     assert.deepEqual(matchRoute("/races"), { name: "races" });
     assert.deepEqual(matchRoute("/admin/"), { name: "admin" });
     assert.deepEqual(matchRoute("/new/editor"), { name: "new", step: "editor" });
+    assert.deepEqual(matchRoute("/new/events"), { name: "new", step: "events" });
     assert.deepEqual(matchRoute("/new/players"), { name: "new", step: "players" });
     assert.deepEqual(matchRoute("/new/parameters"), { name: "new", step: "parameters" });
     assert.deepEqual(matchRoute("/game/abc-123"), { name: "game", id: "abc-123" });

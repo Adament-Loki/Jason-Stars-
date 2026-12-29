@@ -27,12 +27,13 @@ npm start
 | `/` | Launcher: Continue, Open, New Game |
 | `/races` | Race library |
 | `/new/editor` | Game Editor |
+| `/new/events` | Random events |
 | `/new/players` | Players |
 | `/new/parameters` | Game parameters, review, and Create |
 | `/game/:id` | Game window |
 | `/admin` | Universe, research, ship designer, battle, and the tech editor |
 
-Continue opens the most recently opened game. Open lists saved games and can import a game file. New Game is the three-screen flow only. Cancel keeps the draft in sessionStorage. Create saves the game, opens it, clears the draft, and goes to the game window.
+Continue opens the most recently opened game. Open lists saved games and can import a game file. New Game is the four-screen flow: Game Editor, Random events, Players, then Game parameters. A fresh draft gets a generated name and a hidden seed. Cancel keeps the draft in sessionStorage. Create saves the game, opens it, clears the draft, and goes to the game window.
 
 ## Database
 

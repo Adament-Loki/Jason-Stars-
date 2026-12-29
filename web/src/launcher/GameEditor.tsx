@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { DENSITIES, PLAYER_POSITIONS, SEED_MAX, type Density, type PlayerPositions, type Size, type SizeName } from "@jason-stars/contracts";
-import { RandomEventsEditor } from "../events/RandomEventsEditor";
+import { DENSITIES, PLAYER_POSITIONS, type Density, type PlayerPositions, type Size, type SizeName } from "@jason-stars/contracts";
 import { NAME_MAX, universeSummary, type NewGameDraft } from "./draft";
 
 const SIZE_LABELS: Record<SizeName, string> = {
@@ -35,15 +33,6 @@ export function GameEditor({
 }) {
   const selected = sizes.find((size) => size.name === draft.size) ?? sizes[0];
   const cap = selected?.maxPlayers ?? 1;
-  const [seedText, setSeedText] = useState(String(draft.seed));
-
-  function randomSeed() {
-    const bytes = new Uint32Array(1);
-    crypto.getRandomValues(bytes);
-    const seed = bytes[0] ?? 0;
-    setSeedText(String(seed));
-    onChange({ seed });
-  }
 
   return (
     <div className="game-editor">
@@ -116,27 +105,6 @@ export function GameEditor({
           onChange={(event) => onChange({ players: Number(event.target.value) })}
         />
       </label>
-      <div className="seed-row">
-        <label>
-          Seed
-          <input
-            value={seedText}
-            inputMode="numeric"
-            onChange={(event) => {
-              const text = event.target.value;
-              setSeedText(text);
-              const trimmed = text.trim();
-              if (!/^\d+$/.test(trimmed)) {
-                onChange({ seed: Number.NaN });
-                return;
-              }
-              onChange({ seed: Number(trimmed) });
-            }}
-          />
-        </label>
-        <button type="button" onClick={randomSeed}>Random</button>
-        <button type="button" onClick={() => void navigator.clipboard.writeText(String(draft.seed))}>Copy</button>
-      </div>
       <p className="editor-summary">
         {selected ? universeSummary(selected.name, selected.x, selected.maxPlayers, draft.density) : "Loading sizes."}
       </p>
@@ -173,11 +141,6 @@ export function GameEditor({
           onChange={(maxMinerals) => onChange({ maxMinerals })}
         />
       </fieldset>
-      <section>
-        <h2>Random events</h2>
-        <RandomEventsEditor settings={draft.randomEvents} onChange={(randomEvents) => onChange({ randomEvents })} />
-      </section>
-      <p className="launcher-hint">Seed must be a whole number from 0 to {SEED_MAX}.</p>
     </div>
   );
 }
