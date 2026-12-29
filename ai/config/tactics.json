@@ -1,0 +1,32 @@
+{
+  "riskWeight": {
+    "balanced": 1,
+    "technologist": 1.15,
+    "expansionist": 0.7,
+    "militarist": 0.85,
+    "industrialist": 1.2
+  },
+  "detourLimit": 0.25,
+  "asteroid": {
+    "safeWarp": 4,
+    "perLyChance": 0.003,
+    "perHitDamage": 100,
+    "damageFactor": 0.8
+  },
+  "artifact": {
+    "chance": { "off": 0, "low": 0.1, "medium": 0.15, "high": 0.2 },
+    "floor": 500,
+    "nextLevelShare": 0.1
+  },
+  "traderValue": {
+    "balanced": 1,
+    "technologist": 2,
+    "expansionist": 0.8,
+    "militarist": 1.2,
+    "industrialist": 0.9
+  },
+  "ionicShieldFactor": 0.5,
+  "simSamples": 8,
+  "packetSurplus": 800,
+  "traderRange": 120
+}

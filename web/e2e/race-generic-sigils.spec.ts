@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("a generic sigil can be chosen and is still shown after reload", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Custom race" }).click();
   await expect(page.getByRole("heading", { name: "Identity and PRT", level: 2 })).toBeVisible();
 

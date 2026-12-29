@@ -1,0 +1,18 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "battle",
+    "audience": [
+      1,
+      2,
+      3
+    ],
+    "payload": {
+      "battleId": "b1",
+      "locationId": "planet-83",
+      "endReason": "roundLimit",
+      "summaryOnly": []
+    }
+  }
+]

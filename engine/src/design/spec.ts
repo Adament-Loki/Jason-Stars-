@@ -163,7 +163,7 @@ export function computeDesignSpec(
       mineLaying: sumStat(fits, "mineLayingRate") * (1 + stat(hull, "mineLayingBonus")),
       mining: sumStat(fits, "miningRate"),
       terraform: sumStat(fits, "terraformRate"),
-      colonizer: fits.some((fit) => fit.part.stats.colonizer === true),
+      colonizer: fits.some((fit) => fit.part.stats.colonizer === true || fit.part.stats.colonizationModule === true),
       canJump: fits.some((fit) => fit.part.stats.canJump === true),
       shipRepair: sumStat(fits, "shipRepair"),
       dockCapacity: hull.stats.dockCapacity === undefined ? null : stat(hull, "dockCapacity"),
@@ -320,7 +320,7 @@ function rangeTable(
   return rows;
 }
 
-function reduceCloaking(percent: number, detectors: number, config: DesignConfig): number {
+export function reduceCloaking(percent: number, detectors: number, config: DesignConfig): number {
   if (detectors <= 0 || percent <= 0) return percent;
   const kept = Math.pow(1 - config.tachyon.perDetector, Math.sqrt(detectors));
   const floor = 1 - config.tachyon.maxReduction;

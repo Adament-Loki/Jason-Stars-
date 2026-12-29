@@ -88,7 +88,7 @@ test("design search, flat style, and design switching stay available", async ({ 
 
 async function openHost(page: Page, host: "Ship Designer" | "Ship Editor", size: { width: number; height: number }) {
   await page.setViewportSize(size);
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: host, exact: true }).click();
   await expect(page.getByLabel("Design name")).toHaveValue("Scout", { timeout: 15_000 });
 }

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game-turn-orders.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schemaVersion", "gameId", "year", "playerNum", "expectedStateVersion", "ops", "submitted"],
+  "properties": {
+    "schema": { "const": "turnOrders" },
+    "schemaVersion": { "const": 1 },
+    "gameId": { "type": "string" },
+    "year": { "type": "integer" },
+    "playerNum": { "type": "integer" },
+    "expectedStateVersion": { "type": "integer" },
+    "ops": { "type": "array", "items": { "$ref": "game-order-op.schema.json" } },
+    "submitted": { "type": "boolean" }
+  }
+}

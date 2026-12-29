@@ -6,7 +6,7 @@ mkdirSync(ARTIFACTS, { recursive: true });
 
 async function openBuilder(page: Page) {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.getByRole("button", { name: "Ship Editor", exact: true }).click();
   await expect(page.getByLabel("Design name")).toHaveValue("Scout", { timeout: 15_000 });
   await page.getByRole("button", { name: "More", exact: true }).click();

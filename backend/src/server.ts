@@ -26,7 +26,16 @@ import { handleResearch } from "./research-http.js";
 import { handleSandbox, resolveSandboxFlag } from "./sandbox-http.js";
 import { createEditorToken, handleTechEditor } from "./tech-editor-http.js";
 import { UniverseStore } from "./store.js";
+import { openDatabase } from "./db/open.js";
+import { migrate } from "./db/migrate.js";
+import { SqliteGameStore, type GameStore } from "./db/store.js";
 import { defaultTechRoot, openTechLibrary, type TechLibrary } from "./tech-library.js";
+import { loadGameConfig } from "./game-config.js";
+import type { GameConfig } from "@jason-stars/contracts";
+import { handleGames } from "./games-http.js";
+import { handleGameTurns } from "./game-http.js";
+import { loadRulesBundle } from "./rules-bundle.js";
+import type { RulesBundle } from "@jason-stars/engine/game";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -55,9 +64,20 @@ export function createUniverseServer(
     sandboxDir?: string;
     hullPackDir?: string;
     hullBuilderEnv?: NodeJS.ProcessEnv;
+    dbPath?: string;
+    gameStore?: GameStore;
+    gameConfig?: GameConfig;
   } = {},
 ) {
   const store = options.store ?? new UniverseStore();
+  const db = options.gameStore ? undefined : openDatabase(options.dbPath ?? ":memory:");
+  if (db) migrate(db);
+  const gameStore = options.gameStore ?? new SqliteGameStore(db!);
+  const techRoot = options.techRoot ?? defaultTechRoot();
+  const gameConfig = options.gameConfig ?? loadGameConfig(techRoot);
+  const loadedRules = loadRulesBundle(techRoot);
+  if (!loadedRules.ok) throw new Error(`rules bundle failed to load:\n${loadedRules.problems.join("\n")}`);
+  const rules = loadedRules.bundle;
   const staticRoot = options.staticRoot === undefined ? undefined : resolve(options.staticRoot);
   const nodeEnv = options.nodeEnv ?? "development";
   const tech = openTechLibrary(options.techRoot ?? defaultTechRoot(), {
@@ -90,7 +110,7 @@ export function createUniverseServer(
   }
 
   const server = createServer((request, response) => {
-    void handle(request, response, store, staticRoot, tech, empire, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir).catch((error: unknown) => {
+    void handle(request, response, store, staticRoot, tech, empire, techEditorToken, battle, designs, empireDesigns, sandboxEnabled, sandboxDir, gameStore, gameConfig, rules).catch((error: unknown) => {
       if (response.headersSent) {
         response.end();
         return;
@@ -103,7 +123,7 @@ export function createUniverseServer(
     });
   });
 
-  return { server, store, tech, battleLab: battle.battleLab, designs, empireDesigns, sandboxEnabled };
+  return { server, store, tech, battleLab: battle.battleLab, designs, empireDesigns, sandboxEnabled, gameStore, gameConfig };
 }
 
 async function handle(
@@ -119,8 +139,16 @@ async function handle(
   empireDesigns: DesignStore,
   sandboxEnabled: boolean,
   sandboxDir: string,
+  gameStore: GameStore,
+  gameConfig: GameConfig,
+  rules: RulesBundle,
 ): Promise<void> {
   const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
+
+  if (path.startsWith("/api/games") || path.startsWith("/api/races") || path === "/api/game-config") {
+    if (await handleGameTurns(request, response, path, gameStore, rules)) return;
+    if (await handleGames(request, response, path, gameStore, gameConfig, rules)) return;
+  }
 
   if (path.startsWith("/api/tech-editor")) {
     if (await handleTechEditor(request, response, path, techEditorToken, tech)) return;

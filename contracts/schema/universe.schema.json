@@ -94,7 +94,9 @@
         "size": { "$ref": "#/$defs/sizeName" },
         "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
         "players": { "type": "integer", "minimum": 1, "maximum": 30 },
-        "events": { "$ref": "#/$defs/randomEventSettings" }
+        "events": { "$ref": "#/$defs/randomEventSettings" },
+        "density": { "type": "string", "enum": ["sparse", "normal", "dense", "packed"] },
+        "playerPositions": { "type": "string", "enum": ["close", "moderate", "farther", "distant"] }
       }
     },
     "eventRate": { "type": "string", "enum": ["off", "low", "medium", "high"] },
@@ -152,7 +154,8 @@
         "mysteryTraderFleets": { "type": "array", "items": { "$ref": "#/$defs/located" } },
         "mineFields": { "type": "array", "items": { "$ref": "#/$defs/located" } },
         "hazards": { "type": "array", "items": { "$ref": "#/$defs/hazard" } },
-        "wormholePairs": { "type": "array", "items": { "$ref": "#/$defs/wormholePair" } }
+        "wormholePairs": { "type": "array", "items": { "$ref": "#/$defs/wormholePair" } },
+        "homeworldsRelaxed": { "type": "boolean" }
       }
     },
     "hazardKind": { "type": "string", "enum": ["asteroidField", "ionicNebula", "methaneCloud"] },

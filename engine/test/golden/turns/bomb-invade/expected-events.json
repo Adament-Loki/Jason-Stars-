@@ -1,0 +1,55 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "fleetArrived",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "fleetId": "f2",
+      "x": 858.7395627284716,
+      "y": 74.80490967150993
+    }
+  },
+  {
+    "seq": 2,
+    "year": 2400,
+    "type": "bombed",
+    "audience": [
+      1,
+      2
+    ],
+    "payload": {
+      "planetId": "planet-710",
+      "player": 1,
+      "bombers": 12,
+      "colonistsKilled": 1863,
+      "minesDestroyed": 10,
+      "factoriesDestroyed": 10,
+      "defensesDestroyed": 0,
+      "unterraform": {
+        "grav": 0,
+        "temp": 0,
+        "rad": 0
+      }
+    }
+  },
+  {
+    "seq": 3,
+    "year": 2400,
+    "type": "invaded",
+    "audience": [
+      1,
+      2
+    ],
+    "payload": {
+      "planetId": "planet-710",
+      "attacker": 1,
+      "colonists": 20000,
+      "successful": false,
+      "remainingAttackers": 0,
+      "remainingDefenders": 39800
+    }
+  }
+]

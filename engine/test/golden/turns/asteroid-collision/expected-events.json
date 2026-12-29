@@ -1,0 +1,14 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "asteroidImpact",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "planetId": "planet-83",
+      "text": "An asteroid struck Bomnul: 5692 colonists killed, factories -0, mines -0, defences -0, minerals added: +2728 kT ironium, +1717 kT boranium, +2503 kT germanium, concentration now 100% / 100% / 100%."
+    }
+  }
+]

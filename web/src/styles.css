@@ -465,3 +465,33 @@ canvas:active {
     font-size: 16px;
   }
 }
+
+.route-page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 24px;
+}
+
+.route-page main {
+  margin: auto;
+  max-width: 36rem;
+}
+
+.route-footer {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.route-page a,
+.admin-back a {
+  color: var(--accent);
+}
+
+.admin-label,
+.admin-back {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}

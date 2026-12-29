@@ -1,0 +1,42 @@
+{
+  "1": {
+    "schema": "turnOrders",
+    "schemaVersion": 1,
+    "gameId": "g1",
+    "year": 2400,
+    "playerNum": 1,
+    "expectedStateVersion": 0,
+    "ops": [
+      {
+        "op": "setLeftoverToResearch",
+        "planetId": "planet-83",
+        "value": true
+      },
+      {
+        "op": "setQueue",
+        "planetId": "planet-83",
+        "items": [
+          {
+            "kind": "terraform",
+            "quantity": 2
+          },
+          {
+            "kind": "alchemy",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "submitted": true
+  },
+  "2": {
+    "schema": "turnOrders",
+    "schemaVersion": 1,
+    "gameId": "g1",
+    "year": 2400,
+    "playerNum": 2,
+    "expectedStateVersion": 0,
+    "ops": [],
+    "submitted": true
+  }
+}

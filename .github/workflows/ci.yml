@@ -26,3 +26,5 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: ""
       - run: npm run test:e2e -w @jason-stars/web
+      - run: npm run soak:ci
+      - run: npm run soak:personas

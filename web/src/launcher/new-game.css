@@ -1,0 +1,189 @@
+.new-game {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+  display: grid;
+  gap: 16px;
+}
+
+.new-game-head h1 {
+  margin: 4px 0 12px;
+}
+
+.new-game-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.new-game-steps li[aria-current="step"] {
+  color: var(--ink);
+}
+
+.game-editor {
+  display: grid;
+  gap: 14px;
+}
+
+.game-editor label,
+.game-editor fieldset {
+  display: grid;
+  gap: 6px;
+}
+
+.game-editor input[type="text"],
+.game-editor input[type="number"],
+.game-editor input:not([type]) {
+  min-height: 36px;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.game-editor .choice-row label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.seed-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+
+.seed-row label {
+  flex: 1 1 12rem;
+}
+
+.editor-summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.game-editor .option-row {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.option-row small {
+  display: block;
+  color: var(--muted);
+}
+
+.players-screen {
+  display: grid;
+  gap: 12px;
+}
+
+.players-screen label,
+.seat-row label {
+  display: grid;
+  gap: 4px;
+}
+
+.seat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.seat-row {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.seat-order,
+.seat-race,
+.seat-race-summary,
+.seat-row fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.seat-row fieldset label,
+.seat-race label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.seat-race-summary img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.persona-axes,
+.seat-relations,
+.seat-count {
+  color: var(--muted);
+}
+
+.race-unlock {
+  display: grid;
+  gap: 8px;
+  max-width: 24rem;
+}
+
+.game-parameters,
+.game-review {
+  display: grid;
+  gap: 10px;
+}
+
+.victory-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.game-parameters .victory-row label,
+.game-parameters label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.game-review table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.game-review th,
+.game-review td {
+  text-align: left;
+  padding: 4px 8px 4px 0;
+}
+
+.new-game-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

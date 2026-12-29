@@ -1,4 +1,5 @@
 import { boardDistance } from "./board.js";
+import { SEPARATION_RELAX } from "./game-options.js";
 import { shuffle } from "./shuffle.js";
 
 /**
@@ -33,7 +34,23 @@ export function designateHomeworlds<T extends World>(
   rng: () => number,
   width: number,
   height: number,
+  placement?: { minSeparation: number; prefer: "farthest" | "nearest" },
 ): Array<T & { homeworld: boolean }> {
+  return placeHomeworlds(planets, count, rng, width, height, placement).planets;
+}
+
+/**
+ * Same placement as {@link designateHomeworlds}.
+ * `relaxed` is true when the requested gap had to shrink to seat every player.
+ */
+export function placeHomeworlds<T extends World>(
+  planets: readonly T[],
+  count: number,
+  rng: () => number,
+  width: number,
+  height: number,
+  placement?: { minSeparation: number; prefer: "farthest" | "nearest" },
+): { planets: Array<T & { homeworld: boolean }>; relaxed: boolean } {
   if (count > planets.length) throw new Error(`needed ${count} homeworlds, map has ${planets.length}`);
 
   const order = shuffle([...planets], rng);
@@ -43,14 +60,23 @@ export function designateHomeworlds<T extends World>(
   const chosen: T[] = [first];
   const chosenIds = new Set<string>([first.id]);
   const rank = new Map(order.map((planet, index) => [planet.id, index]));
+  let relaxed = false;
+  let floor = placement?.minSeparation ?? 0;
 
   while (chosen.length < count) {
-    const next = farthestPlanet(planets, chosen, chosenIds, rank, width, height);
-    chosen.push(next);
-    chosenIds.add(next.id);
+    const next = placement
+      ? spacedPlanet(planets, chosen, chosenIds, rank, width, height, floor, placement.prefer)
+      : { planet: farthestPlanet(planets, chosen, chosenIds, rank, width, height), relaxed: false, floor };
+    chosen.push(next.planet);
+    chosenIds.add(next.planet.id);
+    if (next.relaxed) relaxed = true;
+    floor = next.floor;
   }
 
-  return planets.map((planet) => ({ ...planet, homeworld: chosenIds.has(planet.id) }));
+  return {
+    planets: planets.map((planet) => ({ ...planet, homeworld: chosenIds.has(planet.id) })),
+    relaxed,
+  };
 }
 
 /**
@@ -82,6 +108,54 @@ function farthestPlanet<T extends World>(
 
   if (!best) throw new Error("no planet left for a homeworld");
   return best;
+}
+
+/**
+ * Picks the next homeworld that clears `floor`.
+ * Farthest keeps the usual spread. Nearest packs the seats toward the floor.
+ * If no planet clears the floor, the floor shrinks and the pick is tried again.
+ */
+function spacedPlanet<T extends World>(
+  planets: readonly T[],
+  chosen: readonly T[],
+  chosenIds: ReadonlySet<string>,
+  rank: ReadonlyMap<string, number>,
+  width: number,
+  height: number,
+  floor: number,
+  prefer: "farthest" | "nearest",
+): { planet: T; relaxed: boolean; floor: number } {
+  let gap = floor;
+  let relaxed = false;
+  for (;;) {
+    let best: T | null = null;
+    let bestDistance = prefer === "farthest" ? -1 : Number.POSITIVE_INFINITY;
+    let bestRank = Number.POSITIVE_INFINITY;
+    for (const planet of planets) {
+      if (chosenIds.has(planet.id)) continue;
+      const nearest = nearestHomeworld(planet, chosen, width, height);
+      if (nearest + 1e-9 < gap) continue;
+      const place = rank.get(planet.id) ?? Number.POSITIVE_INFINITY;
+      const better = prefer === "farthest"
+        ? nearest > bestDistance + 1e-9
+        : nearest < bestDistance - 1e-9;
+      if (better || (Math.abs(nearest - bestDistance) <= 1e-9 && place < bestRank)) {
+        best = planet;
+        bestDistance = nearest;
+        bestRank = place;
+      }
+    }
+    if (best) return { planet: best, relaxed, floor: gap };
+    gap *= SEPARATION_RELAX;
+    relaxed = true;
+    if (gap < 1e-6) {
+      return {
+        planet: farthestPlanet(planets, chosen, chosenIds, rank, width, height),
+        relaxed: true,
+        floor: 0,
+      };
+    }
+  }
 }
 
 /**

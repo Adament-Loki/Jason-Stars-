@@ -113,7 +113,9 @@ describe("step 20 framework", () => {
       EVENT_HOOKS.filter((hook) => hook.step === "20").map((hook) => hook.id),
       step20HandlerIds(),
     );
-    assert.equal(EVENT_HOOKS.every((hook) => hook.wired === false), true);
+    assert.equal(EVENT_HOOKS.filter((hook) => hook.step === "20").every((hook) => hook.wired === true), true);
+    assert.equal(EVENT_HOOKS.find((hook) => hook.id === "resolveAsteroidHits")?.wired, true);
+    assert.equal(EVENT_HOOKS.find((hook) => hook.id === "detectHazards")?.wired, true);
   });
 });
 

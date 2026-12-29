@@ -15,7 +15,8 @@ import { PartIcon } from "./icon";
 import { openTechTree } from "./TechTree";
 import "./research.css";
 
-export function ResearchScreen() {
+export function ResearchScreen(props: { gameId?: string; submitted?: boolean; onChanged?: () => Promise<void> } = {}) {
+  const gameId = props.gameId;
   const [doc, setDoc] = useState<ResearchStateDoc | null>(null);
   const [budget, setBudget] = useState(15);
   const [allocation, setAllocation] = useState<Record<Field, number> | null>(null);
@@ -32,7 +33,7 @@ export function ResearchScreen() {
 
   useEffect(() => {
     let cancelled = false;
-    fetchResearchState()
+    fetchResearchState(gameId)
       .then((next) => {
         if (!cancelled) adopt(next);
       })
@@ -44,15 +45,15 @@ export function ResearchScreen() {
       if (saveTimer.current !== null) window.clearTimeout(saveTimer.current);
       if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
     };
-  }, []);
+  }, [gameId]);
 
   useEffect(() => {
     return subscribeResearchChanged(() => {
-      void fetchResearchState()
+      void fetchResearchState(gameId)
         .then((next) => adopt(next))
         .catch((reason: unknown) => setError(messageOf(reason)));
     });
-  }, []);
+  }, [gameId]);
 
   useEffect(() => {
     if (!previewId) {
@@ -65,7 +66,7 @@ export function ResearchScreen() {
       return;
     }
     let cancelled = false;
-    fetchPart(previewId)
+    fetchPart(previewId, gameId)
       .then((document) => {
         if (cancelled) return;
         detailCache.current.set(previewId, document.part);
@@ -77,7 +78,7 @@ export function ResearchScreen() {
     return () => {
       cancelled = true;
     };
-  }, [previewId]);
+  }, [previewId, gameId]);
 
   function adopt(next: ResearchStateDoc) {
     docRef.current = next;
@@ -101,12 +102,13 @@ export function ResearchScreen() {
     setBusy(true);
     try {
       const saved = current.generalized
-        ? await saveAllocation(grPrimary ? { budgetPct: nextBudget, grPrimary } : { budgetPct: nextBudget })
-        : await saveAllocation({ budgetPct: nextBudget, allocation: nextAllocation, locks: nextLocks });
+        ? await saveAllocation(grPrimary ? { budgetPct: nextBudget, grPrimary } : { budgetPct: nextBudget }, gameId)
+        : await saveAllocation({ budgetPct: nextBudget, allocation: nextAllocation, locks: nextLocks }, gameId);
       adopt(saved);
+      if (props.onChanged) await props.onChanged();
     } catch (reason) {
       setError(messageOf(reason));
-      const fresh = await fetchResearchState().catch(() => null);
+      const fresh = await fetchResearchState(gameId).catch(() => null);
       if (fresh) adopt(fresh);
     } finally {
       setBusy(false);
@@ -241,6 +243,7 @@ export function ResearchScreen() {
             step={1}
             value={budget}
             aria-valuetext={`${budget}% of empire resources, ${pool.toLocaleString("en-US")} resources`}
+            disabled={props.submitted}
             onChange={(event) => onBudget(Number(event.target.value))}
           />
           <p>
@@ -293,15 +296,17 @@ export function ResearchScreen() {
         <button type="button" className="secondary" onClick={openTechTree}>
           Tech tree
         </button>
-        <button type="button" onClick={onEven} disabled={busy}>
+        <button type="button" onClick={onEven} disabled={busy || props.submitted}>
           Even split
         </button>
-        <button type="button" onClick={onReset} disabled={busy || doc.generalized}>
+        <button type="button" onClick={onReset} disabled={busy || doc.generalized || props.submitted}>
           Reset to last turn
         </button>
-        <button type="button" onClick={() => void onTurn()} disabled={busy}>
-          Apply research turn
-        </button>
+        {gameId ? null : (
+          <button type="button" onClick={() => void onTurn()} disabled={busy}>
+            Apply research turn
+          </button>
+        )}
       </div>
 
       <ul className="research-fields">

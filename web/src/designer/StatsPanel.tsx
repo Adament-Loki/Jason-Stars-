@@ -30,6 +30,7 @@ export function StatsPanel(props: { spec: DesignSpec | null; ghost: DesignSpec |
         <section aria-label="Engines">
           <h3>Engines</h3>
           <Row label="Battle speed" value={`${props.advice.currentMq} mq`} />
+          <Row label="Travel only" value={`${props.advice.travelOnlyMq} mq`} />
           <Row label="Target" value={`${props.advice.targetMq} mq`} />
           <Row label="For target" value={props.advice.nMin === null ? "—" : String(props.advice.nMin)} />
           <Row label="Usable floor" value={props.advice.nUsable === null ? "—" : `${props.advice.nUsable} for ${props.advice.usableFloorMq} mq`} />

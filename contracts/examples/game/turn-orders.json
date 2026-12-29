@@ -1,0 +1,16 @@
+{
+  "schema": "turnOrders",
+  "schemaVersion": 1,
+  "gameId": "g1",
+  "year": 2400,
+  "playerNum": 1,
+  "expectedStateVersion": 1,
+  "ops": [
+    {
+      "op": "setResearch",
+      "budgetPct": 20,
+      "allocation": { "energy": 10, "weapons": 0, "propulsion": 30, "construction": 20, "electronics": 10, "biotechnology": 10, "miniaturization": 10, "planetary": 10 }
+    }
+  ],
+  "submitted": false
+}

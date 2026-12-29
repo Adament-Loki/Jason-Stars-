@@ -171,7 +171,15 @@ function errorsMatching(errors: string[], prefix: string): string[] {
   return errors.filter((error) => error === prefix || error.startsWith(prefix));
 }
 
-export function RaceWizard({ onClose }: { onClose: () => void }) {
+export function RaceWizard({
+  onClose,
+  initial,
+  onFinish,
+}: {
+  onClose: () => void;
+  initial?: unknown;
+  onFinish?: (envelope: unknown) => void;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -203,6 +211,10 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
     return () => {
       if (node.open) node.close();
     };
+  }, []);
+
+  useEffect(() => {
+    if (initial !== undefined) openParsed(initial);
   }, []);
 
   function applyPrt(next: PrtId) {
@@ -321,6 +333,7 @@ export function RaceWizard({ onClose }: { onClose: () => void }) {
       return;
     }
     localStorage.setItem(STORAGE_KEY, body);
+    if (onFinish) onFinish(JSON.parse(body) as unknown);
     const blob = new Blob([body], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");

@@ -1,4 +1,5 @@
 import { parseRandomEventSettings, type Hazard, type RandomEventSettings, type WormholePair } from "./events.js";
+import { DENSITIES, PLAYER_POSITIONS, type Density, type PlayerPositions } from "./game/settings.js";
 
 export const SCHEMA_VERSION = 1 as const;
 
@@ -100,6 +101,8 @@ export type Universe = {
   /** Present only when generation received event rates that are not all off. */
   hazards?: Hazard[];
   wormholePairs?: WormholePair[];
+  /** Present only when homeworld spacing had to shrink to seat every player. */
+  homeworldsRelaxed?: boolean;
 };
 
 export type UniverseRequest = {
@@ -111,6 +114,10 @@ export type UniverseRequest = {
   players?: number;
   /** Omitted, or every rate Off, leaves the universe document unchanged. */
   events?: RandomEventSettings;
+  /** Omitted means normal. */
+  density?: Density;
+  /** Omitted means moderate. */
+  playerPositions?: PlayerPositions;
 };
 
 export type UniverseCatalog = {
@@ -171,7 +178,7 @@ export function parseUniverseRequest(
 ): { ok: true; value: UniverseRequest } | { ok: false; reason: RequestRejection } {
   if (!isRecord(input)) return { ok: false, reason: "bodyInvalid" };
 
-  const allowed = new Set(["schema", "schemaVersion", "size", "seed", "players", "events"]);
+  const allowed = new Set(["schema", "schemaVersion", "size", "seed", "players", "events", "density", "playerPositions"]);
   for (const key of Object.keys(input)) {
     if (!allowed.has(key)) return { ok: false, reason: "bodyInvalid" };
   }
@@ -206,6 +213,22 @@ export function parseUniverseRequest(
     players = input.players;
   }
 
+  let density: Density | undefined;
+  if (input.density !== undefined) {
+    if (typeof input.density !== "string" || !(DENSITIES as readonly string[]).includes(input.density)) {
+      return { ok: false, reason: "bodyInvalid" };
+    }
+    density = input.density as Density;
+  }
+
+  let playerPositions: PlayerPositions | undefined;
+  if (input.playerPositions !== undefined) {
+    if (typeof input.playerPositions !== "string" || !(PLAYER_POSITIONS as readonly string[]).includes(input.playerPositions)) {
+      return { ok: false, reason: "bodyInvalid" };
+    }
+    playerPositions = input.playerPositions as PlayerPositions;
+  }
+
   return {
     ok: true,
     value: {
@@ -215,6 +238,8 @@ export function parseUniverseRequest(
       seed: input.seed,
       ...(players === undefined ? {} : { players }),
       ...(events === undefined ? {} : { events }),
+      ...(density === undefined ? {} : { density }),
+      ...(playerPositions === undefined ? {} : { playerPositions }),
     },
   };
 }
@@ -311,6 +336,73 @@ export type {
   TokenOverride,
   TokenRole,
 } from "./battle.js";
+
+export type {
+  AiPersona,
+  Field8,
+  PersonaAxes,
+  PersonaChoice,
+  PersonaPreset,
+  SeatAi,
+} from "./game/ai.js";
+export { PERSONA_AXES, PERSONA_PRESETS, RESEARCH_FIELDS, personaFor } from "./game/ai.js";
+export type { InitialDiplomacy, InitialRelation, Relation } from "./game/diplomacy.js";
+export { buildInitialDiplomacy } from "./game/diplomacy.js";
+export type { GameStatus, GameSummary } from "./game/game.js";
+export type { ResearchField, ResearchState } from "./game/research-state.js";
+export { RESEARCH_STATE_FIELDS } from "./game/research-state.js";
+export type {
+  DesignIntel,
+  Env,
+  FleetIntel,
+  FleetState,
+  GameState,
+  Minefield,
+  MineralPacket,
+  MysteryTrader,
+  MysteryTraderState,
+  PacketIntel,
+  PlanetIntel,
+  PlanetState,
+  PlayerIntel,
+  PlayerState,
+  ProductionTemplate,
+  QueueItem,
+  Salvage,
+  StoredBattle,
+  TransportOp,
+  SalvageIntel,
+  Waypoint,
+  WaypointTask,
+  WaypointTarget,
+} from "./game/state.js";
+export type { OrderErrorCode, OrderOp, OrderOpKind, TurnOrders } from "./game/orders.js";
+export { ORDER_ERROR_CODES, ORDER_OPS } from "./game/orders.js";
+export type { GameEvent, MinefieldView, PlayerView, ValidationMessage } from "./game/view.js";
+export type { RaceMeta, RaceSnapshot, RaceSource, Seat, SeatKind } from "./game/seat.js";
+export { ALLIANCE_LABELS, TEAM_LABELS } from "./game/seat.js";
+export type {
+  Density,
+  FieldProblem,
+  GameConfig,
+  GameEconomy,
+  GameSpace,
+  GameScan,
+  GameSettings,
+  MinefieldProfile,
+  MineralCost,
+  PlayerPositions,
+  Range,
+} from "./game/settings.js";
+export {
+  DENSITIES,
+  PLAYER_POSITIONS,
+  defaultGameSettings,
+  defaultRandomEvents,
+  defaultVictory,
+} from "./game/settings.js";
+export type { VictoryConditions } from "./game/victory.js";
+export { parseGameConfig, seatWarnings, validateGameSettings, validateSeats, withUniqueRaceNames } from "./game/validate.js";
 
 export function isSeed(value: unknown): value is number {
   return (

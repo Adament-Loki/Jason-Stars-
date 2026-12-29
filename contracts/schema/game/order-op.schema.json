@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game-order-op.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "budgetPct", "allocation"],
+      "properties": {
+        "op": { "const": "setResearch" },
+        "budgetPct": { "type": "number" },
+        "allocation": { "$ref": "game-defs.schema.json#/$defs/fieldMapNumber" },
+        "locks": { "$ref": "game-defs.schema.json#/$defs/fieldMapBoolean" },
+        "grPrimary": { "type": "string" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "planetId", "items"],
+      "properties": {
+        "op": { "const": "setQueue" },
+        "planetId": { "type": "string" },
+        "items": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/queueItem" } }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "planetIds", "templateId"],
+      "properties": {
+        "op": { "const": "applyQueueTemplate" },
+        "planetIds": { "type": "array", "items": { "type": "string" } },
+        "templateId": { "type": "string" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "planetId", "value"],
+      "properties": {
+        "op": { "const": "setLeftoverToResearch" },
+        "planetId": { "type": "string" },
+        "value": { "type": "boolean" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "planetId", "targetPlanetId", "warp"],
+      "properties": {
+        "op": { "const": "setPacketTarget" },
+        "planetId": { "type": "string" },
+        "targetPlanetId": { "type": ["string", "null"] },
+        "warp": { "type": "number" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "planetId", "targetPlanetId"],
+      "properties": {
+        "op": { "const": "setRouteTarget" },
+        "planetId": { "type": "string" },
+        "targetPlanetId": { "type": ["string", "null"] }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "template"],
+      "properties": {
+        "op": { "const": "saveQueueTemplate" },
+        "template": { "$ref": "game-defs.schema.json#/$defs/productionTemplate" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id"],
+      "properties": { "op": { "const": "deleteQueueTemplate" }, "id": { "type": "string" } }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "fleetId", "waypoints"],
+      "properties": {
+        "op": { "const": "setWaypoints" },
+        "fleetId": { "type": "string" },
+        "waypoints": { "type": "array", "items": { "$ref": "game-defs.schema.json#/$defs/waypoint" } }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "fleetId", "name"],
+      "properties": {
+        "op": { "const": "setFleetName" },
+        "fleetId": { "type": "string" },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "fleetId", "planId"],
+      "properties": {
+        "op": { "const": "setFleetBattlePlan" },
+        "fleetId": { "type": "string" },
+        "planId": { "type": "string" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "fleetId", "value"],
+      "properties": {
+        "op": { "const": "setRepeatOrders" },
+        "fleetId": { "type": "string" },
+        "value": { "type": "boolean" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "fleetId", "tokens", "newFleetTempId"],
+      "properties": {
+        "op": { "const": "splitFleet" },
+        "fleetId": { "type": "string" },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["designId", "quantity"],
+            "properties": { "designId": { "type": "string" }, "quantity": { "type": "integer", "minimum": 1 } }
+          }
+        },
+        "newFleetTempId": { "type": "string" },
+        "cargoShare": { "type": "number" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "fleetId", "tempIdPrefix"],
+      "properties": {
+        "op": { "const": "splitAll" },
+        "fleetId": { "type": "string" },
+        "tempIdPrefix": { "type": "string" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "targetFleetId", "fleetIds"],
+      "properties": {
+        "op": { "const": "mergeFleets" },
+        "targetFleetId": { "type": "string" },
+        "fleetIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "fleetId", "to", "delta"],
+      "properties": {
+        "op": { "const": "transferCargo" },
+        "fleetId": { "type": "string" },
+        "to": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "planet": { "type": "string" }, "fleet": { "type": "string" } }
+        },
+        "delta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["i", "b", "g", "colonists", "fuel"],
+          "properties": {
+            "i": { "type": "number" },
+            "b": { "type": "number" },
+            "g": { "type": "number" },
+            "colonists": { "type": "number" },
+            "fuel": { "type": "number" }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "tempId", "design"],
+      "properties": {
+        "op": { "const": "createDesign" },
+        "tempId": { "type": "string" },
+        "design": { "$ref": "game-defs.schema.json#/$defs/shipDesign" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "designId", "design", "version"],
+      "properties": {
+        "op": { "const": "updateDesign" },
+        "designId": { "type": "string" },
+        "design": { "$ref": "game-defs.schema.json#/$defs/shipDesign" },
+        "version": { "type": "integer" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "designId", "tempId"],
+      "properties": {
+        "op": { "const": "copyDesign" },
+        "designId": { "type": "string" },
+        "tempId": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "designId", "confirmDestroy"],
+      "properties": {
+        "op": { "const": "deleteDesign" },
+        "designId": { "type": "string" },
+        "confirmDestroy": { "type": "boolean" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "designId", "value"],
+      "properties": {
+        "op": { "const": "setDesignObsolete" },
+        "designId": { "type": "string" },
+        "value": { "type": "boolean" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "plan"],
+      "properties": { "op": { "const": "createBattlePlan" }, "plan": { "$ref": "battle-plan.schema.json" } }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "plan"],
+      "properties": { "op": { "const": "updateBattlePlan" }, "plan": { "$ref": "battle-plan.schema.json" } }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "planId"],
+      "properties": { "op": { "const": "deleteBattlePlan" }, "planId": { "type": "string" } }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "playerNum", "relation"],
+      "properties": {
+        "op": { "const": "setRelation" },
+        "playerNum": { "type": "integer" },
+        "relation": { "enum": ["friend", "neutral", "enemy"] }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "toPlayer", "text"],
+      "properties": {
+        "op": { "const": "sendMessage" },
+        "toPlayer": { "oneOf": [{ "type": "integer" }, { "const": "all" }] },
+        "text": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "minefieldId", "value"],
+      "properties": {
+        "op": { "const": "setMinefieldDetonate" },
+        "minefieldId": { "type": "string" },
+        "value": { "type": "boolean" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "confirm"],
+      "properties": { "op": { "const": "resign" }, "confirm": { "const": true } }
+    }
+  ]
+}

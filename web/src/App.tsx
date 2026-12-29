@@ -4,6 +4,7 @@ import { defaultEventSettings } from "@jason-stars/engine/events/client";
 import { ApiError, fetchCatalog, fetchUniverse, generateUniverse, parseSeed } from "./api";
 import { MapCanvas } from "./MapCanvas";
 import { PlanetSummary } from "./PlanetSummary";
+import { RaceLibrary } from "./race/RaceLibrary";
 import { RaceWizard } from "./race/Wizard";
 import { RandomEventsPanel } from "./events/RandomEventsPanel";
 import { ResearchScreen } from "./research/ResearchScreen";
@@ -13,6 +14,10 @@ import { TechEditorGate, TechEditorWindow } from "./editor/gate";
 import { TechTreeWindow } from "./research/TechTree";
 import { ShipDesigner } from "./designer/ShipDesigner";
 import { SandboxWindow } from "./sandbox/SandboxWindow";
+import { adminRedirect, matchRoute, navigate, splitPath, usePath } from "./router";
+import { Launcher } from "./launcher/Launcher";
+import { NewGame } from "./launcher/NewGame";
+import { GameWindow } from "./game/GameWindow";
 
 const LABELS: Record<SizeName, string> = {
   small: "Small",
@@ -22,13 +27,50 @@ const LABELS: Record<SizeName, string> = {
 };
 
 export function App() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("tech-editor") === "1") return <TechEditorWindow />;
-  if (params.get("tech-tree") === "1") return <TechTreeWindow />;
-  return <GameApp />;
+  const path = usePath();
+  const redirect = adminRedirect(path);
+  useEffect(() => {
+    if (redirect) navigate(redirect, "replace");
+  }, [redirect]);
+  if (redirect) return null;
+
+  const { pathname, search } = splitPath(path);
+  const route = matchRoute(pathname);
+  const params = new URLSearchParams(search);
+  if (route.name === "admin") {
+    if (params.get("tech-editor") === "1") return <TechEditorWindow />;
+    if (params.get("tech-tree") === "1") return <TechTreeWindow />;
+    return <GameApp initialView={adminView(params.get("view"))} />;
+  }
+  if (route.name === "launcher") return <Launcher />;
+  if (route.name === "races") return <RaceLibrary />;
+  if (route.name === "new") return <NewGame step={route.step} />;
+  if (route.name === "game" && params.get("tech-tree") === "1") return <TechTreeWindow gameId={route.id} />;
+  if (route.name === "game") return <GameWindow id={route.id} />;
+  return <NotFound />;
 }
 
-function GameApp() {
+type AdminView = "universe" | "research" | "battle" | "lab" | "designer" | "editor" | "sandbox";
+
+function adminView(value: string | null): AdminView {
+  if (value === "research" || value === "designer" || value === "battle" || value === "editor" || value === "sandbox" || value === "lab") {
+    return value;
+  }
+  return "universe";
+}
+
+function NotFound() {
+  return (
+    <div className="route-page">
+      <main>
+        <h1>Not found</h1>
+        <p><a href="/" onClick={(event) => { event.preventDefault(); navigate("/"); }}>Back to the launcher</a></p>
+      </main>
+    </div>
+  );
+}
+
+function GameApp({ initialView }: { initialView: AdminView }) {
   const [sizes, setSizes] = useState<Size[] | null>(null);
   const [size, setSize] = useState<SizeName>("small");
   const [seedText, setSeedText] = useState("");
@@ -43,7 +85,7 @@ function GameApp() {
   const [wizardOpen, setWizardOpen] = useState(false);
   const [eventsOpen, setEventsOpen] = useState(false);
   const [events, setEvents] = useState<RandomEventSettings>(() => defaultEventSettings());
-  const [view, setView] = useState<"universe" | "research" | "battle" | "lab" | "designer" | "editor" | "sandbox">("universe");
+  const [view, setView] = useState<AdminView>(initialView);
   const [battleLab, setBattleLab] = useState(false);
   const [sandboxOn, setSandboxOn] = useState(false);
 
@@ -174,6 +216,8 @@ function GameApp() {
       <header className="top">
         <div>
           <p className="eyebrow">Jason Stars</p>
+          <p className="admin-label">Admin</p>
+          <p className="admin-back"><a href="/" onClick={(event) => { event.preventDefault(); navigate("/"); }}>Back to launcher</a></p>
           <h1>{view === "research" ? "Research" : view === "designer" ? "Ship Designer" : view === "editor" ? "Ship Editor" : view === "sandbox" ? "Balance Sandbox" : view === "battle" ? "Battle" : view === "lab" ? "Battle lab" : "Universe"}</h1>
           <nav className="view-nav" aria-label="Main">
             <button type="button" aria-current={view === "universe" ? "page" : undefined} onClick={() => setView("universe")}>

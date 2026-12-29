@@ -6,7 +6,7 @@ mkdirSync(ARTIFACTS, { recursive: true });
 
 test("palette headers sort both ways and the fits chip follows the slot", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/");
+  await page.goto("/admin");
   await page.evaluate(() => window.localStorage.removeItem("designer.components"));
   await page.getByRole("button", { name: "Ship Editor", exact: true }).click();
   await expect(page.getByLabel("Design name")).toHaveValue("Scout", { timeout: 15_000 });

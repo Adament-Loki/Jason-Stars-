@@ -28,6 +28,8 @@ export type UniverseParts = {
   clusters: readonly Cluster[];
   /** Present only when generation received event rates that are not all off. */
   events?: { hazards: readonly Hazard[]; wormholePairs: readonly WormholePair[] };
+  /** Present only when homeworld spacing had to shrink to seat every player. */
+  homeworldsRelaxed?: boolean;
 };
 
 /**
@@ -48,6 +50,7 @@ export class Universe {
   readonly #hazards: readonly Hazard[];
   readonly #wormholePairs: readonly WormholePair[];
   readonly #includeEvents: boolean;
+  readonly #homeworldsRelaxed: boolean;
 
   /**
    * Assembles a universe from a finished layout.
@@ -76,6 +79,7 @@ export class Universe {
     this.#mysteryTraderFleets = Object.freeze([]);
     this.#mineFields = Object.freeze([]);
     this.#includeEvents = parts.events !== undefined;
+    this.#homeworldsRelaxed = parts.homeworldsRelaxed === true;
     this.#hazards = Object.freeze((parts.events?.hazards ?? []).map((hazard) => Object.freeze({ ...hazard })));
     this.#wormholePairs = Object.freeze(
       (parts.events?.wormholePairs ?? []).map((pair) =>
@@ -155,6 +159,7 @@ export class Universe {
             wormholePairs: this.#wormholePairs.map((pair) => ({ ...pair, a: { ...pair.a }, b: { ...pair.b } })),
           }
         : {}),
+      ...(this.#homeworldsRelaxed ? { homeworldsRelaxed: true } : {}),
     };
   }
 }

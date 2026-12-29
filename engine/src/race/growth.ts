@@ -139,6 +139,11 @@ function homeworldPercent(race: Race): number {
   return planetHabitability(race, planet);
 }
 
+/** One year of population change. The race graph and the turn both use this. */
+export function growPopulation(pop: number, maxPop: number, growth: number, hab: number, growthNum: number, growthDen: number): number {
+  return growOne(pop, maxPop, growth, hab, growthNum, growthDen);
+}
+
 function growOne(pop: number, maxPop: number, growth: number, hab: number, growthNum: number, growthDen: number): number {
   if (hab < 0) {
     const killed = div(BigInt(pop) * BigInt(-hab), 1000n);

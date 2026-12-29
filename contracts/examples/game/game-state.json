@@ -1,0 +1,371 @@
+{
+  "schema": "gameState",
+  "schemaVersion": 1,
+  "engineVersion": "e1",
+  "rulesVersion": "scale42",
+  "gameSeed": 1,
+  "year": 2400,
+  "stateVersion": 1,
+  "size": {
+    "name": "small",
+    "x": 1000,
+    "y": 1000,
+    "wrapX": true,
+    "wrapY": true,
+    "maxPlayers": 10
+  },
+  "settingsHash": "abc",
+  "slowTech": false,
+  "randomEvents": {
+    "schema": "randomEventSettings",
+    "schemaVersion": 1,
+    "rates": {
+      "asteroidField": "medium",
+      "ionicNebula": "medium",
+      "methaneCloud": "medium",
+      "wormhole": "medium",
+      "asteroidCollision": "medium",
+      "mysteryTrader": "medium",
+      "artifactDiscovery": "medium",
+      "mineralDiscovery": "medium",
+      "cometStrike": "medium",
+      "planetaryChange": "medium"
+    }
+  },
+  "status": "active",
+  "winners": [],
+  "seats": [
+    {
+      "num": 1,
+      "kind": "human",
+      "ai": null,
+      "raceSnapshot": {
+        "name": "Humanoids",
+        "prt": "JoAT"
+      },
+      "raceMeta": {
+        "name": "Humanoids",
+        "plural": "Humanoids",
+        "portrait": 1,
+        "sigil": 1,
+        "handicapPoints": 0,
+        "prt": "JoAT"
+      },
+      "raceSource": {
+        "kind": "new"
+      },
+      "team": null,
+      "alliance": null,
+      "color": "#8eb6ff"
+    },
+    {
+      "num": 2,
+      "kind": "ai",
+      "ai": {
+        "persona": {
+          "choice": "balanced"
+        }
+      },
+      "raceSnapshot": {
+        "name": "Robots",
+        "prt": "HE"
+      },
+      "raceMeta": {
+        "name": "Robots",
+        "plural": "Robots",
+        "portrait": 2,
+        "sigil": 2,
+        "handicapPoints": 0,
+        "prt": "HE"
+      },
+      "raceSource": {
+        "kind": "builtin",
+        "prt": "HE"
+      },
+      "team": "A",
+      "alliance": null,
+      "color": "#f0a35e"
+    }
+  ],
+  "initialDiplomacy": {
+    "schema": "initialDiplomacy",
+    "schemaVersion": 1,
+    "relations": [
+      {
+        "from": 1,
+        "to": 2,
+        "relation": "enemy",
+        "source": "default",
+        "locked": false
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "relation": "enemy",
+        "source": "default",
+        "locked": false
+      }
+    ]
+  },
+  "players": [
+    {
+      "num": 1,
+      "name": "Jason",
+      "race": {
+        "name": "Humanoids",
+        "prt": "JoAT"
+      },
+      "raceSpec": {},
+      "research": {
+        "level": {
+          "energy": 0,
+          "weapons": 0,
+          "propulsion": 0,
+          "construction": 0,
+          "electronics": 0,
+          "biotechnology": 0,
+          "miniaturization": 0,
+          "planetary": 0
+        },
+        "progress": {
+          "energy": 0,
+          "weapons": 0,
+          "propulsion": 0,
+          "construction": 0,
+          "electronics": 0,
+          "biotechnology": 0,
+          "miniaturization": 0,
+          "planetary": 0
+        },
+        "budgetPct": 15,
+        "allocation": {
+          "energy": 15,
+          "weapons": 15,
+          "propulsion": 15,
+          "construction": 15,
+          "electronics": 10,
+          "biotechnology": 10,
+          "miniaturization": 10,
+          "planetary": 10
+        },
+        "locks": {
+          "energy": false,
+          "weapons": false,
+          "propulsion": false,
+          "construction": false,
+          "electronics": false,
+          "biotechnology": false,
+          "miniaturization": false,
+          "planetary": false
+        },
+        "grPrimary": "energy",
+        "lastPool": 0,
+        "lastShares": {
+          "energy": 0,
+          "weapons": 0,
+          "propulsion": 0,
+          "construction": 0,
+          "electronics": 0,
+          "biotechnology": 0,
+          "miniaturization": 0,
+          "planetary": 0
+        },
+        "lastTurnAllocation": {
+          "energy": 0,
+          "weapons": 0,
+          "propulsion": 0,
+          "construction": 0,
+          "electronics": 0,
+          "biotechnology": 0,
+          "miniaturization": 0,
+          "planetary": 0
+        },
+        "treasury": 0
+      },
+      "relations": {
+        "2": "enemy"
+      },
+      "battlePlans": [
+        {
+          "schemaVersion": 1,
+          "id": "default",
+          "name": "Default",
+          "targets": [
+            {
+              "class": "any"
+            }
+          ],
+          "tactic": "maximizeDamageRatio",
+          "attackWho": "enemies"
+        }
+      ],
+      "productionTemplates": [],
+      "designSlotBonus": {
+        "ship": 0,
+        "starbase": 0
+      },
+      "mtPartsOwned": [],
+      "techGainedFromBattle": [],
+      "intel": {
+        "planets": {},
+        "fleets": [],
+        "designs": {},
+        "players": {},
+        "minefields": {},
+        "wormholes": {},
+        "packets": [],
+        "salvage": [],
+        "hazards": {}
+      },
+      "stats": {
+        "score": 0,
+        "rank": 1,
+        "resources": 0,
+        "planets": 1,
+        "ships": {},
+        "techSum": 0
+      },
+      "status": "active",
+      "achievedVictory": false
+    }
+  ],
+  "planets": [
+    {
+      "id": "planet-1",
+      "name": "Home",
+      "x": 100,
+      "y": 100,
+      "homeworld": true,
+      "owner": 1,
+      "env": {
+        "grav": 0,
+        "temp": 0,
+        "rad": 0
+      },
+      "baseEnv": {
+        "grav": 0,
+        "temp": 0,
+        "rad": 0
+      },
+      "conc": {
+        "ironium": 50,
+        "boranium": 50,
+        "germanium": 50
+      },
+      "surface": {
+        "ironium": 100,
+        "boranium": 100,
+        "germanium": 100
+      },
+      "population": 45000,
+      "factories": 10,
+      "mines": 10,
+      "defenses": 0,
+      "scanner": false,
+      "starbase": null,
+      "queue": [
+        {
+          "kind": "autoFactories",
+          "quantity": 10
+        }
+      ],
+      "leftoverToResearch": false,
+      "packetTarget": null,
+      "routeTarget": null,
+      "terraformedDelta": {
+        "grav": 0,
+        "temp": 0,
+        "rad": 0
+      },
+      "bombedThisYear": false,
+      "settledYear": 2400,
+      "mineYears": {
+        "ironium": 0,
+        "boranium": 0,
+        "germanium": 0
+      }
+    }
+  ],
+  "fleets": [
+    {
+      "id": "f1",
+      "owner": 1,
+      "name": "Scout",
+      "num": 1,
+      "x": 100,
+      "y": 100,
+      "orbiting": "planet-1",
+      "tokens": [
+        {
+          "designId": "d1",
+          "quantity": 1,
+          "damagedQuantity": 0,
+          "damagePerShip": 0
+        }
+      ],
+      "cargo": {
+        "ironium": 0,
+        "boranium": 0,
+        "germanium": 0,
+        "colonists": 0
+      },
+      "fuel": 50,
+      "waypoints": [
+        {
+          "target": {
+            "kind": "planet",
+            "id": "planet-1"
+          },
+          "warp": 0,
+          "task": {
+            "kind": "none"
+          }
+        }
+      ],
+      "battlePlanId": "default",
+      "repeatOrders": false,
+      "heading": null,
+      "age": 0,
+      "idleTurns": 0
+    }
+  ],
+  "designs": [
+    {
+      "id": "d1",
+      "empireId": "p1",
+      "kind": "ship",
+      "name": "Scout",
+      "notes": "",
+      "hullId": "scout",
+      "imageIndex": 0,
+      "slots": [
+        {
+          "slotIndex": 0,
+          "partId": "quick-jump-5",
+          "quantity": 1
+        }
+      ],
+      "version": 1,
+      "createdTurn": 0,
+      "libraryVersion": "scale42",
+      "ownerKind": "own",
+      "obsolete": false
+    }
+  ],
+  "minefields": [],
+  "packets": [],
+  "salvage": [],
+  "battles": [],
+  "wormholes": [],
+  "mysteryTrader": null,
+  "hazards": [],
+  "scheduledEvents": [],
+  "nextId": {
+    "fleet": 2,
+    "design": 2,
+    "minefield": 1,
+    "packet": 1,
+    "salvage": 1,
+    "battle": 1
+  }
+}

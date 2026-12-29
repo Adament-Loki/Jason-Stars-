@@ -1,0 +1,14 @@
+[
+  {
+    "seq": 1,
+    "year": 2400,
+    "type": "fleetColonized",
+    "audience": [
+      1
+    ],
+    "payload": {
+      "fleetId": "f2",
+      "planetId": "planet-1"
+    }
+  }
+]

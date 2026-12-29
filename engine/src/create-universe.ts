@@ -1,9 +1,10 @@
-import { isSeed, isSizeName, type Planet, type RandomEventSettings, type SizeName } from "@jason-stars/contracts";
+import { isSeed, isSizeName, type Density, type Planet, type PlayerPositions, type RandomEventSettings, type SizeName } from "@jason-stars/contracts";
 import { wrapCoordinate } from "./board.js";
 import { placeClusterCenters } from "./cluster-layout.js";
 import { Cluster } from "./cluster.js";
 import { MAX_CLUSTER_RADIUS, MIN_CLUSTER_RADIUS } from "./layout-rules.js";
-import { designateHomeworlds } from "./homeworlds.js";
+import { DENSITY_FACTORS, POSITION_FACTORS, isDensity, isPlayerPositions } from "./game-options.js";
+import { homeworldSeparation, placeHomeworlds } from "./homeworlds.js";
 import { describePlanet } from "./planet-details.js";
 import { CLUSTER_SHAPES, placeClusterPlanets } from "./planet-layout.js";
 import { defaultEventsConfig } from "./events/config.js";
@@ -31,6 +32,8 @@ export function createUniverse(input: {
   seed: number;
   players?: number;
   events?: RandomEventSettings;
+  density?: Density;
+  playerPositions?: PlayerPositions;
 }): Universe {
   if (!isSizeName(input.size)) throw new UniverseInputError("sizeUnknown");
   if (!isSeed(input.seed)) throw new UniverseInputError("seedInvalid");
@@ -39,9 +42,19 @@ export function createUniverse(input: {
   if (!Number.isInteger(players) || players < 1 || players > cap) {
     throw new UniverseInputError("playersInvalid");
   }
+  const density = input.density ?? "normal";
+  const playerPositions = input.playerPositions ?? "moderate";
+  if (!isDensity(density) || !isPlayerPositions(playerPositions)) {
+    throw new UniverseInputError("bodyInvalid");
+  }
 
   const edge = edgeFor(input.size);
-  const range = clusterRange(input.size);
+  const base = clusterRange(input.size);
+  const factor = DENSITY_FACTORS[density];
+  const range = {
+    min: Math.round(base.min * factor),
+    max: Math.round(base.max * factor),
+  };
   const rng = createRng(input.seed);
   const clusterCount = range.min + Math.floor(rng() * (range.max - range.min + 1));
   const centers = placeClusterCenters(edge, clusterCount, rng);
@@ -72,7 +85,13 @@ export function createUniverse(input: {
 
   const taken = new Set<string>();
   const detailed = placed.map((planet) => ({ ...planet, ...describePlanet(rng, taken) }));
-  const planets = designateHomeworlds(detailed, players, rng, edge, edge);
+  const placedHomes = playerPositions === "moderate"
+    ? { planets: placeHomeworlds(detailed, players, rng, edge, edge).planets, relaxed: false }
+    : placeHomeworlds(detailed, players, rng, edge, edge, {
+      minSeparation: homeworldSeparation(edge, players) * POSITION_FACTORS[playerPositions],
+      prefer: playerPositions === "close" ? "nearest" : "farthest",
+    });
+  const planets = placedHomes.planets;
   const events =
     input.events && eventsChangeTheMap(input.events)
       ? placeInitialHazards({
@@ -91,5 +110,6 @@ export function createUniverse(input: {
     planets,
     clusters,
     ...(events === undefined ? {} : { events }),
+    ...(placedHomes.relaxed ? { homeworldsRelaxed: true } : {}),
   });
 }
