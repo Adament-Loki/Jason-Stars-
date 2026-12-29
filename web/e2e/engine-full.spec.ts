@@ -30,8 +30,10 @@ test("full game from an empty database through victory and Continue", async ({ p
     await page.getByLabel("Game name").fill("Engine full");
     await page.getByLabel("Number of players").fill("4");
     await page.getByRole("radio", { name: "Close" }).check();
-    await page.getByRole("button", { name: "All high" }).click();
     await shot(page, "editor");
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page).toHaveURL(/\/new\/events$/);
+    await page.getByRole("button", { name: "All high" }).click();
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page).toHaveURL(/\/new\/players$/);
 

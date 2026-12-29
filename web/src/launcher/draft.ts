@@ -10,6 +10,7 @@ import {
   type RaceSnapshot,
   type RaceSource,
   type RandomEventSettings,
+  type Size,
   type SizeName,
   type VictoryConditions,
 } from "@jason-stars/contracts";
@@ -37,6 +38,17 @@ const SIZE_LABELS: Record<SizeName, string> = {
   large: "Large",
   huge: "Huge",
 };
+
+const NAME_LEFT = ["Silent", "Outer", "Broken", "Hidden", "Far", "Lost", "Bright", "Iron", "Quiet", "Amber"] as const;
+const NAME_RIGHT = ["Reach", "Expanse", "March", "Drift", "Crown", "Veil", "Rim", "Span", "Haven", "Wake"] as const;
+
+/** Known catalog used when GET /api/sizes is slow or fails. */
+export const FALLBACK_SIZES: Size[] = [
+  { name: "small", x: 1000, y: 1000, wrapX: true, wrapY: true, maxPlayers: 10 },
+  { name: "medium", x: 1500, y: 1500, wrapX: true, wrapY: true, maxPlayers: 16 },
+  { name: "large", x: 2000, y: 2000, wrapX: true, wrapY: true, maxPlayers: 24 },
+  { name: "huge", x: 2500, y: 2500, wrapX: true, wrapY: true, maxPlayers: 30 },
+];
 
 export type DraftRace = {
   source: RaceSource;
@@ -76,6 +88,16 @@ export type DraftAction =
   | { type: "replace"; draft: NewGameDraft }
   | { type: "patch"; patch: Partial<NewGameDraft> };
 
+export function randomSeed(): number {
+  const bytes = new Uint32Array(1);
+  crypto.getRandomValues(bytes);
+  return bytes[0] ?? 0;
+}
+
+export function randomGameName(): string {
+  return `${pick(NAME_LEFT)} ${pick(NAME_RIGHT)}`;
+}
+
 export function defaultDraft(): NewGameDraft {
   return {
     name: "New game",
@@ -93,6 +115,10 @@ export function defaultDraft(): NewGameDraft {
     seats: [],
     victory: null,
   };
+}
+
+export function freshDraft(): NewGameDraft {
+  return { ...defaultDraft(), name: randomGameName(), seed: randomSeed() };
 }
 
 export function reduceDraft(draft: NewGameDraft, action: DraftAction): NewGameDraft {
@@ -127,7 +153,7 @@ export function universeSummary(size: SizeName, edge: number, maxPlayers: number
 
 export function loadDraft(storage: Pick<Storage, "getItem"> = sessionStorage): NewGameDraft {
   const raw = storage.getItem(DRAFT_KEY);
-  if (!raw) return defaultDraft();
+  if (!raw) return freshDraft();
   try {
     const parsed = JSON.parse(raw) as Partial<NewGameDraft>;
     return {
@@ -138,7 +164,7 @@ export function loadDraft(storage: Pick<Storage, "getItem"> = sessionStorage): N
       victory: parsed.victory ?? null,
     };
   } catch {
-    return defaultDraft();
+    return freshDraft();
   }
 }
 
@@ -151,4 +177,10 @@ export function saveDraft(draft: NewGameDraft, storage: Pick<Storage, "setItem">
     seat.race?.locked ? { ...seat, race: { ...seat.race, snapshot: null } } : seat
   ));
   storage.setItem(DRAFT_KEY, JSON.stringify({ ...draft, seats }));
+}
+
+function pick<T>(items: readonly T[]): T {
+  const bytes = new Uint32Array(1);
+  crypto.getRandomValues(bytes);
+  return items[(bytes[0] ?? 0) % items.length] ?? items[0]!;
 }

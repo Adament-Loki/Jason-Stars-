@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defaultDraft, draftProblems, reduceDraft, universeSummary } from "../src/launcher/draft.ts";
+import { FALLBACK_SIZES, defaultDraft, draftProblems, freshDraft, reduceDraft, universeSummary } from "../src/launcher/draft.ts";
 
 describe("new game draft", () => {
   it("patches one field and leaves the rest", () => {
@@ -17,6 +17,15 @@ describe("new game draft", () => {
     assert.deepEqual(draftProblems({ ...draft, seed: Number.NaN }, 10), ["seed"]);
     assert.deepEqual(draftProblems({ ...draft, players: 11 }, 10), ["players"]);
     assert.deepEqual(draftProblems(draft, 10), []);
+  });
+
+  it("starts a fresh draft with a generated name and seed", () => {
+    const draft = freshDraft();
+    assert.equal(draft.name.trim().length > 0, true);
+    assert.equal(draft.name.length <= 40, true);
+    assert.equal(Number.isInteger(draft.seed), true);
+    assert.equal(draft.seed >= 0, true);
+    assert.deepEqual(FALLBACK_SIZES.map((size) => size.name), ["small", "medium", "large", "huge"]);
   });
 
   it("writes the universe summary from size, edge, and density", () => {

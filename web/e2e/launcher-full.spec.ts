@@ -41,6 +41,9 @@ test("full launcher flow from an empty database through Continue", async ({ page
     await page.getByLabel("Number of players").fill("4");
     await shot(page, "editor");
     await page.getByRole("button", { name: "Next" }).click();
+    await expect(page).toHaveURL(/\/new\/events$/);
+    await shot(page, "events");
+    await page.getByRole("button", { name: "Next" }).click();
     await expect(page).toHaveURL(/\/new\/players$/);
 
     await page.locator(".seat-row").nth(0).getByRole("button", { name: "New race..." }).click();

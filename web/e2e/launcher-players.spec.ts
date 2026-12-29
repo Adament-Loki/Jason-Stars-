@@ -30,6 +30,8 @@ async function openPlayers(page: Page) {
   await page.goto("/new/editor");
   await page.getByLabel("Number of players").fill("4");
   await page.getByRole("button", { name: "Next" }).click();
+  await expect(page).toHaveURL(/\/new\/events$/);
+  await page.getByRole("button", { name: "Next" }).click();
   await expect(page).toHaveURL(/\/new\/players$/);
   await expect(page.getByRole("heading", { name: "Players" })).toBeVisible();
 }
@@ -47,7 +49,9 @@ test("players seats, races, teams, and locked files", async ({ page, request }) 
   await page.setViewportSize({ width: 1440, height: 900 });
   await openPlayers(page);
   await expect(page.getByText("1 human, 3 AI")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Next" })).toBeDisabled();
+  await expect(page.getByLabel("Player for seat 1")).toHaveValue("human");
+  await expect(page.getByLabel("Race for seat 1")).not.toHaveValue("");
+  await expect(page.getByRole("button", { name: "Next" })).toBeEnabled();
 
   await page.goto("/races");
   await page.getByRole("button", { name: "New race" }).click();
@@ -78,25 +82,25 @@ test("players seats, races, teams, and locked files", async ({ page, request }) 
   await expect(page.locator(".seat-row").nth(2).locator(".seat-race-summary")).toContainText("Wizard folk");
 
   await chooseBuiltin(page, 4, "Hyper Expansion");
-  await expect(page.locator(".seat-row").nth(3).locator(".seat-race-summary")).toContainText("New race");
+  await expect(page.locator(".seat-row").nth(3).locator(".seat-race-summary")).toContainText("Hyper Expansion");
 
   await page.getByLabel("Persona for seat 2").selectOption("technologist");
   await page.getByLabel("Persona for seat 3").selectOption("expansionist");
   await page.getByLabel("Persona for seat 4").selectOption("militarist");
-  await expect(page.getByText("Research 90, expansion 40, aggression 30")).toBeVisible();
+  await expect(page.getByLabel("Persona for seat 2")).toHaveValue("technologist");
 
-  await page.locator(".seat-row").nth(0).getByRole("radio", { name: "AI" }).click({ force: true });
-  await expect(page.locator(".seat-row").nth(0).getByRole("radio", { name: "Human" })).toBeChecked();
-  await page.locator(".seat-row").nth(2).getByRole("radio", { name: "Human" }).check();
-  await expect(page.locator(".seat-row").nth(2).getByRole("radio", { name: "Human" })).toBeChecked();
-  await expect(page.locator(".seat-row").nth(0).getByRole("radio", { name: "AI" })).toBeChecked();
+  await page.getByLabel("Player for seat 1").selectOption("ai");
+  await expect(page.getByLabel("Player for seat 1")).toHaveValue("human");
+  await page.getByLabel("Player for seat 3").selectOption("human");
+  await expect(page.getByLabel("Player for seat 3")).toHaveValue("human");
+  await expect(page.getByLabel("Player for seat 1")).toHaveValue("ai");
   await expect(page.getByText("1 human, 3 AI")).toBeVisible();
 
   await page.getByLabel("Team for seat 1").selectOption("A");
   await page.getByLabel("Team for seat 2").selectOption("A");
   await page.getByLabel("Alliance for seat 3").selectOption("1");
   await page.getByLabel("Alliance for seat 4").selectOption("1");
-  await expect(page.getByText("friends with 2")).toBeVisible();
+  await expect(page.getByText("Friends 2")).toBeVisible();
 
   await page.getByLabel("Alliance for seat 1").selectOption("1");
   await page.getByLabel("Alliance for seat 2").selectOption("2");

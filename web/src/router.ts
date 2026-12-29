@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export type NewStep = "editor" | "players" | "parameters";
+export type NewStep = "editor" | "events" | "players" | "parameters";
 
 export type Route =
   | { name: "launcher" }
@@ -10,7 +10,7 @@ export type Route =
   | { name: "races" }
   | { name: "notFound"; path: string };
 
-const NEW_STEPS = new Set<NewStep>(["editor", "players", "parameters"]);
+const NEW_STEPS = new Set<NewStep>(["editor", "events", "players", "parameters"]);
 
 export function splitPath(path: string): { pathname: string; search: string } {
   const hash = path.indexOf("#");
