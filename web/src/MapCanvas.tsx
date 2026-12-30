@@ -496,13 +496,16 @@ function centerOn(
   const reach = Math.max(90, 50, ...sensors.map((sensor) => sensorReach(sensor)));
   const span = reach * 3.2;
   const desired = Math.min(width, height) / span;
+  const maxScale = fitScale * 48;
+  // Zoom in far enough that clamp can still put the homeworld on the canvas center.
+  // A world on the rim needs the zoom cap; half the canvas cannot fit past the board edge.
   const minCenter = Math.max(
-    focus.x > 1 ? (width / 2) / focus.x : fitScale,
-    universe.size.x - focus.x > 1 ? (width / 2) / (universe.size.x - focus.x) : fitScale,
-    focus.y > 1 ? (height / 2) / focus.y : fitScale,
-    universe.size.y - focus.y > 1 ? (height / 2) / (universe.size.y - focus.y) : fitScale,
+    edgeCenterScale(width / 2, focus.x, maxScale),
+    edgeCenterScale(width / 2, universe.size.x - focus.x, maxScale),
+    edgeCenterScale(height / 2, focus.y, maxScale),
+    edgeCenterScale(height / 2, universe.size.y - focus.y, maxScale),
   );
-  const scale = clamp(Math.max(desired, minCenter), fitScale, fitScale * 48);
+  const scale = clamp(Math.max(desired, minCenter), fitScale, maxScale);
   const view = {
     scale,
     offsetX: width / 2 - focus.x * scale,
@@ -549,6 +552,11 @@ function zoomAt(
   view.offsetY = y - (y - view.offsetY) * ratio;
   view.scale = next;
   clampView(view, width, height, extentX, extentY);
+}
+
+function edgeCenterScale(half: number, distance: number, maxScale: number): number {
+  if (distance <= 0) return maxScale;
+  return half / distance;
 }
 
 function clampView(view: View, width: number, height: number, extentX: number, extentY: number): void {
