@@ -33,6 +33,7 @@
     "node": ">=22"
   },
   "allowScripts": {
+    "better-sqlite3": false,
     "esbuild@0.28.2": true
   }
 }
