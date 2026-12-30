@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { BattlePlan, FleetState, PlayerView, ShipDesign, Waypoint, WaypointTask } from "@jason-stars/contracts";
 import { GameSession } from "./GameSession";
+import { fleetHereWaypoint } from "./waypoints";
 
 type OwnedFleet = FleetState & { owned: true };
 
@@ -12,13 +13,15 @@ export function FleetPanel(props: {
   fleet: OwnedFleet;
   submitted: boolean;
   readOnly: boolean;
+  warp: number;
+  onWarpChange: (warp: number) => void;
   onChanged: () => Promise<void>;
 }) {
   const { fleet, view } = props;
   const locked = props.submitted || props.readOnly;
   const [name, setName] = useState(fleet.name);
   const [destId, setDestId] = useState(view.planets.find((planet) => planet.id !== fleet.orbiting)?.id ?? "");
-  const [warp, setWarp] = useState(6);
+  const warp = props.warp;
   const [task, setTask] = useState<WaypointTask["kind"]>("none");
   const [splitQty, setSplitQty] = useState(1);
   const [ironium, setIronium] = useState(0);
@@ -65,12 +68,6 @@ export function FleetPanel(props: {
     }
   }
 
-  function currentWaypoint(): Waypoint {
-    if (fleet.waypoints[0]) return fleet.waypoints[0];
-    if (fleet.orbiting) return { target: { kind: "planet", id: fleet.orbiting }, warp: 0, task: { kind: "none" } };
-    return { target: { kind: "space", x: fleet.x, y: fleet.y }, warp: 0, task: { kind: "none" } };
-  }
-
   function addDestination() {
     const dest = view.planets.find((planet) => planet.id === destId);
     if (!dest) {
@@ -78,7 +75,7 @@ export function FleetPanel(props: {
       return;
     }
     const nextTask = taskFromKind(task, others[0]?.id, view.players.find((player) => player.num !== view.me.num)?.num ?? view.me.num);
-    const waypoints = [...(fleet.waypoints.length > 0 ? fleet.waypoints : [currentWaypoint()]), {
+    const waypoints = [...(fleet.waypoints.length > 0 ? fleet.waypoints : [fleetHereWaypoint(fleet)]), {
       target: { kind: "planet" as const, id: dest.id },
       warp,
       task: nextTask,
@@ -134,7 +131,7 @@ export function FleetPanel(props: {
         </label>
         <label>
           Warp
-          <input type="number" min={1} max={10} value={warp} disabled={locked} onChange={(event) => setWarp(Math.max(1, Math.min(10, Number(event.target.value) || 1)))} />
+          <input type="number" min={1} max={10} value={warp} disabled={locked} onChange={(event) => props.onWarpChange(Math.max(1, Math.min(10, Number(event.target.value) || 1)))} />
         </label>
         <label>
           Task

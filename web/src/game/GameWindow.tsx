@@ -3,7 +3,7 @@ import type { BattleRecord, FleetState, GameEvent, Planet, PlanetState, PlayerVi
 import { ShipDesigner } from "../designer/ShipDesigner";
 import { MapCanvas, type MapIntel } from "../MapCanvas";
 import { nextPlanetClick } from "../map-fog";
-import { ownedFleetRoutes } from "./waypoints";
+import { appendFleetWaypoint, DEFAULT_FLEET_WARP, ownedFleetRoutes } from "./waypoints";
 import { ResearchScreen } from "../research/ResearchScreen";
 import { navigate } from "../router";
 import { BattlePlanEditor, FleetPanel } from "./FleetPanel";
@@ -21,6 +21,7 @@ export function GameWindow({ id }: { id: string }) {
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedPoint, setSelectedPoint] = useState<{ x: number; y: number } | null>(null);
+  const [fleetWarp, setFleetWarp] = useState(DEFAULT_FLEET_WARP);
   const [busy, setBusy] = useState(false);
   const [screen, setScreen] = useState<"map" | "research" | "designer" | "reports" | "diplomacy" | "plans">("map");
   const [historyYear, setHistoryYear] = useState<number | null>(null);
@@ -35,6 +36,7 @@ export function GameWindow({ id }: { id: string }) {
     setError(null);
     setSelectedId(null);
     setSelectedPoint(null);
+    setFleetWarp(DEFAULT_FLEET_WARP);
     setHistoryYear(null);
     setBattle(null);
     const session = new GameSession(id);
@@ -217,6 +219,7 @@ export function GameWindow({ id }: { id: string }) {
   const winnerNames = view.players.filter((player) => winners.includes(player.num)).map((player) => player.name);
   const human = view.players.find((player) => player.num === view.me.num);
   const resigned = human?.status === "resigned";
+  const ordersLocked = status.submitted || readOnly || finished || resigned;
   const years = Array.from({ length: status.year - 2399 }, (_, index) => 2400 + index);
 
   if (battle) {
@@ -307,6 +310,23 @@ export function GameWindow({ id }: { id: string }) {
               }}
               onSelectPoint={setSelectedPoint}
               onSelectFleet={setSelectedId}
+              onShiftDestination={({ planet, point }) => {
+                if (!ownedFleet || ordersLocked) return;
+                const target = planet
+                  ? { kind: "planet" as const, id: planet.id }
+                  : { kind: "space" as const, x: point.x, y: point.y };
+                const waypoints = appendFleetWaypoint(ownedFleet, target, fleetWarp);
+                void new GameSession(id).appendOps([{ op: "setWaypoints", fleetId: ownedFleet.id, waypoints }]).then(async (result) => {
+                  if (result.rejected.length > 0) {
+                    setError(result.rejected[0]?.messages[0]?.message ?? "That order was rejected.");
+                    return;
+                  }
+                  setError(null);
+                  await refresh(new GameSession(id));
+                }).catch((caught: unknown) => {
+                  setError(caught instanceof Error && caught.message ? caught.message : "Could not save those orders.");
+                });
+              }}
             />
           </div>
         </section>
@@ -338,7 +358,7 @@ export function GameWindow({ id }: { id: string }) {
                 gameId={id}
                 view={view}
                 planet={ownedSelected}
-                submitted={status.submitted || readOnly}
+                submitted={ordersLocked}
                 onChanged={() => refresh(new GameSession(id))}
               />
             ) : ownedFleet ? (
@@ -346,8 +366,10 @@ export function GameWindow({ id }: { id: string }) {
                 gameId={id}
                 view={view}
                 fleet={ownedFleet}
-                submitted={status.submitted}
+                submitted={ordersLocked}
                 readOnly={readOnly}
+                warp={fleetWarp}
+                onWarpChange={setFleetWarp}
                 onChanged={() => refresh(new GameSession(id))}
               />
             ) : selected && !selected.owned ? (

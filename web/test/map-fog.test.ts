@@ -11,6 +11,7 @@ import {
   wrapDistance,
   wrapPathSegments,
 } from "../src/map-fog.ts";
+import { appendFleetWaypoint, DEFAULT_FLEET_WARP } from "../src/game/waypoints.ts";
 
 describe("map fog and planet clicks", () => {
   it("uses the longer of normal and penetrating range", () => {
@@ -52,5 +53,34 @@ describe("map fog and planet clicks", () => {
     assert.equal(nextPlanetClick("hw", "f1", ["f1", "f2"]), "f2");
     assert.equal(nextPlanetClick("hw", "f2", ["f1", "f2"]), "hw");
     assert.equal(nextPlanetClick("hw", "hw", []), "hw");
+  });
+
+  it("draws the short wrap path as two edge stubs", () => {
+    const direct = wrapPathSegments({ x: 100, y: 100 }, { x: 180, y: 140 }, 1000, 1000, true, true);
+    assert.deepEqual(direct, [[{ x: 100, y: 100 }, { x: 180, y: 140 }]]);
+    const wrapped = wrapPathSegments({ x: 10, y: 10 }, { x: 990, y: 10 }, 1000, 1000, true, true);
+    assert.deepEqual(wrapped, [
+      [{ x: 10, y: 10 }, { x: -10, y: 10 }],
+      [{ x: 1010, y: 10 }, { x: 990, y: 10 }],
+    ]);
+  });
+
+  it("starts a fleet path at the current position when no waypoints exist", () => {
+    const fleet = { waypoints: [], orbiting: "hw", x: 40, y: 50 };
+    assert.equal(DEFAULT_FLEET_WARP, 6);
+    assert.deepEqual(appendFleetWaypoint(fleet, { kind: "planet", id: "p2" }, DEFAULT_FLEET_WARP), [
+      { target: { kind: "planet", id: "hw" }, warp: 0, task: { kind: "none" } },
+      { target: { kind: "planet", id: "p2" }, warp: 6, task: { kind: "none" } },
+    ]);
+    const moving = {
+      waypoints: [
+        { target: { kind: "planet" as const, id: "hw" }, warp: 0, task: { kind: "none" as const } },
+        { target: { kind: "planet" as const, id: "p2" }, warp: 6, task: { kind: "none" as const } },
+      ],
+      orbiting: "hw",
+      x: 40,
+      y: 50,
+    };
+    assert.equal(appendFleetWaypoint(moving, { kind: "space", x: 12, y: 18 }, 8).length, 3);
   });
 });

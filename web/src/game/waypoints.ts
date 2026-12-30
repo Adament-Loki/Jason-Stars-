@@ -1,4 +1,24 @@
-import type { FleetState, PlayerView, Waypoint } from "@jason-stars/contracts";
+import type { FleetState, PlayerView, Waypoint, WaypointTarget } from "@jason-stars/contracts";
+
+/** Fleet panel default warp for a new destination. */
+export const DEFAULT_FLEET_WARP = 6;
+
+export function fleetHereWaypoint(fleet: Pick<FleetState, "waypoints" | "orbiting" | "x" | "y">): Waypoint {
+  if (fleet.waypoints[0]) return fleet.waypoints[0];
+  if (fleet.orbiting) return { target: { kind: "planet", id: fleet.orbiting }, warp: 0, task: { kind: "none" } };
+  return { target: { kind: "space", x: fleet.x, y: fleet.y }, warp: 0, task: { kind: "none" } };
+}
+
+export function appendFleetWaypoint(
+  fleet: Pick<FleetState, "waypoints" | "orbiting" | "x" | "y">,
+  target: WaypointTarget,
+  warp: number,
+): Waypoint[] {
+  return [
+    ...(fleet.waypoints.length > 0 ? fleet.waypoints : [fleetHereWaypoint(fleet)]),
+    { target, warp, task: { kind: "none" } },
+  ];
+}
 
 export function waypointPlace(view: PlayerView, waypoint: Waypoint): { x: number; y: number } | null {
   const target = waypoint.target;
