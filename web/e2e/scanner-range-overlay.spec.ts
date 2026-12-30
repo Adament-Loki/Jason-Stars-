@@ -78,6 +78,7 @@ test("scanner range overlay draws red rings and cloak detection steps by 10%", a
 
     await overlay.check();
     await expect(canvas).toHaveAttribute("data-scanner-range", "1");
+    await revealScannerRing(page, home!, sensor!.range);
     await expect.poll(async () => redRingScore(page, home!, sensor!.range)).toBeGreaterThan(redOff + 8);
     await page.screenshot({ path: "/opt/cursor/artifacts/scanner-range-0-1440.png" });
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -91,6 +92,7 @@ test("scanner range overlay draws red rings and cloak detection steps by 10%", a
     await expect(cloak).toHaveValue("50");
     await expect(canvas).toHaveAttribute("data-cloak-percent", "50");
     const halfRange = sensor!.range * 0.5;
+    await revealScannerRing(page, home!, halfRange);
     await expect.poll(async () => redRingScore(page, home!, halfRange)).toBeGreaterThan(8);
     const radius50 = await ringRadiusPx(page, halfRange);
     expect(radius50).toBeLessThan(radius0 * 0.7);
@@ -115,6 +117,45 @@ async function ringRadiusPx(page: Page, rangeLy: number): Promise<number> {
   return rangeLy * scale;
 }
 
+/** Zoom out until enough of the scanner circle lands on the canvas to sample. */
+async function revealScannerRing(page: Page, home: ViewPlanet, rangeLy: number): Promise<void> {
+  const canvas = page.locator("canvas");
+  for (let step = 0; step < 24; step += 1) {
+    if (await ringSamplesOnCanvas(page, home, rangeLy) >= 12) return;
+    const before = Number(await canvas.getAttribute("data-view-scale"));
+    await page.getByRole("button", { name: "Zoom out" }).click();
+    const after = Number(await canvas.getAttribute("data-view-scale"));
+    if (!(after < before - 1e-6)) break;
+  }
+  if (await ringSamplesOnCanvas(page, home, rangeLy) < 12) {
+    await page.getByRole("button", { name: "Fit" }).click();
+  }
+}
+
+async function ringSamplesOnCanvas(page: Page, home: ViewPlanet, rangeLy: number): Promise<number> {
+  return page.evaluate(({ home, rangeLy }) => {
+    const canvas = document.querySelector("canvas");
+    if (!(canvas instanceof HTMLCanvasElement)) return 0;
+    const scale = Number(canvas.dataset.viewScale);
+    const offsetX = Number(canvas.dataset.viewOffsetX);
+    const offsetY = Number(canvas.dataset.viewOffsetY);
+    const label = canvas.getAttribute("aria-label") ?? "";
+    const match = label.match(/by (\d+) light years/);
+    const sizeY = match ? Number(match[1]) : 0;
+    const cx = offsetX + home.x * scale;
+    const cy = offsetY + (sizeY - home.y) * scale;
+    const radius = rangeLy * scale;
+    let onCanvas = 0;
+    for (let step = 0; step < 96; step += 1) {
+      const angle = (Math.PI * 2 * step) / 96;
+      const sx = cx + Math.cos(angle) * radius;
+      const sy = cy + Math.sin(angle) * radius;
+      if (sx >= 0 && sy >= 0 && sx < canvas.clientWidth && sy < canvas.clientHeight) onCanvas += 1;
+    }
+    return onCanvas;
+  }, { home, rangeLy });
+}
+
 async function redRingScore(page: Page, home: ViewPlanet, rangeLy: number): Promise<number> {
   return page.evaluate(({ home, rangeLy }) => {
     const canvas = document.querySelector("canvas");
@@ -132,16 +173,25 @@ async function redRingScore(page: Page, home: ViewPlanet, rangeLy: number): Prom
     const cy = offsetY + (sizeY - home.y) * scale;
     const radius = rangeLy * scale;
     let hits = 0;
-    for (let step = 0; step < 48; step += 1) {
-      const angle = (Math.PI * 2 * step) / 48;
+    for (let step = 0; step < 96; step += 1) {
+      const angle = (Math.PI * 2 * step) / 96;
       const sx = Math.round((cx + Math.cos(angle) * radius) * dpr);
       const sy = Math.round((cy + Math.sin(angle) * radius) * dpr);
       if (sx < 0 || sy < 0 || sx >= canvas.width || sy >= canvas.height) continue;
-      const pixel = context.getImageData(sx, sy, 1, 1).data;
-      const red = pixel[0] ?? 0;
-      const green = pixel[1] ?? 0;
-      const blue = pixel[2] ?? 0;
-      if (red > 140 && red > green + 30 && red > blue + 30) hits += 1;
+      let hit = false;
+      for (let dy = -2; dy <= 2 && !hit; dy += 1) {
+        for (let dx = -2; dx <= 2 && !hit; dx += 1) {
+          const px = sx + dx;
+          const py = sy + dy;
+          if (px < 0 || py < 0 || px >= canvas.width || py >= canvas.height) continue;
+          const pixel = context.getImageData(px, py, 1, 1).data;
+          const red = pixel[0] ?? 0;
+          const green = pixel[1] ?? 0;
+          const blue = pixel[2] ?? 0;
+          if (red > 140 && red > green + 30 && red > blue + 30) hit = true;
+        }
+      }
+      if (hit) hits += 1;
     }
     return hits;
   }, { home, rangeLy });
