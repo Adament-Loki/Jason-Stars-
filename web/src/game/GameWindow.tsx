@@ -3,6 +3,7 @@ import type { BattleRecord, FleetState, GameEvent, Planet, PlanetState, PlayerVi
 import { ShipDesigner } from "../designer/ShipDesigner";
 import { MapCanvas, type MapIntel } from "../MapCanvas";
 import { nextPlanetClick } from "../map-fog";
+import { ownedFleetRoutes } from "./waypoints";
 import { ResearchScreen } from "../research/ResearchScreen";
 import { navigate } from "../router";
 import { BattlePlanEditor, FleetPanel } from "./FleetPanel";
@@ -426,6 +427,7 @@ function intelFromView(view: PlayerView): MapIntel {
     fog: true,
     sensors: view.sensors ?? [],
     knownPlanetIds: view.planets.filter((planet) => planet.owned || planet.intel).map((planet) => planet.id),
+    routes: ownedFleetRoutes(view),
     fleets: view.fleets.map((fleet) => {
       const color = view.players.find((player) => player.num === fleet.owner)?.color;
       return color

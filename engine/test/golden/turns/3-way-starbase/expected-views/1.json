@@ -1922,7 +1922,12 @@
       "x": 305.80798160411564,
       "y": 550.4988372080085,
       "owned": false,
-      "intel": null
+      "intel": {
+        "planetId": "planet-277",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": false
+      }
     },
     {
       "id": "planet-278",
@@ -1962,7 +1967,12 @@
       "x": 299.7146826776621,
       "y": 556.5390193938825,
       "owned": false,
-      "intel": null
+      "intel": {
+        "planetId": "planet-281",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": false
+      }
     },
     {
       "id": "planet-282",

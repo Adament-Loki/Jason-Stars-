@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { coveredBySensors, nextPlanetClick, sensorReach, wrapDistance } from "../src/map-fog.ts";
+import { coveredBySensors, nextPlanetClick, sensorReach, wrapDistance, wrapPathSegments } from "../src/map-fog.ts";
 
 describe("map fog and planet clicks", () => {
   it("uses the longer of normal and penetrating range", () => {
@@ -17,6 +17,13 @@ describe("map fog and planet clicks", () => {
   it("measures wrap distance across the board edge", () => {
     assert.equal(wrapDistance(10, 10, 990, 10, 1000, 1000), 20);
     assert.equal(coveredBySensors(990, 10, [{ x: 10, y: 10, range: 30, penRange: 0 }], 1000, 1000), true);
+  });
+
+  it("splits a wrap-around route into two board segments", () => {
+    const segments = wrapPathSegments({ x: 10, y: 10 }, { x: 990, y: 10 }, 1000, 1000, true, true);
+    assert.equal(segments.length, 2);
+    assert.deepEqual(segments[0], [{ x: 10, y: 10 }, { x: -10, y: 10 }]);
+    assert.deepEqual(segments[1], [{ x: 1010, y: 10 }, { x: 990, y: 10 }]);
   });
 
   it("cycles owned fleets after the planet and then returns to the planet", () => {

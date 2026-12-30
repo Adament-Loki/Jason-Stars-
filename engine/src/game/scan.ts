@@ -193,6 +193,7 @@ function scanPlayer(
     }
     const orbit = sources.some((source) => source.orbitPlanetId === planet.id && source.orbitScan);
     const pen = sources.some((source) => boardDistance(source.x, source.y, planet.x, planet.y, edgeX, edgeY) <= source.penRange);
+    const normal = sources.some((source) => boardDistance(source.x, source.y, planet.x, planet.y, edgeX, edgeY) <= source.range);
     const battle = state.battles.some(
       (row) => row.year === year && row.locationId === planet.id && row.audiences.includes(player.num),
     );
@@ -200,6 +201,8 @@ function scanPlayer(
     if (orbit || pen || battle || gate) {
       intel.planets[planet.id] = foreignReport(state, rules, player, planet, year);
       revealPlayer(intel, state, planet.owner, year);
+    } else if (normal && !intel.planets[planet.id]) {
+      intel.planets[planet.id] = contactReport(planet, year);
     }
   }
 
@@ -389,6 +392,15 @@ function fleetReport(fleet: FleetState, specs: Map<string, DesignSpec>): FleetIn
     heading: fleet.heading ? { dx: fleet.heading.dx, dy: fleet.heading.dy, warp: fleet.heading.warp } : null,
     designs: fleet.tokens.map((token) => ({ designId: token.designId, count: token.quantity })),
     massKt,
+  };
+}
+
+function contactReport(planet: PlanetState, year: number): PlanetIntel {
+  return {
+    planetId: planet.id,
+    reportYear: year,
+    owner: null,
+    ownerKnown: false,
   };
 }
 
