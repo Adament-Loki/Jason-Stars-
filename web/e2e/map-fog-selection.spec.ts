@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { fogContrastInView, wrapDistance } from "./fog-contrast";
 import { withGamesLock } from "./games-lock";
 
 type ViewPlanet = {
@@ -78,7 +79,7 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
       await page.mouse.click(hiddenPoint.x, hiddenPoint.y);
       await expect(page.getByRole("region", { name: "Selection" })).not.toContainText(hidden!.name);
     }
-    const fogSample = await fogContrast(page, home!, hidden!);
+    const fogSample = await fogContrastInView(page, home!, view.sensors);
     expect(fogSample.scanned).toBeGreaterThan(fogSample.fogged);
 
     const scaleBefore = Number(await canvas.getAttribute("data-view-scale"));
@@ -142,32 +143,6 @@ async function screenPoint(page: Page, place: { x: number; y: number }): Promise
 function farFromSensors(planet: ViewPlanet, view: PlayerView): boolean {
   return view.sensors.every((sensor) => {
     const reach = Math.max(sensor.range, sensor.penRange);
-    return Math.hypot(planet.x - sensor.x, planet.y - sensor.y) > reach + 40;
+    return wrapDistance(planet.x, planet.y, sensor.x, sensor.y) > reach + 40;
   });
-}
-
-async function fogContrast(page: Page, home: ViewPlanet, hidden: ViewPlanet): Promise<{ scanned: number; fogged: number }> {
-  return page.evaluate(({ home, hidden }) => {
-    const canvas = document.querySelector("canvas");
-    if (!(canvas instanceof HTMLCanvasElement)) return { scanned: 0, fogged: 0 };
-    const context = canvas.getContext("2d");
-    if (!context) return { scanned: 0, fogged: 0 };
-    const scale = Number(canvas.dataset.viewScale);
-    const offsetX = Number(canvas.dataset.viewOffsetX);
-    const offsetY = Number(canvas.dataset.viewOffsetY);
-    const label = canvas.getAttribute("aria-label") ?? "";
-    const match = label.match(/by (\d+) light years/);
-    const sizeY = match ? Number(match[1]) : 0;
-    const dpr = window.devicePixelRatio || 1;
-    const sample = (x: number, y: number) => {
-      const sx = Math.round((offsetX + x * scale) * dpr);
-      const sy = Math.round((offsetY + (sizeY - y) * scale) * dpr);
-      const pixel = context.getImageData(Math.max(0, sx), Math.max(0, sy), 1, 1).data;
-      return (pixel[0] ?? 0) + (pixel[1] ?? 0) + (pixel[2] ?? 0);
-    };
-    return {
-      scanned: sample(home.x + 8, home.y),
-      fogged: sample(hidden.x, hidden.y),
-    };
-  }, { home, hidden });
 }
