@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { wrapDistance } from "./fog-contrast";
 import { withGamesLock } from "./games-lock";
 
 type ViewPlanet = {
@@ -62,10 +63,10 @@ test("shift-click adds fleet waypoints and a plain click still selects", async (
 
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-map-centered", "1");
+    await expect(canvas).toHaveAttribute("data-view-scale", /[0-9]/);
     await expect(canvas).toHaveAttribute("data-route-count", "0");
 
-    const dest = nearestVisiblePlanet(view, home!, page);
-    const destPlanet = await dest;
+    const destPlanet = await nearestVisiblePlanet(view, home!, page);
     expect(destPlanet).toBeTruthy();
 
     await shiftClick(page, (await screenPoint(page, destPlanet!))!);
@@ -130,9 +131,16 @@ async function nearestVisiblePlanet(view: PlayerView, home: ViewPlanet, page: Pa
   const candidates = view.planets
     .filter((planet) => planet.id !== home.id && (planet.owned || planet.intel != null || inSensors(planet, view)))
     .slice()
-    .sort((left, right) => Math.hypot(left.x - home.x, left.y - home.y) - Math.hypot(right.x - home.x, right.y - home.y));
-  for (const planet of candidates) {
-    if (await screenPoint(page, planet)) return planet;
+    .sort((left, right) => wrapDistance(left.x, left.y, home.x, home.y) - wrapDistance(right.x, right.y, home.x, home.y));
+  const canvas = page.locator("canvas");
+  for (let step = 0; step < 16; step += 1) {
+    for (const planet of candidates) {
+      if (await screenPoint(page, planet)) return planet;
+    }
+    const before = Number(await canvas.getAttribute("data-view-scale"));
+    await page.getByRole("button", { name: "Zoom out" }).click();
+    const after = Number(await canvas.getAttribute("data-view-scale"));
+    if (!(after < before - 1e-6)) break;
   }
   return null;
 }
@@ -140,15 +148,22 @@ async function nearestVisiblePlanet(view: PlayerView, home: ViewPlanet, page: Pa
 function inSensors(planet: ViewPlanet, view: PlayerView): boolean {
   return view.sensors.some((sensor) => {
     const reach = Math.max(sensor.range, sensor.penRange);
-    return Math.hypot(planet.x - sensor.x, planet.y - sensor.y) <= reach;
+    return wrapDistance(planet.x, planet.y, sensor.x, sensor.y) <= reach;
   });
 }
 
 async function emptySpacePoint(page: Page, home: ViewPlanet): Promise<{ click: { x: number; y: number }; place: { x: number; y: number } } | null> {
-  for (const delta of [{ x: 18, y: 12 }, { x: -16, y: 14 }, { x: 22, y: -10 }, { x: -20, y: -18 }]) {
-    const place = { x: home.x + delta.x, y: home.y + delta.y };
-    const click = await screenPoint(page, place);
-    if (click) return { click, place };
+  const canvas = page.locator("canvas");
+  for (let step = 0; step < 16; step += 1) {
+    for (const delta of [{ x: 18, y: 12 }, { x: -16, y: 14 }, { x: 22, y: -10 }, { x: -20, y: -18 }]) {
+      const place = { x: home.x + delta.x, y: home.y + delta.y };
+      const click = await screenPoint(page, place);
+      if (click) return { click, place };
+    }
+    const before = Number(await canvas.getAttribute("data-view-scale"));
+    await page.getByRole("button", { name: "Zoom out" }).click();
+    const after = Number(await canvas.getAttribute("data-view-scale"));
+    if (!(after < before - 1e-6)) break;
   }
   return null;
 }
