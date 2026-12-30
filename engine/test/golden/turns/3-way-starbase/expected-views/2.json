@@ -6612,7 +6612,12 @@
       "x": 331.38830747042334,
       "y": 66.79557395363715,
       "owned": false,
-      "intel": null
+      "intel": {
+        "planetId": "planet-80",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": false
+      }
     },
     {
       "id": "planet-81",

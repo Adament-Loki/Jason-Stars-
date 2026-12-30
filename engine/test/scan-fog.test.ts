@@ -16,6 +16,7 @@ import { canonicalJson } from "../src/battle/seed.js";
 import { createUniverse } from "../src/index.js";
 import { createGame, generateTurn, loadBundle, projectView } from "../src/game/index.js";
 import { scanState } from "../src/game/scan.js";
+import { boardDistance } from "../src/board.js";
 import { defaultRace, raceToJson } from "../src/race/race.js";
 import { racePublicSummary } from "../src/race/rules.js";
 import type { LibraryFile } from "../src/research/library.js";
@@ -42,6 +43,50 @@ describe("scan, fog, and views", () => {
       assert.ok(row && row.owned === false);
       assert.equal(row.intel, null);
     }
+  });
+
+  it("records a contact for a planet inside normal scanner range", () => {
+    const state = start(bundle, "JoAT", "HE");
+    const human = state.players[0];
+    const home = state.planets.find((planet) => planet.owner === 1 && planet.homeworld);
+    const target = state.planets.find((planet) => planet.owner !== 1);
+    assert.ok(human && home && target);
+    const view = projectView(state, 1, bundle);
+    const reach = Math.max(...view.sensors.map((sensor) => sensor.range));
+    const pen = Math.max(...view.sensors.map((sensor) => sensor.penRange));
+    assert.ok(reach > pen);
+    target.x = (home.x + (pen + reach) / 2) % state.size.x;
+    target.y = home.y;
+    delete human.intel.planets[target.id];
+    scanState(state, bundle);
+    const dist = boardDistance(home.x, home.y, target.x, target.y, state.size.x, state.size.y);
+    assert.ok(dist > pen && dist <= reach);
+    const report = human.intel.planets[target.id];
+    assert.ok(report);
+    assert.equal(report.ownerKnown, false);
+    assert.equal(report.population, undefined);
+    const next = projectView(state, 1, bundle);
+    const row = next.planets.find((planet) => planet.id === target.id);
+    assert.ok(row && row.owned === false && row.intel);
+    assert.equal(row.intel?.population, undefined);
+  });
+
+  it("does not reveal a planet outside sensor range", () => {
+    const state = start(bundle, "JoAT", "HE");
+    const human = state.players[0];
+    const home = state.planets.find((planet) => planet.owner === 1 && planet.homeworld);
+    const far = state.planets.find((planet) => planet.owner !== 1);
+    assert.ok(human && home && far);
+    far.x = (home.x + 200) % state.size.x;
+    far.y = home.y;
+    delete human.intel.planets[far.id];
+    scanState(state, bundle);
+    const view = projectView(state, 1, bundle);
+    assert.ok(view.sensors.every((sensor) => boardDistance(far.x, far.y, sensor.x, sensor.y, state.size.x, state.size.y) > Math.max(sensor.range, sensor.penRange) + 8));
+    assert.equal(human.intel.planets[far.id], undefined);
+    const row = view.planets.find((planet) => planet.id === far.id);
+    assert.ok(row && row.owned === false);
+    assert.equal(row.intel, null);
   });
 
   it("puts the seat's scan sources on the player view", () => {

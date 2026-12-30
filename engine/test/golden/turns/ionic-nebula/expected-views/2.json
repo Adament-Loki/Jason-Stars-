@@ -4037,7 +4037,12 @@
       "x": 823.150234619583,
       "y": 102.22784569783182,
       "owned": false,
-      "intel": null
+      "intel": {
+        "planetId": "planet-516",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": false
+      }
     },
     {
       "id": "planet-517",
@@ -4045,7 +4050,12 @@
       "x": 829.507336147677,
       "y": 102.99340517218822,
       "owned": false,
-      "intel": null
+      "intel": {
+        "planetId": "planet-517",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": false
+      }
     },
     {
       "id": "planet-518",
@@ -4053,7 +4063,12 @@
       "x": 834.4927792822726,
       "y": 107.01138699133405,
       "owned": false,
-      "intel": null
+      "intel": {
+        "planetId": "planet-518",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": false
+      }
     },
     {
       "id": "planet-519",
@@ -5749,7 +5764,12 @@
       "x": 869.185179279198,
       "y": 76.34849441824319,
       "owned": false,
-      "intel": null
+      "intel": {
+        "planetId": "planet-709",
+        "reportYear": 2400,
+        "owner": null,
+        "ownerKnown": false
+      }
     },
     {
       "id": "planet-71",

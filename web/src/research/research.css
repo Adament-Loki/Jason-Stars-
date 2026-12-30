@@ -61,6 +61,13 @@
   align-items: center;
 }
 
+.research-budget-controls {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 4.2rem;
+  gap: 8px;
+  align-items: center;
+}
+
 .research-budget-main p {
   grid-column: 1 / -1;
 }
@@ -81,12 +88,22 @@
 .research-chip {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 4px 2px 8px;
+  gap: 6px;
+  padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #0c121e;
   font-size: 12px;
+}
+
+.research-slider {
+  width: 88px;
+}
+
+.research-pct {
+  width: 3.4rem;
+  min-height: 22px;
+  padding: 0 4px;
 }
 
 .research-chip-value {
@@ -126,7 +143,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+}
+
+.research-alloc .research-slider {
+  width: min(180px, 100%);
 }
 
 .research-upcoming {

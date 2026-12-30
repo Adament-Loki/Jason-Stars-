@@ -29,6 +29,7 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
   const docRef = useRef<ResearchStateDoc | null>(null);
   const saveTimer = useRef<number | null>(null);
   const leaveTimer = useRef<number | null>(null);
+  const editGen = useRef(0);
   const detailCache = useRef(new Map<string, PartDocument["part"]>());
 
   useEffect(() => {
@@ -90,13 +91,15 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
   }
 
   function queue(nextBudget: number, nextAllocation: Record<Field, number>, nextLocks: Record<Field, boolean>, grPrimary?: Field) {
+    editGen.current += 1;
+    const gen = editGen.current;
     if (saveTimer.current !== null) window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => {
-      void persist(nextBudget, nextAllocation, nextLocks, grPrimary);
-    }, 150);
+      void persist(nextBudget, nextAllocation, nextLocks, grPrimary, gen);
+    }, 80);
   }
 
-  async function persist(nextBudget: number, nextAllocation: Record<Field, number>, nextLocks: Record<Field, boolean>, grPrimary?: Field) {
+  async function persist(nextBudget: number, nextAllocation: Record<Field, number>, nextLocks: Record<Field, boolean>, grPrimary?: Field, gen?: number) {
     const current = docRef.current;
     if (!current) return;
     setBusy(true);
@@ -104,12 +107,12 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
       const saved = current.generalized
         ? await saveAllocation(grPrimary ? { budgetPct: nextBudget, grPrimary } : { budgetPct: nextBudget }, gameId)
         : await saveAllocation({ budgetPct: nextBudget, allocation: nextAllocation, locks: nextLocks }, gameId);
-      adopt(saved);
+      if (gen === undefined || gen === editGen.current) adopt(saved);
       if (props.onChanged) await props.onChanged();
     } catch (reason) {
       setError(messageOf(reason));
       const fresh = await fetchResearchState(gameId).catch(() => null);
-      if (fresh) adopt(fresh);
+      if (fresh && (gen === undefined || gen === editGen.current)) adopt(fresh);
     } finally {
       setBusy(false);
     }
@@ -117,8 +120,9 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
 
   function onBudget(value: number) {
     if (!allocation || !locks) return;
-    setBudget(value);
-    queue(value, allocation, locks);
+    const next = Math.max(0, Math.min(100, Math.round(value)));
+    setBudget(next);
+    queue(next, allocation, locks);
   }
 
   function onField(field: Field, value: number) {
@@ -126,11 +130,6 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
     const next = redistributeAllocation(allocation, field, value, locks);
     setAllocation(next);
     queue(budget, next, locks);
-  }
-
-  function stepField(field: Field, delta: number) {
-    if (!allocation) return;
-    onField(field, allocation[field] + delta);
   }
 
   function onLock(field: Field) {
@@ -235,17 +234,34 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
       <div className="research-budget">
         <div className="research-budget-main">
           <label htmlFor="research-budget">Research budget {budget}%</label>
-          <input
-            id="research-budget"
-            type="range"
-            min={0}
-            max={100}
-            step={1}
-            value={budget}
-            aria-valuetext={`${budget}% of empire resources, ${pool.toLocaleString("en-US")} resources`}
-            disabled={props.submitted}
-            onChange={(event) => onBudget(Number(event.target.value))}
-          />
+          <div className="research-budget-controls">
+            <input
+              id="research-budget"
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={budget}
+              aria-valuetext={`${budget}% of empire resources, ${pool.toLocaleString("en-US")} resources`}
+              disabled={props.submitted}
+              onChange={(event) => onBudget(Number(event.target.value))}
+            />
+            <input
+              id="research-budget-number"
+              className="research-pct"
+              type="number"
+              min={0}
+              max={100}
+              step={1}
+              value={budget}
+              aria-label="Research budget percent"
+              disabled={props.submitted}
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                if (Number.isFinite(next)) onBudget(next);
+              }}
+            />
+          </div>
           <p>
             {budget}% of {doc.resourcesPerTurn.toLocaleString("en-US")} → {pool.toLocaleString("en-US")} this turn
             {doc.treasury > 0 ? ` · Treasury ${doc.treasury.toLocaleString("en-US")}` : ""}
@@ -256,17 +272,36 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
             const field = row.field;
             const value = doc.generalized ? weightNumber(row.weightLabel) : allocation[field];
             const shown = doc.generalized ? (row.weightLabel ?? `${value}%`) : `${allocation[field]}%`;
-            const held = row.locked || doc.generalized || busy;
+            const held = row.locked || doc.generalized || Boolean(props.submitted);
             return (
               <li key={field} className="research-chip">
                 <span>{row.label}</span>
+                <input
+                  className="research-slider"
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={value}
+                  aria-label={`${row.label} percent`}
+                  disabled={held}
+                  onChange={(event) => onField(field, Number(event.target.value))}
+                />
+                <input
+                  className="research-pct"
+                  type="number"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={value}
+                  aria-label={`${row.label} allocation`}
+                  disabled={held}
+                  onChange={(event) => {
+                    const next = Number(event.target.value);
+                    if (Number.isFinite(next)) onField(field, next);
+                  }}
+                />
                 <span className="research-chip-value">{shown}</span>
-                <button type="button" className="research-step" aria-label={`Decrease ${row.label}`} disabled={held} onClick={() => stepField(field, -1)}>
-                  Down
-                </button>
-                <button type="button" className="research-step" aria-label={`Increase ${row.label}`} disabled={held} onClick={() => stepField(field, 1)}>
-                  Up
-                </button>
               </li>
             );
           })}
@@ -314,7 +349,7 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
           const field = row.field;
           const value = doc.generalized ? weightNumber(row.weightLabel) : allocation[field];
           const shown = doc.generalized ? (row.weightLabel ?? `${value}%`) : String(allocation[field]);
-          const held = row.locked || doc.generalized || busy;
+          const held = row.locked || doc.generalized || Boolean(props.submitted);
           const nextLevel = row.nextCost === null ? null : row.level + 1;
           const resourcesLeft = row.nextCost === null ? null : Math.max(0, row.nextCost - row.progress);
           const turns = turnsToNext(resourcesLeft, doc.projectedShares[field] ?? 0);
@@ -331,18 +366,37 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
                   <p>Turns to Reach next level: {turns}</p>
                   <p className="research-alloc">
                     Percent Allocated: {shown}
-                    <button type="button" className="research-step" aria-label={`Decrease ${row.label} allocation`} disabled={held} onClick={() => stepField(field, -1)}>
-                      Down
-                    </button>
-                    <button type="button" className="research-step" aria-label={`Increase ${row.label} allocation`} disabled={held} onClick={() => stepField(field, 1)}>
-                      Up
-                    </button>
+                    <input
+                      className="research-slider"
+                      type="range"
+                      min={0}
+                      max={100}
+                      step={1}
+                      value={doc.generalized ? value : allocation[field]}
+                      aria-label={`${row.label} allocation slider`}
+                      disabled={held}
+                      onChange={(event) => onField(field, Number(event.target.value))}
+                    />
+                    <input
+                      className="research-pct"
+                      type="number"
+                      min={0}
+                      max={100}
+                      step={1}
+                      value={doc.generalized ? value : allocation[field]}
+                      aria-label={`${row.label} allocation percent`}
+                      disabled={held}
+                      onChange={(event) => {
+                        const next = Number(event.target.value);
+                        if (Number.isFinite(next)) onField(field, next);
+                      }}
+                    />
                     <button
                       type="button"
                       className="research-step"
                       aria-pressed={row.locked}
                       aria-label={`Lock ${row.label}`}
-                      disabled={doc.generalized || busy}
+                      disabled={doc.generalized || Boolean(props.submitted)}
                       onClick={() => onLock(field)}
                     >
                       {row.locked ? "Locked" : "Lock"}

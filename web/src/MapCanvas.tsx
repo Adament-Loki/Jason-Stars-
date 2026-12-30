@@ -1,7 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import type { Planet, Universe } from "@jason-stars/contracts";
 import { hazardCopies, overlaysFromUniverse, wormholeSegments, type MapHazard } from "@jason-stars/engine/events/client";
-import { coveredBySensors, sensorReach, wrapCopies, type SensorDisc } from "./map-fog";
+import {
+  CLOAK_DETECT_PERCENTS,
+  cloakAdjustedPenRange,
+  cloakAdjustedRange,
+  coveredBySensors,
+  sensorReach,
+  snapCloakDetectPercent,
+  wrapCopies,
+  wrapPathSegments,
+  type SensorDisc,
+} from "./map-fog";
+import { fleetRadius as fleetMarkerRadius, planetRadius as planetMarkerRadius } from "./map-zoom";
 
 type View = {
   scale: number;
@@ -20,6 +31,12 @@ type Layers = {
   ionicNebula: boolean;
   methaneCloud: boolean;
   wormhole: boolean;
+  scannerRange: boolean;
+};
+
+type MapControls = {
+  layers: Layers;
+  cloakDetectPercent: number;
 };
 
 const LAYER_ITEMS: { id: keyof Layers; label: string }[] = [
@@ -27,23 +44,42 @@ const LAYER_ITEMS: { id: keyof Layers; label: string }[] = [
   { id: "ionicNebula", label: "Ionic nebulae" },
   { id: "methaneCloud", label: "Methane clouds" },
   { id: "wormhole", label: "Wormholes" },
+  { id: "scannerRange", label: "Scanner range" },
 ];
 
-function readLayers(): Layers {
-  const fallback: Layers = { asteroidField: true, ionicNebula: true, methaneCloud: true, wormhole: true };
+const DEFAULT_LAYERS: Layers = {
+  asteroidField: true,
+  ionicNebula: true,
+  methaneCloud: true,
+  wormhole: true,
+  scannerRange: false,
+};
+
+function readMapControls(): MapControls {
+  const fallback: MapControls = { layers: { ...DEFAULT_LAYERS }, cloakDetectPercent: 0 };
   try {
     const raw = localStorage.getItem(LAYER_KEY);
     if (!raw) return fallback;
-    const parsed = JSON.parse(raw) as Partial<Layers>;
+    const parsed = JSON.parse(raw) as Partial<Layers> & { cloakDetectPercent?: unknown };
     return {
-      asteroidField: parsed.asteroidField !== false,
-      ionicNebula: parsed.ionicNebula !== false,
-      methaneCloud: parsed.methaneCloud !== false,
-      wormhole: parsed.wormhole !== false,
+      layers: {
+        asteroidField: parsed.asteroidField !== false,
+        ionicNebula: parsed.ionicNebula !== false,
+        methaneCloud: parsed.methaneCloud !== false,
+        wormhole: parsed.wormhole !== false,
+        scannerRange: parsed.scannerRange === true,
+      },
+      cloakDetectPercent: snapCloakDetectPercent(
+        typeof parsed.cloakDetectPercent === "number" ? parsed.cloakDetectPercent : 0,
+      ),
     };
   } catch {
     return fallback;
   }
+}
+
+function writeMapControls(controls: MapControls): void {
+  localStorage.setItem(LAYER_KEY, JSON.stringify({ ...controls.layers, cloakDetectPercent: controls.cloakDetectPercent }));
 }
 
 export type MapIntel = {
@@ -52,6 +88,7 @@ export type MapIntel = {
   fog?: boolean;
   sensors?: SensorDisc[];
   knownPlanetIds?: string[];
+  routes?: { fleetId: string; points: { x: number; y: number }[] }[];
 };
 
 export function MapCanvas({
@@ -81,7 +118,7 @@ export function MapCanvas({
   const dragRef = useRef<Drag | null>(null);
   const centeredRef = useRef(false);
   const pannedRef = useRef(false);
-  const [layers, setLayers] = useState<Layers>(readLayers);
+  const [{ layers, cloakDetectPercent }, setMapControls] = useState<MapControls>(readMapControls);
   const [note, setNote] = useState<string | null>(null);
 
   drawRef.current = () => {
@@ -102,12 +139,16 @@ export function MapCanvas({
     }
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(context, width, height, universe, viewRef.current, selectedId, selectedPoint, layers, intel);
+    paint(context, width, height, universe, viewRef.current, fitScaleRef.current, selectedId, selectedPoint, layers, cloakDetectPercent, intel);
     canvas.dataset.viewScale = String(viewRef.current.scale);
     canvas.dataset.viewOffsetX = String(viewRef.current.offsetX);
     canvas.dataset.viewOffsetY = String(viewRef.current.offsetY);
     canvas.dataset.mapCentered = centeredRef.current ? "1" : "0";
     canvas.dataset.fog = intel?.fog ? "1" : "0";
+    canvas.dataset.planetRadius = String(planetRadius(viewRef.current, fitScaleRef.current));
+    canvas.dataset.routeCount = String(intel?.routes?.length ?? 0);
+    canvas.dataset.scannerRange = layers.scannerRange ? "1" : "0";
+    canvas.dataset.cloakPercent = String(cloakDetectPercent);
   };
 
   useEffect(() => {
@@ -124,23 +165,31 @@ export function MapCanvas({
       drawRef.current();
     };
 
-    const layout = () => {
+    const layout = (placeHome: boolean) => {
       const fitted = fitView(canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
       if (!fitted) return;
       fitScaleRef.current = fitted.scale;
       if (intel?.fog) {
         if (focusPoint && !pannedRef.current) {
-          const next = centerOn(
-            canvas.clientWidth,
-            canvas.clientHeight,
-            universe,
-            focusPoint,
-            intel.sensors ?? [],
-            fitted.scale,
-          );
-          if (next) {
-            viewRef.current = next;
-            centeredRef.current = true;
+          if (placeHome || !centeredRef.current) {
+            const next = centerOn(
+              canvas.clientWidth,
+              canvas.clientHeight,
+              universe,
+              focusPoint,
+              intel.sensors ?? [],
+              fitted.scale,
+            );
+            if (next) {
+              viewRef.current = next;
+              centeredRef.current = true;
+            }
+          } else {
+            const scale = clamp(viewRef.current.scale, fitted.scale, fitted.scale * 48);
+            viewRef.current.scale = scale;
+            viewRef.current.offsetX = canvas.clientWidth / 2 - focusPoint.x * scale;
+            viewRef.current.offsetY = canvas.clientHeight / 2 - (universe.size.y - focusPoint.y) * scale;
+            clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
           }
         } else if (centeredRef.current) {
           clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
@@ -156,15 +205,23 @@ export function MapCanvas({
     };
 
     fitRef.current = fit;
-    layout();
-    const observer = new ResizeObserver(() => layout());
+    centeredRef.current = false;
+    layout(true);
+    const observer = new ResizeObserver(() => layout(false));
     observer.observe(canvas);
-    return () => observer.disconnect();
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+    };
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      observer.disconnect();
+      canvas.removeEventListener("wheel", onWheel);
+    };
   }, [universe.size.x, universe.size.y, focusPoint?.x, focusPoint?.y, intel?.fog]);
 
   useEffect(() => {
     drawRef.current();
-  }, [selectedId, selectedPoint, layers, intel]);
+  }, [selectedId, selectedPoint, layers, cloakDetectPercent, intel]);
 
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
@@ -234,14 +291,14 @@ export function MapCanvas({
           if (!canvas) return;
           const point = pointAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
           if (!point) return;
-          const planet = planetAt(canvas, universe, viewRef.current, event.clientX, event.clientY, intel);
+          const planet = planetAt(canvas, universe, viewRef.current, fitScaleRef.current, event.clientX, event.clientY, intel);
           if (planet) {
             setNote(null);
             onSelect(planet);
             onSelectPoint({ x: planet.x, y: planet.y });
             return;
           }
-          const fleetId = fleetAt(canvas, universe, viewRef.current, event.clientX, event.clientY, intel);
+          const fleetId = fleetAt(canvas, universe, viewRef.current, fitScaleRef.current, event.clientX, event.clientY, intel);
           if (fleetId && onSelectFleet) {
             setNote(null);
             onSelectFleet(fleetId);
@@ -270,14 +327,36 @@ export function MapCanvas({
               type="checkbox"
               checked={layers[item.id]}
               onChange={(event) => {
-                const next = { ...layers, [item.id]: event.target.checked };
-                setLayers(next);
-                localStorage.setItem(LAYER_KEY, JSON.stringify(next));
+                const next = {
+                  layers: { ...layers, [item.id]: event.target.checked },
+                  cloakDetectPercent,
+                };
+                setMapControls(next);
+                writeMapControls(next);
               }}
             />
             {item.label}
           </label>
         ))}
+        <label>
+          Cloak detection
+          <select
+            aria-label="Cloak detection percent"
+            value={String(cloakDetectPercent)}
+            onChange={(event) => {
+              const next = {
+                layers,
+                cloakDetectPercent: snapCloakDetectPercent(Number(event.target.value)),
+              };
+              setMapControls(next);
+              writeMapControls(next);
+            }}
+          >
+            {CLOAK_DETECT_PERCENTS.map((percent) => (
+              <option key={percent} value={String(percent)}>{percent}%</option>
+            ))}
+          </select>
+        </label>
       </div>
       {note ? <p className="map-note">{note}</p> : null}
       <div className="zoom">
@@ -322,6 +401,7 @@ function fleetAt(
   canvas: HTMLCanvasElement,
   universe: Universe,
   view: View,
+  fitScale: number,
   clientX: number,
   clientY: number,
   intel?: MapIntel,
@@ -331,7 +411,8 @@ function fleetAt(
   const x = clientX - rect.left;
   const y = clientY - rect.top;
   let best: string | null = null;
-  let bestDistance = 100;
+  const reach = Math.max(10, fleetRadius(view, fitScale) + 6);
+  let bestDistance = reach * reach;
   for (const fleet of intel.fleets) {
     if (!fleetVisible(fleet, universe, intel)) continue;
     const point = toScreen(fleet.x, fleet.y, universe.size.y, view);
@@ -350,6 +431,7 @@ function planetAt(
   canvas: HTMLCanvasElement,
   universe: Universe,
   view: View,
+  fitScale: number,
   clientX: number,
   clientY: number,
   intel?: MapIntel,
@@ -357,7 +439,7 @@ function planetAt(
   const rect = canvas.getBoundingClientRect();
   const x = clientX - rect.left;
   const y = clientY - rect.top;
-  const reach = Math.max(6, planetRadius(view) + 2);
+  const reach = Math.max(8, planetRadius(view, fitScale) + 4);
   const reach2 = reach * reach;
   let best: Planet | null = null;
   let bestDistance = reach2;
@@ -377,8 +459,12 @@ function planetAt(
   return best;
 }
 
-function planetRadius(view: View): number {
-  return Math.min(2.5, Math.max(0.8, 5 * view.scale * 0.28));
+function planetRadius(view: View, fitScale: number): number {
+  return planetMarkerRadius(view.scale, fitScale);
+}
+
+function fleetRadius(view: View, fitScale: number): number {
+  return fleetMarkerRadius(view.scale, fitScale);
 }
 
 function toScreen(x: number, y: number, extentY: number, view: View): { sx: number; sy: number } {
@@ -410,13 +496,16 @@ function centerOn(
   const reach = Math.max(90, 50, ...sensors.map((sensor) => sensorReach(sensor)));
   const span = reach * 3.2;
   const desired = Math.min(width, height) / span;
+  const maxScale = fitScale * 48;
+  // Zoom in far enough that clamp can still put the homeworld on the canvas center.
+  // A world on the rim needs the zoom cap; half the canvas cannot fit past the board edge.
   const minCenter = Math.max(
-    focus.x > 1 ? (width / 2) / focus.x : fitScale,
-    universe.size.x - focus.x > 1 ? (width / 2) / (universe.size.x - focus.x) : fitScale,
-    focus.y > 1 ? (height / 2) / focus.y : fitScale,
-    universe.size.y - focus.y > 1 ? (height / 2) / (universe.size.y - focus.y) : fitScale,
+    edgeCenterScale(width / 2, focus.x, maxScale),
+    edgeCenterScale(width / 2, universe.size.x - focus.x, maxScale),
+    edgeCenterScale(height / 2, focus.y, maxScale),
+    edgeCenterScale(height / 2, universe.size.y - focus.y, maxScale),
   );
-  const scale = clamp(Math.max(desired, minCenter), fitScale, fitScale * 48);
+  const scale = clamp(Math.max(desired, minCenter), fitScale, maxScale);
   const view = {
     scale,
     offsetX: width / 2 - focus.x * scale,
@@ -463,6 +552,11 @@ function zoomAt(
   view.offsetY = y - (y - view.offsetY) * ratio;
   view.scale = next;
   clampView(view, width, height, extentX, extentY);
+}
+
+function edgeCenterScale(half: number, distance: number, maxScale: number): number {
+  if (distance <= 0) return maxScale;
+  return half / distance;
 }
 
 function clampView(view: View, width: number, height: number, extentX: number, extentY: number): void {
@@ -583,9 +677,11 @@ function paint(
   height: number,
   universe: Universe,
   view: View,
+  fitScale: number,
   selectedId: string | null,
   selectedPoint: SpacePoint | null,
   layers: Layers,
+  cloakDetectPercent: number,
   intel?: MapIntel,
 ): void {
   const extentX = universe.size.x;
@@ -623,12 +719,14 @@ function paint(
   }
   context.stroke();
 
-  if (intel?.fog) paintFog(context, universe, view, left, top, mapWidth, mapHeight, intel);
+  if (intel?.fog) paintFog(context, universe, view, left, top, mapWidth, mapHeight, intel, width, height);
 
   paintOverlays(context, universe, view, layers, project, intel);
-  paintIntel(context, universe, view, project, selectedId, intel);
+  paintScannerRange(context, universe, view, layers, cloakDetectPercent, project, intel);
+  paintRoutes(context, universe, project, intel);
+  paintIntel(context, universe, view, fitScale, project, selectedId, intel);
 
-  const radius = planetRadius(view);
+  const radius = planetRadius(view, fitScale);
   let selected: { sx: number; sy: number } | null = null;
   context.fillStyle = "#f5f8ff";
   for (const planet of universe.planets) {
@@ -691,6 +789,17 @@ function paint(
   context.fillText(`${extentY} ly`, origin.sx, far.sy - 6);
 }
 
+let fogLayer: HTMLCanvasElement | null = null;
+
+function fogCanvas(width: number, height: number): HTMLCanvasElement {
+  if (!fogLayer) fogLayer = document.createElement("canvas");
+  if (fogLayer.width !== width || fogLayer.height !== height) {
+    fogLayer.width = width;
+    fogLayer.height = height;
+  }
+  return fogLayer;
+}
+
 function paintFog(
   context: CanvasRenderingContext2D,
   universe: Universe,
@@ -700,21 +809,147 @@ function paintFog(
   mapWidth: number,
   mapHeight: number,
   intel: MapIntel,
+  width: number,
+  height: number,
 ): void {
-  context.save();
-  context.beginPath();
-  context.rect(left, top, mapWidth, mapHeight);
+  const layer = fogCanvas(Math.max(1, Math.floor(width)), Math.max(1, Math.floor(height)));
+  const fog = layer.getContext("2d");
+  if (!fog) return;
+  fog.setTransform(1, 0, 0, 1, 0, 0);
+  fog.clearRect(0, 0, layer.width, layer.height);
+  fog.save();
+  fog.beginPath();
+  fog.rect(left, top, mapWidth, mapHeight);
+  fog.clip();
+  fog.fillStyle = "rgba(3, 6, 12, 0.88)";
+  fog.fillRect(left, top, mapWidth, mapHeight);
+  fog.globalCompositeOperation = "destination-out";
+  fog.fillStyle = "#000";
   for (const sensor of intel.sensors ?? []) {
     const radius = Math.max(2, sensorReach(sensor) * view.scale);
     for (const copy of wrapCopies(sensor.x, sensor.y, universe.size.x, universe.size.y)) {
       const point = toScreen(copy.x, copy.y, universe.size.y, view);
-      context.moveTo(point.sx + radius, point.sy);
-      context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+      fog.beginPath();
+      fog.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+      fog.fill();
     }
   }
-  context.clip("evenodd");
-  context.fillStyle = "rgba(3, 6, 12, 0.88)";
-  context.fillRect(left, top, mapWidth, mapHeight);
+  fog.restore();
+  context.drawImage(layer, 0, 0);
+
+  context.save();
+  context.beginPath();
+  context.rect(left, top, mapWidth, mapHeight);
+  context.clip();
+  context.strokeStyle = "rgba(142, 182, 255, 0.38)";
+  context.lineWidth = 1.25;
+  for (const sensor of intel.sensors ?? []) {
+    const radius = Math.max(2, sensorReach(sensor) * view.scale);
+    for (const copy of wrapCopies(sensor.x, sensor.y, universe.size.x, universe.size.y)) {
+      const point = toScreen(copy.x, copy.y, universe.size.y, view);
+      context.beginPath();
+      context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+      context.stroke();
+    }
+  }
+  context.restore();
+}
+
+function paintScannerRange(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  view: View,
+  layers: Layers,
+  cloakDetectPercent: number,
+  project: (x: number, y: number) => { sx: number; sy: number },
+  intel?: MapIntel,
+): void {
+  if (!layers.scannerRange) return;
+  const sensors = intel?.sensors ?? [];
+  if (sensors.length === 0) return;
+  context.save();
+  context.setLineDash([]);
+  for (const sensor of sensors) {
+    const normal = cloakAdjustedRange(sensor.range, cloakDetectPercent);
+    const pen = cloakAdjustedPenRange(sensor.penRange, cloakDetectPercent);
+    if (normal > 0) {
+      context.strokeStyle = "#ff3b3b";
+      context.lineWidth = 2;
+      context.setLineDash([]);
+      strokeSensorRing(context, universe, view, project, sensor.x, sensor.y, normal);
+    }
+    if (pen > 0 && sensor.penRange !== sensor.range) {
+      context.strokeStyle = "#ff9a7a";
+      context.lineWidth = 1.35;
+      context.setLineDash([5, 4]);
+      strokeSensorRing(context, universe, view, project, sensor.x, sensor.y, pen);
+    }
+  }
+  context.setLineDash([]);
+  context.restore();
+}
+
+function strokeSensorRing(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  view: View,
+  project: (x: number, y: number) => { sx: number; sy: number },
+  x: number,
+  y: number,
+  range: number,
+): void {
+  const radius = Math.max(2, range * view.scale);
+  for (const copy of wrapCopies(x, y, universe.size.x, universe.size.y)) {
+    const point = project(copy.x, copy.y);
+    context.beginPath();
+    context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+    context.stroke();
+  }
+}
+
+function paintRoutes(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  project: (x: number, y: number) => { sx: number; sy: number },
+  intel?: MapIntel,
+): void {
+  const routes = intel?.routes ?? [];
+  if (routes.length === 0) return;
+  context.save();
+  context.lineJoin = "round";
+  context.lineCap = "round";
+  context.setLineDash([]);
+  for (const route of routes) {
+    const path = route.points;
+    if (path.length < 2) continue;
+    for (const stroke of [
+      { color: "rgba(7, 11, 20, 0.92)", width: 4.5 },
+      { color: "#f0c14a", width: 2 },
+    ]) {
+      context.strokeStyle = stroke.color;
+      context.lineWidth = stroke.width;
+      for (let index = 1; index < path.length; index += 1) {
+        const from = path[index - 1];
+        const to = path[index];
+        if (!from || !to) continue;
+        for (const [start, end] of wrapPathSegments(
+          from,
+          to,
+          universe.size.x,
+          universe.size.y,
+          universe.size.wrapX,
+          universe.size.wrapY,
+        )) {
+          const a = project(start.x, start.y);
+          const b = project(end.x, end.y);
+          context.beginPath();
+          context.moveTo(a.sx, a.sy);
+          context.lineTo(b.sx, b.sy);
+          context.stroke();
+        }
+      }
+    }
+  }
   context.restore();
 }
 
@@ -722,6 +957,7 @@ function paintIntel(
   context: CanvasRenderingContext2D,
   universe: Universe,
   view: View,
+  fitScale: number,
   project: (x: number, y: number) => { sx: number; sy: number },
   selectedId: string | null,
   intel?: MapIntel,
@@ -743,18 +979,19 @@ function paintIntel(
   for (const fleet of intel.fleets) {
     if (!fleetVisible(fleet, universe, intel)) continue;
     const point = project(fleet.x, fleet.y);
+    const size = fleetRadius(view, fitScale);
     context.fillStyle = fleet.color ?? (fleet.owned ? "#8eb6ff" : "#f0a0a0");
     context.beginPath();
-    context.moveTo(point.sx, point.sy - 5);
-    context.lineTo(point.sx + 4, point.sy + 4);
-    context.lineTo(point.sx - 4, point.sy + 4);
+    context.moveTo(point.sx, point.sy - size);
+    context.lineTo(point.sx + size * 0.8, point.sy + size * 0.8);
+    context.lineTo(point.sx - size * 0.8, point.sy + size * 0.8);
     context.closePath();
     context.fill();
     if (fleet.id === selectedId) {
       context.strokeStyle = "#8eb6ff";
       context.lineWidth = 1.5;
       context.beginPath();
-      context.arc(point.sx, point.sy, 8, 0, Math.PI * 2);
+      context.arc(point.sx, point.sy, size + 3, 0, Math.PI * 2);
       context.stroke();
     }
   }

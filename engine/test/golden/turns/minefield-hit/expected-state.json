@@ -602,6 +602,18 @@
               "hullId": "space-station"
             }
           },
+          "planet-277": {
+            "planetId": "planet-277",
+            "reportYear": 2400,
+            "owner": null,
+            "ownerKnown": false
+          },
+          "planet-281": {
+            "planetId": "planet-281",
+            "reportYear": 2400,
+            "owner": null,
+            "ownerKnown": false
+          },
           "planet-82": {
             "planetId": "planet-82",
             "reportYear": 2400,
@@ -1052,6 +1064,30 @@
               "designName": "Starbase",
               "hullId": "space-station"
             }
+          },
+          "planet-516": {
+            "planetId": "planet-516",
+            "reportYear": 2400,
+            "owner": null,
+            "ownerKnown": false
+          },
+          "planet-517": {
+            "planetId": "planet-517",
+            "reportYear": 2400,
+            "owner": null,
+            "ownerKnown": false
+          },
+          "planet-518": {
+            "planetId": "planet-518",
+            "reportYear": 2400,
+            "owner": null,
+            "ownerKnown": false
+          },
+          "planet-709": {
+            "planetId": "planet-709",
+            "reportYear": 2400,
+            "owner": null,
+            "ownerKnown": false
           }
         },
         "fleets": [],

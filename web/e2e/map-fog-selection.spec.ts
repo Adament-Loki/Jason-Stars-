@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { fogContrastInView, wrapDistance } from "./fog-contrast";
 import { withGamesLock } from "./games-lock";
 
 type ViewPlanet = {
@@ -62,13 +63,14 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-fog", "1");
     await expect(canvas).toHaveAttribute("data-map-centered", "1");
-    await expect.poll(async () => homeOffset(page, home!)).toBeLessThan(48);
+    await expect.poll(async () => homeCenterSlack(page, home!)).toBeLessThan(3);
 
     await page.screenshot({ path: "/opt/cursor/artifacts/map-fog-homeworld-1440.png" });
     await page.setViewportSize({ width: 1280, height: 800 });
-    await expect.poll(async () => homeOffset(page, home!)).toBeLessThan(48);
+    await expect.poll(async () => homeCenterSlack(page, home!)).toBeLessThan(3);
     await page.screenshot({ path: "/opt/cursor/artifacts/map-fog-homeworld-1280.png" });
     await page.setViewportSize({ width: 1440, height: 900 });
+    await expect.poll(async () => homeCenterSlack(page, home!)).toBeLessThan(3);
 
     const hidden = view.planets.find((planet) => !planet.owned && planet.intel == null && farFromSensors(planet, view));
     expect(hidden).toBeTruthy();
@@ -77,7 +79,7 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
       await page.mouse.click(hiddenPoint.x, hiddenPoint.y);
       await expect(page.getByRole("region", { name: "Selection" })).not.toContainText(hidden!.name);
     }
-    const fogSample = await fogContrast(page, home!, hidden!);
+    const fogSample = await fogContrastInView(page, home!, view.sensors);
     expect(fogSample.scanned).toBeGreaterThan(fogSample.fogged);
 
     const scaleBefore = Number(await canvas.getAttribute("data-view-scale"));
@@ -93,7 +95,7 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
 
     const homeFleets = view.fleets.filter((fleet) => fleet.owned && (fleet.orbiting === home!.id || (fleet.x === home!.x && fleet.y === home!.y)));
     expect(homeFleets.length).toBeGreaterThan(0);
-    const homePoint = await screenPoint(page, home!);
+    const homePoint = await clickPoint(page, home!);
     expect(homePoint).toBeTruthy();
     await page.mouse.click(homePoint!.x, homePoint!.y);
     await expect(page.getByRole("region", { name: "Planet", exact: true })).toBeVisible();
@@ -110,14 +112,60 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
   });
 });
 
-async function homeOffset(page: Page, home: ViewPlanet): Promise<number> {
+/** How much farther the homeworld sits from the canvas center than clamp and the zoom cap allow. */
+async function homeCenterSlack(page: Page, home: ViewPlanet): Promise<number> {
   const point = await screenPoint(page, home);
   const canvas = page.locator("canvas");
   const box = await canvas.boundingBox();
   if (!point || !box) return Number.POSITIVE_INFINITY;
-  const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2;
-  return Math.hypot(point.x - cx, point.y - cy);
+  const view = await canvas.evaluate((node) => {
+    const label = node.getAttribute("aria-label") ?? "";
+    const match = label.match(/(\d+) by (\d+) light years/);
+    return {
+      width: node.clientWidth,
+      height: node.clientHeight,
+      sizeX: match ? Number(match[1]) : 0,
+      sizeY: match ? Number(match[2]) : 0,
+    };
+  });
+  if (view.width < 2 || view.height < 2 || view.sizeX <= 0 || view.sizeY <= 0) return Number.POSITIVE_INFINITY;
+  const actual = Math.hypot(point.x - (box.x + box.width / 2), point.y - (box.y + box.height / 2));
+  return actual - closestClampedOffset(view.width, view.height, home, view.sizeX, view.sizeY);
+}
+
+/** Nearest the homeworld can sit to the canvas center while the board still covers the canvas. */
+function closestClampedOffset(
+  width: number,
+  height: number,
+  home: { x: number; y: number },
+  sizeX: number,
+  sizeY: number,
+): number {
+  const fitScale = Math.min((width - 72) / sizeX, (height - 72) / sizeY);
+  const scale = fitScale * 48;
+  let offsetX = width / 2 - home.x * scale;
+  let offsetY = height / 2 - (sizeY - home.y) * scale;
+  const mapWidth = sizeX * scale;
+  const mapHeight = sizeY * scale;
+  if (mapWidth <= width) offsetX = (width - mapWidth) / 2;
+  else offsetX = Math.min(0, Math.max(width - mapWidth, offsetX));
+  if (mapHeight <= height) offsetY = (height - mapHeight) / 2;
+  else offsetY = Math.min(0, Math.max(height - mapHeight, offsetY));
+  const sx = offsetX + home.x * scale;
+  const sy = offsetY + (sizeY - home.y) * scale;
+  return Math.hypot(sx - width / 2, sy - height / 2);
+}
+
+/** Click inside the canvas when the homeworld sits on the rim after the board clamp. */
+async function clickPoint(page: Page, place: { x: number; y: number }): Promise<{ x: number; y: number } | null> {
+  const point = await screenPoint(page, place);
+  const box = await page.locator("canvas").boundingBox();
+  if (!point || !box) return null;
+  const inset = 4;
+  return {
+    x: Math.min(box.x + box.width - inset, Math.max(box.x + inset, point.x)),
+    y: Math.min(box.y + box.height - inset, Math.max(box.y + inset, point.y)),
+  };
 }
 
 async function screenPoint(page: Page, place: { x: number; y: number }): Promise<{ x: number; y: number } | null> {
@@ -141,32 +189,6 @@ async function screenPoint(page: Page, place: { x: number; y: number }): Promise
 function farFromSensors(planet: ViewPlanet, view: PlayerView): boolean {
   return view.sensors.every((sensor) => {
     const reach = Math.max(sensor.range, sensor.penRange);
-    return Math.hypot(planet.x - sensor.x, planet.y - sensor.y) > reach + 40;
+    return wrapDistance(planet.x, planet.y, sensor.x, sensor.y) > reach + 40;
   });
-}
-
-async function fogContrast(page: Page, home: ViewPlanet, hidden: ViewPlanet): Promise<{ scanned: number; fogged: number }> {
-  return page.evaluate(({ home, hidden }) => {
-    const canvas = document.querySelector("canvas");
-    if (!(canvas instanceof HTMLCanvasElement)) return { scanned: 0, fogged: 0 };
-    const context = canvas.getContext("2d");
-    if (!context) return { scanned: 0, fogged: 0 };
-    const scale = Number(canvas.dataset.viewScale);
-    const offsetX = Number(canvas.dataset.viewOffsetX);
-    const offsetY = Number(canvas.dataset.viewOffsetY);
-    const label = canvas.getAttribute("aria-label") ?? "";
-    const match = label.match(/by (\d+) light years/);
-    const sizeY = match ? Number(match[1]) : 0;
-    const dpr = window.devicePixelRatio || 1;
-    const sample = (x: number, y: number) => {
-      const sx = Math.round((offsetX + x * scale) * dpr);
-      const sy = Math.round((offsetY + (sizeY - y) * scale) * dpr);
-      const pixel = context.getImageData(Math.max(0, sx), Math.max(0, sy), 1, 1).data;
-      return (pixel[0] ?? 0) + (pixel[1] ?? 0) + (pixel[2] ?? 0);
-    };
-    return {
-      scanned: sample(home.x + 8, home.y),
-      fogged: sample(hidden.x, hidden.y),
-    };
-  }, { home, hidden });
 }
