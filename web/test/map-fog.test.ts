@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { coveredBySensors, nextPlanetClick, sensorReach, wrapDistance, wrapPathSegments } from "../src/map-fog.ts";
+import {
+  cloakAdjustedPenRange,
+  cloakAdjustedRange,
+  coveredBySensors,
+  isCloakDetectPercent,
+  nextPlanetClick,
+  sensorReach,
+  snapCloakDetectPercent,
+  wrapDistance,
+  wrapPathSegments,
+} from "../src/map-fog.ts";
 
 describe("map fog and planet clicks", () => {
   it("uses the longer of normal and penetrating range", () => {
@@ -24,6 +34,16 @@ describe("map fog and planet clicks", () => {
     assert.equal(segments.length, 2);
     assert.deepEqual(segments[0], [{ x: 10, y: 10 }, { x: -10, y: 10 }]);
     assert.deepEqual(segments[1], [{ x: 1010, y: 10 }, { x: 990, y: 10 }]);
+  });
+
+  it("shrinks normal scanner range by the cloak detection percent", () => {
+    assert.equal(cloakAdjustedRange(50, 0), 50);
+    assert.equal(cloakAdjustedRange(50, 50), 25);
+    assert.equal(cloakAdjustedRange(50, 90), 50 * (1 - 90 / 100));
+    assert.equal(cloakAdjustedPenRange(30, 50), 30);
+    assert.equal(isCloakDetectPercent(15), false);
+    assert.equal(snapCloakDetectPercent(15), 20);
+    assert.equal(snapCloakDetectPercent(14), 10);
   });
 
   it("cycles owned fleets after the planet and then returns to the planet", () => {

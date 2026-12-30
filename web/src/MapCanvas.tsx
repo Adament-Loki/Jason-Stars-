@@ -1,7 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import type { Planet, Universe } from "@jason-stars/contracts";
 import { hazardCopies, overlaysFromUniverse, wormholeSegments, type MapHazard } from "@jason-stars/engine/events/client";
-import { coveredBySensors, sensorReach, wrapCopies, wrapPathSegments, type SensorDisc } from "./map-fog";
+import {
+  CLOAK_DETECT_PERCENTS,
+  cloakAdjustedPenRange,
+  cloakAdjustedRange,
+  coveredBySensors,
+  sensorReach,
+  snapCloakDetectPercent,
+  wrapCopies,
+  wrapPathSegments,
+  type SensorDisc,
+} from "./map-fog";
 import { fleetRadius as fleetMarkerRadius, planetRadius as planetMarkerRadius } from "./map-zoom";
 
 type View = {
@@ -21,6 +31,12 @@ type Layers = {
   ionicNebula: boolean;
   methaneCloud: boolean;
   wormhole: boolean;
+  scannerRange: boolean;
+};
+
+type MapControls = {
+  layers: Layers;
+  cloakDetectPercent: number;
 };
 
 const LAYER_ITEMS: { id: keyof Layers; label: string }[] = [
@@ -28,23 +44,42 @@ const LAYER_ITEMS: { id: keyof Layers; label: string }[] = [
   { id: "ionicNebula", label: "Ionic nebulae" },
   { id: "methaneCloud", label: "Methane clouds" },
   { id: "wormhole", label: "Wormholes" },
+  { id: "scannerRange", label: "Scanner range" },
 ];
 
-function readLayers(): Layers {
-  const fallback: Layers = { asteroidField: true, ionicNebula: true, methaneCloud: true, wormhole: true };
+const DEFAULT_LAYERS: Layers = {
+  asteroidField: true,
+  ionicNebula: true,
+  methaneCloud: true,
+  wormhole: true,
+  scannerRange: false,
+};
+
+function readMapControls(): MapControls {
+  const fallback: MapControls = { layers: { ...DEFAULT_LAYERS }, cloakDetectPercent: 0 };
   try {
     const raw = localStorage.getItem(LAYER_KEY);
     if (!raw) return fallback;
-    const parsed = JSON.parse(raw) as Partial<Layers>;
+    const parsed = JSON.parse(raw) as Partial<Layers> & { cloakDetectPercent?: unknown };
     return {
-      asteroidField: parsed.asteroidField !== false,
-      ionicNebula: parsed.ionicNebula !== false,
-      methaneCloud: parsed.methaneCloud !== false,
-      wormhole: parsed.wormhole !== false,
+      layers: {
+        asteroidField: parsed.asteroidField !== false,
+        ionicNebula: parsed.ionicNebula !== false,
+        methaneCloud: parsed.methaneCloud !== false,
+        wormhole: parsed.wormhole !== false,
+        scannerRange: parsed.scannerRange === true,
+      },
+      cloakDetectPercent: snapCloakDetectPercent(
+        typeof parsed.cloakDetectPercent === "number" ? parsed.cloakDetectPercent : 0,
+      ),
     };
   } catch {
     return fallback;
   }
+}
+
+function writeMapControls(controls: MapControls): void {
+  localStorage.setItem(LAYER_KEY, JSON.stringify({ ...controls.layers, cloakDetectPercent: controls.cloakDetectPercent }));
 }
 
 export type MapIntel = {
@@ -83,7 +118,7 @@ export function MapCanvas({
   const dragRef = useRef<Drag | null>(null);
   const centeredRef = useRef(false);
   const pannedRef = useRef(false);
-  const [layers, setLayers] = useState<Layers>(readLayers);
+  const [{ layers, cloakDetectPercent }, setMapControls] = useState<MapControls>(readMapControls);
   const [note, setNote] = useState<string | null>(null);
 
   drawRef.current = () => {
@@ -104,7 +139,7 @@ export function MapCanvas({
     }
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(context, width, height, universe, viewRef.current, fitScaleRef.current, selectedId, selectedPoint, layers, intel);
+    paint(context, width, height, universe, viewRef.current, fitScaleRef.current, selectedId, selectedPoint, layers, cloakDetectPercent, intel);
     canvas.dataset.viewScale = String(viewRef.current.scale);
     canvas.dataset.viewOffsetX = String(viewRef.current.offsetX);
     canvas.dataset.viewOffsetY = String(viewRef.current.offsetY);
@@ -112,6 +147,8 @@ export function MapCanvas({
     canvas.dataset.fog = intel?.fog ? "1" : "0";
     canvas.dataset.planetRadius = String(planetRadius(viewRef.current, fitScaleRef.current));
     canvas.dataset.routeCount = String(intel?.routes?.length ?? 0);
+    canvas.dataset.scannerRange = layers.scannerRange ? "1" : "0";
+    canvas.dataset.cloakPercent = String(cloakDetectPercent);
   };
 
   useEffect(() => {
@@ -184,7 +221,7 @@ export function MapCanvas({
 
   useEffect(() => {
     drawRef.current();
-  }, [selectedId, selectedPoint, layers, intel]);
+  }, [selectedId, selectedPoint, layers, cloakDetectPercent, intel]);
 
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
@@ -290,14 +327,36 @@ export function MapCanvas({
               type="checkbox"
               checked={layers[item.id]}
               onChange={(event) => {
-                const next = { ...layers, [item.id]: event.target.checked };
-                setLayers(next);
-                localStorage.setItem(LAYER_KEY, JSON.stringify(next));
+                const next = {
+                  layers: { ...layers, [item.id]: event.target.checked },
+                  cloakDetectPercent,
+                };
+                setMapControls(next);
+                writeMapControls(next);
               }}
             />
             {item.label}
           </label>
         ))}
+        <label>
+          Cloak detection
+          <select
+            aria-label="Cloak detection percent"
+            value={String(cloakDetectPercent)}
+            onChange={(event) => {
+              const next = {
+                layers,
+                cloakDetectPercent: snapCloakDetectPercent(Number(event.target.value)),
+              };
+              setMapControls(next);
+              writeMapControls(next);
+            }}
+          >
+            {CLOAK_DETECT_PERCENTS.map((percent) => (
+              <option key={percent} value={String(percent)}>{percent}%</option>
+            ))}
+          </select>
+        </label>
       </div>
       {note ? <p className="map-note">{note}</p> : null}
       <div className="zoom">
@@ -614,6 +673,7 @@ function paint(
   selectedId: string | null,
   selectedPoint: SpacePoint | null,
   layers: Layers,
+  cloakDetectPercent: number,
   intel?: MapIntel,
 ): void {
   const extentX = universe.size.x;
@@ -654,6 +714,7 @@ function paint(
   if (intel?.fog) paintFog(context, universe, view, left, top, mapWidth, mapHeight, intel, width, height);
 
   paintOverlays(context, universe, view, layers, project, intel);
+  paintScannerRange(context, universe, view, layers, cloakDetectPercent, project, intel);
   paintRoutes(context, universe, project, intel);
   paintIntel(context, universe, view, fitScale, project, selectedId, intel);
 
@@ -784,6 +845,58 @@ function paintFog(
     }
   }
   context.restore();
+}
+
+function paintScannerRange(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  view: View,
+  layers: Layers,
+  cloakDetectPercent: number,
+  project: (x: number, y: number) => { sx: number; sy: number },
+  intel?: MapIntel,
+): void {
+  if (!layers.scannerRange) return;
+  const sensors = intel?.sensors ?? [];
+  if (sensors.length === 0) return;
+  context.save();
+  context.setLineDash([]);
+  for (const sensor of sensors) {
+    const normal = cloakAdjustedRange(sensor.range, cloakDetectPercent);
+    const pen = cloakAdjustedPenRange(sensor.penRange, cloakDetectPercent);
+    if (normal > 0) {
+      context.strokeStyle = "#ff3b3b";
+      context.lineWidth = 2;
+      context.setLineDash([]);
+      strokeSensorRing(context, universe, view, project, sensor.x, sensor.y, normal);
+    }
+    if (pen > 0 && sensor.penRange !== sensor.range) {
+      context.strokeStyle = "#ff9a7a";
+      context.lineWidth = 1.35;
+      context.setLineDash([5, 4]);
+      strokeSensorRing(context, universe, view, project, sensor.x, sensor.y, pen);
+    }
+  }
+  context.setLineDash([]);
+  context.restore();
+}
+
+function strokeSensorRing(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  view: View,
+  project: (x: number, y: number) => { sx: number; sy: number },
+  x: number,
+  y: number,
+  range: number,
+): void {
+  const radius = Math.max(2, range * view.scale);
+  for (const copy of wrapCopies(x, y, universe.size.x, universe.size.y)) {
+    const point = project(copy.x, copy.y);
+    context.beginPath();
+    context.arc(point.sx, point.sy, radius, 0, Math.PI * 2);
+    context.stroke();
+  }
 }
 
 function paintRoutes(

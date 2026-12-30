@@ -5,8 +5,34 @@ export type SensorDisc = {
   penRange: number;
 };
 
+export const CLOAK_DETECT_PERCENTS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90] as const;
+
 export function sensorReach(sensor: SensorDisc): number {
   return Math.max(sensor.range, sensor.penRange);
+}
+
+/** Display-only cloak reduction for normal scanner range. Matches `scan.ts` fleet detection. */
+export function cloakAdjustedRange(range: number, cloakPercent: number): number {
+  const cloak = snapCloakDetectPercent(cloakPercent);
+  return range * (1 - cloak / 100);
+}
+
+/**
+ * Penetrating detection in `scan.ts` uses `penRange` with no cloak term.
+ * Overlay rings follow that rule.
+ */
+export function cloakAdjustedPenRange(penRange: number, _cloakPercent: number): number {
+  return penRange;
+}
+
+export function snapCloakDetectPercent(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  const stepped = Math.round(value / 10) * 10;
+  return Math.min(90, Math.max(0, stepped));
+}
+
+export function isCloakDetectPercent(value: number): boolean {
+  return (CLOAK_DETECT_PERCENTS as readonly number[]).includes(value);
 }
 
 export function wrapDistance(
