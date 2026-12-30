@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { BattleRecord, FleetState, GameEvent, Planet, PlanetState, PlayerView, Universe, WormholeStability } from "@jason-stars/contracts";
 import { ShipDesigner } from "../designer/ShipDesigner";
 import { MapCanvas, type MapIntel } from "../MapCanvas";
+import { nextPlanetClick } from "../map-fog";
 import { ResearchScreen } from "../research/ResearchScreen";
 import { navigate } from "../router";
 import { BattlePlanEditor, FleetPanel } from "./FleetPanel";
@@ -205,6 +206,7 @@ export function GameWindow({ id }: { id: string }) {
   const selectedFleet = view.fleets.find((fleet) => fleet.id === selectedId) ?? null;
   const ownedPlanets = view.planets.filter((planet): planet is PlanetState & { owned: true } => planet.owned);
   const ownedFleets = view.fleets.filter((fleet): fleet is FleetState & { owned: true } => fleet.owned);
+  const homeworld = ownedPlanets.find((planet) => planet.homeworld) ?? ownedPlanets[0] ?? null;
   const ownedSelected = selected?.owned ? selected : null;
   const ownedFleet = selectedFleet?.owned ? selectedFleet : null;
   const unlock = typeof view.derived?.nextConstructionUnlock === "number" ? view.derived.nextConstructionUnlock : null;
@@ -286,10 +288,22 @@ export function GameWindow({ id }: { id: string }) {
           <div className="map-body">
             <MapCanvas
               universe={universe}
-              selectedId={selected?.id ?? null}
+              selectedId={selectedId}
               selectedPoint={selectedPoint}
               intel={intelFromView(view)}
-              onSelect={(planet: Planet | null) => setSelectedId(planet?.id ?? null)}
+              focusPoint={homeworld ? { x: homeworld.x, y: homeworld.y } : null}
+              onSelect={(planet: Planet | null) => {
+                if (!planet) {
+                  setSelectedId(null);
+                  return;
+                }
+                const owned = view.planets.find((item) => item.id === planet.id && item.owned);
+                if (!owned) {
+                  setSelectedId(planet.id);
+                  return;
+                }
+                setSelectedId(nextPlanetClick(planet.id, selectedId, fleetsAtPlanet(view, planet.id)));
+              }}
               onSelectPoint={setSelectedPoint}
               onSelectFleet={setSelectedId}
             />
@@ -410,6 +424,8 @@ function universeFromView(header: GameHeader, view: PlayerView): Universe {
 function intelFromView(view: PlayerView): MapIntel {
   return {
     fog: true,
+    sensors: view.sensors ?? [],
+    knownPlanetIds: view.planets.filter((planet) => planet.owned || planet.intel).map((planet) => planet.id),
     fleets: view.fleets.map((fleet) => {
       const color = view.players.find((player) => player.num === fleet.owner)?.color;
       return color
@@ -424,4 +440,14 @@ function intelFromView(view: PlayerView): MapIntel {
       owned: field.owner === view.me.num,
     })),
   };
+}
+
+function fleetsAtPlanet(view: PlayerView, planetId: string): string[] {
+  const planet = view.planets.find((item) => item.id === planetId);
+  return view.fleets
+    .filter((fleet): fleet is FleetState & { owned: true } => fleet.owned)
+    .filter((fleet) => fleet.orbiting === planetId || (planet !== undefined && fleet.x === planet.x && fleet.y === planet.y))
+    .slice()
+    .sort((left, right) => left.num - right.num || left.id.localeCompare(right.id))
+    .map((fleet) => fleet.id);
 }

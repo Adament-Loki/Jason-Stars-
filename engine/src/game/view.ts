@@ -22,6 +22,7 @@ import { planetHabitability, type HabitabilityInput } from "../race/hab.js";
 import { planetMaxPopulation, resourcesPerYear } from "./formulas/economy.js";
 import { lrtsOf, prtOf } from "./race-rules.js";
 import type { RulesBundle } from "./rules.js";
+import { designSpecs, scanSources } from "./scan.js";
 
 export type ViewOptions = {
   gameId?: string;
@@ -107,6 +108,12 @@ export function projectView(state: GameState, seatNum: number, rules: RulesBundl
     hazards: Object.values(intel.hazards ?? {})
       .sort((left, right) => left.id.localeCompare(right.id))
       .map((hazard) => copyHazard(hazard)),
+    sensors: scanSources(state, rules, designSpecs(state, rules), seatNum).map((source) => ({
+      x: source.x,
+      y: source.y,
+      range: source.range,
+      penRange: source.penRange,
+    })),
     mysteryTraders: (state.mysteryTrader?.traders ?? [])
       .slice()
       .sort((left, right) => left.id.localeCompare(right.id))

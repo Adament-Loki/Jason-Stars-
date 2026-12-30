@@ -7080,6 +7080,20 @@
   "packets": [],
   "salvage": [],
   "hazards": [],
+  "sensors": [
+    {
+      "x": 345.9691218349602,
+      "y": 561.0311474484998,
+      "range": 50,
+      "penRange": 0
+    },
+    {
+      "x": 346,
+      "y": 561,
+      "range": 50,
+      "penRange": 40
+    }
+  ],
   "mysteryTraders": [
     {
       "id": "mt1",
