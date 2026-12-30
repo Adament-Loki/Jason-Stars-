@@ -98,6 +98,7 @@ export function MapCanvas({
   onSelect,
   onSelectPoint,
   onSelectFleet,
+  onShiftDestination,
   intel,
   focusPoint,
 }: {
@@ -107,6 +108,7 @@ export function MapCanvas({
   onSelect: (planet: Planet | null) => void;
   onSelectPoint: (point: SpacePoint) => void;
   onSelectFleet?: (fleetId: string) => void;
+  onShiftDestination?: (destination: { planet: Planet | null; point: SpacePoint }) => void;
   intel?: MapIntel;
   focusPoint?: SpacePoint | null;
 }) {
@@ -292,6 +294,11 @@ export function MapCanvas({
           const point = pointAt(canvas, universe, viewRef.current, event.clientX, event.clientY);
           if (!point) return;
           const planet = planetAt(canvas, universe, viewRef.current, fitScaleRef.current, event.clientX, event.clientY, intel);
+          if (event.shiftKey && onShiftDestination) {
+            setNote(null);
+            onShiftDestination(planet ? { planet, point: { x: planet.x, y: planet.y } } : { planet: null, point });
+            return;
+          }
           if (planet) {
             setNote(null);
             onSelect(planet);
