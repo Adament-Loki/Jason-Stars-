@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Planet, Universe } from "@jason-stars/contracts";
 import { hazardCopies, overlaysFromUniverse, wormholeSegments, type MapHazard } from "@jason-stars/engine/events/client";
 import { coveredBySensors, sensorReach, wrapCopies, wrapPathSegments, type SensorDisc } from "./map-fog";
+import { fleetRadius as fleetMarkerRadius, planetRadius as planetMarkerRadius } from "./map-zoom";
 
 type View = {
   scale: number;
@@ -127,23 +128,31 @@ export function MapCanvas({
       drawRef.current();
     };
 
-    const layout = () => {
+    const layout = (placeHome: boolean) => {
       const fitted = fitView(canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
       if (!fitted) return;
       fitScaleRef.current = fitted.scale;
       if (intel?.fog) {
         if (focusPoint && !pannedRef.current) {
-          const next = centerOn(
-            canvas.clientWidth,
-            canvas.clientHeight,
-            universe,
-            focusPoint,
-            intel.sensors ?? [],
-            fitted.scale,
-          );
-          if (next) {
-            viewRef.current = next;
-            centeredRef.current = true;
+          if (placeHome || !centeredRef.current) {
+            const next = centerOn(
+              canvas.clientWidth,
+              canvas.clientHeight,
+              universe,
+              focusPoint,
+              intel.sensors ?? [],
+              fitted.scale,
+            );
+            if (next) {
+              viewRef.current = next;
+              centeredRef.current = true;
+            }
+          } else {
+            const scale = clamp(viewRef.current.scale, fitted.scale, fitted.scale * 48);
+            viewRef.current.scale = scale;
+            viewRef.current.offsetX = canvas.clientWidth / 2 - focusPoint.x * scale;
+            viewRef.current.offsetY = canvas.clientHeight / 2 - (universe.size.y - focusPoint.y) * scale;
+            clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
           }
         } else if (centeredRef.current) {
           clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
@@ -159,10 +168,18 @@ export function MapCanvas({
     };
 
     fitRef.current = fit;
-    layout();
-    const observer = new ResizeObserver(() => layout());
+    centeredRef.current = false;
+    layout(true);
+    const observer = new ResizeObserver(() => layout(false));
     observer.observe(canvas);
-    return () => observer.disconnect();
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+    };
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      observer.disconnect();
+      canvas.removeEventListener("wheel", onWheel);
+    };
   }, [universe.size.x, universe.size.y, focusPoint?.x, focusPoint?.y, intel?.fog]);
 
   useEffect(() => {
@@ -383,17 +400,12 @@ function planetAt(
   return best;
 }
 
-function zoomFactor(view: View, fitScale: number): number {
-  return view.scale / Math.max(fitScale, 1e-6);
-}
-
 function planetRadius(view: View, fitScale: number): number {
-  const grown = 2.2 * Math.pow(Math.max(zoomFactor(view, fitScale), 0.45), 0.38);
-  return Math.min(5.2, Math.max(1.5, grown));
+  return planetMarkerRadius(view.scale, fitScale);
 }
 
 function fleetRadius(view: View, fitScale: number): number {
-  return planetRadius(view, fitScale) + 1.6;
+  return fleetMarkerRadius(view.scale, fitScale);
 }
 
 function toScreen(x: number, y: number, extentY: number, view: View): { sx: number; sy: number } {

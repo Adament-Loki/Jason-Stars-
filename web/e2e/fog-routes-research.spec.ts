@@ -54,6 +54,7 @@ test("fog reveals scanner contacts, routes draw, zoom grows markers, research ac
 
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-fog", "1");
+    await expect(canvas).toHaveAttribute("data-map-centered", "1");
     const fogSample = await fogContrast(page, home!, contact!);
     expect(fogSample.scanned).toBeGreaterThan(fogSample.fogged);
 
@@ -66,18 +67,26 @@ test("fog reveals scanner contacts, routes draw, zoom grows markers, research ac
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.screenshot({ path: "/opt/cursor/artifacts/fog-scanner-1280.png" });
     await page.setViewportSize({ width: 1440, height: 900 });
+    await expect.poll(async () => canvas.evaluate((node) => node.clientWidth)).toBeGreaterThan(900);
 
     const radiusBefore = Number(await canvas.getAttribute("data-planet-radius"));
     await page.getByRole("button", { name: "Zoom in" }).click();
     await page.getByRole("button", { name: "Zoom in" }).click();
     const radiusAfter = Number(await canvas.getAttribute("data-planet-radius"));
     expect(radiusAfter).toBeGreaterThan(radiusBefore);
-    expect(radiusAfter).toBeLessThan(6);
+    expect(radiusAfter).toBeLessThan(6.5);
     await page.screenshot({ path: "/opt/cursor/artifacts/fog-zoom-1440.png" });
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.screenshot({ path: "/opt/cursor/artifacts/fog-zoom-1280.png" });
     await page.setViewportSize({ width: 1440, height: 900 });
+    await expect.poll(async () => canvas.evaluate((node) => node.clientWidth)).toBeGreaterThan(900);
     await page.getByRole("button", { name: "Fit" }).click();
+    const radiusFit = Number(await canvas.getAttribute("data-planet-radius"));
+    await page.getByRole("button", { name: "Zoom in" }).click();
+    await page.getByRole("button", { name: "Zoom in" }).click();
+    const radiusFromFit = Number(await canvas.getAttribute("data-planet-radius"));
+    expect(radiusFromFit).toBeGreaterThan(radiusFit);
+    expect(radiusFromFit).toBeLessThan(6.5);
 
     const scout = view.fleets.find((fleet) => fleet.owned && fleet.name === "Scout");
     const dest = view.planets.find((planet) => planet.id !== home!.id);

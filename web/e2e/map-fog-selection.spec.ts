@@ -69,6 +69,7 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
     await expect.poll(async () => homeOffset(page, home!)).toBeLessThan(48);
     await page.screenshot({ path: "/opt/cursor/artifacts/map-fog-homeworld-1280.png" });
     await page.setViewportSize({ width: 1440, height: 900 });
+    await expect.poll(async () => homeOffset(page, home!)).toBeLessThan(48);
 
     const hidden = view.planets.find((planet) => !planet.owned && planet.intel == null && farFromSensors(planet, view));
     expect(hidden).toBeTruthy();
