@@ -12,8 +12,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF1 planet summary | `cursor/uf-01-planet-summary` | #112 | merged |
 | UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | #113 | merged |
 | UF3 map views | `cursor/uf-03-map-views` | #115 | merged |
-| UF4 hover card | `cursor/uf-04-hover-card` | #116 | open |
-| UF5 hotkeys | `cursor/uf-05-hotkeys` | | pending |
+| UF4 hover card | `cursor/uf-04-hover-card` | #116 | merged |
+| UF5 hotkeys | `cursor/uf-05-hotkeys` | | in progress |
 | UF6 layout | `cursor/uf-06-layout` | | pending |
 | UF7 production dialog | `cursor/uf-07-production` | | pending |
 | UF8 fleet pane | `cursor/uf-08-fleet-pane` | | pending |
@@ -78,3 +78,21 @@ ASSUMPTION: The map view control and its legend sit above the map, so they stay 
 ASSUMPTION: A planet hover wins over a fleet hover when both sit under the pointer, because starting fleets orbit the planet. The fleet card is shown when the pointer is on a fleet that is not on a known planet.
 
 ASSUMPTION: An enemy fleet hover says "Seen fleet" because the player view does not carry that fleet's name. Ship count is the sum of the design counts already in the view.
+
+ASSUMPTION: Key 0 toggles planet names on or off from whatever is currently drawn. Until 0 is pressed, names still follow the zoom threshold.
+
+ASSUMPTION: Minefields and fleet paths start on, matching the map before UF5. Ship counts start off. Shift+0 draws a known ship count beside each visible fleet.
+
+ASSUMPTION: The Reports button still shows every report section. F3 cycles Planets, Fleets, Battles, then closes. F10 opens Scores.
+
+ASSUMPTION: n and p cycle owned planets by planet number, then owned fleets by fleet number. f selects the lowest-numbered owned fleet, or the lowest-numbered owned planet when a fleet is already selected.
+
+ASSUMPTION: Delete or Backspace removes the last waypoint of the selected owned fleet. There is no separate selected-waypoint control yet.
+
+ASSUMPTION: If the selected fleet has no next leg, comma and period change the default warp used for the next destination. With a next leg, they change that leg's warp, clamped to 1 through 10.
+
+ASSUMPTION: The unshifted = key also zooms in, because that is the + key without Shift. Map keys pressed on Research or Reports return to the map and then apply.
+
+ASSUMPTION: Find matches owned planets, scanned or contact planets, and owned fleets by name. Seen enemy fleets have no name in the view, so Find does not match them.
+
+ASSUMPTION: While the shortcut help, race summary, or submit confirm is open, other hotkeys wait until that dialog closes.

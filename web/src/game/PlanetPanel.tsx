@@ -103,7 +103,7 @@ export function PlanetPanel(props: {
         />
         Leftover to research
       </label>
-      <h3>Production queue</h3>
+      <h3 id="production-queue" tabIndex={-1}>Production queue</h3>
       {planet.queue.length === 0 ? <p>The queue is empty.</p> : (
         <ol className="planet-queue">
           {planet.queue.map((item, index) => (

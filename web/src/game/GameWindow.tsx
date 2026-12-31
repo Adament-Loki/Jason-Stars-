@@ -1,20 +1,48 @@
-import { useEffect, useState } from "react";
-import type { BattleRecord, FleetState, GameEvent, Planet, PlanetState, PlayerView, Universe, WormholeStability } from "@jason-stars/contracts";
+import { useEffect, useRef, useState } from "react";
+import type { BattleRecord, FleetState, GameEvent, Planet, PlanetState, PlayerView, Universe, Waypoint, WormholeStability } from "@jason-stars/contracts";
 import { ShipDesigner } from "../designer/ShipDesigner";
-import { MapCanvas, type MapIntel } from "../MapCanvas";
+import { MapCanvas, type MapCanvasHandle, type MapIntel } from "../MapCanvas";
 import { nextPlanetClick } from "../map-fog";
 import { appendFleetWaypoint, DEFAULT_FLEET_WARP, ownedFleetRoutes } from "./waypoints";
 import { ResearchScreen } from "../research/ResearchScreen";
+import { openTechTree } from "../research/TechTree";
 import { navigate } from "../router";
 import { BattlePlanEditor, FleetPanel } from "./FleetPanel";
-import { BattleViewer, DiplomacyPanel, MessagesPanel, ReportsPanel } from "./GameReports";
+import { BattleViewer, DiplomacyPanel, MessagesPanel, ReportsPanel, type ReportsSection } from "./GameReports";
 import { GameSession, type GameHeader, type TurnStatus } from "./GameSession";
 import { PlanetPanel } from "./PlanetPanel";
 import { PlanetSummaryCard } from "./PlanetSummaryCard";
 import { planetInfo } from "./planet-info";
-import type { MapRelation, PlanetDisplay } from "./map-view-mode";
+import type { MapRelation, MapViewMode, PlanetDisplay } from "./map-view-mode";
 import { fleetHoverName, fleetShipCount, planetHoverFromInfo, type FleetHover, type PlanetHover } from "./map-hover";
+import { FindBox, RaceSummary, ShortcutHelp, SubmitConfirm } from "./GameHotkeySheets";
+import {
+  cycleId,
+  findNamed,
+  lowestOwnedFleetId,
+  lowestOwnedPlanetId,
+  messageTarget,
+  ownedCycleIds,
+  ownedFleetIds,
+  seenFleetIds,
+  selectionPoint,
+  starbasePlanetIds,
+} from "./game-hotkey-nav";
+import type { HotkeyAction } from "./hotkeys";
+import { useGameHotkeys } from "./useGameHotkeys";
 import "./game-window.css";
+
+const MIN_FLEET_WARP = 1;
+const MAX_FLEET_WARP = 10;
+const REPORT_CYCLE: ReportsSection[] = ["planets", "fleets", "battles"];
+const VIEW_BY_ACTION: Partial<Record<HotkeyAction, MapViewMode>> = {
+  "view-normal": "normal",
+  "view-surface": "surface",
+  "view-concentration": "concentration",
+  "view-value": "value",
+  "view-population": "population",
+  "view-noinfo": "noinfo",
+};
 
 export function GameWindow({ id }: { id: string }) {
   const [header, setHeader] = useState<GameHeader | null>(null);
@@ -31,6 +59,19 @@ export function GameWindow({ id }: { id: string }) {
   const [historyYear, setHistoryYear] = useState<number | null>(null);
   const [scores, setScores] = useState<{ num: number; name: string; score: number; status: string }[]>([]);
   const [battle, setBattle] = useState<BattleRecord | null>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [raceOpen, setRaceOpen] = useState(false);
+  const [findOpen, setFindOpen] = useState(false);
+  const [findQuery, setFindQuery] = useState("");
+  const [submitOpen, setSubmitOpen] = useState(false);
+  const [reportsSection, setReportsSection] = useState<ReportsSection>("all");
+  const [messageIndex, setMessageIndex] = useState(-1);
+  const [queueFocus, setQueueFocus] = useState(0);
+  const mapApi = useRef<MapCanvasHandle | null>(null);
+  const pendingMap = useRef<((api: MapCanvasHandle) => void) | null>(null);
+  const hotkeyRef = useRef<(action: HotkeyAction) => void>(() => {});
+  const hotkeysOn = Boolean(header && view && status && !missing && !battle && screen !== "designer");
+  useGameHotkeys(hotkeysOn, (action) => hotkeyRef.current(action));
 
   useEffect(() => {
     let cancelled = false;
@@ -43,6 +84,13 @@ export function GameWindow({ id }: { id: string }) {
     setFleetWarp(DEFAULT_FLEET_WARP);
     setHistoryYear(null);
     setBattle(null);
+    setHelpOpen(false);
+    setRaceOpen(false);
+    setFindOpen(false);
+    setFindQuery("");
+    setSubmitOpen(false);
+    setReportsSection("all");
+    setMessageIndex(-1);
     const session = new GameSession(id);
     void session.open().then(async (result) => {
       if (cancelled) return;
@@ -78,6 +126,13 @@ export function GameWindow({ id }: { id: string }) {
     };
   }, [id]);
 
+  useEffect(() => {
+    if (queueFocus === 0 || screen !== "map") return;
+    const heading = document.getElementById("production-queue");
+    heading?.scrollIntoView({ block: "nearest" });
+    heading?.focus();
+  }, [queueFocus, screen, selectedId]);
+
   async function refresh(session: GameSession) {
     const [nextView, nextStatus, nextMessages, nextScores] = await Promise.all([
       session.view(true),
@@ -89,6 +144,7 @@ export function GameWindow({ id }: { id: string }) {
     setStatus(nextStatus);
     setMessages(nextMessages);
     setScores(nextScores);
+    setMessageIndex(-1);
     setHistoryYear(null);
     setHeader((current) => current ? { ...current, year: nextStatus.year } : current);
   }
@@ -103,6 +159,7 @@ export function GameWindow({ id }: { id: string }) {
     const [nextView, nextMessages] = await Promise.all([session.history(year), session.messages(year)]);
     setView(nextView);
     setMessages(nextMessages);
+    setMessageIndex(-1);
     setHistoryYear(year);
   }
 
@@ -208,7 +265,8 @@ export function GameWindow({ id }: { id: string }) {
     );
   }
 
-  const universe = universeFromView(header, view);
+  const currentView = view;
+  const universe = universeFromView(header, currentView);
   const selected = view.planets.find((planet) => planet.id === selectedId) ?? null;
   const selectedFleet = view.fleets.find((fleet) => fleet.id === selectedId) ?? null;
   const ownedPlanets = view.planets.filter((planet): planet is PlanetState & { owned: true } => planet.owned);
@@ -225,6 +283,225 @@ export function GameWindow({ id }: { id: string }) {
   const resigned = human?.status === "resigned";
   const ordersLocked = status.submitted || readOnly || finished || resigned;
   const years = Array.from({ length: status.year - 2399 }, (_, index) => 2400 + index);
+
+  function withMap(run: (api: MapCanvasHandle) => void) {
+    setScreen("map");
+    if (mapApi.current) run(mapApi.current);
+    else pendingMap.current = run;
+  }
+
+  function selectAndMaybeCenter(nextId: string, center: boolean) {
+    setSelectedId(nextId);
+    const point = selectionPoint(currentView, nextId, null);
+    if (point) setSelectedPoint(point);
+    if (center && point) withMap((api) => api.centerOn(point));
+  }
+
+  async function saveFleetWaypoints(fleetId: string, waypoints: Waypoint[]) {
+    try {
+      const result = await new GameSession(id).appendOps([{ op: "setWaypoints", fleetId, waypoints }]);
+      if (result.rejected.length > 0) {
+        setError(result.rejected[0]?.messages[0]?.message ?? "That order was rejected.");
+        return;
+      }
+      setError(null);
+      await refresh(new GameSession(id));
+    } catch (caught) {
+      setError(caught instanceof Error && caught.message ? caught.message : "Could not save those orders.");
+    }
+  }
+
+  hotkeyRef.current = (action) => {
+    if (helpOpen || raceOpen || submitOpen) {
+      if (action === "escape") {
+        setHelpOpen(false);
+        setRaceOpen(false);
+        setSubmitOpen(false);
+      }
+      return;
+    }
+    if (findOpen && action !== "escape" && action !== "find") return;
+
+    const viewMode = VIEW_BY_ACTION[action];
+    if (viewMode) {
+      withMap((api) => api.setView(viewMode));
+      return;
+    }
+
+    if (action === "help") {
+      setHelpOpen(true);
+      return;
+    }
+    if (action === "research-tree") {
+      setScreen("research");
+      openTechTree();
+      return;
+    }
+    if (action === "reports-cycle") {
+      if (screen !== "reports" || reportsSection === "all" || reportsSection === "scores") {
+        setReportsSection("planets");
+        setScreen("reports");
+        return;
+      }
+      const index = REPORT_CYCLE.indexOf(reportsSection);
+      const next = REPORT_CYCLE[index + 1];
+      if (!next) {
+        setScreen("map");
+        setReportsSection("all");
+        return;
+      }
+      setReportsSection(next);
+      return;
+    }
+    if (action === "designer") {
+      setScreen("designer");
+      return;
+    }
+    if (action === "research") {
+      setScreen("research");
+      return;
+    }
+    if (action === "plans") {
+      setScreen("plans");
+      return;
+    }
+    if (action === "diplomacy") {
+      setScreen("diplomacy");
+      return;
+    }
+    if (action === "race") {
+      setRaceOpen(true);
+      return;
+    }
+    if (action === "submit") {
+      if (ordersLocked) return;
+      setSubmitOpen(true);
+      return;
+    }
+    if (action === "scores") {
+      setReportsSection("scores");
+      setScreen("reports");
+      return;
+    }
+    if (action === "toggle-scanner") {
+      withMap((api) => api.toggleScanner());
+      return;
+    }
+    if (action === "toggle-minefields") {
+      withMap((api) => api.toggleMinefields());
+      return;
+    }
+    if (action === "toggle-paths") {
+      withMap((api) => api.togglePaths());
+      return;
+    }
+    if (action === "toggle-names") {
+      withMap((api) => api.toggleNames());
+      return;
+    }
+    if (action === "toggle-ship-counts") {
+      withMap((api) => api.toggleShipCounts());
+      return;
+    }
+    if (action === "escape") {
+      if (findOpen) {
+        setFindOpen(false);
+        return;
+      }
+      if (screen !== "map") {
+        setScreen("map");
+        setReportsSection("all");
+        return;
+      }
+      setSelectedId(null);
+      setSelectedPoint(null);
+      return;
+    }
+    if (action === "find") {
+      setFindOpen(true);
+      setFindQuery("");
+      return;
+    }
+    if (action === "zoom-in") {
+      withMap((api) => api.zoomIn());
+      return;
+    }
+    if (action === "zoom-out") {
+      withMap((api) => api.zoomOut());
+      return;
+    }
+    if (action === "message-prev" || action === "message-next" || action === "message-first" || action === "message-last") {
+      if (messages.length === 0) return;
+      if (action === "message-first") setMessageIndex(0);
+      else if (action === "message-last") setMessageIndex(messages.length - 1);
+      else if (action === "message-next") setMessageIndex((current) => current < 0 ? 0 : Math.min(messages.length - 1, current + 1));
+      else setMessageIndex((current) => current < 0 ? messages.length - 1 : Math.max(0, current - 1));
+      return;
+    }
+    if (action === "message-go") {
+      const message = messages[messageIndex];
+      if (!message) return;
+      const target = messageTarget(message);
+      if (!target) return;
+      if (target.kind === "battle") {
+        void openBattle(target.id);
+        return;
+      }
+      setScreen("map");
+      selectAndMaybeCenter(target.id, true);
+      return;
+    }
+    if (action === "remove-waypoint") {
+      if (!ownedFleet || ordersLocked || ownedFleet.waypoints.length < 2) return;
+      void saveFleetWaypoints(ownedFleet.id, ownedFleet.waypoints.slice(0, -1));
+      return;
+    }
+    if (action === "next-own" || action === "prev-own") {
+      const next = cycleId(ownedCycleIds(currentView), selectedId, action === "next-own" ? 1 : -1);
+      if (next) selectAndMaybeCenter(next, false);
+      return;
+    }
+    if (action === "next-starbase" || action === "prev-starbase") {
+      const next = cycleId(starbasePlanetIds(currentView), selectedId, action === "next-starbase" ? 1 : -1);
+      if (next) selectAndMaybeCenter(next, false);
+      return;
+    }
+    if (action === "production") {
+      if (!ownedSelected) return;
+      setScreen("map");
+      setQueueFocus((count) => count + 1);
+      return;
+    }
+    if (action === "center") {
+      const point = selectionPoint(currentView, selectedId, selectedPoint);
+      if (point) withMap((api) => api.centerOn(point));
+      return;
+    }
+    if (action === "toggle-fleet-planet") {
+      const fleetSelected = Boolean(selectedId && ownedFleetIds(currentView).includes(selectedId));
+      const next = fleetSelected ? lowestOwnedPlanetId(currentView) : lowestOwnedFleetId(currentView) ?? lowestOwnedPlanetId(currentView);
+      if (next) selectAndMaybeCenter(next, false);
+      return;
+    }
+    if (action === "warp-down" || action === "warp-up") {
+      if (!ownedFleet || ordersLocked) return;
+      const step = action === "warp-up" ? 1 : -1;
+      if (ownedFleet.waypoints.length > 1) {
+        const nextLeg = ownedFleet.waypoints[1];
+        if (!nextLeg || nextLeg.warp === "stargate") return;
+        const warp = Math.max(MIN_FLEET_WARP, Math.min(MAX_FLEET_WARP, nextLeg.warp + step));
+        const waypoints = ownedFleet.waypoints.map((waypoint, index) => index === 1 ? { ...waypoint, warp } : waypoint);
+        void saveFleetWaypoints(ownedFleet.id, waypoints);
+        return;
+      }
+      setFleetWarp((current) => Math.max(MIN_FLEET_WARP, Math.min(MAX_FLEET_WARP, current + step)));
+      return;
+    }
+    if (action === "prev-seen" || action === "next-seen") {
+      const next = cycleId(seenFleetIds(currentView), selectedId, action === "next-seen" ? 1 : -1);
+      if (next) selectAndMaybeCenter(next, false);
+    }
+  };
 
   if (battle) {
     return <BattleViewer record={battle} onClose={() => setBattle(null)} />;
@@ -253,12 +530,12 @@ export function GameWindow({ id }: { id: string }) {
           </p>
         </div>
         <div className="game-window-actions">
-          <button type="button" onClick={() => setScreen("map")}>Map</button>
-          <button type="button" onClick={() => setScreen("research")}>Research</button>
-          <button type="button" onClick={() => setScreen("designer")}>Ship Designer</button>
-          <button type="button" onClick={() => setScreen("plans")}>Battle plans</button>
-          <button type="button" onClick={() => setScreen("diplomacy")}>Diplomacy</button>
-          <button type="button" onClick={() => setScreen("reports")}>Reports</button>
+          <button type="button" title="Map" onClick={() => setScreen("map")}>Map</button>
+          <button type="button" title="Research (F5)" onClick={() => setScreen("research")}>Research</button>
+          <button type="button" title="Ship Designer (F4)" onClick={() => setScreen("designer")}>Ship Designer</button>
+          <button type="button" title="Battle plans (F6)" onClick={() => setScreen("plans")}>Battle plans</button>
+          <button type="button" title="Diplomacy (F7)" onClick={() => setScreen("diplomacy")}>Diplomacy</button>
+          <button type="button" title="Reports (F3)" onClick={() => { setReportsSection("all"); setScreen("reports"); }}>Reports</button>
           <label>
             History
             <select aria-label="History year" value={historyYear ?? status.year} onChange={(event) => void openHistory(Number(event.target.value))}>
@@ -267,7 +544,7 @@ export function GameWindow({ id }: { id: string }) {
           </label>
           {readOnly || finished || resigned ? null : status.submitted
             ? <button type="button" disabled={busy} onClick={() => void unsubmit()}>Unsubmit</button>
-            : <button type="button" disabled={busy} onClick={() => void submit()}>Submit turn</button>}
+            : <button type="button" title="Submit turn (F9)" disabled={busy} onClick={() => void submit()}>Submit turn</button>}
           {finished && !readOnly ? <button type="button" disabled={busy} onClick={() => void keepPlaying()}>Keep playing</button> : null}
           {readOnly || finished || resigned ? null : <button type="button" disabled={busy} onClick={() => void resign()}>Resign</button>}
           <button type="button" onClick={() => navigate("/")}>Back to launcher</button>
@@ -288,7 +565,7 @@ export function GameWindow({ id }: { id: string }) {
         </div>
       ) : screen === "reports" ? (
         <div className="game-window-research">
-          <ReportsPanel view={view} scores={scores} onOpenBattle={(battleId) => void openBattle(battleId)} />
+          <ReportsPanel view={view} scores={scores} section={reportsSection} onOpenBattle={(battleId) => void openBattle(battleId)} />
         </div>
       ) : (
       <div className="game-window-body">
@@ -300,6 +577,14 @@ export function GameWindow({ id }: { id: string }) {
               selectedPoint={selectedPoint}
               intel={intelFromView(view)}
               focusPoint={homeworld ? { x: homeworld.x, y: homeworld.y } : null}
+              onMapReady={(handle) => {
+                mapApi.current = handle;
+                if (handle && pendingMap.current) {
+                  const run = pendingMap.current;
+                  pendingMap.current = null;
+                  run(handle);
+                }
+              }}
               onSelect={(planet: Planet | null) => {
                 if (!planet) {
                   setSelectedId(null);
@@ -394,6 +679,8 @@ export function GameWindow({ id }: { id: string }) {
             view={view}
             messages={messages}
             submitted={status.submitted || readOnly}
+            selectedIndex={messageIndex}
+            onSelect={setMessageIndex}
             onGo={setSelectedId}
             onOpenBattle={(battleId) => void openBattle(battleId)}
             onChanged={() => refresh(new GameSession(id))}
@@ -401,6 +688,31 @@ export function GameWindow({ id }: { id: string }) {
         </aside>
       </div>
       )}
+      {helpOpen ? <ShortcutHelp onClose={() => setHelpOpen(false)} /> : null}
+      {raceOpen ? <RaceSummary view={view} onClose={() => setRaceOpen(false)} /> : null}
+      {findOpen ? (
+        <FindBox
+          query={findQuery}
+          onQuery={setFindQuery}
+          onSubmit={() => {
+            const hit = findNamed(currentView, findQuery);
+            setFindOpen(false);
+            if (!hit) return;
+            setScreen("map");
+            selectAndMaybeCenter(hit.id, true);
+          }}
+          onClose={() => setFindOpen(false)}
+        />
+      ) : null}
+      {submitOpen ? (
+        <SubmitConfirm
+          onConfirm={() => {
+            setSubmitOpen(false);
+            void submit();
+          }}
+          onClose={() => setSubmitOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }
@@ -462,9 +774,12 @@ function intelFromView(view: PlayerView): MapIntel {
     routes: ownedFleetRoutes(view),
     fleets: view.fleets.map((fleet) => {
       const color = view.players.find((player) => player.num === fleet.owner)?.color;
+      const shipCount = fleet.owned
+        ? fleetShipCount(true, fleet.tokens, null)
+        : fleetShipCount(false, null, fleet.designs);
       return color
-        ? { id: fleet.id, x: fleet.x, y: fleet.y, owned: fleet.owned, color }
-        : { id: fleet.id, x: fleet.x, y: fleet.y, owned: fleet.owned };
+        ? { id: fleet.id, x: fleet.x, y: fleet.y, owned: fleet.owned, color, shipCount }
+        : { id: fleet.id, x: fleet.x, y: fleet.y, owned: fleet.owned, shipCount };
     }),
     minefields: view.minefields.map((field) => ({
       id: field.id,
