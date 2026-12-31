@@ -32,7 +32,7 @@ test("a human plays three turns against AI and moves a fleet", async ({ page, re
     await page.getByRole("region", { name: "Fleets" }).getByRole("button", { name: "Scout" }).click();
     const fleet = page.getByRole("region", { name: "Fleet", exact: true });
     await expect(fleet).toBeVisible();
-    await expect(fleet.getByText("Fuel")).toBeVisible();
+    await expect(fleet.getByLabel("Cargo and fuel").getByText("Fuel")).toBeVisible();
     await fleet.getByLabel("Destination").selectOption(dest!.id);
     await fleet.getByRole("spinbutton", { name: "Warp" }).fill("6");
     await fleet.getByRole("button", { name: "Add destination" }).click();

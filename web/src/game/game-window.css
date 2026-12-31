@@ -286,8 +286,60 @@
 }
 
 .fleet-tokens {
+  list-style: none;
   margin: 8px 0;
-  padding-left: 18px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.fleet-tokens li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fleet-cargo {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 10px;
+}
+
+.fleet-cargo-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.fleet-cargo-track {
+  --fleet-cargo-bar-height: 8px;
+  height: var(--fleet-cargo-bar-height);
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fleet-cargo-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.fleet-waypoint {
+  flex: 1;
+  text-align: left;
+}
+
+.fleet-waypoint-selected {
+  outline: 1px solid var(--accent);
+}
+
+.fleet-transport {
+  display: grid;
+  gap: 6px;
+  width: 100%;
 }
 
 .game-reports table {
