@@ -19,6 +19,7 @@ import { NEUTRAL_MODIFIERS } from "../design/availability.js";
 import { designCap } from "../design/caps.js";
 import { computeDesignSpec } from "../design/spec.js";
 import { planetHabitability, type HabitabilityInput } from "../race/hab.js";
+import { raceSigilIndex } from "../race/race.js";
 import { planetMaxPopulation, resourcesPerYear } from "./formulas/economy.js";
 import { lrtsOf, prtOf } from "./race-rules.js";
 import type { RulesBundle } from "./rules.js";
@@ -446,6 +447,11 @@ function derivedOf(
     lockedRelations: state.initialDiplomacy.relations
       .filter((row) => row.from === player.num && row.locked)
       .map((row) => row.to),
+    playerSigils: Object.fromEntries(state.players.map((other) => {
+      const portrait = typeof other.race.portrait === "number" ? other.race.portrait : 0;
+      const sigil = other.race.sigil === null || typeof other.race.sigil === "number" ? other.race.sigil : null;
+      return [String(other.num), raceSigilIndex(sigil, portrait)];
+    })),
     gameStatus: state.status,
     winners: [...state.winners],
   };

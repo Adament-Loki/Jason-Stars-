@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { BattlePlan, DesignSummary, FleetState, PlayerView, WaypointTask } from "@jason-stars/contracts";
+import type { DesignSummary, FleetState, PlayerView, WaypointTask } from "@jason-stars/contracts";
 import { fetchDesigns, fetchHulls, type HullCard } from "../designer/api";
 import { PartIcon } from "../research/icon";
 import { GameSession } from "./GameSession";
@@ -404,84 +404,3 @@ export function FleetPanel(props: {
   );
 }
 
-export function BattlePlanEditor(props: {
-  gameId: string;
-  plans: BattlePlan[];
-  submitted: boolean;
-  onChanged: () => Promise<void>;
-}) {
-  const [selectedId, setSelectedId] = useState(props.plans[0]?.id ?? "");
-  const selected = props.plans.find((plan) => plan.id === selectedId) ?? props.plans[0] ?? null;
-  const [name, setName] = useState(selected?.name ?? "");
-  const [tactic, setTactic] = useState(selected?.tactic ?? "maximizeDamage");
-  const [message, setMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    setName(selected?.name ?? "");
-    setTactic(selected?.tactic ?? "maximizeDamage");
-  }, [selected?.id, selected?.name, selected?.tactic]);
-
-  async function run(ops: Parameters<GameSession["appendOps"]>[0]) {
-    setMessage(null);
-    try {
-      const result = await new GameSession(props.gameId).appendOps(ops);
-      if (result.rejected.length > 0) {
-        setMessage(result.rejected[0]?.messages[0]?.message ?? "That order was rejected.");
-        return;
-      }
-      await props.onChanged();
-    } catch (reason) {
-      setMessage(reason instanceof Error ? reason.message : "Could not save those orders.");
-    }
-  }
-
-  return (
-    <section className="game-reports" aria-label="Battle plans">
-      <h2>Battle plans</h2>
-      {message ? <p className="planet-error" role="alert">{message}</p> : null}
-      <label>
-        Plan
-        <select value={selected?.id ?? ""} onChange={(event) => setSelectedId(event.target.value)}>
-          {props.plans.map((plan) => <option key={plan.id} value={plan.id}>{plan.name}</option>)}
-        </select>
-      </label>
-      {selected ? (
-        <>
-          <label>
-            Name
-            <input value={name} disabled={props.submitted || selected.builtIn} onChange={(event) => setName(event.target.value)} />
-          </label>
-          <label>
-            Tactic
-            <select value={tactic} disabled={props.submitted || selected.builtIn} onChange={(event) => setTactic(event.target.value as BattlePlan["tactic"])}>
-              <option value="maximizeDamage">Maximize damage</option>
-              <option value="maximizeDamageRatio">Maximize damage ratio</option>
-              <option value="maximizeNetDamage">Maximize net damage</option>
-              <option value="minimizeDamageToSelf">Minimize damage to self</option>
-              <option value="disengage">Disengage</option>
-              <option value="disengageIfChallenged">Disengage if challenged</option>
-            </select>
-          </label>
-          <button
-            type="button"
-            disabled={props.submitted || selected.builtIn}
-            onClick={() => void run([{ op: "updateBattlePlan", plan: { ...selected, name: name.trim() || selected.name, tactic } }])}
-          >
-            Save plan
-          </button>
-          <button
-            type="button"
-            disabled={props.submitted}
-            onClick={() => void run([{
-              op: "createBattlePlan",
-              plan: { ...selected, id: `custom-${props.plans.length + 1}-${selected.id}`, name: `${selected.name} copy`, builtIn: false, isDefault: false },
-            }])}
-          >
-            Copy plan
-          </button>
-          <button type="button" disabled={props.submitted || selected.builtIn} onClick={() => void run([{ op: "deleteBattlePlan", planId: selected.id }])}>Delete plan</button>
-        </>
-      ) : <p>No battle plans.</p>}
-    </section>
-  );
-}

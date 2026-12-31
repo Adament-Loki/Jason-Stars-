@@ -8,7 +8,8 @@ import { appendFleetWaypoint, DEFAULT_FLEET_WARP, ownedFleetRoutes } from "./way
 import { ResearchScreen } from "../research/ResearchScreen";
 import { openTechTree } from "../research/TechTree";
 import { navigate } from "../router";
-import { BattlePlanEditor, FleetPanel } from "./FleetPanel";
+import { BattlePlanEditor } from "./BattlePlanEditor";
+import { FleetPanel } from "./FleetPanel";
 import { BattleViewer, DiplomacyPanel, MessagesPanel, ReportsPanel, type ReportsSection } from "./GameReports";
 import { GameSession, type GameHeader, type TurnStatus } from "./GameSession";
 import { PlanetPanel } from "./PlanetPanel";
@@ -575,7 +576,7 @@ export function GameWindow({ id }: { id: string }) {
         </div>
       ) : screen === "plans" ? (
         <div className="game-window-research">
-          <BattlePlanEditor gameId={id} plans={view.me.battlePlans} submitted={status.submitted || readOnly} onChanged={() => refresh(new GameSession(id))} />
+          <BattlePlanEditor gameId={id} view={view} submitted={status.submitted || readOnly} onChanged={() => refresh(new GameSession(id))} />
         </div>
       ) : screen === "diplomacy" ? (
         <div className="game-window-research">
