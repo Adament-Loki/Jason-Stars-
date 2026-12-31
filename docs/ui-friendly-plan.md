@@ -14,7 +14,7 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF3 map views | `cursor/uf-03-map-views` | #115 | merged |
 | UF4 hover card | `cursor/uf-04-hover-card` | #116 | merged |
 | UF5 hotkeys | `cursor/uf-05-hotkeys` | #117 | merged |
-| UF6 layout | `cursor/uf-06-layout` | | in progress |
+| UF6 layout | `cursor/uf-06-layout` | #118 | open |
 | UF7 production dialog | `cursor/uf-07-production` | | pending |
 | UF8 fleet pane | `cursor/uf-08-fleet-pane` | | pending |
 | UF9 reports and messages | `cursor/uf-09-reports-messages` | | pending |
