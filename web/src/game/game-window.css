@@ -167,6 +167,51 @@
   margin: 0 0 8px;
 }
 
+.planet-summary-card {
+  margin: 0 0 12px;
+}
+
+.planet-summary-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.planet-summary-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.planet-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.planet-summary-age {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.planet-hab {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.planet-hab-good {
+  color: var(--planet-hab-good);
+}
+
+.planet-hab-bad {
+  color: var(--planet-hab-bad);
+}
+
 .planet-stats {
   display: grid;
   gap: 4px;
