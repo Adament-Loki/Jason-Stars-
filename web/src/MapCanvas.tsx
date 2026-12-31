@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Planet, Universe } from "@jason-stars/contracts";
 import { hazardCopies, overlaysFromUniverse, wormholeSegments, type MapHazard } from "@jason-stars/engine/events/client";
 import {
@@ -45,6 +45,15 @@ import {
   type MapViewMode,
   type PlanetDisplay,
 } from "./game/map-view-mode";
+import { MapHoverCard } from "./game/MapHoverCard";
+import {
+  HOVER_CARD_WIDTH,
+  HOVER_DELAY_MS,
+  placeHoverCard,
+  type FleetHover,
+  type MapHover,
+  type PlanetHover,
+} from "./game/map-hover";
 
 type View = {
   scale: number;
@@ -122,6 +131,8 @@ export type MapIntel = {
   knownPlanetIds?: string[];
   routes?: { fleetId: string; points: { x: number; y: number }[] }[];
   planetDisplay?: Record<string, PlanetDisplay>;
+  planetHover?: Record<string, PlanetHover>;
+  fleetHover?: Record<string, FleetHover>;
 };
 
 export function MapCanvas({
@@ -146,6 +157,10 @@ export function MapCanvas({
   focusPoint?: SpacePoint | null;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const hoverCardRef = useRef<HTMLDivElement>(null);
+  const hoverTimerRef = useRef(0);
+  const hoverKeyRef = useRef<string | null>(null);
   const viewRef = useRef<View>({ scale: 1, offsetX: 0, offsetY: 0 });
   const fitScaleRef = useRef(1);
   const drawRef = useRef<() => void>(() => {});
@@ -155,6 +170,10 @@ export function MapCanvas({
   const pannedRef = useRef(false);
   const [{ layers, cloakDetectPercent }, setMapControls] = useState<MapControls>(readMapControls);
   const [note, setNote] = useState<string | null>(null);
+  const [hover, setHover] = useState<MapHover | null>(null);
+  const [hoverCursor, setHoverCursor] = useState<{ x: number; y: number } | null>(null);
+  const [hoverPlace, setHoverPlace] = useState({ left: 0, top: 0 });
+  const hoverOn = Boolean(intel?.planetHover);
   const [mapView, setMapView] = useState<MapViewMode>(readMapView);
   const viewsOn = Boolean(intel?.planetDisplay);
 
@@ -272,6 +291,65 @@ export function MapCanvas({
     drawRef.current();
   }, [selectedId, selectedPoint, layers, cloakDetectPercent, intel, mapView, viewsOn]);
 
+  useEffect(() => () => window.clearTimeout(hoverTimerRef.current), []);
+
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const card = hoverCardRef.current;
+    if (!hover || !hoverCursor || !wrap || !card) return;
+    const next = placeHoverCard(
+      hoverCursor.x,
+      hoverCursor.y,
+      card.offsetWidth || HOVER_CARD_WIDTH,
+      card.offsetHeight,
+      wrap.clientWidth,
+      wrap.clientHeight,
+    );
+    const layers = wrap.querySelector(".map-layers");
+    if (layers instanceof HTMLElement) {
+      const wrapRect = wrap.getBoundingClientRect();
+      const layersRect = layers.getBoundingClientRect();
+      const layersTop = layersRect.top - wrapRect.top;
+      const overlaps = next.left < layersRect.right - wrapRect.left
+        && next.left + card.offsetWidth > layersRect.left - wrapRect.left
+        && next.top < layersRect.bottom - wrapRect.top
+        && next.top + card.offsetHeight > layersTop;
+      if (overlaps) next.top = Math.max(8, layersTop - card.offsetHeight - 8);
+    }
+    setHoverPlace((current) => (current.left === next.left && current.top === next.top ? current : next));
+  }, [hover, hoverCursor]);
+
+  function clearHover() {
+    window.clearTimeout(hoverTimerRef.current);
+    hoverKeyRef.current = null;
+    setHover(null);
+    setHoverCursor(null);
+  }
+
+  function trackHover(canvas: HTMLCanvasElement, clientX: number, clientY: number) {
+    if (!hoverOn || !intel) {
+      clearHover();
+      return;
+    }
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const wrapRect = wrap.getBoundingClientRect();
+    const cursor = { x: clientX - wrapRect.left, y: clientY - wrapRect.top };
+    setHoverCursor(cursor);
+    const planet = planetAt(canvas, universe, viewRef.current, fitScaleRef.current, clientX, clientY, intel);
+    const planetHover = planet ? intel.planetHover?.[planet.id] : undefined;
+    const fleetId = planetHover ? null : fleetAt(canvas, universe, viewRef.current, fitScaleRef.current, clientX, clientY, intel);
+    const fleetHover = fleetId ? intel.fleetHover?.[fleetId] : undefined;
+    const next = planetHover ?? fleetHover ?? null;
+    const key = next ? `${next.kind}:${next.id}` : null;
+    if (key === hoverKeyRef.current) return;
+    window.clearTimeout(hoverTimerRef.current);
+    hoverKeyRef.current = key;
+    setHover(null);
+    if (!next) return;
+    hoverTimerRef.current = window.setTimeout(() => setHover(next), HOVER_DELAY_MS);
+  }
+
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -311,11 +389,12 @@ export function MapCanvas({
           </div>
         </div>
       ) : null}
-      <div className="map-canvas-wrap">
+      <div className="map-canvas-wrap" ref={wrapRef}>
       <canvas
         ref={canvasRef}
         aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets. Click a point to read its coordinates.`}
         onPointerDown={(event) => {
+          clearHover();
           event.currentTarget.setPointerCapture(event.pointerId);
           dragRef.current = {
             id: event.pointerId,
@@ -334,8 +413,10 @@ export function MapCanvas({
             const hazard = hazardAt(canvas, universe, viewRef.current, layers, event.clientX, event.clientY);
             const next = hazard ? hazardNote(hazard) : null;
             setNote((current) => (current === next ? current : next));
+            trackHover(canvas, event.clientX, event.clientY);
             return;
           }
+          clearHover();
           if (!drag.moved) {
             const dx = event.clientX - drag.originX;
             const dy = event.clientY - drag.originY;
@@ -393,6 +474,7 @@ export function MapCanvas({
         onPointerCancel={(event) => {
           if (dragRef.current?.id === event.pointerId) dragRef.current = null;
         }}
+        onPointerLeave={() => clearHover()}
       />
       <div className="map-layers" role="group" aria-label="Map layers">
         <span className="map-layers-title">Layers</span>
@@ -434,6 +516,9 @@ export function MapCanvas({
         </label>
       </div>
       {note ? <p className="map-note">{note}</p> : null}
+      {hover && hoverCursor ? (
+        <MapHoverCard hover={hover} left={hoverPlace.left} top={hoverPlace.top} cardRef={hoverCardRef} />
+      ) : null}
       <div className="zoom">
         <button type="button" onClick={() => zoomFromCenter(1.25)}>
           Zoom in

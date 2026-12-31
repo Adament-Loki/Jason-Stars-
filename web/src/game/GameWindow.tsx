@@ -13,6 +13,7 @@ import { PlanetPanel } from "./PlanetPanel";
 import { PlanetSummaryCard } from "./PlanetSummaryCard";
 import { planetInfo } from "./planet-info";
 import type { MapRelation, PlanetDisplay } from "./map-view-mode";
+import { fleetHoverName, fleetShipCount, planetHoverFromInfo, type FleetHover, type PlanetHover } from "./map-hover";
 import "./game-window.css";
 
 export function GameWindow({ id }: { id: string }) {
@@ -456,6 +457,8 @@ function intelFromView(view: PlayerView): MapIntel {
     sensors: view.sensors ?? [],
     knownPlanetIds: view.planets.filter((planet) => planet.owned || planet.intel).map((planet) => planet.id),
     planetDisplay: planetDisplayFromView(view),
+    planetHover: planetHoverFromView(view),
+    fleetHover: fleetHoverFromView(view),
     routes: ownedFleetRoutes(view),
     fleets: view.fleets.map((fleet) => {
       const color = view.players.find((player) => player.num === fleet.owner)?.color;
@@ -471,6 +474,35 @@ function intelFromView(view: PlayerView): MapIntel {
       owned: field.owner === view.me.num,
     })),
   };
+}
+
+function planetHoverFromView(view: PlayerView): Record<string, PlanetHover> {
+  const hover: Record<string, PlanetHover> = {};
+  for (const planet of view.planets) {
+    const info = planetInfo(view, planet.id);
+    if (!info) continue;
+    const card = planetHoverFromInfo(info);
+    if (card) hover[planet.id] = card;
+  }
+  return hover;
+}
+
+function fleetHoverFromView(view: PlayerView): Record<string, FleetHover> {
+  const hover: Record<string, FleetHover> = {};
+  for (const fleet of view.fleets) {
+    const owner = view.players.find((player) => player.num === fleet.owner);
+    hover[fleet.id] = {
+      kind: "fleet",
+      id: fleet.id,
+      name: fleetHoverName(fleet.owned, fleet.owned ? fleet.name : null),
+      ownerName: owner?.name ?? "Unknown",
+      ownerColor: owner?.color ?? null,
+      shipCount: fleet.owned
+        ? fleetShipCount(true, fleet.tokens, null)
+        : fleetShipCount(false, null, fleet.designs),
+    };
+  }
+  return hover;
 }
 
 function planetDisplayFromView(view: PlayerView): Record<string, PlanetDisplay> {
