@@ -182,28 +182,39 @@ export function GameParameters({
       {createError ? <p className="banner" role="alert">{createError}</p> : null}
       <section className="game-review" aria-label="Review">
         <h2>Review</h2>
-        <p>{size ? universeSummary(draft.size, size.x, size.maxPlayers, draft.density) : draft.size}</p>
-        <p>{eventsSummary(draft.randomEvents)}</p>
-        <table>
-          <thead>
-            <tr><th>Seat</th><th>Race</th><th>Player</th><th>Team</th><th>Alliance</th></tr>
-          </thead>
-          <tbody>
-            {seats.map((seat) => (
-              <tr key={seat.num}>
-                <td>{seat.num}</td>
-                <td>{seat.raceMeta.name}</td>
-                <td>{seat.kind === "human" ? "Human" : `AI · ${PERSONA_LABELS[seat.ai?.persona.choice === "custom" ? "balanced" : seat.ai?.persona.choice ?? "balanced"]}`}</td>
-                <td>{seat.team ? `Team ${seat.team}` : "None"}</td>
-                <td>{seat.alliance ? `Alliance ${seat.alliance}` : "None"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {teams.length > 0 ? <ul>{teams.map((line) => <li key={line}>{line}</li>)}</ul> : <p>No teams.</p>}
-        {alliances.length > 0 ? <ul>{alliances.map((line) => <li key={line}>{line}</li>)}</ul> : <p>No starting alliances.</p>}
-        <ul>{victorySummary(victory).map((line) => <li key={line}>{line}</li>)}</ul>
-        {teams.length > 0 ? <p>Team-mates win together.</p> : null}
+        <div className="review-cards">
+          <article className="review-card">
+            <h3>Universe</h3>
+            <p>{size ? universeSummary(draft.size, size.x, size.maxPlayers, draft.density) : draft.size}</p>
+            <p>{eventsSummary(draft.randomEvents)}</p>
+          </article>
+          <article className="review-card">
+            <h3>Victory</h3>
+            <ul>{victorySummary(victory).map((line) => <li key={line}>{line}</li>)}</ul>
+            {teams.length > 0 ? <p>Team-mates win together.</p> : null}
+          </article>
+          <article className="review-card review-card-players">
+            <h3>Players</h3>
+            <table>
+              <thead>
+                <tr><th>Seat</th><th>Race</th><th>Player</th><th>Team</th><th>Alliance</th></tr>
+              </thead>
+              <tbody>
+                {seats.map((seat) => (
+                  <tr key={seat.num}>
+                    <td>{seat.num}</td>
+                    <td>{seat.raceMeta.name}</td>
+                    <td>{seat.kind === "human" ? "Human" : `AI · ${PERSONA_LABELS[seat.ai?.persona.choice === "custom" ? "balanced" : seat.ai?.persona.choice ?? "balanced"]}`}</td>
+                    <td>{seat.team ? `Team ${seat.team}` : "None"}</td>
+                    <td>{seat.alliance ? `Alliance ${seat.alliance}` : "None"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {teams.length > 0 ? <ul>{teams.map((line) => <li key={line}>{line}</li>)}</ul> : <p>No teams.</p>}
+            {alliances.length > 0 ? <ul>{alliances.map((line) => <li key={line}>{line}</li>)}</ul> : <p>No starting alliances.</p>}
+          </article>
+        </div>
       </section>
     </div>
   );
