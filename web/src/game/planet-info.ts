@@ -1,4 +1,5 @@
 import type { Env, Minerals, PlayerView, QueueItem } from "@jason-stars/contracts";
+import { starbaseStatus } from "./production";
 
 export type PlanetStatus = "owned" | "scanned" | "contact" | "unexplored";
 
@@ -155,7 +156,7 @@ function ownerOf(view: PlayerView, owner: number | null, known: boolean): Planet
 function ownedStarbase(view: PlayerView, starbase: { designId: string; damage: number } | null): string | null {
   if (!starbase) return null;
   const design = view.designs.own.find((item) => item.id === starbase.designId);
-  return `${design?.name ?? starbase.designId} · ${starbase.damage}% damage`;
+  return starbaseStatus(design?.name ?? "Starbase", starbase.damage);
 }
 
 function roundSurface(surface: { i: number; b: number; g: number }): Minerals {

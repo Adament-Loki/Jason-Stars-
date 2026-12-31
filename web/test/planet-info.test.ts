@@ -18,7 +18,7 @@ describe("planetInfo", () => {
     assert.equal(info.mines, 10);
     assert.equal(info.factories, 10);
     assert.equal(info.defenses, 4);
-    assert.equal(info.starbase, "Starbase · 0% damage");
+    assert.equal(info.starbase, "Starbase, undamaged");
     assert.deepEqual(info.queue, [{ kind: "mines", quantity: 2 }]);
     assert.deepEqual(info.surface, { ironium: 500, boranium: 400, germanium: 300 });
   });

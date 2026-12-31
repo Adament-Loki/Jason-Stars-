@@ -11,6 +11,7 @@ import { BattlePlanEditor, FleetPanel } from "./FleetPanel";
 import { BattleViewer, DiplomacyPanel, MessagesPanel, ReportsPanel, type ReportsSection } from "./GameReports";
 import { GameSession, type GameHeader, type TurnStatus } from "./GameSession";
 import { PlanetPanel } from "./PlanetPanel";
+import { ProductionDialog } from "./ProductionDialog";
 import { PlanetSummaryCard } from "./PlanetSummaryCard";
 import { planetInfo } from "./planet-info";
 import type { MapRelation, MapViewMode, PlanetDisplay } from "./map-view-mode";
@@ -66,7 +67,7 @@ export function GameWindow({ id }: { id: string }) {
   const [submitOpen, setSubmitOpen] = useState(false);
   const [reportsSection, setReportsSection] = useState<ReportsSection>("all");
   const [messageIndex, setMessageIndex] = useState(-1);
-  const [queueFocus, setQueueFocus] = useState(0);
+  const [productionOpen, setProductionOpen] = useState(false);
   const [messagesOpen, setMessagesOpen] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const mapApi = useRef<MapCanvasHandle | null>(null);
@@ -129,11 +130,8 @@ export function GameWindow({ id }: { id: string }) {
   }, [id]);
 
   useEffect(() => {
-    if (queueFocus === 0 || screen !== "map") return;
-    const heading = document.getElementById("production-queue");
-    heading?.scrollIntoView({ block: "nearest" });
-    heading?.focus();
-  }, [queueFocus, screen, selectedId]);
+    setProductionOpen(false);
+  }, [selectedId]);
 
   async function refresh(session: GameSession) {
     const [nextView, nextStatus, nextMessages, nextScores] = await Promise.all([
@@ -314,11 +312,12 @@ export function GameWindow({ id }: { id: string }) {
   }
 
   hotkeyRef.current = (action) => {
-    if (helpOpen || raceOpen || submitOpen) {
+    if (helpOpen || raceOpen || submitOpen || productionOpen) {
       if (action === "escape") {
         setHelpOpen(false);
         setRaceOpen(false);
         setSubmitOpen(false);
+        setProductionOpen(false);
       }
       return;
     }
@@ -475,7 +474,7 @@ export function GameWindow({ id }: { id: string }) {
     if (action === "production") {
       if (!ownedSelected) return;
       setScreen("map");
-      setQueueFocus((count) => count + 1);
+      setProductionOpen(true);
       return;
     }
     if (action === "center") {
@@ -708,6 +707,7 @@ export function GameWindow({ id }: { id: string }) {
                   planet={ownedSelected}
                   submitted={ordersLocked}
                   onChanged={() => refresh(new GameSession(id))}
+                  onChangeProduction={() => setProductionOpen(true)}
                 />
               </>
             ) : ownedFleet ? (
@@ -734,6 +734,16 @@ export function GameWindow({ id }: { id: string }) {
         </aside>
       </div>
       )}
+      {productionOpen && ownedSelected ? (
+        <ProductionDialog
+          gameId={id}
+          view={view}
+          planet={ownedSelected}
+          submitted={ordersLocked}
+          onChanged={() => refresh(new GameSession(id))}
+          onClose={() => setProductionOpen(false)}
+        />
+      ) : null}
       {helpOpen ? <ShortcutHelp onClose={() => setHelpOpen(false)} /> : null}
       {raceOpen ? <RaceSummary view={view} onClose={() => setRaceOpen(false)} /> : null}
       {findOpen ? (

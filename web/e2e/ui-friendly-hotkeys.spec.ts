@@ -185,7 +185,9 @@ test("game hotkeys open screens, move the map, and ignore typing", async ({ page
 
     await page.getByRole("button", { name: home!.name }).click();
     await page.keyboard.press("q");
-    await expect(page.locator("#production-queue")).toBeFocused();
+    await expect(page.getByRole("dialog", { name: "Production" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Production" })).toHaveCount(0);
 
     await page.keyboard.press("v");
     await expect(canvas).toHaveAttribute("data-map-centered", "1");
