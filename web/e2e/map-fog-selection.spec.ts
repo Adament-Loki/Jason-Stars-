@@ -3,6 +3,13 @@ import { fogContrastInView, wrapDistance } from "./fog-contrast";
 import { withGamesLock } from "./games-lock";
 import { canvasBox, mapViewAttrs, waitForCanvasResize, zoomOutAndWait } from "./map-view";
 
+const HOME_CLICK_INSET_PX = 4;
+const HOME_REVEAL_ATTEMPTS = 16;
+const HOME_PAN_MARGIN_PX = 28;
+const HOME_PAN_STEPS = 8;
+const HOME_PAN_MIN_PX = 8;
+const HOME_HIT_REACH_PX = 10;
+
 type ViewPlanet = {
   id: string;
   name: string;
@@ -114,7 +121,7 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
 
     const homeFleets = view.fleets.filter((fleet) => fleet.owned && (fleet.orbiting === home!.id || (fleet.x === home!.x && fleet.y === home!.y)));
     expect(homeFleets.length).toBeGreaterThan(0);
-    const homePoint = await clickPoint(page, home!);
+    const homePoint = await revealHomeClickPoint(page, home!);
     expect(homePoint).toBeTruthy();
     await page.mouse.click(homePoint!.x, homePoint!.y);
     await expect(page.getByRole("region", { name: "Planet", exact: true })).toBeVisible();
@@ -180,11 +187,131 @@ async function clickPoint(page: Page, place: { x: number; y: number }): Promise<
   const point = await screenPoint(page, place);
   const box = await page.locator("canvas").boundingBox();
   if (!point || !box) return null;
-  const inset = 4;
   return {
-    x: Math.min(box.x + box.width - inset, Math.max(box.x + inset, point.x)),
-    y: Math.min(box.y + box.height - inset, Math.max(box.y + inset, point.y)),
+    x: Math.min(box.x + box.width - HOME_CLICK_INSET_PX, Math.max(box.x + HOME_CLICK_INSET_PX, point.x)),
+    y: Math.min(box.y + box.height - HOME_CLICK_INSET_PX, Math.max(box.y + HOME_CLICK_INSET_PX, point.y)),
   };
+}
+
+/**
+ * Zoom and fog sampling can leave a rim homeworld off the canvas.
+ * Pan it back into a clear click without selecting anything first.
+ */
+async function revealHomeClickPoint(page: Page, home: { x: number; y: number }): Promise<{ x: number; y: number } | null> {
+  for (let attempt = 0; attempt < HOME_REVEAL_ATTEMPTS; attempt += 1) {
+    const point = await clearHomeClickPoint(page, home);
+    if (point) return point;
+    const panned = await panHomeworldIntoClearCanvas(page, home);
+    if (!panned && !(await zoomOutAndWait(page))) break;
+  }
+  return clearHomeClickPoint(page, home);
+}
+
+async function clearHomeClickPoint(page: Page, home: { x: number; y: number }): Promise<{ x: number; y: number } | null> {
+  const raw = await rawScreenPoint(page, home);
+  const box = await page.locator("canvas").boundingBox();
+  if (!raw || !box) return null;
+  if (raw.x < box.x || raw.y < box.y || raw.x > box.x + box.width || raw.y > box.y + box.height) return null;
+  const candidate = await clickPoint(page, home);
+  if (candidate && !(await overBlockingOverlay(page, candidate))) return candidate;
+  const clear = await nearestClearHit(page, raw, box);
+  return clear;
+}
+
+async function nearestClearHit(
+  page: Page,
+  raw: { x: number; y: number },
+  box: { x: number; y: number; width: number; height: number },
+): Promise<{ x: number; y: number } | null> {
+  const offsets = [0, -4, 4, -8, 8, -HOME_HIT_REACH_PX, HOME_HIT_REACH_PX];
+  for (const dy of offsets) {
+    for (const dx of offsets) {
+      if (dx * dx + dy * dy > HOME_HIT_REACH_PX * HOME_HIT_REACH_PX) continue;
+      const point = {
+        x: Math.min(box.x + box.width - HOME_CLICK_INSET_PX, Math.max(box.x + HOME_CLICK_INSET_PX, raw.x + dx)),
+        y: Math.min(box.y + box.height - HOME_CLICK_INSET_PX, Math.max(box.y + HOME_CLICK_INSET_PX, raw.y + dy)),
+      };
+      if (!(await overBlockingOverlay(page, point))) return point;
+    }
+  }
+  return null;
+}
+
+async function panHomeworldIntoClearCanvas(page: Page, home: { x: number; y: number }): Promise<boolean> {
+  const canvas = page.locator("canvas");
+  const box = await canvas.boundingBox();
+  const raw = await rawScreenPoint(page, home);
+  if (!box || !raw) return false;
+  const target = await clearCanvasTarget(page, box);
+  let dx = target.x - raw.x;
+  let dy = target.y - raw.y;
+  const start = {
+    x: clamp(box.x + box.width / 2, box.x + HOME_PAN_MARGIN_PX, box.x + box.width - HOME_PAN_MARGIN_PX),
+    y: clamp(box.y + box.height / 2, box.y + HOME_PAN_MARGIN_PX, box.y + box.height - HOME_PAN_MARGIN_PX),
+  };
+  dx = clamp(dx, box.x + HOME_PAN_MARGIN_PX - start.x, box.x + box.width - HOME_PAN_MARGIN_PX - start.x);
+  dy = clamp(dy, box.y + HOME_PAN_MARGIN_PX - start.y, box.y + box.height - HOME_PAN_MARGIN_PX - start.y);
+  if (Math.hypot(dx, dy) < HOME_PAN_MIN_PX) return false;
+  const before = await mapViewAttrs(page);
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(start.x + dx, start.y + dy, { steps: HOME_PAN_STEPS });
+  await page.mouse.up();
+  try {
+    await expect.poll(async () => {
+      const next = await mapViewAttrs(page);
+      return next.offsetX !== before.offsetX || next.offsetY !== before.offsetY;
+    }).toBeTruthy();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function clearCanvasTarget(
+  page: Page,
+  box: { x: number; y: number; width: number; height: number },
+): Promise<{ x: number; y: number }> {
+  const layers = await page.locator(".map-layers").boundingBox();
+  const zoom = await page.locator(".zoom").boundingBox();
+  let y = box.y + box.height / 2;
+  if (layers) y = Math.min(y, layers.y - HOME_PAN_MARGIN_PX);
+  if (zoom) y = Math.max(y, zoom.y + zoom.height + HOME_PAN_MARGIN_PX);
+  return { x: box.x + box.width / 2, y };
+}
+
+async function overBlockingOverlay(page: Page, point: { x: number; y: number }): Promise<boolean> {
+  for (const selector of [".map-layers", ".zoom"]) {
+    const box = await page.locator(selector).boundingBox();
+    if (!box) continue;
+    if (point.x >= box.x && point.x <= box.x + box.width && point.y >= box.y && point.y <= box.y + box.height) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function rawScreenPoint(page: Page, place: { x: number; y: number }): Promise<{ x: number; y: number } | null> {
+  const canvas = page.locator("canvas");
+  const box = await canvas.boundingBox();
+  if (!box) return null;
+  const scale = Number(await canvas.getAttribute("data-view-scale"));
+  const offsetX = Number(await canvas.getAttribute("data-view-offset-x"));
+  const offsetY = Number(await canvas.getAttribute("data-view-offset-y"));
+  const sizeY = await page.evaluate(() => {
+    const label = document.querySelector("canvas")?.getAttribute("aria-label") ?? "";
+    const match = label.match(/by (\d+) light years/);
+    return match ? Number(match[1]) : 0;
+  });
+  if (!(scale > 0) || sizeY <= 0) return null;
+  return {
+    x: box.x + offsetX + place.x * scale,
+    y: box.y + offsetY + (sizeY - place.y) * scale,
+  };
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
 }
 
 async function screenPoint(page: Page, place: { x: number; y: number }): Promise<{ x: number; y: number } | null> {

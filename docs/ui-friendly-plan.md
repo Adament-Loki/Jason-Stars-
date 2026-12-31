@@ -112,3 +112,5 @@ ASSUMPTION: Cargo and fuel bars use design cargo and fuel capacity from the game
 ASSUMPTION: A route leg estimate is the matching leg from the existing route estimate. The estimate does not include a per-item production breakdown. Wormhole shortcuts are described as "a wormhole is shorter" so the pane does not show an internal wormhole id.
 
 ASSUMPTION: Shift+click still appends a waypoint with no task. The fleet pane task dropdown applies only when Add destination is used.
+
+ASSUMPTION: After fog sampling and the zoom buttons, a rim homeworld can sit off the canvas or under the layers or zoom overlay. The map-fog spec pans that homeworld back onto a clear canvas point before the fleet-cycle clicks. Fog and the first click selecting the planet stay the same.
