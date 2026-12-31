@@ -468,6 +468,54 @@
   gap: 4px;
 }
 
+.game-hotkey-sheet {
+  position: fixed;
+  z-index: 20;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: 70vh;
+  overflow: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.game-hotkey-sheet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.game-hotkey-sheet h2,
+.game-hotkey-sheet p {
+  margin: 0 0 8px;
+}
+
+.game-hotkey-sheet ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.game-hotkey-sheet li {
+  margin: 0 0 4px;
+}
+
+.game-find label {
+  display: grid;
+  gap: 6px;
+}
+
+.game-message-selected {
+  outline: 1px solid var(--accent);
+  background: rgba(142, 182, 255, 0.12);
+}
+
 @media (max-width: 900px) {
   .game-window-body {
     grid-template-columns: 1fr;
