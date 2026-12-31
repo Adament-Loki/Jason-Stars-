@@ -187,7 +187,16 @@ export function MapCanvas({
               centeredRef.current = true;
             }
           } else {
-            const scale = clamp(viewRef.current.scale, fitted.scale, fitted.scale * 48);
+            const maxScale = fitted.scale * 48;
+            // A larger canvas can need a higher scale before clamp can still center a rim homeworld.
+            const scale = clamp(
+              Math.max(
+                viewRef.current.scale,
+                homeCenterScale(canvas.clientWidth, canvas.clientHeight, universe, focusPoint, maxScale),
+              ),
+              fitted.scale,
+              maxScale,
+            );
             viewRef.current.scale = scale;
             viewRef.current.offsetX = canvas.clientWidth / 2 - focusPoint.x * scale;
             viewRef.current.offsetY = canvas.clientHeight / 2 - (universe.size.y - focusPoint.y) * scale;
@@ -506,12 +515,7 @@ function centerOn(
   const maxScale = fitScale * 48;
   // Zoom in far enough that clamp can still put the homeworld on the canvas center.
   // A world on the rim needs the zoom cap; half the canvas cannot fit past the board edge.
-  const minCenter = Math.max(
-    edgeCenterScale(width / 2, focus.x, maxScale),
-    edgeCenterScale(width / 2, universe.size.x - focus.x, maxScale),
-    edgeCenterScale(height / 2, focus.y, maxScale),
-    edgeCenterScale(height / 2, universe.size.y - focus.y, maxScale),
-  );
+  const minCenter = homeCenterScale(width, height, universe, focus, maxScale);
   const scale = clamp(Math.max(desired, minCenter), fitScale, maxScale);
   const view = {
     scale,
@@ -559,6 +563,21 @@ function zoomAt(
   view.offsetY = y - (y - view.offsetY) * ratio;
   view.scale = next;
   clampView(view, width, height, extentX, extentY);
+}
+
+function homeCenterScale(
+  width: number,
+  height: number,
+  universe: Universe,
+  focus: SpacePoint,
+  maxScale: number,
+): number {
+  return Math.max(
+    edgeCenterScale(width / 2, focus.x, maxScale),
+    edgeCenterScale(width / 2, universe.size.x - focus.x, maxScale),
+    edgeCenterScale(height / 2, focus.y, maxScale),
+    edgeCenterScale(height / 2, universe.size.y - focus.y, maxScale),
+  );
 }
 
 function edgeCenterScale(half: number, distance: number, maxScale: number): number {

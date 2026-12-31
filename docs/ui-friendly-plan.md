@@ -1,0 +1,54 @@
+# Friendlier Stars!-familiar UI plan
+
+Feature branch `feature/ui-friendly`, cut from `main` at `4eaf12040dadcbdae457723cc47c8ef552ea0beb` ("Merge" tip surveyed 2026-12-30).
+
+Each step is its own pull request into `feature/ui-friendly`. The final cumulative pull request from that branch into `main` is left unmerged.
+
+## Steps
+
+| Step | Branch | PR | Status |
+| --- | --- | --- | --- |
+| UF0 setup | `cursor/uf-00-setup` | | in progress |
+| UF1 planet summary | `cursor/uf-01-planet-summary` | | pending |
+| UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | | pending |
+| UF3 map views | `cursor/uf-03-map-views` | | pending |
+| UF4 hover card | `cursor/uf-04-hover-card` | | pending |
+| UF5 hotkeys | `cursor/uf-05-hotkeys` | | pending |
+| UF6 layout | `cursor/uf-06-layout` | | pending |
+| UF7 production dialog | `cursor/uf-07-production` | | pending |
+| UF8 fleet pane | `cursor/uf-08-fleet-pane` | | pending |
+| UF9 reports and messages | `cursor/uf-09-reports-messages` | | pending |
+| UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | | pending |
+| UF11 race, launcher, New Game | `cursor/uf-11-race-launcher` | | pending |
+| UF12 designer polish | `cursor/uf-12-designer` | | pending |
+| UF13 docs and full flow | `cursor/uf-13-docs` | | pending |
+
+## Rebase log
+
+None. The feature branch has not been rebased.
+
+## Open questions and defaults
+
+- UF-Q1 Selection for planets you don't own. Default: full Stars!-style summary for scanned planets, read-only; contact-only planets say "Not scanned yet".
+- UF-Q2 Terraformed habitability in parentheses. Default: show current habitability only, because terraforming reach is not in the player view.
+- UF-Q3 Yellow "terraformable" in Planet Value view. Default: green/red by current habitability; add yellow only if it can be computed from data already in the view.
+- UF-Q4 Planet names on the map. Default: names overlay on when zoomed in, off when zoomed out, toggled by 0.
+- UF-Q5 F9 Submit turn. Default: F9 submits after a confirm dialog.
+- UF-Q6 Layout. Default: four-area Stars! layout in UF6 (command left, map centre, summary right, messages under the map).
+- UF-Q7 Production dialog vs inline queue. Default: dialog opened by q, short inline summary kept.
+- UF-Q8 Mouse wheel zoom. Default: leave the wheel disabled; use +/− and the buttons.
+- UF-Q9 Mineral colours. Default: Ironium blue, Boranium green, Germanium yellow.
+
+## Assumptions
+
+ASSUMPTION: Step branches use the names in the prompt (`cursor/uf-NN-<slug>`). The feature branch name stays `feature/ui-friendly` so a push to it runs CI.
+
+ASSUMPTION: UF0 keeps the baseline game-window layout. The only map behaviour change is that a canvas resize raises zoom when needed so a rim homeworld can stay centered. The baseline screenshots are the game window on `main` at `4eaf120`.
+
+ASSUMPTION: `web/e2e/ui-friendly-baseline.spec.ts` creates `/opt/cursor/artifacts` when it is missing, so the same spec can run in CI.
+
+ASSUMPTION: The imported-light fixture is the baseline game. The spec selects the homeworld from the Planets list and one scanned unowned planet by clicking the map.
+
+ASSUMPTION: Lesser-trait notes in UF11 stay in the existing hover pane, per Jason's race-wizard preference. They are not also printed inline on the trait list.
+
+ASSUMPTION: `map-fog-selection` failed on PR #111 because restoring the 1440 px viewport kept the 1280 px zoom, which is too low to center a rim homeworld. Resize now raises that scale when the homeworld is still the focus. If that raise reaches the zoom cap, Zoom in stays at the cap. `map-shift-waypoints` can open a seed whose homeworld has no other planet inside scanner range, so the destination search returns null. The spec creates another game in that case, waits for Zoom out and Fit to redraw, and skips an empty-space click that lands on a planet.
