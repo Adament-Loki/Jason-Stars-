@@ -212,6 +212,93 @@
   color: var(--planet-hab-bad);
 }
 
+.hab-bars,
+.mineral-bars {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.meter-row.hab-bar-row,
+.meter-row.mineral-bar-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.meter-row.hab-bar-row .meter-label,
+.meter-row.mineral-bar-row .meter-label {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.meter-row.hab-bar-row .hab-bar-value,
+.meter-row.mineral-bar-row .mineral-bar-value {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.meter-row.hab-bar-row .meter-track,
+.meter-row.mineral-bar-row .meter-track {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.hab-track {
+  overflow: hidden;
+}
+
+.hab-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.hab-centre {
+  z-index: 1;
+}
+
+.hab-bar-value,
+.mineral-bar-value {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hab-immune,
+.hab-outside-mark {
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+.hab-outside-mark {
+  color: var(--planet-hab-bad);
+}
+
+.hab-marker-outside {
+  background: #3a1c24;
+}
+
+.mineral-scale {
+  justify-self: start;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.mineral-diamond {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: #0c121d;
+  border: 2px solid;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mineral-unknown {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
 .planet-stats {
   display: grid;
   gap: 4px;

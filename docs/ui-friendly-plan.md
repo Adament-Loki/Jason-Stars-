@@ -9,8 +9,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | Step | Branch | PR | Status |
 | --- | --- | --- | --- |
 | UF0 setup | `cursor/uf-00-setup` | #111 | merged |
-| UF1 planet summary | `cursor/uf-01-planet-summary` | | in progress |
-| UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | | pending |
+| UF1 planet summary | `cursor/uf-01-planet-summary` | #112 | merged |
+| UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | #113 | in progress |
 | UF3 map views | `cursor/uf-03-map-views` | | pending |
 | UF4 hover card | `cursor/uf-04-hover-card` | | pending |
 | UF5 hotkeys | `cursor/uf-05-hotkeys` | | pending |
@@ -62,3 +62,7 @@ ASSUMPTION: If the imported-light fixture has no planet named Bumgu, the planet-
 ASSUMPTION: A contact-only planet can sit outside the homeworld-centered view, and a fitted map can put that planet under the map-layers overlay. The planet-summary spec zooms out until the planet is on the canvas and clear of that overlay, then clicks it.
 
 ASSUMPTION: Fog hides planets with no intel, so a map click on an unexplored planet selects the light-year point. The planet-summary spec checks that click shows no environment, minerals, or habitability.
+
+ASSUMPTION: Habitability and mineral graphics sit above the exact-number rows, so the card still shows the same Gravity, Temperature, Radiation, and mineral figures as text.
+
+ASSUMPTION: The mineral scale starts at SURFACE_MAX_KT (1,500 kT) and a click on the scale label cycles 1,500 → 5,000 → 500 → 1,500.

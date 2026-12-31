@@ -1,4 +1,6 @@
 import type { PlayerView } from "@jason-stars/contracts";
+import { HabitabilityBars, raceHabRange } from "./HabitabilityBars";
+import { MineralBars } from "./MineralBars";
 import { habitabilityLabel, planetInfo, type PlanetInfo, type PlanetStatus } from "./planet-info";
 
 const STATUS_LABEL: Record<PlanetStatus, string> = {
@@ -14,6 +16,7 @@ export function PlanetSummaryCard({ view, planetId }: { view: PlayerView; planet
   const hidden = info.status === "contact" || info.status === "unexplored";
   const habText = habitabilityLabel(info.hab, info.immune);
   const habClass = info.immune || (info.hab !== null && info.hab >= 0) ? "planet-hab-good" : "planet-hab-bad";
+  const range = raceHabRange(view.me.raceSpec);
 
   return (
     <section className="planet-summary-card" aria-label="Planet summary">
@@ -37,6 +40,8 @@ export function PlanetSummaryCard({ view, planetId }: { view: PlayerView; planet
       ) : (
         <>
           <p className={`planet-hab ${info.hab === null && !info.immune ? "" : habClass}`}>{habText}</p>
+          {info.env && range ? <HabitabilityBars env={info.env} range={range} /> : null}
+          <MineralBars surface={info.surface} conc={info.conc} />
           <dl className="planet-stats">
             <div><dt>Habitability</dt><dd>{info.hab === null ? "—" : `${info.hab}%`}</dd></div>
             {info.env ? (
@@ -46,15 +51,6 @@ export function PlanetSummaryCard({ view, planetId }: { view: PlayerView; planet
                 <div><dt>Radiation</dt><dd>{info.env.rad}</dd></div>
               </>
             ) : null}
-            {info.surface && info.conc ? (
-              <>
-                <div><dt>Ironium</dt><dd>{info.surface.ironium} kT · {info.conc.ironium}%</dd></div>
-                <div><dt>Boranium</dt><dd>{info.surface.boranium} kT · {info.conc.boranium}%</dd></div>
-                <div><dt>Germanium</dt><dd>{info.surface.germanium} kT · {info.conc.germanium}%</dd></div>
-              </>
-            ) : (
-              <div><dt>Minerals</dt><dd>Unknown</dd></div>
-            )}
             <div>
               <dt>Population</dt>
               <dd>{populationLabel(info)}</dd>
