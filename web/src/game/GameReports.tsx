@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { GameEvent, PlayerView } from "@jason-stars/contracts";
 import type { BattleRecord } from "@jason-stars/contracts";
+import { raceSigilIndex, sigilId } from "@jason-stars/engine/race";
 import { BattleScreen } from "../battle/BattleScreen";
 import { GameSession } from "./GameSession";
 import { MESSAGE_ICON, messageCategory, messageText } from "./message-text";
@@ -41,37 +42,70 @@ export function DiplomacyPanel(props: {
   return (
     <section className="game-reports" aria-label="Diplomacy">
       <h2>Diplomacy</h2>
+      <p className="game-screen-hint">F7 opens this screen. Team relations stay locked.</p>
       {message ? <p className="planet-error" role="alert">{message}</p> : null}
-      <table className="game-relations">
-        <thead><tr><th>Player</th><th>Relation</th></tr></thead>
-        <tbody>
-          {props.view.players.filter((player) => player.num !== props.view.me.num).map((player) => {
-            const relation = props.view.me.relations[String(player.num)] ?? "neutral";
-            const teamLocked = locked.has(player.num);
-            return (
-              <tr key={player.num}>
-                <td>{player.name}</td>
-                <td>
-                  {teamLocked ? <span>{relation} · team locked</span> : (
-                    <select
-                      aria-label={`Relation with ${player.name}`}
-                      value={relation}
+      <ul className="diplomacy-list">
+        {props.view.players.filter((player) => player.num !== props.view.me.num).map((player) => {
+          const relation = props.view.me.relations[String(player.num)] ?? "neutral";
+          const teamLocked = locked.has(player.num);
+          const sigil = playerSigil(props.view, player.num);
+          return (
+            <li key={player.num} className="diplomacy-row">
+              <span className="diplomacy-mark" style={{ borderColor: player.color }} aria-hidden="true">
+                {sigil == null ? <span className="diplomacy-swatch" style={{ background: player.color }} /> : (
+                  <img src={`/images/races/sigils/32/${sigilId(sigil)}.png`} alt="" width={32} height={32} />
+                )}
+              </span>
+              <span className="diplomacy-name">
+                <span style={{ color: player.color }}>{player.name}</span>
+                <span className="diplomacy-race">{player.raceName}</span>
+              </span>
+              {teamLocked ? (
+                <span className={`relation-chip relation-chip-${relation} relation-chip-locked`}>
+                  {relationLabel(relation)} · Locked
+                </span>
+              ) : (
+                <span className="relation-chips" role="group" aria-label={`Relation with ${player.name}`}>
+                  {RELATIONS.map((choice) => (
+                    <button
+                      key={choice}
+                      type="button"
+                      className={`relation-chip relation-chip-${choice}`}
+                      aria-pressed={relation === choice}
                       disabled={props.submitted}
-                      onChange={(event) => void setRelation(player.num, event.target.value as "friend" | "neutral" | "enemy")}
+                      onClick={() => void setRelation(player.num, choice)}
                     >
-                      <option value="friend">Friend</option>
-                      <option value="neutral">Neutral</option>
-                      <option value="enemy">Enemy</option>
-                    </select>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                      {relationLabel(choice)}
+                    </button>
+                  ))}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
+}
+
+const RELATIONS = ["friend", "neutral", "enemy"] as const;
+
+function relationLabel(relation: "friend" | "neutral" | "enemy"): string {
+  if (relation === "friend") return "Friend";
+  if (relation === "enemy") return "Enemy";
+  return "Neutral";
+}
+
+function playerSigil(view: PlayerView, playerNum: number): number | null {
+  const raw = view.derived?.playerSigils;
+  if (raw && typeof raw === "object") {
+    const value = (raw as Record<string, unknown>)[String(playerNum)];
+    if (typeof value === "number") return value;
+  }
+  if (playerNum !== view.me.num) return null;
+  const portrait = typeof view.me.race.portrait === "number" ? view.me.race.portrait : 0;
+  const sigil = view.me.race.sigil === null || typeof view.me.race.sigil === "number" ? view.me.race.sigil : null;
+  return raceSigilIndex(sigil, portrait);
 }
 
 export type ReportsSection = "all" | "planets" | "fleets" | "battles" | "scores";

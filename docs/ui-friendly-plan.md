@@ -17,8 +17,9 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF6 layout | `cursor/uf-06-layout` | #118 | merged |
 | UF7 production dialog | `cursor/uf-07-production` | #119 | merged |
 | UF8 fleet pane | `cursor/uf-08-fleet-pane` | #120 | merged |
-| UF9 reports and messages | `cursor/uf-09-reports-messages` | #121 | in progress |
-| UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | | pending |
+| UF9 reports and messages | `cursor/uf-09-reports-messages` | #121 | merged |
+| Fog contact click | `cursor/fog-contact-click-b94dc7a-1054` | #122 | merged |
+| UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | | in progress |
 | UF11 race, launcher, New Game | `cursor/uf-11-race-launcher` | | pending |
 | UF12 designer polish | `cursor/uf-12-designer` | | pending |
 | UF13 docs and full flow | `cursor/uf-13-docs` | | pending |
@@ -120,3 +121,9 @@ ASSUMPTION: Planet reports list owned planets and planets with intel. Unexplored
 ASSUMPTION: A message that already carries a friendly sentence keeps that sentence. Other event types are turned into a sentence from names already in the player view. Internal ids stay out of the message list.
 
 ASSUMPTION: The hotkeys spec waits until the new leg shows its route estimate before changing warp. The estimate can arrive after the leg first appears, and that text change is not a warp change.
+
+ASSUMPTION: Battle plan editing covers the primary target, secondary target, attack-who, name, and tactic already stored on the plan. Extra target selectors stay when the secondary target is not None. Built-in plans stay read-only. Copy keeps the new plan in the editor until Save plan, which stores the edited copy with createBattlePlan. A custom plan that already exists on the committed player saves with updateBattlePlan. Order validation still checks each op against the committed player, so a plan created earlier in the same draft cannot be updated or deleted until the turn is submitted.
+
+ASSUMPTION: Other players' sigils are not on the player list, so the live view adds them as the read-only derived field playerSigils. Diplomacy shows that sigil and the player colour. A team relation stays locked.
+
+ASSUMPTION: Research keeps the per-field allocation rows as the only editable controls. The chips above them are a read-only overview of the same percents.
