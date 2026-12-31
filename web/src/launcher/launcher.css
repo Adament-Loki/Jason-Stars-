@@ -63,7 +63,7 @@
 }
 
 .launcher-dialog {
-  width: min(42rem, calc(100% - 32px));
+  width: min(48rem, calc(100% - 32px));
   color: var(--ink);
   background: var(--panel);
   border: 1px solid var(--line);
@@ -89,6 +89,12 @@
   align-items: center;
   padding: 8px 0;
   border-top: 1px solid var(--line);
+}
+
+.launcher-list-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .launcher-dialog-actions {

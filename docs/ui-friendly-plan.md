@@ -19,8 +19,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF8 fleet pane | `cursor/uf-08-fleet-pane` | #120 | merged |
 | UF9 reports and messages | `cursor/uf-09-reports-messages` | #121 | merged |
 | Fog contact click | `cursor/fog-contact-click-b94dc7a-1054` | #122 | merged |
-| UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | | in progress |
-| UF11 race, launcher, New Game | `cursor/uf-11-race-launcher` | | pending |
+| UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | #123 | merged |
+| UF11 race, launcher, New Game | `cursor/uf-11-race-launcher` | | in progress |
 | UF12 designer polish | `cursor/uf-12-designer` | | pending |
 | UF13 docs and full flow | `cursor/uf-13-docs` | | pending |
 
@@ -127,3 +127,9 @@ ASSUMPTION: Battle plan editing covers the primary target, secondary target, att
 ASSUMPTION: Other players' sigils are not on the player list, so the live view adds them as the read-only derived field playerSigils. Diplomacy shows that sigil and the player colour. A team relation stays locked.
 
 ASSUMPTION: Research keeps the per-field allocation rows as the only editable controls. The chips above them are a read-only overview of the same percents.
+
+ASSUMPTION: Lesser-trait notes stay in the existing hover pane. The pane stays visible and asks for a hover or focus when no trait is selected. Trait notes are not printed on the trait list.
+
+ASSUMPTION: Economy steppers show the point change from the existing economyPoints and steppedPoints formulas. The displayed cost is the change in that field's current point term. Race points and validation are unchanged.
+
+ASSUMPTION: Open lists each saved game's year and a status label: Setup, In progress, or Finished. The Open dialog is a little wider so that row can stay on one line. New Game keeps the current steps and adds a key hint. Escape returns to the launcher unless a dialog is open. The Review section is compact cards: Universe and Victory side by side, then Players across the row so the seat table stays readable. The same summary text stays.

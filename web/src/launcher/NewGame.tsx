@@ -67,6 +67,16 @@ export function NewGame({ step }: { step: "editor" | "events" | "players" | "par
     saveDraft(draft);
   }, [draft]);
 
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (document.querySelector("dialog[open]")) return;
+      navigate("/");
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const cap = sizes.find((size) => size.name === draft.size)?.maxPlayers ?? draft.players;
   const problems = draftProblems(draft, cap);
   const nextPath = step === "editor" ? "/new/events" : step === "events" ? "/new/players" : step === "players" ? "/new/parameters" : null;
@@ -155,6 +165,7 @@ export function NewGame({ step }: { step: "editor" | "events" | "players" | "par
             <li key={item.step} aria-current={item.step === step ? "step" : undefined}>{item.label}</li>
           ))}
         </ol>
+        <p className="new-game-hint">Escape cancels. Back and Next move between steps. Create game starts the match.</p>
       </header>
       {step === "editor" ? <GameEditor draft={draft} sizes={sizes} onChange={patch} /> : null}
       {step === "events" ? <RandomEventsStep draft={draft} onChange={patch} /> : null}
