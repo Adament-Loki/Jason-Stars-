@@ -67,7 +67,7 @@ ASSUMPTION: Habitability and mineral graphics sit above the exact-number rows, s
 
 ASSUMPTION: The mineral scale starts at SURFACE_MAX_KT (1,500 kT) and a click on the scale label cycles 1,500 → 5,000 → 500 → 1,500.
 
-ASSUMPTION: A scanner contact can sit under the map-layers overlay, or a new game can open with no contact in sensor range. The fog-routes spec creates another game when no contact is in range, zooms out until the contact is on the canvas and clear of that overlay, then clicks it.
+ASSUMPTION: A scanner contact can sit under the map-layers panel or the zoom buttons, or a new game can open with no contact in sensor range. The fog-routes spec creates another game when no contact is in range, zooms out and pans until the contact is on the canvas and the click lands on the canvas, then checks that Selection shows that planet. Fog sampling still requires the scanned area to be brighter than the fog, and it counts a zoom step only when the map scale actually changes. If a rim homeworld is already at the zoom cap when the marker-size check runs, the spec zooms out once so Zoom in can still grow the markers.
 
 ASSUMPTION: Planet Value uses green and red from current habitability only. The player view does not carry a ready terraforming reach, so yellow terraformable worlds are not drawn.
 
