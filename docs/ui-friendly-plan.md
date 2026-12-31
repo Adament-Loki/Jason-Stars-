@@ -11,7 +11,7 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF0 setup | `cursor/uf-00-setup` | #111 | merged |
 | UF1 planet summary | `cursor/uf-01-planet-summary` | #112 | merged |
 | UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | #113 | merged |
-| UF3 map views | `cursor/uf-03-map-views` | | in progress |
+| UF3 map views | `cursor/uf-03-map-views` | #115 | open |
 | UF4 hover card | `cursor/uf-04-hover-card` | | pending |
 | UF5 hotkeys | `cursor/uf-05-hotkeys` | | pending |
 | UF6 layout | `cursor/uf-06-layout` | | pending |
