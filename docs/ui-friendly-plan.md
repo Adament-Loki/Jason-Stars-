@@ -11,8 +11,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF0 setup | `cursor/uf-00-setup` | #111 | merged |
 | UF1 planet summary | `cursor/uf-01-planet-summary` | #112 | merged |
 | UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | #113 | merged |
-| UF3 map views | `cursor/uf-03-map-views` | #115 | open |
-| UF4 hover card | `cursor/uf-04-hover-card` | | pending |
+| UF3 map views | `cursor/uf-03-map-views` | #115 | merged |
+| UF4 hover card | `cursor/uf-04-hover-card` | #116 | open |
 | UF5 hotkeys | `cursor/uf-05-hotkeys` | | pending |
 | UF6 layout | `cursor/uf-06-layout` | | pending |
 | UF7 production dialog | `cursor/uf-07-production` | | pending |
@@ -74,3 +74,7 @@ ASSUMPTION: Planet Value uses green and red from current habitability only. The 
 ASSUMPTION: Planet names turn on when zoom is at least NAME_ZOOM_ON_FACTOR (1.35) times the fit scale, and turn off when zoomed out below that. Overlapping names are skipped.
 
 ASSUMPTION: The map view control and its legend sit above the map, so they stay clear of the zoom buttons and the layers panel. In the mineral views, planet names start to the right of the three bars.
+
+ASSUMPTION: A planet hover wins over a fleet hover when both sit under the pointer, because starting fleets orbit the planet. The fleet card is shown when the pointer is on a fleet that is not on a known planet.
+
+ASSUMPTION: An enemy fleet hover says "Seen fleet" because the player view does not carry that fleet's name. Ship count is the sum of the design counts already in the view.

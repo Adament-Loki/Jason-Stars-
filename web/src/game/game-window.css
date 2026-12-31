@@ -198,6 +198,62 @@
   font-size: 12px;
 }
 
+.map-hover-card {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  padding: 8px 10px;
+  border: 1px solid rgba(186, 204, 230, 0.35);
+  background: rgba(7, 11, 20, 0.94);
+  color: #d7e4ff;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.map-hover-card p {
+  margin: 4px 0 0;
+}
+
+.map-hover-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.map-hover-owner,
+.map-hover-age {
+  color: var(--muted);
+}
+
+.map-hover-hab {
+  font-weight: 650;
+}
+
+.map-hover-minerals {
+  display: grid;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.map-hover-mineral {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 6px;
+  align-items: center;
+}
+
+.map-hover-track {
+  display: block;
+  height: 6px;
+  background: #1a2436;
+}
+
+.map-hover-fill {
+  display: block;
+  height: 100%;
+}
+
 .planet-summary-card {
   margin: 0 0 12px;
 }
