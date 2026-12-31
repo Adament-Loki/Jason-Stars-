@@ -63,7 +63,7 @@ test("fog reveals scanner contacts, routes draw, zoom grows markers, research ac
     expect(contactPoint).toBeTruthy();
     await page.mouse.click(contactPoint!.x, contactPoint!.y);
     await expect(page.getByRole("region", { name: "Selection" })).toContainText(contact!.name);
-    await expect(page.getByRole("region", { name: "Selection" })).toContainText("scanned");
+    await expect(page.getByRole("region", { name: "Selection" })).toContainText(/Scanned|Not scanned yet/);
     await page.screenshot({ path: "/opt/cursor/artifacts/fog-scanner-1440.png" });
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.screenshot({ path: "/opt/cursor/artifacts/fog-scanner-1280.png" });

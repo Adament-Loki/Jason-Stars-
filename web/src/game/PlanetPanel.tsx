@@ -32,8 +32,6 @@ export function PlanetPanel(props: {
 }) {
   const { planet, view } = props;
   const derived = readDerived(view);
-  const stats = derived.planets[planet.id];
-  const hab = derived.habForMe[planet.id];
   const [kind, setKind] = useState<QueueItem["kind"]>("mines");
   const [quantity, setQuantity] = useState(1);
   const [designId, setDesignId] = useState(view.designs.own.find((design) => design.kind === "ship")?.id ?? "");
@@ -89,22 +87,7 @@ export function PlanetPanel(props: {
 
   return (
     <section className="planet-panel" aria-label="Planet">
-      <h2>{planet.name}</h2>
-      <dl className="planet-stats">
-        <div><dt>Hab</dt><dd>{hab === undefined ? "—" : `${hab}%`}</dd></div>
-        <div><dt>Gravity</dt><dd>{planet.env.grav}</dd></div>
-        <div><dt>Temperature</dt><dd>{planet.env.temp}</dd></div>
-        <div><dt>Radiation</dt><dd>{planet.env.rad}</dd></div>
-        <div><dt>Ironium</dt><dd>{planet.surface.ironium} kT · {planet.conc.ironium}%</dd></div>
-        <div><dt>Boranium</dt><dd>{planet.surface.boranium} kT · {planet.conc.boranium}%</dd></div>
-        <div><dt>Germanium</dt><dd>{planet.surface.germanium} kT · {planet.conc.germanium}%</dd></div>
-        <div><dt>Population</dt><dd>{planet.population.toLocaleString()}{stats ? ` / ${stats.maxPop.toLocaleString()}` : ""}</dd></div>
-        <div><dt>Resources</dt><dd>{stats ? stats.resources : "—"}</dd></div>
-        <div><dt>Mines</dt><dd>{planet.mines}</dd></div>
-        <div><dt>Factories</dt><dd>{planet.factories}</dd></div>
-        <div><dt>Defenses</dt><dd>{planet.defenses}</dd></div>
-        <div><dt>Starbase</dt><dd>{starbaseLabel(planet, designs)}</dd></div>
-      </dl>
+      <h2>{planet.name} orders</h2>
       <p className="planet-eta">Queue ETA: {eta || "—"}</p>
       {message ? <p className="planet-error" role="alert">{message}</p> : null}
       <label className="planet-check">
@@ -199,15 +182,9 @@ export function PlanetPanel(props: {
   );
 }
 
-function readDerived(view: PlayerView): {
-  habForMe: Record<string, number>;
-  planets: Record<string, { resources: number; maxPop: number }>;
-  templates: ProductionTemplate[];
-} {
+function readDerived(view: PlayerView): { templates: ProductionTemplate[] } {
   const derived = view.derived ?? {};
   return {
-    habForMe: isRecord(derived.habForMe) ? derived.habForMe as Record<string, number> : {},
-    planets: isRecord(derived.planets) ? derived.planets as Record<string, { resources: number; maxPop: number }> : {},
     templates: Array.isArray(derived.productionTemplates) ? derived.productionTemplates as ProductionTemplate[] : [],
   };
 }
@@ -252,12 +229,6 @@ function queueLabel(item: QueueItem, designs: ShipDesign[]): string {
   }
   if (item.kind === "packet") return `packet ${item.mix} × ${item.quantity}`;
   return `${item.kind} × ${item.quantity}`;
-}
-
-function starbaseLabel(planet: OwnedPlanet, designs: ShipDesign[]): string {
-  if (!planet.starbase) return "None";
-  const design = designs.find((row) => row.id === planet.starbase?.designId);
-  return `${design?.name ?? planet.starbase.designId} · ${planet.starbase.damage}% damage`;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

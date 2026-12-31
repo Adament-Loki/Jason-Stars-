@@ -8,8 +8,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 
 | Step | Branch | PR | Status |
 | --- | --- | --- | --- |
-| UF0 setup | `cursor/uf-00-setup` | | in progress |
-| UF1 planet summary | `cursor/uf-01-planet-summary` | | pending |
+| UF0 setup | `cursor/uf-00-setup` | #111 | merged |
+| UF1 planet summary | `cursor/uf-01-planet-summary` | | in progress |
 | UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | | pending |
 | UF3 map views | `cursor/uf-03-map-views` | | pending |
 | UF4 hover card | `cursor/uf-04-hover-card` | | pending |
@@ -52,3 +52,13 @@ ASSUMPTION: The imported-light fixture is the baseline game. The spec selects th
 ASSUMPTION: Lesser-trait notes in UF11 stay in the existing hover pane, per Jason's race-wizard preference. They are not also printed inline on the trait list.
 
 ASSUMPTION: `map-fog-selection` failed on PR #111 because restoring the 1440 px viewport kept the 1280 px zoom, which is too low to center a rim homeworld. Resize now raises that scale when the homeworld is still the focus. If that raise reaches the zoom cap, Zoom in stays at the cap. `map-shift-waypoints` can open a seed whose homeworld has no other planet inside scanner range, so the destination search returns null. The spec creates another game in that case, waits for Zoom out and Fit to redraw, and skips an empty-space click that lands on a planet.
+
+ASSUMPTION: The planet summary shows the word Immune only when the race is immune on gravity, temperature, and radiation. A race immune on one or two axes still shows the habitability percent from `derived.habForMe`.
+
+ASSUMPTION: Intel surface minerals are stored as kilotons in `{i,b,g}` even though the type is named MineralsPct. The summary rounds those values to whole kT.
+
+ASSUMPTION: If the imported-light fixture has no planet named Bumgu, the planet-summary spec uses the first scanned unowned planet and still checks habitability, owner, environment, and minerals.
+
+ASSUMPTION: A contact-only planet can sit outside the homeworld-centered view, and a fitted map can put that planet under the map-layers overlay. The planet-summary spec zooms out until the planet is on the canvas and clear of that overlay, then clicks it.
+
+ASSUMPTION: Fog hides planets with no intel, so a map click on an unexplored planet selects the light-year point. The planet-summary spec checks that click shows no environment, minerals, or habitability.

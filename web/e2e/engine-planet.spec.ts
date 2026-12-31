@@ -28,10 +28,11 @@ test("planet queue, research, and designer bind to the game draft", async ({ pag
     await expect(page.getByRole("heading", { name: "Engine planet" })).toBeVisible();
     await page.getByRole("region", { name: "Planets" }).getByRole("button", { name: home!.name }).click();
     const planet = page.getByRole("region", { name: "Planet", exact: true });
+    const summary = page.getByRole("region", { name: "Planet summary" });
     await expect(planet).toBeVisible();
-    await expect(planet.getByText("Hab", { exact: true })).toBeVisible();
-    await expect(planet.getByText("Population", { exact: true })).toBeVisible();
-    await expect(planet.getByRole("term").filter({ hasText: "Starbase" })).toBeVisible();
+    await expect(summary.getByText("Habitability", { exact: true })).toBeVisible();
+    await expect(summary.getByText("Population", { exact: true })).toBeVisible();
+    await expect(summary.getByRole("term").filter({ hasText: "Starbase" })).toBeVisible();
     await page.getByRole("button", { name: "Add to queue" }).click();
     await expect(page.getByText("mines × 1")).toBeVisible();
     await expect(page.getByText(/Queue ETA:/)).toBeVisible();

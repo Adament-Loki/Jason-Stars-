@@ -42,8 +42,9 @@ test("baseline screenshots of the homeworld and one scanned unowned planet", asy
     expect(scanned).toBeTruthy();
 
     await page.getByRole("region", { name: "Planets" }).getByRole("button", { name: home!.name }).click();
+    await expect(page.getByRole("region", { name: "Planet summary" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Planet summary" })).toContainText(home!.name);
     await expect(page.getByRole("region", { name: "Planet", exact: true })).toBeVisible();
-    await expect(page.getByRole("region", { name: "Planet", exact: true })).toContainText(home!.name);
     await page.screenshot({ path: `${ARTIFACTS}/ui-friendly-baseline-homeworld-1440.png`, fullPage: true });
     await page.setViewportSize({ width: 1024, height: 768 });
     await page.screenshot({ path: `${ARTIFACTS}/ui-friendly-baseline-homeworld-1024.png`, fullPage: true });

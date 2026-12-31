@@ -10,6 +10,7 @@ import { BattlePlanEditor, FleetPanel } from "./FleetPanel";
 import { BattleViewer, DiplomacyPanel, MessagesPanel, ReportsPanel } from "./GameReports";
 import { GameSession, type GameHeader, type TurnStatus } from "./GameSession";
 import { PlanetPanel } from "./PlanetPanel";
+import { PlanetSummaryCard } from "./PlanetSummaryCard";
 import "./game-window.css";
 
 export function GameWindow({ id }: { id: string }) {
@@ -354,13 +355,16 @@ export function GameWindow({ id }: { id: string }) {
           <section aria-label="Selection">
             <h2>Selection</h2>
             {ownedSelected ? (
-              <PlanetPanel
-                gameId={id}
-                view={view}
-                planet={ownedSelected}
-                submitted={ordersLocked}
-                onChanged={() => refresh(new GameSession(id))}
-              />
+              <>
+                <PlanetSummaryCard view={view} planetId={ownedSelected.id} />
+                <PlanetPanel
+                  gameId={id}
+                  view={view}
+                  planet={ownedSelected}
+                  submitted={ordersLocked}
+                  onChanged={() => refresh(new GameSession(id))}
+                />
+              </>
             ) : ownedFleet ? (
               <FleetPanel
                 gameId={id}
@@ -373,7 +377,7 @@ export function GameWindow({ id }: { id: string }) {
                 onChanged={() => refresh(new GameSession(id))}
               />
             ) : selected && !selected.owned ? (
-              <p>{selected.name}{selected.intel ? " · scanned" : " · unexplored"}</p>
+              <PlanetSummaryCard view={view} planetId={selected.id} />
             ) : selectedFleet ? (
               <p>Seen fleet</p>
             ) : selectedPoint ? (
