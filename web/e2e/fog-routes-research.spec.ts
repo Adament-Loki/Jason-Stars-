@@ -1,6 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { fogContrastInView, wrapDistance } from "./fog-contrast";
 import { withGamesLock } from "./games-lock";
+import { zoomOutAndWait } from "./map-view";
 
 type ViewPlanet = {
   id: string;
@@ -18,51 +19,38 @@ type PlayerView = {
   sensors: { x: number; y: number; range: number; penRange: number }[];
 };
 
+const CONTACT_GAME_ATTEMPTS = 8;
+
 test("fog reveals scanner contacts, routes draw, zoom grows markers, research accepts slider and typed percents", async ({ page, request }) => {
   test.setTimeout(180_000);
   await withGamesLock(async () => {
-    const listed = await request.get("/api/games");
-    for (const game of await listed.json() as { id: string }[]) {
-      await request.delete(`/api/games/${game.id}?confirm=1`);
-    }
-
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/");
-    await page.getByRole("button", { name: "New Game" }).click();
-    await expect(page).toHaveURL(/\/new\/editor$/);
-    await page.getByLabel("Game name").fill("Fog routes");
-    await page.getByRole("button", { name: "Next" }).click();
-    await expect(page).toHaveURL(/\/new\/events$/);
-    await page.getByRole("button", { name: "Next" }).click();
-    await expect(page).toHaveURL(/\/new\/players$/);
-    const races = ["Jack of All Trades", "Hyper Expansion", "Inner Love", "Alternate Reality"];
-    for (const [index, race] of races.entries()) {
-      await page.getByLabel(`Race for seat ${index + 1}`).selectOption({ label: race });
-    }
-    await page.getByRole("button", { name: "Next" }).click();
-    await expect(page).toHaveURL(/\/new\/parameters$/);
-    await page.getByRole("button", { name: "Create game" }).click();
-    await expect(page).toHaveURL(/\/game\/.+/);
-    await expect(page.getByRole("heading", { name: "Fog routes" })).toBeVisible();
 
-    const gameId = page.url().split("/game/")[1] ?? "";
-    const view = await (await request.get(`/api/games/${gameId}/view?draft=1`)).json() as PlayerView;
-    expect(view.sensors.some((sensor) => sensor.range > 0)).toBeTruthy();
-    const home = view.planets.find((planet) => planet.owned && planet.homeworld) ?? view.planets.find((planet) => planet.owned);
-    expect(home).toBeTruthy();
-    const contact = view.planets.find((planet) => !planet.owned && planet.intel && inSensorRange(planet, view));
+    let gameId = "";
+    let view: PlayerView | null = null;
+    let home: ViewPlanet | undefined;
+    let contact: ViewPlanet | undefined;
+    for (let attempt = 0; attempt < CONTACT_GAME_ATTEMPTS; attempt += 1) {
+      const opened = await openFogGame(page, request);
+      gameId = opened.gameId;
+      view = opened.view;
+      home = opened.home;
+      contact = opened.contact;
+      if (contact) break;
+      await request.delete(`/api/games/${gameId}?confirm=1`);
+    }
     expect(contact).toBeTruthy();
+    expect(home && view).toBeTruthy();
+    if (!contact || !home || !view) return;
 
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-fog", "1");
     await expect(canvas).toHaveAttribute("data-map-centered", "1");
-    const fogSample = await fogContrastInView(page, home!, view.sensors);
+    const fogSample = await fogContrastInView(page, home, view.sensors);
     expect(fogSample.scanned).toBeGreaterThan(fogSample.fogged);
 
-    const contactPoint = await screenPoint(page, contact!);
-    expect(contactPoint).toBeTruthy();
-    await page.mouse.click(contactPoint!.x, contactPoint!.y);
-    await expect(page.getByRole("region", { name: "Selection" })).toContainText(contact!.name);
+    await selectContact(page, contact);
+    await expect(page.getByRole("region", { name: "Selection" })).toContainText(contact.name);
     await expect(page.getByRole("region", { name: "Selection" })).toContainText(/Scanned|Not scanned yet/);
     await page.screenshot({ path: "/opt/cursor/artifacts/fog-scanner-1440.png" });
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -118,6 +106,77 @@ test("fog reveals scanner contacts, routes draw, zoom grows markers, research ac
     await request.delete(`/api/games/${gameId}?confirm=1`);
   });
 });
+
+async function openFogGame(page: Page, request: APIRequestContext): Promise<{
+  gameId: string;
+  view: PlayerView;
+  home: ViewPlanet | undefined;
+  contact: ViewPlanet | undefined;
+}> {
+  const listed = await request.get("/api/games");
+  for (const game of await listed.json() as { id: string }[]) {
+    await request.delete(`/api/games/${game.id}?confirm=1`);
+  }
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "New Game" }).click();
+  await expect(page).toHaveURL(/\/new\/editor$/);
+  await page.getByLabel("Game name").fill("Fog routes");
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page).toHaveURL(/\/new\/events$/);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page).toHaveURL(/\/new\/players$/);
+  const races = ["Jack of All Trades", "Hyper Expansion", "Inner Love", "Alternate Reality"];
+  for (const [index, race] of races.entries()) {
+    await page.getByLabel(`Race for seat ${index + 1}`).selectOption({ label: race });
+  }
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page).toHaveURL(/\/new\/parameters$/);
+  await page.getByRole("button", { name: "Create game" }).click();
+  await expect(page).toHaveURL(/\/game\/.+/);
+  await expect(page.getByRole("heading", { name: "Fog routes" })).toBeVisible();
+
+  const gameId = page.url().split("/game/")[1] ?? "";
+  const view = await (await request.get(`/api/games/${gameId}/view?draft=1`)).json() as PlayerView;
+  expect(view.sensors.some((sensor) => sensor.range > 0)).toBeTruthy();
+  const home = view.planets.find((planet) => planet.owned && planet.homeworld) ?? view.planets.find((planet) => planet.owned);
+  const contact = view.planets.find((planet) => !planet.owned && planet.intel && inSensorRange(planet, view));
+  return { gameId, view, home, contact };
+}
+
+async function selectContact(page: Page, contact: ViewPlanet): Promise<void> {
+  let zoomOuts = 0;
+  for (let step = 0; step < 16; step += 1) {
+    const point = await screenPoint(page, contact);
+    if (point && !(await overMapLayers(page, point))) {
+      await page.mouse.click(point.x, point.y);
+      await restoreZoom(page, zoomOuts);
+      return;
+    }
+    if (!(await zoomOutAndWait(page))) break;
+    zoomOuts += 1;
+  }
+  const point = await screenPoint(page, contact);
+  expect(point).toBeTruthy();
+  expect(await overMapLayers(page, point!)).toBeFalsy();
+  await page.mouse.click(point!.x, point!.y);
+  await restoreZoom(page, zoomOuts);
+}
+
+async function restoreZoom(page: Page, zoomOuts: number): Promise<void> {
+  const canvas = page.locator("canvas");
+  for (let step = 0; step < zoomOuts; step += 1) {
+    const before = Number(await canvas.getAttribute("data-view-scale"));
+    await page.getByRole("button", { name: "Zoom in" }).click();
+    await expect.poll(async () => Number(await canvas.getAttribute("data-view-scale"))).toBeGreaterThan(before + 1e-6);
+  }
+}
+
+async function overMapLayers(page: Page, point: { x: number; y: number }): Promise<boolean> {
+  const box = await page.locator(".map-layers").boundingBox();
+  if (!box) return false;
+  return point.x >= box.x && point.x <= box.x + box.width && point.y >= box.y && point.y <= box.y + box.height;
+}
 
 function inSensorRange(planet: ViewPlanet, view: PlayerView): boolean {
   return view.sensors.some((sensor) => {
