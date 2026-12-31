@@ -306,6 +306,14 @@ select:focus-visible {
   position: relative;
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 .map-layers {
@@ -442,6 +450,11 @@ canvas:active {
   }
 
   .map-stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-canvas-wrap {
     display: flex;
     flex-direction: column;
   }

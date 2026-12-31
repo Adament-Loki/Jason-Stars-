@@ -10,8 +10,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | --- | --- | --- | --- |
 | UF0 setup | `cursor/uf-00-setup` | #111 | merged |
 | UF1 planet summary | `cursor/uf-01-planet-summary` | #112 | merged |
-| UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | #113 | in progress |
-| UF3 map views | `cursor/uf-03-map-views` | | pending |
+| UF2 hab and mineral graphics | `cursor/uf-02-hab-mineral-graphics` | #113 | merged |
+| UF3 map views | `cursor/uf-03-map-views` | #115 | open |
 | UF4 hover card | `cursor/uf-04-hover-card` | | pending |
 | UF5 hotkeys | `cursor/uf-05-hotkeys` | | pending |
 | UF6 layout | `cursor/uf-06-layout` | | pending |
@@ -68,3 +68,9 @@ ASSUMPTION: Habitability and mineral graphics sit above the exact-number rows, s
 ASSUMPTION: The mineral scale starts at SURFACE_MAX_KT (1,500 kT) and a click on the scale label cycles 1,500 → 5,000 → 500 → 1,500.
 
 ASSUMPTION: A scanner contact can sit under the map-layers overlay, or a new game can open with no contact in sensor range. The fog-routes spec creates another game when no contact is in range, zooms out until the contact is on the canvas and clear of that overlay, then clicks it.
+
+ASSUMPTION: Planet Value uses green and red from current habitability only. The player view does not carry a ready terraforming reach, so yellow terraformable worlds are not drawn.
+
+ASSUMPTION: Planet names turn on when zoom is at least NAME_ZOOM_ON_FACTOR (1.35) times the fit scale, and turn off when zoomed out below that. Overlapping names are skipped.
+
+ASSUMPTION: The map view control and its legend sit above the map, so they stay clear of the zoom buttons and the layers panel. In the mineral views, planet names start to the right of the three bars.

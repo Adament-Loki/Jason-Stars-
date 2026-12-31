@@ -11,6 +11,8 @@ import { BattleViewer, DiplomacyPanel, MessagesPanel, ReportsPanel } from "./Gam
 import { GameSession, type GameHeader, type TurnStatus } from "./GameSession";
 import { PlanetPanel } from "./PlanetPanel";
 import { PlanetSummaryCard } from "./PlanetSummaryCard";
+import { planetInfo } from "./planet-info";
+import type { MapRelation, PlanetDisplay } from "./map-view-mode";
 import "./game-window.css";
 
 export function GameWindow({ id }: { id: string }) {
@@ -453,6 +455,7 @@ function intelFromView(view: PlayerView): MapIntel {
     fog: true,
     sensors: view.sensors ?? [],
     knownPlanetIds: view.planets.filter((planet) => planet.owned || planet.intel).map((planet) => planet.id),
+    planetDisplay: planetDisplayFromView(view),
     routes: ownedFleetRoutes(view),
     fleets: view.fleets.map((fleet) => {
       const color = view.players.find((player) => player.num === fleet.owner)?.color;
@@ -468,6 +471,38 @@ function intelFromView(view: PlayerView): MapIntel {
       owned: field.owner === view.me.num,
     })),
   };
+}
+
+function planetDisplayFromView(view: PlayerView): Record<string, PlanetDisplay> {
+  const display: Record<string, PlanetDisplay> = {};
+  for (const planet of view.planets) {
+    const info = planetInfo(view, planet.id);
+    if (!info) continue;
+    const known = info.status === "owned" || info.status === "scanned";
+    display[planet.id] = {
+      status: info.status,
+      name: info.name,
+      ownerColor: known ? info.owner.color : null,
+      owned: info.status === "owned",
+      relation: known ? relationFor(view, planet) : null,
+      hab: known ? info.hab : null,
+      surface: known ? info.surface : null,
+      conc: known ? info.conc : null,
+      population: known ? info.population : null,
+    };
+  }
+  return display;
+}
+
+function relationFor(view: PlayerView, planet: PlayerView["planets"][number]): MapRelation | null {
+  if (planet.owned) return "self";
+  const intel = planet.intel;
+  if (!intel?.ownerKnown || intel.owner === null) return null;
+  const owner = intel.owner;
+  if (owner === view.me.num) return "self";
+  const relation = view.me.relations[String(owner)];
+  if (relation === "friend" || relation === "enemy" || relation === "neutral") return relation;
+  return "neutral";
 }
 
 function fleetsAtPlanet(view: PlayerView, planetId: string): string[] {
