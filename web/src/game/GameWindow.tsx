@@ -67,6 +67,8 @@ export function GameWindow({ id }: { id: string }) {
   const [reportsSection, setReportsSection] = useState<ReportsSection>("all");
   const [messageIndex, setMessageIndex] = useState(-1);
   const [queueFocus, setQueueFocus] = useState(0);
+  const [messagesOpen, setMessagesOpen] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
   const mapApi = useRef<MapCanvasHandle | null>(null);
   const pendingMap = useRef<((api: MapCanvasHandle) => void) | null>(null);
   const hotkeyRef = useRef<(action: HotkeyAction) => void>(() => {});
@@ -408,6 +410,10 @@ export function GameWindow({ id }: { id: string }) {
         setFindOpen(false);
         return;
       }
+      if (menuOpen) {
+        setMenuOpen(false);
+        return;
+      }
       if (screen !== "map") {
         setScreen("map");
         setReportsSection("all");
@@ -529,13 +535,13 @@ export function GameWindow({ id }: { id: string }) {
             {unlock ? ` · next +2/+2 at Construction ${unlock}` : ""}
           </p>
         </div>
-        <div className="game-window-actions">
+        <div className="game-window-actions" role="toolbar" aria-label="Game screens">
           <button type="button" title="Map" onClick={() => setScreen("map")}>Map</button>
-          <button type="button" title="Research (F5)" onClick={() => setScreen("research")}>Research</button>
-          <button type="button" title="Ship Designer (F4)" onClick={() => setScreen("designer")}>Ship Designer</button>
-          <button type="button" title="Battle plans (F6)" onClick={() => setScreen("plans")}>Battle plans</button>
-          <button type="button" title="Diplomacy (F7)" onClick={() => setScreen("diplomacy")}>Diplomacy</button>
-          <button type="button" title="Reports (F3)" onClick={() => { setReportsSection("all"); setScreen("reports"); }}>Reports</button>
+          <button type="button" title="Research (F5)" onClick={() => setScreen("research")}>Research<span className="game-key-hint" aria-hidden="true">F5</span></button>
+          <button type="button" title="Ship Designer (F4)" onClick={() => setScreen("designer")}>Ship Designer<span className="game-key-hint" aria-hidden="true">F4</span></button>
+          <button type="button" title="Battle plans (F6)" onClick={() => setScreen("plans")}>Battle plans<span className="game-key-hint" aria-hidden="true">F6</span></button>
+          <button type="button" title="Diplomacy (F7)" onClick={() => setScreen("diplomacy")}>Diplomacy<span className="game-key-hint" aria-hidden="true">F7</span></button>
+          <button type="button" title="Reports (F3)" onClick={() => { setReportsSection("all"); setScreen("reports"); }}>Reports<span className="game-key-hint" aria-hidden="true">F3</span></button>
           <label>
             History
             <select aria-label="History year" value={historyYear ?? status.year} onChange={(event) => void openHistory(Number(event.target.value))}>
@@ -543,11 +549,18 @@ export function GameWindow({ id }: { id: string }) {
             </select>
           </label>
           {readOnly || finished || resigned ? null : status.submitted
-            ? <button type="button" disabled={busy} onClick={() => void unsubmit()}>Unsubmit</button>
-            : <button type="button" title="Submit turn (F9)" disabled={busy} onClick={() => void submit()}>Submit turn</button>}
+            ? <button type="button" className="game-submit" disabled={busy} onClick={() => void unsubmit()}>Unsubmit</button>
+            : <button type="button" className="game-submit" title="Submit turn (F9)" disabled={busy} onClick={() => void submit()}>Submit turn</button>}
           {finished && !readOnly ? <button type="button" disabled={busy} onClick={() => void keepPlaying()}>Keep playing</button> : null}
-          {readOnly || finished || resigned ? null : <button type="button" disabled={busy} onClick={() => void resign()}>Resign</button>}
-          <button type="button" onClick={() => navigate("/")}>Back to launcher</button>
+          <div className="game-window-menu">
+            <button type="button" aria-expanded={menuOpen} aria-haspopup="menu" onClick={() => setMenuOpen((open) => !open)}>Menu</button>
+            {menuOpen ? (
+              <div className="game-window-menu-list" role="menu">
+                {readOnly || finished || resigned ? null : <button type="button" disabled={busy} onClick={() => { setMenuOpen(false); void resign(); }}>Resign</button>}
+                <button type="button" onClick={() => navigate("/")}>Back to launcher</button>
+              </div>
+            ) : null}
+          </div>
         </div>
       </header>
       {error ? <p className="game-window-error" role="alert">{error}</p> : null}
@@ -569,6 +582,52 @@ export function GameWindow({ id }: { id: string }) {
         </div>
       ) : (
       <div className="game-window-body">
+        <aside className="game-window-command" aria-label="Command">
+          <section aria-label="Planets">
+            <h2>Planets</h2>
+            <ul className="game-command-list">
+              {ownedPlanets.map((planet) => {
+                const info = planetInfo(view, planet.id);
+                const hab = info?.hab;
+                const pop = info?.population;
+                return (
+                  <li key={planet.id}>
+                    <button type="button" aria-pressed={selectedId === planet.id} onClick={() => setSelectedId(planet.id)}>
+                      <span>{planet.name}</span>
+                      <span className="game-command-hint" aria-hidden="true">{hab === null || hab === undefined ? "—" : `${hab}%`} · {pop === null || pop === undefined ? "—" : pop.toLocaleString()}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <section aria-label="Fleets">
+            <h2>Fleets</h2>
+            <ul className="game-command-list">
+              {ownedFleets.map((fleet) => {
+                const orbit = fleet.orbiting ? view.planets.find((planet) => planet.id === fleet.orbiting)?.name : null;
+                return (
+                  <li key={fleet.id}>
+                    <button type="button" aria-pressed={selectedId === fleet.id} onClick={() => setSelectedId(fleet.id)}>
+                      <span>{fleet.name}</span>
+                      <span className="game-command-hint" aria-hidden="true">{orbit ?? `${fleet.x.toFixed(0)}, ${fleet.y.toFixed(0)}`}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <div className="game-command-nav">
+            <button type="button" title="Previous (p)" onClick={() => {
+              const next = cycleId(ownedCycleIds(currentView), selectedId, -1);
+              if (next) setSelectedId(next);
+            }}>Prev</button>
+            <button type="button" title="Next (n)" onClick={() => {
+              const next = cycleId(ownedCycleIds(currentView), selectedId, 1);
+              if (next) setSelectedId(next);
+            }}>Next</button>
+          </div>
+        </aside>
         <section className="map-panel" aria-label="Universe map">
           <div className="map-body">
             <MapCanvas
@@ -618,28 +677,26 @@ export function GameWindow({ id }: { id: string }) {
               }}
             />
           </div>
+          <div className={`game-window-messages${messagesOpen ? "" : " is-collapsed"}`}>
+            <button type="button" className="game-messages-toggle" aria-expanded={messagesOpen} onClick={() => setMessagesOpen((open) => !open)}>
+              {messagesOpen ? "Hide messages" : "Show messages"}
+            </button>
+            {messagesOpen ? (
+              <MessagesPanel
+                gameId={id}
+                view={view}
+                messages={messages}
+                submitted={status.submitted || readOnly}
+                selectedIndex={messageIndex}
+                onSelect={setMessageIndex}
+                onGo={setSelectedId}
+                onOpenBattle={(battleId) => void openBattle(battleId)}
+                onChanged={() => refresh(new GameSession(id))}
+              />
+            ) : null}
+          </div>
         </section>
         <aside className="game-window-side">
-          <section aria-label="Planets">
-            <h2>Planets</h2>
-            <ul className="game-planets">
-              {ownedPlanets.map((planet) => (
-                <li key={planet.id}>
-                  <button type="button" onClick={() => setSelectedId(planet.id)}>{planet.name}</button>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section aria-label="Fleets">
-            <h2>Fleets</h2>
-            <ul className="game-planets">
-              {ownedFleets.map((fleet) => (
-                <li key={fleet.id}>
-                  <button type="button" onClick={() => setSelectedId(fleet.id)}>{fleet.name}</button>
-                </li>
-              ))}
-            </ul>
-          </section>
           <section aria-label="Selection">
             <h2>Selection</h2>
             {ownedSelected ? (
@@ -674,17 +731,6 @@ export function GameWindow({ id }: { id: string }) {
               <p>Click a planet or a point on the map.</p>
             )}
           </section>
-          <MessagesPanel
-            gameId={id}
-            view={view}
-            messages={messages}
-            submitted={status.submitted || readOnly}
-            selectedIndex={messageIndex}
-            onSelect={setMessageIndex}
-            onGo={setSelectedId}
-            onOpenBattle={(battleId) => void openBattle(battleId)}
-            onChanged={() => refresh(new GameSession(id))}
-          />
         </aside>
       </div>
       )}

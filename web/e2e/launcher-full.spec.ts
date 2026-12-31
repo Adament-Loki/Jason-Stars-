@@ -87,6 +87,7 @@ test("full launcher flow from an empty database through Continue", async ({ page
     await expect(page.getByRole("region", { name: "Selection" })).toBeVisible();
     await shot(page, "game-window");
 
+    await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("button", { name: "Back to launcher" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByText("Full flow · year 2400")).toBeVisible();
