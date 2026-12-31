@@ -212,11 +212,13 @@ test("game hotkeys open screens, move the map, and ignore typing", async ({ page
     await page.getByRole("button", { name: "Add destination" }).click();
     const leg = page.locator(".fleet-panel .planet-queue span").filter({ hasText: "Leg 1:" });
     await expect(leg).toBeVisible();
-    const warpBefore = await leg.textContent();
+    await expect(leg).toContainText(" ly");
+    const warpBefore = (await leg.textContent())?.match(/warp (\d+)/)?.[1];
+    expect(warpBefore).toBeTruthy();
     await page.keyboard.press(".");
-    await expect.poll(async () => leg.textContent()).not.toBe(warpBefore);
+    await expect(leg).toContainText(`warp ${Number(warpBefore) + 1}`);
     await page.keyboard.press(",");
-    await expect.poll(async () => leg.textContent()).toBe(warpBefore);
+    await expect(leg).toContainText(`warp ${warpBefore}`);
     await page.keyboard.press("Delete");
     await expect(leg).toHaveCount(0);
 
