@@ -74,7 +74,9 @@ test("selected planet summary and queue stay visible in the four-area layout", a
     await expect(page.getByRole("region", { name: "Selection" })).not.toContainText("Click a planet or a point on the map.");
     await page.getByRole("region", { name: "Planets" }).getByRole("button", { name: home!.name }).click();
     await page.keyboard.press("q");
-    await expect(page.locator("#production-queue")).toBeFocused();
+    await expect(page.getByRole("dialog", { name: "Production" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Production" })).toHaveCount(0);
     await page.keyboard.press("F5");
     await expect(page.getByRole("region", { name: "Research" })).toBeVisible();
     await page.keyboard.press("Escape");

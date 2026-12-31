@@ -73,9 +73,13 @@ test("full game from an empty database through victory and Continue", async ({ p
 
     await page.getByRole("region", { name: "Planets" }).getByRole("button", { name: home!.name }).click();
     await expect(page.getByRole("region", { name: "Planet", exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Add to queue" }).click();
-    await expect(page.getByText("mines × 1")).toBeVisible();
-    await page.getByLabel("Leftover to research").check();
+    await page.getByRole("button", { name: "Change production" }).click();
+    const production = page.getByRole("dialog", { name: "Production" });
+    await production.getByRole("button", { name: "Mines", exact: true }).click();
+    await expect(production.getByText("Mines × 1")).toBeVisible();
+    await production.getByLabel("Leftover to research").check();
+    await page.keyboard.press("Escape");
+    await expect(production).toHaveCount(0);
     await shot(page, "map");
 
     await page.getByRole("region", { name: "Fleets" }).getByRole("button", { name: scout!.name }).click();

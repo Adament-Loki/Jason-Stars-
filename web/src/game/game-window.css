@@ -613,6 +613,74 @@
   gap: 4px;
 }
 
+.production-dialog {
+  --production-dialog-width: 52rem;
+  position: fixed;
+  z-index: 21;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--production-dialog-width), calc(100vw - 2rem));
+  max-height: 84vh;
+  overflow: auto;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.production-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.production-dialog-head h2,
+.production-dialog h3 {
+  margin: 0 0 8px;
+}
+
+.production-dialog-body {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.production-build-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.production-build-list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+.production-add-qty,
+.production-templates label {
+  display: grid;
+  gap: 4px;
+}
+
+.production-templates {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.planet-queue-summary {
+  margin-bottom: 8px;
+}
+
 .game-hotkey-sheet {
   position: fixed;
   z-index: 20;
@@ -662,6 +730,10 @@
 }
 
 @media (max-width: 900px) {
+  .production-dialog-body {
+    grid-template-columns: 1fr;
+  }
+
   .game-window-body {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(16rem, 1fr) auto;

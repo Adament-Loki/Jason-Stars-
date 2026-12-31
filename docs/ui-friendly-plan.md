@@ -14,8 +14,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF3 map views | `cursor/uf-03-map-views` | #115 | merged |
 | UF4 hover card | `cursor/uf-04-hover-card` | #116 | merged |
 | UF5 hotkeys | `cursor/uf-05-hotkeys` | #117 | merged |
-| UF6 layout | `cursor/uf-06-layout` | #118 | open |
-| UF7 production dialog | `cursor/uf-07-production` | | pending |
+| UF6 layout | `cursor/uf-06-layout` | #118 | merged |
+| UF7 production dialog | `cursor/uf-07-production` | | in progress |
 | UF8 fleet pane | `cursor/uf-08-fleet-pane` | | pending |
 | UF9 reports and messages | `cursor/uf-09-reports-messages` | | pending |
 | UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | | pending |
@@ -100,3 +100,9 @@ ASSUMPTION: While the shortcut help, race summary, or submit confirm is open, ot
 ASSUMPTION: UF6 uses the four-area layout above 900 px: command left, map centre, selection summary right, messages under the map. Under 900 px the same areas stack. Resign and Back to launcher sit in a Menu so Submit turn stays prominent. Existing game e2e open that menu before those two buttons. Command-row hints stay visible and are hidden from the button name, so a planet click by name still hits only that planet.
 
 ASSUMPTION: The layout spec treats the summary and the Production queue heading as visible when their boxes sit inside the viewport without scrolling the selection column. The messages strip sits under the map and scrolls inside its own height, so the Messages heading stays on screen.
+
+ASSUMPTION: The production estimate endpoint returns only a total year count, so the dialog shows that total and does not invent a per-item estimate. An empty queue says "Nothing queued".
+
+ASSUMPTION: Ship and starbase rows use the hull image when the game design catalog returns one. Installation rows have no icon in that catalog, so they stay text.
+
+ASSUMPTION: q opens the production dialog for the selected owned planet. Esc closes that dialog. The planet panel keeps a short read-only queue summary.
