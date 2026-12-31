@@ -583,7 +583,16 @@ export function GameWindow({ id }: { id: string }) {
         </div>
       ) : screen === "reports" ? (
         <div className="game-window-research">
-          <ReportsPanel view={view} scores={scores} section={reportsSection} onOpenBattle={(battleId) => void openBattle(battleId)} />
+          <ReportsPanel
+            view={view}
+            scores={scores}
+            section={reportsSection}
+            onOpenBattle={(battleId) => void openBattle(battleId)}
+            onSelect={(id) => {
+              setScreen("map");
+              selectAndMaybeCenter(id, true);
+            }}
+          />
         </div>
       ) : (
       <div className="game-window-body">

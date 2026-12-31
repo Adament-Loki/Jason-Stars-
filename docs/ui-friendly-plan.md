@@ -16,8 +16,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF5 hotkeys | `cursor/uf-05-hotkeys` | #117 | merged |
 | UF6 layout | `cursor/uf-06-layout` | #118 | merged |
 | UF7 production dialog | `cursor/uf-07-production` | #119 | merged |
-| UF8 fleet pane | `cursor/uf-08-fleet-pane` | | in progress |
-| UF9 reports and messages | `cursor/uf-09-reports-messages` | | pending |
+| UF8 fleet pane | `cursor/uf-08-fleet-pane` | #120 | merged |
+| UF9 reports and messages | `cursor/uf-09-reports-messages` | #121 | in progress |
 | UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | | pending |
 | UF11 race, launcher, New Game | `cursor/uf-11-race-launcher` | | pending |
 | UF12 designer polish | `cursor/uf-12-designer` | | pending |
@@ -114,3 +114,9 @@ ASSUMPTION: A route leg estimate is the matching leg from the existing route est
 ASSUMPTION: Shift+click still appends a waypoint with no task. The fleet pane task dropdown applies only when Add destination is used.
 
 ASSUMPTION: After fog sampling and the zoom buttons, a rim homeworld can sit off the canvas or under the layers or zoom overlay. The map-fog spec pans that homeworld back onto a clear canvas point before the fleet-cycle clicks. Fog and the first click selecting the planet stay the same.
+
+ASSUMPTION: Planet reports list owned planets and planets with intel. Unexplored planets stay hidden. Contact-only planets appear with "Not scanned yet" and no habitability, population, or minerals.
+
+ASSUMPTION: A message that already carries a friendly sentence keeps that sentence. Other event types are turned into a sentence from names already in the player view. Internal ids stay out of the message list.
+
+ASSUMPTION: The hotkeys spec waits until the new leg shows its route estimate before changing warp. The estimate can arrive after the leg first appears, and that text change is not a warp change.
