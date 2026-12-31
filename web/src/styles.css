@@ -4,6 +4,8 @@
   --panel: #101726;
   --ink: #e8eef8;
   --muted: #93a1b8;
+  --planet-hab-good: #8ee0a8;
+  --planet-hab-bad: #ffb4b4;
   --line: #2c3a52;
   --accent: #8eb6ff;
   --danger-bg: #3a1c24;
@@ -304,6 +306,14 @@ select:focus-visible {
   position: relative;
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 .map-layers {
@@ -440,6 +450,11 @@ canvas:active {
   }
 
   .map-stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-canvas-wrap {
     display: flex;
     flex-direction: column;
   }

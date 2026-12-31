@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
 type Point = { x: number; y: number };
 type Sensor = { x: number; y: number; range: number; penRange: number };
@@ -87,15 +87,24 @@ export async function fogContrastInView(
   home: Point,
   sensors: Sensor[],
 ): Promise<{ scanned: number; fogged: number }> {
+  const canvas = page.locator("canvas");
   let sample = await fogContrast(page, home, sensors);
   let zoomOuts = 0;
   for (let step = 0; step < 12 && sample.scanned <= sample.fogged; step += 1) {
+    const before = Number(await canvas.getAttribute("data-view-scale"));
     await page.getByRole("button", { name: "Zoom out" }).click();
-    zoomOuts += 1;
+    try {
+      await expect.poll(async () => Number(await canvas.getAttribute("data-view-scale"))).toBeLessThan(before - 1e-6);
+      zoomOuts += 1;
+    } catch {
+      break;
+    }
     sample = await fogContrast(page, home, sensors);
   }
   for (let step = 0; step < zoomOuts; step += 1) {
+    const before = Number(await canvas.getAttribute("data-view-scale"));
     await page.getByRole("button", { name: "Zoom in" }).click();
+    await expect.poll(async () => Number(await canvas.getAttribute("data-view-scale"))).toBeGreaterThan(before + 1e-6);
   }
   return sample;
 }

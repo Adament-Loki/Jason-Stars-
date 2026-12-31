@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Planet, Universe } from "@jason-stars/contracts";
 import { hazardCopies, overlaysFromUniverse, wormholeSegments, type MapHazard } from "@jason-stars/engine/events/client";
 import {
@@ -13,6 +13,47 @@ import {
   type SensorDisc,
 } from "./map-fog";
 import { fleetRadius as fleetMarkerRadius, planetRadius as planetMarkerRadius } from "./map-zoom";
+import {
+  CONTACT_COLOR,
+  MAP_VIEW_ITEMS,
+  MINERAL_BAR_GAP,
+  MINERAL_BAR_MAX_HEIGHT,
+  MINERAL_BAR_OFFSET,
+  MINERAL_BAR_WIDTH,
+  MINERAL_NAME_GAP,
+  NAME_COLOR,
+  NAME_FONT_PX,
+  NAME_OFFSET_X,
+  NOINFO_COLOR,
+  OWNED_FALLBACK_COLOR,
+  OWNED_RING_PAD,
+  SCANNED_COLOR,
+  CONCENTRATION_BAR_MAX,
+  SURFACE_BAR_MAX_KT,
+  VALUE_BAD_COLOR,
+  VALUE_GOOD_COLOR,
+  knownForNames,
+  mapLegend,
+  mineralBars,
+  namesVisible,
+  populationColor,
+  populationRadius,
+  readMapView,
+  scannedKnown,
+  valueRadius,
+  writeMapView,
+  type MapViewMode,
+  type PlanetDisplay,
+} from "./game/map-view-mode";
+import { MapHoverCard } from "./game/MapHoverCard";
+import {
+  HOVER_CARD_WIDTH,
+  HOVER_DELAY_MS,
+  placeHoverCard,
+  type FleetHover,
+  type MapHover,
+  type PlanetHover,
+} from "./game/map-hover";
 
 type View = {
   scale: number;
@@ -25,6 +66,66 @@ type SpacePoint = { x: number; y: number };
 const PAD = 36;
 const CLICK_SLOP = 4;
 const LAYER_KEY = "js.map.layers.v1";
+const OVERLAY_KEY = "js.map.overlays.v1";
+/** Same step as the Zoom in and Zoom out buttons. */
+export const MAP_ZOOM_STEP = 1.25;
+export const SHIP_COUNT_FONT_PX = 11;
+export const SHIP_COUNT_OFFSET = 7;
+export const SHIP_COUNT_COLOR = "#f5f8ff";
+
+type NamesMode = "auto" | "on" | "off";
+
+type MapOverlays = {
+  minefields: boolean;
+  paths: boolean;
+  shipCounts: boolean;
+  namesMode: NamesMode;
+};
+
+const DEFAULT_OVERLAYS: MapOverlays = {
+  minefields: true,
+  paths: true,
+  shipCounts: false,
+  namesMode: "auto",
+};
+
+export type MapCanvasHandle = {
+  zoomIn: () => void;
+  zoomOut: () => void;
+  centerOn: (point: SpacePoint) => void;
+  setView: (mode: MapViewMode) => void;
+  toggleScanner: () => void;
+  toggleMinefields: () => void;
+  togglePaths: () => void;
+  toggleNames: () => void;
+  toggleShipCounts: () => void;
+};
+
+function readMapOverlays(): MapOverlays {
+  try {
+    const raw = localStorage.getItem(OVERLAY_KEY);
+    if (!raw) return { ...DEFAULT_OVERLAYS };
+    const parsed = JSON.parse(raw) as Partial<MapOverlays>;
+    return {
+      minefields: parsed.minefields !== false,
+      paths: parsed.paths !== false,
+      shipCounts: parsed.shipCounts === true,
+      namesMode: parsed.namesMode === "on" || parsed.namesMode === "off" ? parsed.namesMode : "auto",
+    };
+  } catch {
+    return { ...DEFAULT_OVERLAYS };
+  }
+}
+
+function writeMapOverlays(overlays: MapOverlays): void {
+  localStorage.setItem(OVERLAY_KEY, JSON.stringify(overlays));
+}
+
+function namesShown(mode: NamesMode, scale: number, fitScale: number): boolean {
+  if (mode === "on") return true;
+  if (mode === "off") return false;
+  return namesVisible(scale, fitScale);
+}
 
 type Layers = {
   asteroidField: boolean;
@@ -83,12 +184,15 @@ function writeMapControls(controls: MapControls): void {
 }
 
 export type MapIntel = {
-  fleets: { id: string; x: number; y: number; owned: boolean; color?: string }[];
+  fleets: { id: string; x: number; y: number; owned: boolean; color?: string; shipCount?: number | null }[];
   minefields: { id: string; x: number; y: number; radius: number; owned: boolean }[];
   fog?: boolean;
   sensors?: SensorDisc[];
   knownPlanetIds?: string[];
   routes?: { fleetId: string; points: { x: number; y: number }[] }[];
+  planetDisplay?: Record<string, PlanetDisplay>;
+  planetHover?: Record<string, PlanetHover>;
+  fleetHover?: Record<string, FleetHover>;
 };
 
 export function MapCanvas({
@@ -101,6 +205,7 @@ export function MapCanvas({
   onShiftDestination,
   intel,
   focusPoint,
+  onMapReady,
 }: {
   universe: Universe;
   selectedId: string | null;
@@ -111,8 +216,13 @@ export function MapCanvas({
   onShiftDestination?: (destination: { planet: Planet | null; point: SpacePoint }) => void;
   intel?: MapIntel;
   focusPoint?: SpacePoint | null;
+  onMapReady?: (handle: MapCanvasHandle | null) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const hoverCardRef = useRef<HTMLDivElement>(null);
+  const hoverTimerRef = useRef(0);
+  const hoverKeyRef = useRef<string | null>(null);
   const viewRef = useRef<View>({ scale: 1, offsetX: 0, offsetY: 0 });
   const fitScaleRef = useRef(1);
   const drawRef = useRef<() => void>(() => {});
@@ -122,6 +232,19 @@ export function MapCanvas({
   const pannedRef = useRef(false);
   const [{ layers, cloakDetectPercent }, setMapControls] = useState<MapControls>(readMapControls);
   const [note, setNote] = useState<string | null>(null);
+  const [hover, setHover] = useState<MapHover | null>(null);
+  const [hoverCursor, setHoverCursor] = useState<{ x: number; y: number } | null>(null);
+  const [hoverPlace, setHoverPlace] = useState({ left: 0, top: 0 });
+  const hoverOn = Boolean(intel?.planetHover);
+  const [mapView, setMapView] = useState<MapViewMode>(readMapView);
+  const [overlays, setOverlays] = useState<MapOverlays>(readMapOverlays);
+  const viewsOn = Boolean(intel?.planetDisplay);
+  const overlaysRef = useRef(overlays);
+  const layersRef = useRef(layers);
+  const cloakRef = useRef(cloakDetectPercent);
+  overlaysRef.current = overlays;
+  layersRef.current = layers;
+  cloakRef.current = cloakDetectPercent;
 
   drawRef.current = () => {
     const canvas = canvasRef.current;
@@ -141,16 +264,36 @@ export function MapCanvas({
     }
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(context, width, height, universe, viewRef.current, fitScaleRef.current, selectedId, selectedPoint, layers, cloakDetectPercent, intel);
+    const drawnNames = paint(
+      context,
+      width,
+      height,
+      universe,
+      viewRef.current,
+      fitScaleRef.current,
+      selectedId,
+      selectedPoint,
+      layers,
+      cloakDetectPercent,
+      intel,
+      viewsOn ? mapView : null,
+      overlays,
+    );
     canvas.dataset.viewScale = String(viewRef.current.scale);
     canvas.dataset.viewOffsetX = String(viewRef.current.offsetX);
     canvas.dataset.viewOffsetY = String(viewRef.current.offsetY);
     canvas.dataset.mapCentered = centeredRef.current ? "1" : "0";
     canvas.dataset.fog = intel?.fog ? "1" : "0";
     canvas.dataset.planetRadius = String(planetRadius(viewRef.current, fitScaleRef.current));
-    canvas.dataset.routeCount = String(intel?.routes?.length ?? 0);
+    canvas.dataset.routeCount = String(overlays.paths ? intel?.routes?.length ?? 0 : 0);
     canvas.dataset.scannerRange = layers.scannerRange ? "1" : "0";
     canvas.dataset.cloakPercent = String(cloakDetectPercent);
+    canvas.dataset.mapView = viewsOn ? mapView : "normal";
+    canvas.dataset.planetNames = viewsOn && namesShown(overlays.namesMode, viewRef.current.scale, fitScaleRef.current) ? "1" : "0";
+    canvas.dataset.nameCount = String(drawnNames);
+    canvas.dataset.minefields = overlays.minefields ? "1" : "0";
+    canvas.dataset.fleetPaths = overlays.paths ? "1" : "0";
+    canvas.dataset.shipCounts = overlays.shipCounts ? "1" : "0";
   };
 
   useEffect(() => {
@@ -187,7 +330,16 @@ export function MapCanvas({
               centeredRef.current = true;
             }
           } else {
-            const scale = clamp(viewRef.current.scale, fitted.scale, fitted.scale * 48);
+            const maxScale = fitted.scale * 48;
+            // A larger canvas can need a higher scale before clamp can still center a rim homeworld.
+            const scale = clamp(
+              Math.max(
+                viewRef.current.scale,
+                homeCenterScale(canvas.clientWidth, canvas.clientHeight, universe, focusPoint, maxScale),
+              ),
+              fitted.scale,
+              maxScale,
+            );
             viewRef.current.scale = scale;
             viewRef.current.offsetX = canvas.clientWidth / 2 - focusPoint.x * scale;
             viewRef.current.offsetY = canvas.clientHeight / 2 - (universe.size.y - focusPoint.y) * scale;
@@ -223,7 +375,66 @@ export function MapCanvas({
 
   useEffect(() => {
     drawRef.current();
-  }, [selectedId, selectedPoint, layers, cloakDetectPercent, intel]);
+  }, [selectedId, selectedPoint, layers, cloakDetectPercent, intel, mapView, viewsOn, overlays]);
+
+  useEffect(() => () => window.clearTimeout(hoverTimerRef.current), []);
+
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const card = hoverCardRef.current;
+    if (!hover || !hoverCursor || !wrap || !card) return;
+    const next = placeHoverCard(
+      hoverCursor.x,
+      hoverCursor.y,
+      card.offsetWidth || HOVER_CARD_WIDTH,
+      card.offsetHeight,
+      wrap.clientWidth,
+      wrap.clientHeight,
+    );
+    const layers = wrap.querySelector(".map-layers");
+    if (layers instanceof HTMLElement) {
+      const wrapRect = wrap.getBoundingClientRect();
+      const layersRect = layers.getBoundingClientRect();
+      const layersTop = layersRect.top - wrapRect.top;
+      const overlaps = next.left < layersRect.right - wrapRect.left
+        && next.left + card.offsetWidth > layersRect.left - wrapRect.left
+        && next.top < layersRect.bottom - wrapRect.top
+        && next.top + card.offsetHeight > layersTop;
+      if (overlaps) next.top = Math.max(8, layersTop - card.offsetHeight - 8);
+    }
+    setHoverPlace((current) => (current.left === next.left && current.top === next.top ? current : next));
+  }, [hover, hoverCursor]);
+
+  function clearHover() {
+    window.clearTimeout(hoverTimerRef.current);
+    hoverKeyRef.current = null;
+    setHover(null);
+    setHoverCursor(null);
+  }
+
+  function trackHover(canvas: HTMLCanvasElement, clientX: number, clientY: number) {
+    if (!hoverOn || !intel) {
+      clearHover();
+      return;
+    }
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const wrapRect = wrap.getBoundingClientRect();
+    const cursor = { x: clientX - wrapRect.left, y: clientY - wrapRect.top };
+    setHoverCursor(cursor);
+    const planet = planetAt(canvas, universe, viewRef.current, fitScaleRef.current, clientX, clientY, intel);
+    const planetHover = planet ? intel.planetHover?.[planet.id] : undefined;
+    const fleetId = planetHover ? null : fleetAt(canvas, universe, viewRef.current, fitScaleRef.current, clientX, clientY, intel);
+    const fleetHover = fleetId ? intel.fleetHover?.[fleetId] : undefined;
+    const next = planetHover ?? fleetHover ?? null;
+    const key = next ? `${next.kind}:${next.id}` : null;
+    if (key === hoverKeyRef.current) return;
+    window.clearTimeout(hoverTimerRef.current);
+    hoverKeyRef.current = key;
+    setHover(null);
+    if (!next) return;
+    hoverTimerRef.current = window.setTimeout(() => setHover(next), HOVER_DELAY_MS);
+  }
 
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
@@ -242,12 +453,80 @@ export function MapCanvas({
     drawRef.current();
   }
 
+  function centerOnPoint(point: SpacePoint) {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    viewRef.current.offsetX = canvas.clientWidth / 2 - point.x * viewRef.current.scale;
+    viewRef.current.offsetY = canvas.clientHeight / 2 - (universe.size.y - point.y) * viewRef.current.scale;
+    clampView(viewRef.current, canvas.clientWidth, canvas.clientHeight, universe.size.x, universe.size.y);
+    pannedRef.current = true;
+    centeredRef.current = true;
+    drawRef.current();
+  }
+
+  function saveOverlays(next: MapOverlays) {
+    setOverlays(next);
+    writeMapOverlays(next);
+  }
+
+  function saveLayers(nextLayers: Layers, nextCloak = cloakRef.current) {
+    const next = { layers: nextLayers, cloakDetectPercent: nextCloak };
+    setMapControls(next);
+    writeMapControls(next);
+  }
+
+  useEffect(() => {
+    if (!onMapReady) return;
+    const handle: MapCanvasHandle = {
+      zoomIn: () => zoomFromCenter(MAP_ZOOM_STEP),
+      zoomOut: () => zoomFromCenter(1 / MAP_ZOOM_STEP),
+      centerOn: (point) => centerOnPoint(point),
+      setView: (mode) => {
+        setMapView(mode);
+        writeMapView(mode);
+      },
+      toggleScanner: () => saveLayers({ ...layersRef.current, scannerRange: !layersRef.current.scannerRange }),
+      toggleMinefields: () => saveOverlays({ ...overlaysRef.current, minefields: !overlaysRef.current.minefields }),
+      togglePaths: () => saveOverlays({ ...overlaysRef.current, paths: !overlaysRef.current.paths }),
+      toggleNames: () => {
+        const showing = namesShown(overlaysRef.current.namesMode, viewRef.current.scale, fitScaleRef.current);
+        saveOverlays({ ...overlaysRef.current, namesMode: showing ? "off" : "on" });
+      },
+      toggleShipCounts: () => saveOverlays({ ...overlaysRef.current, shipCounts: !overlaysRef.current.shipCounts }),
+    };
+    onMapReady(handle);
+    return () => onMapReady(null);
+  }, [onMapReady, universe.size.x, universe.size.y]);
+
   return (
     <div className="map-stage">
+      {viewsOn ? (
+        <div className="map-views" role="group" aria-label="Map view">
+          {MAP_VIEW_ITEMS.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              title={`${item.label} (${index + 1})`}
+              aria-pressed={mapView === item.id}
+              onClick={() => {
+                setMapView(item.id);
+                writeMapView(item.id);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+          <div className="map-legend" role="group" aria-label="Map legend">
+            {mapLegend(mapView).map((line) => <span key={line}>{line}</span>)}
+          </div>
+        </div>
+      ) : null}
+      <div className="map-canvas-wrap" ref={wrapRef}>
       <canvas
         ref={canvasRef}
         aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets. Click a point to read its coordinates.`}
         onPointerDown={(event) => {
+          clearHover();
           event.currentTarget.setPointerCapture(event.pointerId);
           dragRef.current = {
             id: event.pointerId,
@@ -266,8 +545,10 @@ export function MapCanvas({
             const hazard = hazardAt(canvas, universe, viewRef.current, layers, event.clientX, event.clientY);
             const next = hazard ? hazardNote(hazard) : null;
             setNote((current) => (current === next ? current : next));
+            trackHover(canvas, event.clientX, event.clientY);
             return;
           }
+          clearHover();
           if (!drag.moved) {
             const dx = event.clientX - drag.originX;
             const dy = event.clientY - drag.originY;
@@ -325,11 +606,12 @@ export function MapCanvas({
         onPointerCancel={(event) => {
           if (dragRef.current?.id === event.pointerId) dragRef.current = null;
         }}
+        onPointerLeave={() => clearHover()}
       />
       <div className="map-layers" role="group" aria-label="Map layers">
         <span className="map-layers-title">Layers</span>
         {LAYER_ITEMS.map((item) => (
-          <label key={item.id}>
+          <label key={item.id} title={item.id === "scannerRange" ? "Scanner range (7)" : item.label}>
             <input
               type="checkbox"
               checked={layers[item.id]}
@@ -345,6 +627,42 @@ export function MapCanvas({
             {item.label}
           </label>
         ))}
+        <label title="Minefields (8)">
+          <input
+            type="checkbox"
+            checked={overlays.minefields}
+            onChange={(event) => saveOverlays({ ...overlays, minefields: event.target.checked })}
+          />
+          Minefields
+        </label>
+        <label title="Fleet paths (9)">
+          <input
+            type="checkbox"
+            checked={overlays.paths}
+            onChange={(event) => saveOverlays({ ...overlays, paths: event.target.checked })}
+          />
+          Fleet paths
+        </label>
+        <label title="Planet names (0)">
+          <input
+            type="checkbox"
+            aria-label="Show labels"
+            checked={namesShown(overlays.namesMode, viewRef.current.scale, fitScaleRef.current)}
+            onChange={() => {
+              const showing = namesShown(overlays.namesMode, viewRef.current.scale, fitScaleRef.current);
+              saveOverlays({ ...overlays, namesMode: showing ? "off" : "on" });
+            }}
+          />
+          Planet names
+        </label>
+        <label title="Ship counts (Shift+0)">
+          <input
+            type="checkbox"
+            checked={overlays.shipCounts}
+            onChange={(event) => saveOverlays({ ...overlays, shipCounts: event.target.checked })}
+          />
+          Ship counts
+        </label>
         <label>
           Cloak detection
           <select
@@ -366,16 +684,20 @@ export function MapCanvas({
         </label>
       </div>
       {note ? <p className="map-note">{note}</p> : null}
+      {hover && hoverCursor ? (
+        <MapHoverCard hover={hover} left={hoverPlace.left} top={hoverPlace.top} cardRef={hoverCardRef} />
+      ) : null}
       <div className="zoom">
-        <button type="button" onClick={() => zoomFromCenter(1.25)}>
+        <button type="button" title="Zoom in (+)" onClick={() => zoomFromCenter(MAP_ZOOM_STEP)}>
           Zoom in
         </button>
-        <button type="button" onClick={() => zoomFromCenter(1 / 1.25)}>
+        <button type="button" title="Zoom out (−)" onClick={() => zoomFromCenter(1 / MAP_ZOOM_STEP)}>
           Zoom out
         </button>
         <button type="button" onClick={() => fitRef.current()}>
           Fit
         </button>
+      </div>
       </div>
     </div>
   );
@@ -506,12 +828,7 @@ function centerOn(
   const maxScale = fitScale * 48;
   // Zoom in far enough that clamp can still put the homeworld on the canvas center.
   // A world on the rim needs the zoom cap; half the canvas cannot fit past the board edge.
-  const minCenter = Math.max(
-    edgeCenterScale(width / 2, focus.x, maxScale),
-    edgeCenterScale(width / 2, universe.size.x - focus.x, maxScale),
-    edgeCenterScale(height / 2, focus.y, maxScale),
-    edgeCenterScale(height / 2, universe.size.y - focus.y, maxScale),
-  );
+  const minCenter = homeCenterScale(width, height, universe, focus, maxScale);
   const scale = clamp(Math.max(desired, minCenter), fitScale, maxScale);
   const view = {
     scale,
@@ -559,6 +876,21 @@ function zoomAt(
   view.offsetY = y - (y - view.offsetY) * ratio;
   view.scale = next;
   clampView(view, width, height, extentX, extentY);
+}
+
+function homeCenterScale(
+  width: number,
+  height: number,
+  universe: Universe,
+  focus: SpacePoint,
+  maxScale: number,
+): number {
+  return Math.max(
+    edgeCenterScale(width / 2, focus.x, maxScale),
+    edgeCenterScale(width / 2, universe.size.x - focus.x, maxScale),
+    edgeCenterScale(height / 2, focus.y, maxScale),
+    edgeCenterScale(height / 2, universe.size.y - focus.y, maxScale),
+  );
 }
 
 function edgeCenterScale(half: number, distance: number, maxScale: number): number {
@@ -690,7 +1022,9 @@ function paint(
   layers: Layers,
   cloakDetectPercent: number,
   intel?: MapIntel,
-): void {
+  mapView: MapViewMode | null = null,
+  overlays: MapOverlays = DEFAULT_OVERLAYS,
+): number {
   const extentX = universe.size.x;
   const extentY = universe.size.y;
   const project = (x: number, y: number) => toScreen(x, y, extentY, view);
@@ -730,8 +1064,8 @@ function paint(
 
   paintOverlays(context, universe, view, layers, project, intel);
   paintScannerRange(context, universe, view, layers, cloakDetectPercent, project, intel);
-  paintRoutes(context, universe, project, intel);
-  paintIntel(context, universe, view, fitScale, project, selectedId, intel);
+  if (overlays.paths) paintRoutes(context, universe, project, intel);
+  paintIntel(context, universe, view, fitScale, project, selectedId, intel, overlays);
 
   const radius = planetRadius(view, fitScale);
   let selected: { sx: number; sy: number } | null = null;
@@ -739,7 +1073,9 @@ function paint(
   for (const planet of universe.planets) {
     if (!planetVisible(planet, universe, intel)) continue;
     const point = project(planet.x, planet.y);
-    if (planet.homeworld) {
+    if (mapView && intel?.planetDisplay) {
+      paintPlanetView(context, point.sx, point.sy, radius, mapView, intel.planetDisplay[planet.id], planet.homeworld);
+    } else if (planet.homeworld) {
       context.beginPath();
       context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
       context.strokeStyle = "#e6b34a";
@@ -794,6 +1130,138 @@ function paint(
   context.textAlign = "left";
   context.textBaseline = "bottom";
   context.fillText(`${extentY} ly`, origin.sx, far.sy - 6);
+
+  if (!mapView || !intel?.planetDisplay || !namesShown(overlays.namesMode, view.scale, fitScale)) return 0;
+  return paintPlanetNames(context, universe, intel, project, mapView);
+}
+
+function paintPlanetView(
+  context: CanvasRenderingContext2D,
+  sx: number,
+  sy: number,
+  baseRadius: number,
+  mode: MapViewMode,
+  display: PlanetDisplay | undefined,
+  ownedFallback: boolean,
+): void {
+  const status = display?.status ?? (ownedFallback ? "owned" : "unexplored");
+  if (mode === "noinfo") {
+    fillDot(context, sx, sy, baseRadius, NOINFO_COLOR);
+    return;
+  }
+  if (status === "contact" || status === "unexplored" || !display) {
+    fillDot(context, sx, sy, baseRadius, CONTACT_COLOR);
+    return;
+  }
+  if (mode === "value" && display.hab !== null && scannedKnown(status)) {
+    const color = display.hab >= 0 ? VALUE_GOOD_COLOR : VALUE_BAD_COLOR;
+    fillDot(context, sx, sy, valueRadius(display.hab), color);
+    return;
+  }
+  if (mode === "population" && display.population !== null && scannedKnown(status)) {
+    const radius = display.population > 0 ? populationRadius(display.population) : Math.max(1.6, baseRadius * 0.7);
+    fillDot(context, sx, sy, radius, populationColor(display));
+    return;
+  }
+  if ((mode === "surface" || mode === "concentration") && scannedKnown(status)) {
+    const amounts = mode === "surface" ? display.surface : display.conc;
+    paintOwnedOrScanned(context, sx, sy, baseRadius, display);
+    if (amounts) paintMineralBars(context, sx, sy, mineralBars(amounts, mode === "surface" ? SURFACE_BAR_MAX_KT : CONCENTRATION_BAR_MAX));
+    return;
+  }
+  paintOwnedOrScanned(context, sx, sy, baseRadius, display);
+}
+
+function paintOwnedOrScanned(
+  context: CanvasRenderingContext2D,
+  sx: number,
+  sy: number,
+  radius: number,
+  display: PlanetDisplay,
+): void {
+  if (display.owned) {
+    const color = display.ownerColor ?? OWNED_FALLBACK_COLOR;
+    context.beginPath();
+    context.arc(sx, sy, radius + OWNED_RING_PAD, 0, Math.PI * 2);
+    context.strokeStyle = color;
+    context.lineWidth = 1.5;
+    context.stroke();
+    fillDot(context, sx, sy, Math.max(radius, 2.2), color);
+    return;
+  }
+  fillDot(context, sx, sy, radius, SCANNED_COLOR);
+}
+
+function paintMineralBars(
+  context: CanvasRenderingContext2D,
+  sx: number,
+  sy: number,
+  bars: { color: string; height: number }[],
+): void {
+  let x = sx + MINERAL_BAR_OFFSET;
+  const base = sy + MINERAL_BAR_MAX_HEIGHT / 2;
+  for (const bar of bars) {
+    if (bar.height > 0) {
+      context.fillStyle = bar.color;
+      context.fillRect(x, base - bar.height, MINERAL_BAR_WIDTH, bar.height);
+    }
+    x += MINERAL_BAR_WIDTH + MINERAL_BAR_GAP;
+  }
+}
+
+function fillDot(context: CanvasRenderingContext2D, sx: number, sy: number, radius: number, color: string): void {
+  context.beginPath();
+  context.arc(sx, sy, radius, 0, Math.PI * 2);
+  context.fillStyle = color;
+  context.fill();
+}
+
+function paintPlanetNames(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  intel: MapIntel,
+  project: (x: number, y: number) => { sx: number; sy: number },
+  mode: MapViewMode,
+): number {
+  const display = intel.planetDisplay;
+  if (!display) return 0;
+  context.font = `${NAME_FONT_PX}px 'Segoe UI', sans-serif`;
+  context.textAlign = "left";
+  context.textBaseline = "middle";
+  context.fillStyle = NAME_COLOR;
+  const placed: { left: number; top: number; right: number; bottom: number }[] = [];
+  let drawn = 0;
+  const planets = universe.planets
+    .filter((planet) => planetVisible(planet, universe, intel))
+    .slice()
+    .sort((left, right) => left.y - right.y || left.x - right.x || left.id.localeCompare(right.id));
+  for (const planet of planets) {
+    const info = display[planet.id];
+    if (!info || !knownForNames(info.status)) continue;
+    const point = project(planet.x, planet.y);
+    const width = context.measureText(info.name).width;
+    const nameOffset = mode === "surface" || mode === "concentration"
+      ? MINERAL_BAR_OFFSET + 3 * MINERAL_BAR_WIDTH + 2 * MINERAL_BAR_GAP + MINERAL_NAME_GAP
+      : NAME_OFFSET_X;
+    const box = {
+      left: point.sx + nameOffset,
+      top: point.sy - NAME_FONT_PX / 2,
+      right: point.sx + nameOffset + width,
+      bottom: point.sy + NAME_FONT_PX / 2,
+    };
+    if (placed.some((other) => boxesOverlap(box, other))) continue;
+    placed.push(box);
+    context.fillText(info.name, box.left, point.sy);
+    drawn += 1;
+  }
+  return drawn;
+}
+
+function boxesOverlap(
+  left: { left: number; top: number; right: number; bottom: number },
+  right: { left: number; top: number; right: number; bottom: number },
+): boolean {
+  return left.left < right.right && left.right > right.left && left.top < right.bottom && left.bottom > right.top;
 }
 
 let fogLayer: HTMLCanvasElement | null = null;
@@ -968,9 +1436,10 @@ function paintIntel(
   project: (x: number, y: number) => { sx: number; sy: number },
   selectedId: string | null,
   intel?: MapIntel,
+  overlays: MapOverlays = DEFAULT_OVERLAYS,
 ): void {
   if (!intel) return;
-  for (const field of intel.minefields) {
+  for (const field of overlays.minefields ? intel.minefields : []) {
     if (intel.fog && !field.owned && !coveredBySensors(field.x, field.y, intel.sensors ?? [], universe.size.x, universe.size.y, field.radius)) {
       continue;
     }
@@ -1000,6 +1469,13 @@ function paintIntel(
       context.beginPath();
       context.arc(point.sx, point.sy, size + 3, 0, Math.PI * 2);
       context.stroke();
+    }
+    if (overlays.shipCounts && typeof fleet.shipCount === "number") {
+      context.fillStyle = SHIP_COUNT_COLOR;
+      context.font = `${SHIP_COUNT_FONT_PX}px "Segoe UI", sans-serif`;
+      context.textAlign = "left";
+      context.textBaseline = "middle";
+      context.fillText(String(fleet.shipCount), point.sx + size + SHIP_COUNT_OFFSET, point.sy);
     }
   }
 }

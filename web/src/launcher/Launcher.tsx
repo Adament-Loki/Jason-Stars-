@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
 import type { GameSummary, SizeName } from "@jason-stars/contracts";
 import { navigate } from "../router";
+import { gameStatusLabel } from "./game-status";
 import "./launcher.css";
 
 const APP_VERSION = "0.0.0";
@@ -138,11 +139,14 @@ function OpenDialog({ titleId, onClose, onError }: { titleId: string; onClose: (
             <li key={game.id}>
               <span>{game.name}</span>
               <span>Year {game.year}</span>
+              <span>{gameStatusLabel(game.status)}</span>
               <span>{sizeLabel(game.size)}</span>
               <span>{game.humans} human · {game.ais} AI</span>
               <span>{game.lastOpenedAt ? `Last played ${game.lastOpenedAt.slice(0, 10)}` : "Not opened yet"}</span>
-              <button type="button" onClick={() => void openGame(game.id)}>Open</button>
-              <button type="button" onClick={() => void removeGame(game)}>Delete</button>
+              <span className="launcher-list-actions">
+                <button type="button" onClick={() => void openGame(game.id)}>Open</button>
+                <button type="button" onClick={() => void removeGame(game)}>Delete</button>
+              </span>
             </li>
           ))}
         </ul>

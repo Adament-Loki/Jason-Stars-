@@ -223,6 +223,7 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
           {doc.name} · {doc.prt}
           {doc.generalized ? " · Generalized Research" : ""}
         </p>
+        <p className="research-key-hints">F5 opens Research. F2 opens the tech tree.</p>
       </header>
 
       {error ? (
@@ -272,36 +273,10 @@ export function ResearchScreen(props: { gameId?: string; submitted?: boolean; on
             const field = row.field;
             const value = doc.generalized ? weightNumber(row.weightLabel) : allocation[field];
             const shown = doc.generalized ? (row.weightLabel ?? `${value}%`) : `${allocation[field]}%`;
-            const held = row.locked || doc.generalized || Boolean(props.submitted);
             return (
               <li key={field} className="research-chip">
                 <span>{row.label}</span>
-                <input
-                  className="research-slider"
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={1}
-                  value={value}
-                  aria-label={`${row.label} percent`}
-                  disabled={held}
-                  onChange={(event) => onField(field, Number(event.target.value))}
-                />
-                <input
-                  className="research-pct"
-                  type="number"
-                  min={0}
-                  max={100}
-                  step={1}
-                  value={value}
-                  aria-label={`${row.label} allocation`}
-                  disabled={held}
-                  onChange={(event) => {
-                    const next = Number(event.target.value);
-                    if (Number.isFinite(next)) onField(field, next);
-                  }}
-                />
-                <span className="research-chip-value">{shown}</span>
+                <span className="research-chip-value" aria-label={`${row.label} percent`}>{shown}</span>
               </li>
             );
           })}

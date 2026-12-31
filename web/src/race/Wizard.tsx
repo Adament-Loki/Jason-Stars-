@@ -34,6 +34,7 @@ import {
   type PrtId,
   type Race,
 } from "@jason-stars/engine/race";
+import { arResourcePointChange, economyPointChange, pointChangeLabel } from "./economy-cost";
 import { PopulationGraph } from "./PopulationGraph";
 import { PortraitPicker } from "./PortraitPicker";
 import { SigilPicker } from "./SigilPicker";
@@ -920,13 +921,20 @@ function LrtPage({ editor }: { editor: Editor }) {
             );
           })}
         </div>
-        {noted ? (
-          <aside className="lrt-note" id={`lrt-note-${noted.id}`} aria-live="polite">
-            <h3>{noted.name}</h3>
-            <p>{pointCost(noted.price)}</p>
-            <p>{noted.effect}</p>
-          </aside>
-        ) : null}
+        <aside className="lrt-note" id={noted ? `lrt-note-${noted.id}` : undefined} aria-live="polite">
+          {noted ? (
+            <>
+              <h3>{noted.name}</h3>
+              <p>{pointCost(noted.price)}</p>
+              <p>{noted.effect}</p>
+            </>
+          ) : (
+            <>
+              <h3>Trait note</h3>
+              <p>Hover or focus a trait to see its cost and effect.</p>
+            </>
+          )}
+        </aside>
       </div>
     </>
   );
@@ -1131,6 +1139,7 @@ function EconomyFields({
             max={spec.max}
             error={errors.find((error) => error.startsWith(spec.label))}
             onChange={(value) => setRace({ ...race, [spec.key]: value })}
+            costNote={pointChangeLabel(economyPointChange(race, spec.key))}
           />
         );
       })}
@@ -1150,6 +1159,7 @@ function EconomyPage({ editor }: { editor: Editor }) {
         suffix="×100"
         error={errorsMatching(errors, "AltRealityResources")[0]}
         onChange={(ar_res) => setRace({ ...race, ar_res })}
+        costNote={pointChangeLabel(arResourcePointChange(race.ar_res))}
       />
     );
   }
@@ -1331,6 +1341,7 @@ function ClampNumber({
   labelHidden,
   omitError,
   errorId: errorIdProp,
+  costNote,
 }: {
   label: string;
   value: number;
@@ -1343,6 +1354,7 @@ function ClampNumber({
   labelHidden?: boolean;
   omitError?: boolean;
   errorId?: string;
+  costNote?: string;
 }) {
   const [text, setText] = useState(String(value));
   const shown = useRef(value);
@@ -1400,6 +1412,7 @@ function ClampNumber({
         </button>
         {suffix ? <span>{suffix}</span> : null}
       </div>
+      {costNote ? <p className="econ-cost">{costNote}</p> : null}
       {error && !omitError ? (
         <p id={errorId} className="field-error" role="alert">
           {error}

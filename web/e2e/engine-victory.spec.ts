@@ -22,6 +22,7 @@ test("resign finishes the game and Keep playing continues", async ({ page, reque
     await page.goto(`/game/${game.id}`);
     await expect(page.getByRole("heading", { name: "Engine victory" })).toBeVisible();
     page.once("dialog", (dialog) => dialog.accept());
+    await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("button", { name: "Resign" }).click();
     await expect(page.getByText("Finished")).toBeVisible({ timeout: 60_000 });
     await expect(page.getByRole("status")).toContainText("won.");

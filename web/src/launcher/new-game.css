@@ -236,9 +236,53 @@
   gap: 6px;
 }
 
+.new-game-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.review-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.review-card-players {
+  grid-column: 1 / -1;
+}
+
+.review-card {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.review-card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.review-card p,
+.review-card ul {
+  margin: 0 0 6px;
+}
+
 .game-review table {
   width: 100%;
   border-collapse: collapse;
+}
+
+@media (max-width: 900px) {
+  .review-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .review-card-players {
+    grid-column: auto;
+  }
 }
 
 .game-review th,
