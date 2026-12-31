@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fogContrastInView, wrapDistance } from "./fog-contrast";
 import { withGamesLock } from "./games-lock";
+import { canvasBox, mapViewAttrs, waitForCanvasResize, zoomOutAndWait } from "./map-view";
 
 type ViewPlanet = {
   id: string;
@@ -66,10 +67,16 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
     await expect.poll(async () => homeCenterSlack(page, home!)).toBeLessThan(3);
 
     await page.screenshot({ path: "/opt/cursor/artifacts/map-fog-homeworld-1440.png" });
+    const beforeNarrow = await canvasBox(page);
+    const viewBeforeNarrow = await mapViewAttrs(page);
     await page.setViewportSize({ width: 1280, height: 800 });
+    await waitForCanvasResize(page, beforeNarrow, viewBeforeNarrow);
     await expect.poll(async () => homeCenterSlack(page, home!)).toBeLessThan(3);
     await page.screenshot({ path: "/opt/cursor/artifacts/map-fog-homeworld-1280.png" });
+    const beforeWide = await canvasBox(page);
+    const viewBeforeWide = await mapViewAttrs(page);
     await page.setViewportSize({ width: 1440, height: 900 });
+    await waitForCanvasResize(page, beforeWide, viewBeforeWide);
     await expect.poll(async () => homeCenterSlack(page, home!)).toBeLessThan(3);
 
     const hidden = view.planets.find((planet) => !planet.owned && planet.intel == null && farFromSensors(planet, view));
@@ -86,10 +93,22 @@ test("new game map centers on the homeworld, hides fog, and cycles fleets", asyn
     await canvas.hover();
     await page.mouse.wheel(0, -480);
     await expect(canvas).toHaveAttribute("data-view-scale", String(scaleBefore));
+    const zoomCap = await canvas.evaluate((node) => {
+      const label = node.getAttribute("aria-label") ?? "";
+      const match = label.match(/(\d+) by (\d+) light years/);
+      const sizeX = match ? Number(match[1]) : 0;
+      const sizeY = match ? Number(match[2]) : 0;
+      const fitScale = Math.min((node.clientWidth - 72) / sizeX, (node.clientHeight - 72) / sizeY);
+      return fitScale * 48;
+    });
     await page.getByRole("button", { name: "Zoom in" }).click();
+    if (scaleBefore < zoomCap - 1e-6) {
+      await expect.poll(async () => Number(await canvas.getAttribute("data-view-scale"))).toBeGreaterThan(scaleBefore);
+    } else {
+      await expect.poll(async () => Number(await canvas.getAttribute("data-view-scale"))).toBeCloseTo(scaleBefore, 5);
+    }
     const scaleIn = Number(await canvas.getAttribute("data-view-scale"));
-    expect(scaleIn).toBeGreaterThan(scaleBefore);
-    await page.getByRole("button", { name: "Zoom out" }).click();
+    expect(await zoomOutAndWait(page)).toBeTruthy();
     const scaleOut = Number(await canvas.getAttribute("data-view-scale"));
     expect(scaleOut).toBeLessThan(scaleIn);
 

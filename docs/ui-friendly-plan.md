@@ -43,10 +43,12 @@ None. The feature branch has not been rebased.
 
 ASSUMPTION: Step branches use the names in the prompt (`cursor/uf-NN-<slug>`). The feature branch name stays `feature/ui-friendly` so a push to it runs CI.
 
-ASSUMPTION: UF0 does not change game-window behaviour. The baseline is the game window on `main` at `4eaf120`.
+ASSUMPTION: UF0 keeps the baseline game-window layout. The only map behaviour change is that a canvas resize raises zoom when needed so a rim homeworld can stay centered. The baseline screenshots are the game window on `main` at `4eaf120`.
 
 ASSUMPTION: `web/e2e/ui-friendly-baseline.spec.ts` creates `/opt/cursor/artifacts` when it is missing, so the same spec can run in CI.
 
 ASSUMPTION: The imported-light fixture is the baseline game. The spec selects the homeworld from the Planets list and one scanned unowned planet by clicking the map.
 
 ASSUMPTION: Lesser-trait notes in UF11 stay in the existing hover pane, per Jason's race-wizard preference. They are not also printed inline on the trait list.
+
+ASSUMPTION: `map-fog-selection` failed on PR #111 because restoring the 1440 px viewport kept the 1280 px zoom, which is too low to center a rim homeworld. Resize now raises that scale when the homeworld is still the focus. If that raise reaches the zoom cap, Zoom in stays at the cap. `map-shift-waypoints` can open a seed whose homeworld has no other planet inside scanner range, so the destination search returns null. The spec creates another game in that case, waits for Zoom out and Fit to redraw, and skips an empty-space click that lands on a planet.
