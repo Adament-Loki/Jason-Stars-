@@ -39,6 +39,7 @@ test("game window submits three turns and Continue reopens the new year", async 
     await page.reload();
     await expect(page.getByText("Year 2403")).toBeVisible();
 
+    await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("button", { name: "Back to launcher" }).click();
     await expect(page.getByText("Engine window · year 2403")).toBeVisible();
     await page.getByRole("button", { name: "Continue" }).click();

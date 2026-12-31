@@ -31,7 +31,9 @@ test("game window shows the stored universe and handles a missing id", async ({ 
   await expect(page.getByRole("heading", { name: "Window light" })).toBeVisible();
   await expect(page.getByText("Year 2400")).toBeVisible();
   await expect(page.getByRole("button", { name: "Submit turn" })).toBeVisible();
+  await page.getByRole("button", { name: "Menu" }).click();
   await expect(page.getByRole("button", { name: "Back to launcher" })).toBeVisible();
+  await page.getByRole("button", { name: "Menu" }).click();
   await expect(page.getByRole("region", { name: "Messages" })).toBeVisible();
 
   const detail = await request.get(`/api/games/${first.id}`);

@@ -200,6 +200,7 @@ test("full game from an empty database through victory and Continue", async ({ p
     await expect(page.getByRole("status")).toContainText("won.");
     await shot(page, "victory");
 
+    await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("button", { name: "Back to launcher" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByText(/Engine full finish · year 245/)).toBeVisible();
