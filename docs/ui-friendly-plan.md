@@ -15,8 +15,8 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF4 hover card | `cursor/uf-04-hover-card` | #116 | merged |
 | UF5 hotkeys | `cursor/uf-05-hotkeys` | #117 | merged |
 | UF6 layout | `cursor/uf-06-layout` | #118 | merged |
-| UF7 production dialog | `cursor/uf-07-production` | | in progress |
-| UF8 fleet pane | `cursor/uf-08-fleet-pane` | | pending |
+| UF7 production dialog | `cursor/uf-07-production` | #119 | merged |
+| UF8 fleet pane | `cursor/uf-08-fleet-pane` | | in progress |
 | UF9 reports and messages | `cursor/uf-09-reports-messages` | | pending |
 | UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | | pending |
 | UF11 race, launcher, New Game | `cursor/uf-11-race-launcher` | | pending |
@@ -87,7 +87,7 @@ ASSUMPTION: The Reports button still shows every report section. F3 cycles Plane
 
 ASSUMPTION: n and p cycle owned planets by planet number, then owned fleets by fleet number. f selects the lowest-numbered owned fleet, or the lowest-numbered owned planet when a fleet is already selected.
 
-ASSUMPTION: Delete or Backspace removes the last waypoint of the selected owned fleet. There is no separate selected-waypoint control yet.
+ASSUMPTION: Delete or Backspace removes the selected waypoint of the selected owned fleet. The current-position waypoint cannot be removed. When no later waypoint is selected, Delete still removes the last waypoint.
 
 ASSUMPTION: If the selected fleet has no next leg, comma and period change the default warp used for the next destination. With a next leg, they change that leg's warp, clamped to 1 through 10.
 
@@ -106,3 +106,11 @@ ASSUMPTION: The production estimate endpoint returns only a total year count, so
 ASSUMPTION: Ship and starbase rows use the hull image when the game design catalog returns one. Installation rows have no icon in that catalog, so they stay text.
 
 ASSUMPTION: q opens the production dialog for the selected owned planet. Esc closes that dialog. The planet panel keeps a short read-only queue summary.
+
+ASSUMPTION: Cargo and fuel bars use design cargo and fuel capacity from the game design catalog. Colonists share the mineral cargo capacity. If the catalog is unavailable, the pane shows the amounts without a fill.
+
+ASSUMPTION: A route leg estimate is the matching leg from the existing route estimate. The estimate does not include a per-item production breakdown. Wormhole shortcuts are described as "a wormhole is shorter" so the pane does not show an internal wormhole id.
+
+ASSUMPTION: Shift+click still appends a waypoint with no task. The fleet pane task dropdown applies only when Add destination is used.
+
+ASSUMPTION: After fog sampling and the zoom buttons, a rim homeworld can sit off the canvas or under the layers or zoom overlay. The map-fog spec pans that homeworld back onto a clear canvas point before the fleet-cycle clicks. Fog and the first click selecting the planet stay the same.

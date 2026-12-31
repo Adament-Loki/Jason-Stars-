@@ -3,6 +3,7 @@ import type { BattleRecord, FleetState, GameEvent, Planet, PlanetState, PlayerVi
 import { ShipDesigner } from "../designer/ShipDesigner";
 import { MapCanvas, type MapCanvasHandle, type MapIntel } from "../MapCanvas";
 import { nextPlanetClick } from "../map-fog";
+import { removeWaypointAt, waypointIndexForDelete } from "./fleet-info";
 import { appendFleetWaypoint, DEFAULT_FLEET_WARP, ownedFleetRoutes } from "./waypoints";
 import { ResearchScreen } from "../research/ResearchScreen";
 import { openTechTree } from "../research/TechTree";
@@ -68,6 +69,7 @@ export function GameWindow({ id }: { id: string }) {
   const [reportsSection, setReportsSection] = useState<ReportsSection>("all");
   const [messageIndex, setMessageIndex] = useState(-1);
   const [productionOpen, setProductionOpen] = useState(false);
+  const [selectedWaypoint, setSelectedWaypoint] = useState<number | null>(null);
   const [messagesOpen, setMessagesOpen] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const mapApi = useRef<MapCanvasHandle | null>(null);
@@ -131,6 +133,7 @@ export function GameWindow({ id }: { id: string }) {
 
   useEffect(() => {
     setProductionOpen(false);
+    setSelectedWaypoint(null);
   }, [selectedId]);
 
   async function refresh(session: GameSession) {
@@ -457,8 +460,11 @@ export function GameWindow({ id }: { id: string }) {
       return;
     }
     if (action === "remove-waypoint") {
-      if (!ownedFleet || ordersLocked || ownedFleet.waypoints.length < 2) return;
-      void saveFleetWaypoints(ownedFleet.id, ownedFleet.waypoints.slice(0, -1));
+      if (!ownedFleet || ordersLocked) return;
+      const index = waypointIndexForDelete(ownedFleet.waypoints, selectedWaypoint);
+      if (index == null) return;
+      void saveFleetWaypoints(ownedFleet.id, removeWaypointAt(ownedFleet.waypoints, index));
+      setSelectedWaypoint(null);
       return;
     }
     if (action === "next-own" || action === "prev-own") {
@@ -718,7 +724,9 @@ export function GameWindow({ id }: { id: string }) {
                 submitted={ordersLocked}
                 readOnly={readOnly}
                 warp={fleetWarp}
+                selectedWaypoint={selectedWaypoint}
                 onWarpChange={setFleetWarp}
+                onSelectWaypoint={setSelectedWaypoint}
                 onChanged={() => refresh(new GameSession(id))}
               />
             ) : selected && !selected.owned ? (
