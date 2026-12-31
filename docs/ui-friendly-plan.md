@@ -17,7 +17,7 @@ Each step is its own pull request into `feature/ui-friendly`. The final cumulati
 | UF6 layout | `cursor/uf-06-layout` | #118 | merged |
 | UF7 production dialog | `cursor/uf-07-production` | #119 | merged |
 | UF8 fleet pane | `cursor/uf-08-fleet-pane` | #120 | merged |
-| UF9 reports and messages | `cursor/uf-09-reports-messages` | | in progress |
+| UF9 reports and messages | `cursor/uf-09-reports-messages` | #121 | in progress |
 | UF10 plans, diplomacy, research | `cursor/uf-10-plans-diplomacy-research` | | pending |
 | UF11 race, launcher, New Game | `cursor/uf-11-race-launcher` | | pending |
 | UF12 designer polish | `cursor/uf-12-designer` | | pending |
