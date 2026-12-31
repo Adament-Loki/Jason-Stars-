@@ -13,6 +13,38 @@ import {
   type SensorDisc,
 } from "./map-fog";
 import { fleetRadius as fleetMarkerRadius, planetRadius as planetMarkerRadius } from "./map-zoom";
+import {
+  CONTACT_COLOR,
+  MAP_VIEW_ITEMS,
+  MINERAL_BAR_GAP,
+  MINERAL_BAR_MAX_HEIGHT,
+  MINERAL_BAR_OFFSET,
+  MINERAL_BAR_WIDTH,
+  MINERAL_NAME_GAP,
+  NAME_COLOR,
+  NAME_FONT_PX,
+  NAME_OFFSET_X,
+  NOINFO_COLOR,
+  OWNED_FALLBACK_COLOR,
+  OWNED_RING_PAD,
+  SCANNED_COLOR,
+  CONCENTRATION_BAR_MAX,
+  SURFACE_BAR_MAX_KT,
+  VALUE_BAD_COLOR,
+  VALUE_GOOD_COLOR,
+  knownForNames,
+  mapLegend,
+  mineralBars,
+  namesVisible,
+  populationColor,
+  populationRadius,
+  readMapView,
+  scannedKnown,
+  valueRadius,
+  writeMapView,
+  type MapViewMode,
+  type PlanetDisplay,
+} from "./game/map-view-mode";
 
 type View = {
   scale: number;
@@ -89,6 +121,7 @@ export type MapIntel = {
   sensors?: SensorDisc[];
   knownPlanetIds?: string[];
   routes?: { fleetId: string; points: { x: number; y: number }[] }[];
+  planetDisplay?: Record<string, PlanetDisplay>;
 };
 
 export function MapCanvas({
@@ -122,6 +155,8 @@ export function MapCanvas({
   const pannedRef = useRef(false);
   const [{ layers, cloakDetectPercent }, setMapControls] = useState<MapControls>(readMapControls);
   const [note, setNote] = useState<string | null>(null);
+  const [mapView, setMapView] = useState<MapViewMode>(readMapView);
+  const viewsOn = Boolean(intel?.planetDisplay);
 
   drawRef.current = () => {
     const canvas = canvasRef.current;
@@ -141,7 +176,7 @@ export function MapCanvas({
     }
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(context, width, height, universe, viewRef.current, fitScaleRef.current, selectedId, selectedPoint, layers, cloakDetectPercent, intel);
+    const drawnNames = paint(context, width, height, universe, viewRef.current, fitScaleRef.current, selectedId, selectedPoint, layers, cloakDetectPercent, intel, viewsOn ? mapView : null);
     canvas.dataset.viewScale = String(viewRef.current.scale);
     canvas.dataset.viewOffsetX = String(viewRef.current.offsetX);
     canvas.dataset.viewOffsetY = String(viewRef.current.offsetY);
@@ -151,6 +186,9 @@ export function MapCanvas({
     canvas.dataset.routeCount = String(intel?.routes?.length ?? 0);
     canvas.dataset.scannerRange = layers.scannerRange ? "1" : "0";
     canvas.dataset.cloakPercent = String(cloakDetectPercent);
+    canvas.dataset.mapView = viewsOn ? mapView : "normal";
+    canvas.dataset.planetNames = viewsOn && namesVisible(viewRef.current.scale, fitScaleRef.current) ? "1" : "0";
+    canvas.dataset.nameCount = String(drawnNames);
   };
 
   useEffect(() => {
@@ -232,7 +270,7 @@ export function MapCanvas({
 
   useEffect(() => {
     drawRef.current();
-  }, [selectedId, selectedPoint, layers, cloakDetectPercent, intel]);
+  }, [selectedId, selectedPoint, layers, cloakDetectPercent, intel, mapView, viewsOn]);
 
   function zoomFromCenter(factor: number) {
     const canvas = canvasRef.current;
@@ -253,6 +291,27 @@ export function MapCanvas({
 
   return (
     <div className="map-stage">
+      {viewsOn ? (
+        <div className="map-views" role="group" aria-label="Map view">
+          {MAP_VIEW_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={mapView === item.id}
+              onClick={() => {
+                setMapView(item.id);
+                writeMapView(item.id);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+          <div className="map-legend" role="group" aria-label="Map legend">
+            {mapLegend(mapView).map((line) => <span key={line}>{line}</span>)}
+          </div>
+        </div>
+      ) : null}
+      <div className="map-canvas-wrap">
       <canvas
         ref={canvasRef}
         aria-label={`${universe.size.name} universe, ${universe.size.x} by ${universe.size.y} light years, ${universe.planets.length} planets. Click a point to read its coordinates.`}
@@ -385,6 +444,7 @@ export function MapCanvas({
         <button type="button" onClick={() => fitRef.current()}>
           Fit
         </button>
+      </div>
       </div>
     </div>
   );
@@ -709,7 +769,8 @@ function paint(
   layers: Layers,
   cloakDetectPercent: number,
   intel?: MapIntel,
-): void {
+  mapView: MapViewMode | null = null,
+): number {
   const extentX = universe.size.x;
   const extentY = universe.size.y;
   const project = (x: number, y: number) => toScreen(x, y, extentY, view);
@@ -758,7 +819,9 @@ function paint(
   for (const planet of universe.planets) {
     if (!planetVisible(planet, universe, intel)) continue;
     const point = project(planet.x, planet.y);
-    if (planet.homeworld) {
+    if (mapView && intel?.planetDisplay) {
+      paintPlanetView(context, point.sx, point.sy, radius, mapView, intel.planetDisplay[planet.id], planet.homeworld);
+    } else if (planet.homeworld) {
       context.beginPath();
       context.arc(point.sx, point.sy, Math.max(5, radius + 4), 0, Math.PI * 2);
       context.strokeStyle = "#e6b34a";
@@ -813,6 +876,138 @@ function paint(
   context.textAlign = "left";
   context.textBaseline = "bottom";
   context.fillText(`${extentY} ly`, origin.sx, far.sy - 6);
+
+  if (!mapView || !intel?.planetDisplay || !namesVisible(view.scale, fitScale)) return 0;
+  return paintPlanetNames(context, universe, intel, project, mapView);
+}
+
+function paintPlanetView(
+  context: CanvasRenderingContext2D,
+  sx: number,
+  sy: number,
+  baseRadius: number,
+  mode: MapViewMode,
+  display: PlanetDisplay | undefined,
+  ownedFallback: boolean,
+): void {
+  const status = display?.status ?? (ownedFallback ? "owned" : "unexplored");
+  if (mode === "noinfo") {
+    fillDot(context, sx, sy, baseRadius, NOINFO_COLOR);
+    return;
+  }
+  if (status === "contact" || status === "unexplored" || !display) {
+    fillDot(context, sx, sy, baseRadius, CONTACT_COLOR);
+    return;
+  }
+  if (mode === "value" && display.hab !== null && scannedKnown(status)) {
+    const color = display.hab >= 0 ? VALUE_GOOD_COLOR : VALUE_BAD_COLOR;
+    fillDot(context, sx, sy, valueRadius(display.hab), color);
+    return;
+  }
+  if (mode === "population" && display.population !== null && scannedKnown(status)) {
+    const radius = display.population > 0 ? populationRadius(display.population) : Math.max(1.6, baseRadius * 0.7);
+    fillDot(context, sx, sy, radius, populationColor(display));
+    return;
+  }
+  if ((mode === "surface" || mode === "concentration") && scannedKnown(status)) {
+    const amounts = mode === "surface" ? display.surface : display.conc;
+    paintOwnedOrScanned(context, sx, sy, baseRadius, display);
+    if (amounts) paintMineralBars(context, sx, sy, mineralBars(amounts, mode === "surface" ? SURFACE_BAR_MAX_KT : CONCENTRATION_BAR_MAX));
+    return;
+  }
+  paintOwnedOrScanned(context, sx, sy, baseRadius, display);
+}
+
+function paintOwnedOrScanned(
+  context: CanvasRenderingContext2D,
+  sx: number,
+  sy: number,
+  radius: number,
+  display: PlanetDisplay,
+): void {
+  if (display.owned) {
+    const color = display.ownerColor ?? OWNED_FALLBACK_COLOR;
+    context.beginPath();
+    context.arc(sx, sy, radius + OWNED_RING_PAD, 0, Math.PI * 2);
+    context.strokeStyle = color;
+    context.lineWidth = 1.5;
+    context.stroke();
+    fillDot(context, sx, sy, Math.max(radius, 2.2), color);
+    return;
+  }
+  fillDot(context, sx, sy, radius, SCANNED_COLOR);
+}
+
+function paintMineralBars(
+  context: CanvasRenderingContext2D,
+  sx: number,
+  sy: number,
+  bars: { color: string; height: number }[],
+): void {
+  let x = sx + MINERAL_BAR_OFFSET;
+  const base = sy + MINERAL_BAR_MAX_HEIGHT / 2;
+  for (const bar of bars) {
+    if (bar.height > 0) {
+      context.fillStyle = bar.color;
+      context.fillRect(x, base - bar.height, MINERAL_BAR_WIDTH, bar.height);
+    }
+    x += MINERAL_BAR_WIDTH + MINERAL_BAR_GAP;
+  }
+}
+
+function fillDot(context: CanvasRenderingContext2D, sx: number, sy: number, radius: number, color: string): void {
+  context.beginPath();
+  context.arc(sx, sy, radius, 0, Math.PI * 2);
+  context.fillStyle = color;
+  context.fill();
+}
+
+function paintPlanetNames(
+  context: CanvasRenderingContext2D,
+  universe: Universe,
+  intel: MapIntel,
+  project: (x: number, y: number) => { sx: number; sy: number },
+  mode: MapViewMode,
+): number {
+  const display = intel.planetDisplay;
+  if (!display) return 0;
+  context.font = `${NAME_FONT_PX}px 'Segoe UI', sans-serif`;
+  context.textAlign = "left";
+  context.textBaseline = "middle";
+  context.fillStyle = NAME_COLOR;
+  const placed: { left: number; top: number; right: number; bottom: number }[] = [];
+  let drawn = 0;
+  const planets = universe.planets
+    .filter((planet) => planetVisible(planet, universe, intel))
+    .slice()
+    .sort((left, right) => left.y - right.y || left.x - right.x || left.id.localeCompare(right.id));
+  for (const planet of planets) {
+    const info = display[planet.id];
+    if (!info || !knownForNames(info.status)) continue;
+    const point = project(planet.x, planet.y);
+    const width = context.measureText(info.name).width;
+    const nameOffset = mode === "surface" || mode === "concentration"
+      ? MINERAL_BAR_OFFSET + 3 * MINERAL_BAR_WIDTH + 2 * MINERAL_BAR_GAP + MINERAL_NAME_GAP
+      : NAME_OFFSET_X;
+    const box = {
+      left: point.sx + nameOffset,
+      top: point.sy - NAME_FONT_PX / 2,
+      right: point.sx + nameOffset + width,
+      bottom: point.sy + NAME_FONT_PX / 2,
+    };
+    if (placed.some((other) => boxesOverlap(box, other))) continue;
+    placed.push(box);
+    context.fillText(info.name, box.left, point.sy);
+    drawn += 1;
+  }
+  return drawn;
+}
+
+function boxesOverlap(
+  left: { left: number; top: number; right: number; bottom: number },
+  right: { left: number; top: number; right: number; bottom: number },
+): boolean {
+  return left.left < right.right && left.right > right.left && left.top < right.bottom && left.bottom > right.top;
 }
 
 let fogLayer: HTMLCanvasElement | null = null;

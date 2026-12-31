@@ -167,6 +167,37 @@
   margin: 0 0 8px;
 }
 
+.map-views {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px 6px;
+}
+
+.map-views button {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.map-views button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 0 0 8px;
+  padding: 4px 8px;
+  border: 1px solid rgba(186, 204, 230, 0.28);
+  background: rgba(7, 11, 20, 0.82);
+  color: #d7e4ff;
+  font-size: 12px;
+}
+
 .planet-summary-card {
   margin: 0 0 12px;
 }
