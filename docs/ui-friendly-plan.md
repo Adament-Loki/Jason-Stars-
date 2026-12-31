@@ -122,7 +122,7 @@ ASSUMPTION: A message that already carries a friendly sentence keeps that senten
 
 ASSUMPTION: The hotkeys spec waits until the new leg shows its route estimate before changing warp. The estimate can arrive after the leg first appears, and that text change is not a warp change.
 
-ASSUMPTION: Battle plan editing covers the primary target, secondary target, attack-who, name, and tactic already stored on the plan. Extra target selectors stay when the secondary target is not None. Built-in plans stay read-only and can still be copied. Draft validation now sees a plan copied earlier in the same order list, so Save plan can update that copy before the turn.
+ASSUMPTION: Battle plan editing covers the primary target, secondary target, attack-who, name, and tactic already stored on the plan. Extra target selectors stay when the secondary target is not None. Built-in plans stay read-only. Copy keeps the new plan in the editor until Save plan, which stores the edited copy with createBattlePlan. A custom plan that already exists on the committed player saves with updateBattlePlan. Order validation still checks each op against the committed player, so a plan created earlier in the same draft cannot be updated or deleted until the turn is submitted.
 
 ASSUMPTION: Other players' sigils are not on the player list, so the live view adds them as the read-only derived field playerSigils. Diplomacy shows that sigil and the player colour. A team relation stays locked.
 

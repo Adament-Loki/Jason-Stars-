@@ -28,22 +28,12 @@ export function validateOrders(state: GameState, orders: TurnOrders, rules: Turn
   if (!player) return [{ severity: "error", code: "unknownPlayer", message: "That seat is not in this game." }];
   const messages: ValidationMessage[] = [];
   const temps = new Set<string>();
-  // Draft checks see battle plans created earlier in the same order list, matching applyOrders.
-  const workingPlayer: PlayerState = { ...player, battlePlans: player.battlePlans.map((plan) => ({ ...plan, targets: plan.targets.map((target) => ({ ...target })) })) };
   if (orders.ops.length > rules.gameConfig.economy.maxOps) {
     messages.push({ severity: "error", code: "tooManyOps", message: `A draft may hold at most ${rules.gameConfig.economy.maxOps} orders.` });
   }
   orders.ops.forEach((op, index) => {
-    const planOp = op.op === "createBattlePlan" || op.op === "updateBattlePlan" || op.op === "deleteBattlePlan" || op.op === "setFleetBattlePlan";
-    const problem = checkOp(state, planOp ? workingPlayer : player, op, temps, rules);
+    const problem = checkOp(state, player, op, temps, rules);
     if (problem) messages.push({ ...problem, path: `ops.${index}` });
-    else if (op.op === "createBattlePlan") workingPlayer.battlePlans.push({ ...op.plan });
-    else if (op.op === "updateBattlePlan") {
-      const planIndex = workingPlayer.battlePlans.findIndex((plan) => plan.id === op.plan.id);
-      if (planIndex >= 0) workingPlayer.battlePlans[planIndex] = { ...op.plan };
-    } else if (op.op === "deleteBattlePlan") {
-      workingPlayer.battlePlans = workingPlayer.battlePlans.filter((plan) => plan.id !== op.planId);
-    }
     if (op.op === "createDesign" || op.op === "copyDesign") temps.add(op.tempId);
     if (op.op === "splitFleet") temps.add(op.newFleetTempId);
   });
