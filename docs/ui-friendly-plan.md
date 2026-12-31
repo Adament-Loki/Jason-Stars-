@@ -66,3 +66,5 @@ ASSUMPTION: Fog hides planets with no intel, so a map click on an unexplored pla
 ASSUMPTION: Habitability and mineral graphics sit above the exact-number rows, so the card still shows the same Gravity, Temperature, Radiation, and mineral figures as text.
 
 ASSUMPTION: The mineral scale starts at SURFACE_MAX_KT (1,500 kT) and a click on the scale label cycles 1,500 → 5,000 → 500 → 1,500.
+
+ASSUMPTION: A scanner contact can sit under the map-layers overlay, or a new game can open with no contact in sensor range. The fog-routes spec creates another game when no contact is in range, zooms out until the contact is on the canvas and clear of that overlay, then clicks it.
